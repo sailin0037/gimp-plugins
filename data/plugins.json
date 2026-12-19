@@ -104,7 +104,7 @@
     "url": "https://github.com/bootchk/resynthesizer",
     "dlUrl": "https://github.com/bootchk/resynthesizer/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/resynthesizer.svg",
+    "img": "/images/plugins/resynthesizer.webp",
     "tags": [
       "heal",
       "content-aware",
@@ -304,7 +304,7 @@
     "url": "https://sourceforge.net/projects/gimp-tools/",
     "dlUrl": "https://sourceforge.net/projects/gimp-tools/files/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/ofnuts.svg",
+    "img": "/images/plugins/ofnuts.webp",
     "tags": [
       "paths",
       "precision",
@@ -344,7 +344,7 @@
     "url": "https://github.com/pixlsus/wavelet-decompose",
     "dlUrl": "https://github.com/pixlsus/wavelet-decompose/releases",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/wavelet-decompose.svg",
+    "img": "/images/plugins/wavelet-decompose.webp",
     "tags": [
       "frequency-separation",
       "skin",
@@ -421,7 +421,7 @@
     "url": "https://lensfun.github.io",
     "dlUrl": "https://github.com/seebk/GIMP-Lensfun/releases",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/lensfun.svg",
+    "img": "/images/plugins/lensfun.webp",
     "tags": [
       "lens",
       "distortion",
@@ -573,7 +573,7 @@
     "url": "https://liquidrescale.wikidot.com",
     "dlUrl": "https://liquidrescale.wikidot.com/en:download-page",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/liquid-rescale.svg",
+    "img": "/images/plugins/liquid-rescale.webp",
     "tags": [
       "seam-carving",
       "resize"
@@ -610,7 +610,7 @@
     "url": "https://github.com/auris/gimp-save-for-web",
     "dlUrl": "https://github.com/auris/gimp-save-for-web/releases",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/save-for-web.svg",
+    "img": "/images/plugins/save-for-web.webp",
     "tags": [
       "jpeg",
       "compression",
@@ -648,7 +648,7 @@
     "url": "https://github.com/RamonMiranda/gimp-paint-studio",
     "dlUrl": "https://github.com/RamonMiranda/gimp-paint-studio/releases",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/paint-studio.svg",
+    "img": "/images/plugins/paint-studio.webp",
     "tags": [
       "brushes",
       "painting",
@@ -724,7 +724,7 @@
     "url": "https://github.com/aferrero2707/PhFGimp",
     "dlUrl": "https://github.com/aferrero2707/PhFGimp/releases",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/photoflow.svg",
+    "img": "/images/plugins/photoflow.webp",
     "tags": [
       "raw",
       "layers",
@@ -1021,7 +1021,7 @@
     "url": "https://www.shallowsky.com/software/pandora/",
     "dlUrl": "https://www.shallowsky.com/software/pandora/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/pandora.svg",
+    "img": "/images/plugins/pandora.webp",
     "tags": [
       "panorama",
       "stitching"
