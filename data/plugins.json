@@ -23,7 +23,7 @@
     "url": "https://gmic.eu",
     "dlUrl": "https://gmic.eu/download.html",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/gmic.svg",
+    "img": "/images/plugins/gmic.jpg",
     "tags": [
       "filters",
       "film",
@@ -63,7 +63,7 @@
     "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects",
     "dlUrl": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/gegl-effects.svg",
+    "img": "/images/plugins/gegl-effects.png",
     "tags": [
       "layer-effects",
       "text",
@@ -143,7 +143,7 @@
     "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
     "dlUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/bimp.svg",
+    "img": "/images/plugins/bimp.jpg",
     "tags": [
       "batch",
       "resize",
@@ -184,7 +184,7 @@
     "url": "https://www.darktable.org",
     "dlUrl": "https://www.darktable.org/install/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/darktable.svg",
+    "img": "/images/plugins/darktable.jpg",
     "tags": [
       "raw",
       "color",
@@ -224,7 +224,7 @@
     "url": "https://github.com/Diolinux/PhotoGIMP",
     "dlUrl": "https://github.com/Diolinux/PhotoGIMP/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/photogimp.svg",
+    "img": "/images/plugins/photogimp.png",
     "tags": [
       "layout",
       "shortcuts",
@@ -263,7 +263,7 @@
     "url": "https://github.com/intel/openvino-ai-plugins-gimp",
     "dlUrl": "https://github.com/intel/openvino-ai-plugins-gimp/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/openvino.svg",
+    "img": "/images/plugins/openvino.png",
     "tags": [
       "ai",
       "upscale",
@@ -383,7 +383,7 @@
     "url": "https://github.com/khalim19/gimp-plugin-export-layers",
     "dlUrl": "https://github.com/khalim19/gimp-plugin-export-layers/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/export-layers.svg",
+    "img": "/images/plugins/export-layers.png",
     "tags": [
       "export",
       "layers",
@@ -837,7 +837,7 @@
     "url": "https://ufraw.sourceforge.net",
     "dlUrl": "https://sourceforge.net/projects/ufraw/files/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/ufraw.svg",
+    "img": "/images/plugins/ufraw.png",
     "tags": [
       "raw",
       "demosaic"
