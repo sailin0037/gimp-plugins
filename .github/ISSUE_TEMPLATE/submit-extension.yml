@@ -1,0 +1,91 @@
+name: Submit a GIMP extension
+description: Propose a new plugin, GEGL filter, Script-Fu script, brush pack, or theme for gimpplugins.com.
+title: "Add: "
+labels: ["submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Extension name
+      placeholder: e.g. GEGL Drop Shadow Pro
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Extension type
+      options:
+        - plugin
+        - script
+        - brush
+        - theme
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Engine / Format
+      options:
+        - Binary
+        - GEGL
+        - Python
+        - Script-Fu
+        - Brushes
+        - Theme
+    validations:
+      required: true
+  - type: checkboxes
+    id: versions
+    attributes:
+      label: Compatible GIMP versions
+      options:
+        - label: "3.x (GIMP 3.0, 3.2+)"
+        - label: "2.10"
+  - type: checkboxes
+    id: os
+    attributes:
+      label: Supported platforms
+      options:
+        - label: Windows
+        - label: Linux
+        - label: macOS
+  - type: input
+    id: license
+    attributes:
+      label: License (SPDX)
+      placeholder: e.g. GPL-3.0, MIT, Apache-2.0
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Official homepage / source repository URL
+      placeholder: https://github.com/you/your-extension
+    validations:
+      required: true
+  - type: input
+    id: download
+    attributes:
+      label: Direct official download / release URL
+      placeholder: https://github.com/you/your-extension/releases/latest
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One clear sentence describing what it does (no marketing hype).
+    validations:
+      required: true
+  - type: input
+    id: screenshot
+    attributes:
+      label: 16:9 screenshot URL (optional)
+      placeholder: https://raw.githubusercontent.com/.../preview.png
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: This links directly to the official upstream source and contains no adware or bundled installers.
+          required: true

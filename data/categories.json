@@ -1,0 +1,62 @@
+[
+  {
+    "id": "fx",
+    "name": "Filters & FX",
+    "icon": "wand"
+  },
+  {
+    "id": "retouch",
+    "name": "Retouch",
+    "icon": "heal"
+  },
+  {
+    "id": "batch",
+    "name": "Batch",
+    "icon": "layers"
+  },
+  {
+    "id": "raw",
+    "name": "RAW & Color",
+    "icon": "aperture"
+  },
+  {
+    "id": "transform",
+    "name": "Transform",
+    "icon": "crop"
+  },
+  {
+    "id": "ai",
+    "name": "AI & Upscale",
+    "icon": "cpu"
+  },
+  {
+    "id": "export",
+    "name": "Export & Print",
+    "icon": "export"
+  },
+  {
+    "id": "script",
+    "name": "Scripting",
+    "icon": "terminal"
+  },
+  {
+    "id": "paint",
+    "name": "Painting",
+    "icon": "brush"
+  },
+  {
+    "id": "correct",
+    "name": "Correction",
+    "icon": "sliders"
+  },
+  {
+    "id": "anim",
+    "name": "Animation",
+    "icon": "film"
+  },
+  {
+    "id": "ui",
+    "name": "UI & Themes",
+    "icon": "palette"
+  }
+]
