@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gimpplugins — community extensions for GIMP</title>
+<meta name="description" content="Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x. Direct links to official upstream sources.">
+<link rel="canonical" href="https://gimpplugins.com/">
+<meta name="theme-color" content="#1a1a1c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="gimpplugins"><meta property="og:title" content="gimpplugins — community extensions for GIMP"><meta property="og:description" content="Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x."><meta property="og:url" content="https://gimpplugins.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234d8dff'/%3E%3Cg fill='%23fff'%3E%3Crect x='9' y='4' width='4' height='4'/%3E%3Crect x='14' y='4' width='4' height='4'/%3E%3Crect x='19' y='4' width='4' height='4'/%3E%3Crect x='4' y='9' width='4' height='4'/%3E%3Crect x='4' y='14' width='4' height='4'/%3E%3Crect x='14' y='14' width='4' height='4'/%3E%3Crect x='19' y='14' width='4' height='4'/%3E%3Crect x='24' y='14' width='4' height='4'/%3E%3Crect x='4' y='19' width='4' height='4'/%3E%3Crect x='24' y='19' width='4' height='4'/%3E%3Crect x='9' y='24' width='4' height='4'/%3E%3Crect x='14' y='24' width='4' height='4'/%3E%3Crect x='19' y='24' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ tokens ============ */
+:root{
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --nav-h:64px;--radius:12px;--radius-sm:8px;--accent-btn:#2f6fe4;--accent-btn-hover:#2560c9;
+  --accent:#4d8dff;--accent-hover:#6ba1ff;--accent-soft:rgba(77,141,255,.14);
+  --gold:#e6b451;--green:#4cc38a;--green-soft:rgba(76,195,138,.13);
+  --red:#e5646c;--red-soft:rgba(229,100,108,.12);--amber:#d9a13d;--amber-soft:rgba(217,161,61,.12);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#202022;--raise:#28282b;--sunken:#1a1a1c;--hover:#303034;
+  --border:#3a3a3f;--soft:#313136;
+  --text:#f2f2f3;--text-2:#b9b9bf;--text-3:#8f8f97;
+  --scrim:rgba(10,10,12,.62);--shadow:0 8px 28px rgba(0,0,0,.35);
+  --pattern:rgba(255,255,255,.028);--glow:rgba(77,141,255,.09);
+  --code-bg:#141416;
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f6f7;--raise:#ffffff;--sunken:#ececee;--hover:#f0f0f2;
+  --border:#d9d9de;--soft:#e4e4e8;
+  --text:#1c1c20;--text-2:#4a4a52;--text-3:#71717a;
+  --scrim:rgba(20,20,26,.45);--shadow:0 8px 28px rgba(20,20,30,.10);
+  --pattern:rgba(0,0,0,.035);--glow:rgba(47,111,228,.08);
+  --accent:#2f6fe4;--accent-hover:#245ec4;--accent-soft:rgba(47,111,228,.11);
+  --gold:#c9932a;--green:#1f9d63;--green-soft:rgba(31,157,99,.12);
+  --red:#d3454e;--red-soft:rgba(211,69,78,.10);--amber:#b07f24;--amber-soft:rgba(176,127,36,.12);
+  --code-bg:#ececee;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-color:var(--border) var(--bg);scrollbar-width:thin}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg,canvas{display:block;max-width:100%}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.skip{position:fixed;top:-60px;left:16px;z-index:500;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+.mono{font-family:var(--mono)}
+.ic{width:18px;height:18px;flex:none}
+
+/* ============ buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;
+  padding:10px 18px;border-radius:var(--radius-sm);border:1px solid transparent;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn .ic{width:16px;height:16px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-contrast{background:var(--text);color:var(--bg)}
+.btn-contrast:hover{opacity:.88}
+.btn-secondary{background:var(--hover);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--text-3)}
+.btn-ghost{background:transparent;color:var(--text-2);border-color:var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--text-3)}
+.btn-sm{padding:7px 13px;font-size:13px}
+.btn-lg{padding:13px 24px;font-size:15px}
+.btn-block{width:100%}
+.icon-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);color:var(--text-2);border:1px solid transparent;transition:background .15s,color .15s}
+.icon-btn:hover{background:var(--hover);color:var(--text)}
+.link{color:var(--accent);font-weight:600}
+.link:hover{text-decoration:underline}
+
+/* ============ navbar ============ */
+#navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;background:var(--sunken);border-bottom:1px solid var(--soft)}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em;flex:none}
+.brand-mark{width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.brand-mark svg{width:17px;height:17px}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-2);padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--text);background:var(--hover)}
+.nav-links a.active{color:var(--text);font-weight:600}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav-search{position:relative;transition:opacity .18s ease,visibility .18s ease,transform .18s ease}
+body.has-page-search:not(.show-nav-search) .nav-search{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px)}
+body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.saved-nav-btn{position:relative}
+.saved-nav-cnt{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--accent-btn);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.saved-nav-cnt:empty{display:none}
+.nav-search-box{display:flex;align-items:center;gap:8px;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius-sm);padding:0 12px;height:38px;width:250px;transition:border-color .15s}
+.nav-search-box:focus-within{border-color:var(--accent)}
+.nav-search-box .ic{width:15px;height:15px;color:var(--text-3)}
+.nav-search-box input{flex:1;min-width:0;background:none;border:0;font-size:13.5px;height:100%}
+.nav-search-box input:focus{outline:none}
+.nav-search-box input::placeholder{color:var(--text-3)}
+.nav-search-box kbd{font:600 11px var(--mono);color:var(--text-3);border:1px solid var(--border);border-radius:4px;padding:1px 6px}
+#suggest{position:absolute;top:calc(100% + 8px);right:0;width:340px;background:var(--raise);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:none;z-index:120}
+#suggest.show{display:block}
+.sug-item{display:flex;align-items:center;gap:11px;padding:10px 14px;cursor:pointer}
+.sug-item img,.sug-icon{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--sunken);flex:none}
+.sug-icon{display:flex;align-items:center;justify-content:center;color:var(--text-3);border:1px solid var(--soft)}
+.sug-icon .ic{width:17px;height:17px}
+.sug-item .n{font-size:13.5px;font-weight:600}
+.sug-item .t{font-size:11.5px;color:var(--text-3)}
+.sug-item:hover,.sug-item.sel{background:var(--hover)}
+.sug-all{display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:13px;font-weight:600;color:var(--accent);border-top:1px solid var(--soft);cursor:pointer}
+.sug-all:hover{background:var(--hover)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
+.avatar:hover{border-color:var(--accent-hover)}
+#authArea{position:relative}
+.acct-menu{position:absolute;top:calc(100% + 10px);right:0;width:250px;background:var(--raise);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:none;overflow:hidden;z-index:120}
+.acct-menu.show{display:block}
+.acct-head{padding:14px 16px;border-bottom:1px solid var(--soft)}
+.acct-head .n{font-weight:700;font-size:14px}
+.acct-head .e{font-size:12px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis}
+.acct-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 16px;font-size:13.5px;font-weight:500;color:var(--text-2)}
+.acct-item:hover{background:var(--hover);color:var(--text)}
+.acct-item .ic{width:16px;height:16px}
+.acct-item .cnt{margin-left:auto;font-size:12px;color:var(--text-3);background:var(--sunken);border-radius:20px;padding:1px 8px}
+.acct-item.danger{color:var(--red)}
+#btnMenu{display:none}
+#mobileMenu{position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;background:var(--sunken);border-bottom:1px solid var(--border);padding:14px 24px 20px;display:none;flex-direction:column;gap:4px}
+#mobileMenu.show{display:flex}
+#mobileMenu a.mlink{font-size:15px;font-weight:600;padding:11px 4px;border-bottom:1px solid var(--soft);color:var(--text-2)}
+#mobileMenu a.mlink:hover{color:var(--text)}
+.m-search{display:flex;align-items:center;gap:8px;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius-sm);padding:0 12px;height:42px;margin:10px 0 6px}
+.m-search input{flex:1;background:none;border:0;font-size:14px;height:100%}
+.m-search input:focus{outline:none}
+.m-row{display:flex;gap:10px;margin-top:8px}
+.m-row .btn{flex:1}
+
+/* ============ hero ============ */
+.hero{padding:calc(var(--nav-h) + 84px) 0 64px;position:relative;overflow:hidden;
+  background:radial-gradient(700px 340px at 18% 0%,var(--glow),transparent 65%)}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect x='2' y='2' width='3' height='3' fill='white'/%3E%3Crect x='16' y='16' width='3' height='3' fill='white'/%3E%3C/svg%3E");
+  opacity:.05}
+.hero::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect x='2' y='2' width='3' height='3' fill='%234d8dff'/%3E%3Crect x='16' y='16' width='3' height='3' fill='%234d8dff'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 3px rgba(77,141,255,.95)) drop-shadow(0 0 7px rgba(77,141,255,.65));
+  opacity:0;
+  transition:opacity .28s ease;
+  -webkit-mask-image:radial-gradient(210px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
+  mask-image:radial-gradient(210px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
+.hero:hover::after{opacity:.78}
+[data-theme="light"] .hero::before{filter:invert(1);opacity:.06}
+[data-theme="light"] .hero::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect x='2' y='2' width='3' height='3' fill='%232f6fe4'/%3E%3Crect x='16' y='16' width='3' height='3' fill='%232f6fe4'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 3px rgba(47,111,228,.8)) drop-shadow(0 0 7px rgba(47,111,228,.45))}
+[data-theme="light"] .hero:hover::after{opacity:.55}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.5rem,5.4vw,3.9rem);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.hero .sub{font-size:18px;color:var(--text-2);max-width:56ch;margin-top:16px}
+.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;position:relative;z-index:2}
+.hero-pop{display:flex;align-items:center;gap:8px;margin-top:26px;font-size:13px;color:var(--text-3);flex-wrap:wrap}
+.pop-chip{background:var(--raise);border:1px solid var(--soft);border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--text-2);transition:border-color .15s,color .15s}
+.pop-chip:hover{border-color:var(--accent);color:var(--text)}
+
+/* ============ sections ============ */
+.section{padding:36px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.sec-head h2{font-size:24px;font-weight:700;letter-spacing:-.015em}
+.sec-head .sub{font-size:14px;color:var(--text-3);margin-top:3px}
+.see-all{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent);flex:none}
+.see-all:hover{text-decoration:underline}
+.see-all .ic{width:15px;height:15px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* ============ cards ============ */
+.card{background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:var(--border);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card-media{position:relative;aspect-ratio:16/10;background:var(--sunken);overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.card:hover .card-media img{transform:scale(1.025)}
+.thumb-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--sunken),var(--hover));color:var(--text-3);transition:color .15s}
+.thumb-ph .ic{width:38px;height:38px;opacity:.55;transition:opacity .15s,transform .2s}
+.thumb-ph span{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.65}
+.card:hover .thumb-ph{color:var(--accent)}
+.card:hover .thumb-ph .ic{opacity:.9;transform:scale(1.05)}
+.thumb-icon{display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--accent-soft);border:1px solid var(--soft)}
+.row-icon.thumb-icon .ic{width:24px;height:24px}
+.det-icon.thumb-icon .ic{width:36px;height:36px}
+.badge-new{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:6px}
+.heart{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(15,15,18,.55);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;backdrop-filter:blur(4px)}
+.heart:hover{background:rgba(15,15,18,.8);transform:scale(1.08)}
+.heart .ic{width:16px;height:16px}
+.heart.on{color:var(--accent)}
+.heart.on .ic{fill:var(--accent);stroke:var(--accent)}
+.card-body{padding:16px 18px 15px;display:flex;flex-direction:column;flex:1}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.card-body h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:5px 0 5px}
+.card-desc{font-size:13.5px;color:var(--text-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11.5px;font-weight:500;color:var(--text-2);border:1px solid var(--border);border-radius:6px;padding:2px 9px}
+.card-author{font-size:12.5px;color:var(--text-3);margin-top:12px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid var(--soft);font-size:11.5px;color:var(--text-2);flex-wrap:wrap}
+.meta-lic{font-family:var(--mono);font-size:11px;color:var(--text-3);white-space:nowrap}
+.meta-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-left:auto}
+.mbadge{font-size:10.5px;font-weight:600;padding:1.5px 6px;border-radius:4px;background:var(--sunken);border:1px solid var(--soft);color:var(--text-2);white-space:nowrap}
+.mbadge.kind{color:var(--accent);border-color:transparent;background:var(--accent-soft)}
+.mbadge.kind-gegl{color:var(--green);background:var(--green-soft);border-color:transparent}
+.os-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tag.ver{color:var(--green);border-color:var(--green)}
+.tag.gegl{color:var(--green);border-color:var(--green);background:var(--green-soft)}
+.tag.legacy{color:var(--amber);border-color:var(--amber)}
+.dl-trust{font-size:11.5px;color:var(--text-3);text-align:center;line-height:1.45}
+.dl-trust b{color:var(--text-2);font-weight:600}
+.dl-alt{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--accent)}
+.dl-alt:hover{text-decoration:underline}
+.dl-alt .ic{width:13px;height:13px}
+.det-install-card{background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:18px;margin-top:20px}
+.det-install-card h2{font-size:16px;font-weight:700;margin:0 0 6px}
+.det-install-card .os-tabs{margin:12px 0}
+.det-install-card .install-note{font-size:13px;color:var(--text-2);margin-top:10px}
+.submit-alt{margin-top:16px;padding-top:16px;border-top:1px solid var(--soft);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-2)}
+
+/* ============ list rows ============ */
+.rows{display:flex;flex-direction:column;gap:12px}
+.row-card{display:flex;gap:16px;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:15px 18px;cursor:pointer;transition:border-color .15s,background .15s;align-items:flex-start}
+.row-card:hover{border-color:var(--border);background:var(--hover)}
+.row-icon{width:62px;height:62px;border-radius:10px;object-fit:cover;background:var(--sunken);flex:none}
+.row-main{flex:1;min-width:0}
+.row-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.row-title h3{font-size:15.5px;font-weight:700}
+.row-title .by{font-size:12.5px;color:var(--text-3)}
+.row-desc{font-size:13.5px;color:var(--text-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.row-tags .tag{font-size:11px;padding:1px 8px}
+.tag.ver{color:var(--green);border-color:var(--green)}
+.tag.legacy{color:var(--amber);border-color:var(--amber)}
+.row-side{flex:none;text-align:right;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--text-2);align-items:flex-end}
+.row-side .dl{display:flex;align-items:center;gap:5px;font-weight:700;font-size:13.5px;color:var(--text)}
+.row-side .dl .ic{width:14px;height:14px;color:var(--text-3)}
+.row-side .upd{color:var(--text-3);font-size:12px;display:flex;align-items:center;gap:5px}
+.row-side .upd .ic{width:12px;height:12px}
+.row-heart{position:static;background:var(--sunken);color:var(--text-3);width:30px;height:30px}
+.row-heart:hover{background:var(--border);color:var(--text)}
+
+/* ============ category tiles / cta ============ */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat-tile{display:flex;align-items:center;gap:12px;background:var(--raise);border:1px solid var(--soft);border-radius:10px;padding:14px 16px;transition:border-color .15s,transform .15s}
+.cat-tile:hover{border-color:var(--accent);transform:translateY(-1px)}
+.cat-tile .ic{width:20px;height:20px;color:var(--text-3)}
+.cat-tile b{font-size:14px;font-weight:600;flex:1}
+.cat-tile span{font-size:12px;color:var(--text-3)}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--raise);border:1px solid var(--soft);border-radius:14px;padding:26px 30px;margin:26px 0 10px;flex-wrap:wrap}
+.cta h3{font-size:18px;font-weight:700}
+.cta p{font-size:14px;color:var(--text-2);margin-top:4px}
+
+/* ============ discover ============ */
+.page{padding:calc(var(--nav-h) + 30px) 0 60px;min-height:70vh}
+.crumbs{font-size:13px;color:var(--text-3);margin-bottom:18px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.crumbs a:hover{color:var(--text);text-decoration:underline}
+.disc-layout{display:grid;grid-template-columns:256px minmax(0,1fr);gap:30px;align-items:start}
+.sidebar{position:sticky;top:calc(var(--nav-h) + 20px);max-height:calc(100vh - var(--nav-h) - 40px);overflow-y:auto;padding-right:6px}
+.sb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sb-head h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sb-head .ic{width:16px;height:16px;color:var(--text-3)}
+.sb-clear{font-size:12.5px;font-weight:600;color:var(--accent)}
+.sb-clear:hover{text-decoration:underline}
+.sb-group{margin-bottom:22px}
+.sb-group h4{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:9px}
+.sb-check{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13.5px;color:var(--text-2);cursor:pointer}
+.sb-check:hover{color:var(--text)}
+.sb-check input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex:none}
+.sb-check .cnt{margin-left:auto;font-size:12px;color:var(--text-3)}
+.sb-scroll{max-height:236px;overflow-y:auto;padding-right:4px}
+.seg{display:flex;background:var(--sunken);border:1px solid var(--soft);border-radius:var(--radius-sm);padding:3px;gap:3px}
+.seg button{flex:1;font-size:12.5px;font-weight:600;color:var(--text-3);padding:6px 4px;border-radius:6px;transition:background .15s,color .15s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--accent);color:#fff}
+.disc-search{display:flex;align-items:center;gap:10px;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius-sm);padding:0 15px;height:46px;transition:border-color .15s}
+.disc-search:focus-within{border-color:var(--accent)}
+.disc-search .ic{color:var(--text-3)}
+.disc-search input{flex:1;min-width:0;background:none;border:0;font-size:14.5px;height:100%}
+.disc-search input:focus{outline:none}
+.disc-search input::placeholder{color:var(--text-3)}
+.disc-bar{display:flex;align-items:center;gap:12px;margin:14px 0 18px;flex-wrap:wrap}
+.disc-count{font-size:13px;color:var(--text-3);margin-right:auto}
+.sel-wrap{position:relative}
+.sel-wrap select{appearance:none;-webkit-appearance:none;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius-sm);font-size:13px;font-weight:600;padding:9px 34px 9px 13px;cursor:pointer;color:var(--text)}
+.sel-wrap select:hover{border-color:var(--border)}
+.sel-wrap::after{content:"";position:absolute;right:13px;top:50%;width:8px;height:8px;border-right:2px solid var(--text-3);border-bottom:2px solid var(--text-3);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.view-toggle{display:flex;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius-sm);overflow:hidden}
+.view-toggle button{width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--text-3)}
+.view-toggle button.on{background:var(--accent);color:#fff}
+.view-toggle .ic{width:16px;height:16px}
+.disc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:18px}
+.load-row{display:flex;justify-content:center;margin-top:26px}
+.empty{border:1px dashed var(--border);border-radius:var(--radius);padding:64px 24px;text-align:center}
+.empty .ic{width:40px;height:40px;color:var(--text-3);margin:0 auto 14px}
+.empty h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.empty p{font-size:13.5px;color:var(--text-3);margin-bottom:20px}
+#btnFilters{display:none}
+.f-badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:1px 7px;margin-left:2px}
+#scrim{position:fixed;inset:0;background:var(--scrim);z-index:140;opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.show{opacity:1;pointer-events:auto}
+.sb-close{display:none}
+
+/* ============ detail ============ */
+.det-head{background:var(--raise);border:1px solid var(--soft);border-radius:14px;padding:24px;display:flex;gap:22px;flex-wrap:wrap}
+.det-icon{width:92px;height:92px;border-radius:14px;object-fit:cover;background:var(--sunken);flex:none}
+.det-info{flex:1;min-width:220px}
+.det-info h1{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.det-by{font-size:13.5px;color:var(--text-3);margin-top:4px}
+.det-by b{color:var(--text-2);font-weight:600}
+.det-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.chip{font-size:12px;font-weight:600;border-radius:6px;padding:3px 10px;border:1px solid var(--border);color:var(--text-2)}
+.chip.type{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.chip.ok{color:var(--green);border-color:var(--green)}
+.chip.warn{color:var(--amber);border-color:var(--amber)}
+.det-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:190px}
+.det-actions .row{display:flex;gap:8px}
+.det-actions .row .btn{flex:1}
+.det-actions .note{font-size:11px;color:var(--text-3);text-align:center;line-height:1.45}
+.det-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--soft);margin-top:20px;padding-top:16px;width:100%}
+.det-stat{display:flex;align-items:center;gap:10px;padding:2px 10px}
+.det-stat .ic{width:18px;height:18px;color:var(--text-3)}
+.det-stat b{font-size:15.5px;font-weight:700;display:block;line-height:1.2}
+.det-stat span{font-size:11px;color:var(--text-3)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--soft);margin:26px 0 24px}
+.tab-btn{font-size:14px;font-weight:600;color:var(--text-3);padding:11px 16px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.on{color:var(--text);border-bottom-color:var(--accent)}
+.det-layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:30px;align-items:start}
+.det-content h2{font-size:18px;font-weight:700;margin:26px 0 10px}
+.det-content h2:first-child{margin-top:0}
+.det-content p{font-size:14.5px;color:var(--text-2);margin-bottom:12px}
+.det-shot{border-radius:var(--radius);border:1px solid var(--soft);width:100%;margin-bottom:22px}
+.feat-list{list-style:none;margin:4px 0 14px}
+.feat-list li{display:flex;gap:10px;font-size:14px;color:var(--text-2);padding:5px 0}
+.feat-list .ic{width:16px;height:16px;color:var(--green);margin-top:3px}
+.callout{border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;padding:13px 16px;font-size:13.5px;color:var(--text-2);margin:16px 0}
+.callout b{color:var(--text)}
+.callout.info{border-color:var(--accent);background:var(--accent-soft)}
+.install-box{background:var(--sunken);border:1px solid var(--soft);border-radius:10px;padding:18px;margin:14px 0}
+.install-box ol{margin:0 0 14px 20px;font-size:13.5px;color:var(--text-2)}
+.install-box li{padding:3px 0}
+.code-row{display:flex;align-items:center;gap:10px;background:var(--code-bg);border:1px solid var(--soft);border-radius:8px;padding:10px 13px}
+.code-row code{flex:1;min-width:0;font:500 12.5px var(--mono);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.code-row code::-webkit-scrollbar{display:none}
+.copy-btn{width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;color:var(--text-2);transition:background .15s,color .15s}
+.copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.copy-btn .ic{width:14px;height:14px}
+.side-card{background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:17px;margin-bottom:16px}
+.side-card h4{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px}
+.side-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0}
+.side-row .l{color:var(--text-3)}
+.side-row .v{font-weight:600;display:flex;align-items:center;gap:6px}
+.side-row .v .ic{width:15px;height:15px}
+.side-row .yes{color:var(--green)}
+.side-row .no{color:var(--text-3)}
+.side-link{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;color:var(--text-2);padding:7px 0}
+.side-link:hover{color:var(--accent)}
+.side-link .ic{width:15px;height:15px;color:var(--text-3)}
+.ver-row{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid var(--soft);flex-wrap:wrap}
+.ver-row .ic{color:var(--text-3)}
+.ver-row .vn{font-weight:700;font-size:14.5px}
+.ver-row .vd{font-size:12.5px;color:var(--text-3)}
+.ver-row .vt{font-size:13px;color:var(--text-2);flex:1;min-width:180px}
+.ver-row .vr{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:12.5px;color:var(--text-3)}
+.rev-summary{display:flex;gap:30px;align-items:center;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:22px;margin-bottom:20px;flex-wrap:wrap}
+.rev-big{font-size:46px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.rev-sub{font-size:12.5px;color:var(--text-3);margin-top:7px}
+.rev-bars{flex:1;min-width:220px}
+.rev-bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-3);padding:2.5px 0}
+.rev-bar .tr{flex:1;height:7px;background:var(--sunken);border-radius:6px;overflow:hidden}
+.rev-bar .fl{height:100%;background:var(--gold);border-radius:6px}
+.review{display:flex;gap:13px;padding:17px 4px;border-bottom:1px solid var(--soft)}
+.rev-av{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.rev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rev-head b{font-size:13.5px}
+.rev-head .d{font-size:12px;color:var(--text-3)}
+.review p{font-size:13.5px;color:var(--text-2);margin-top:5px}
+.rev-form{background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:18px;margin-top:22px}
+.rev-form h3{font-size:15px;font-weight:700;margin-bottom:12px}
+.star-pick{display:flex;gap:4px;margin-bottom:12px}
+.star-pick button{font-size:24px;color:var(--border);transition:color .1s,transform .1s;line-height:1}
+.star-pick button:hover{transform:scale(1.15)}
+.star-pick button.on{color:var(--gold)}
+.rev-form textarea{width:100%;background:var(--sunken);border:1px solid var(--soft);border-radius:8px;padding:11px 13px;font-size:13.5px;min-height:84px;resize:vertical;color:var(--text)}
+.rev-form textarea:focus{outline:none;border-color:var(--accent)}
+.rev-form .row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.rev-form .hint{font-size:12px;color:var(--text-3)}
+
+/* ============ forms / upload ============ */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.page-h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.page-lead{font-size:15.5px;color:var(--text-2);margin-top:10px;max-width:52ch}
+.crit{list-style:none;margin-top:24px}
+.crit li{display:flex;gap:11px;padding:9px 0;font-size:14px;color:var(--text-2);border-bottom:1px solid var(--soft)}
+.crit .ic{width:17px;height:17px;color:var(--green);margin-top:3px}
+.crit b{color:var(--text)}
+.next-steps{margin-top:26px}
+.next-steps h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.next-steps ol{margin-left:20px;font-size:13.5px;color:var(--text-2)}
+.next-steps li{padding:4px 0}
+.form-card{background:var(--raise);border:1px solid var(--soft);border-radius:14px;padding:26px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field label .opt{color:var(--text-3);font-weight:400}
+.field input[type=text],.field input[type=url],.field input[type=email],.field select,.field textarea{
+  width:100%;background:var(--sunken);border:1px solid var(--soft);border-radius:8px;padding:11px 13px;font-size:14px;color:var(--text);transition:border-color .15s}
+.field textarea{min-height:88px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.field .err{display:none;font-size:12px;color:var(--red);margin-top:6px;font-weight:500}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--red)}
+.field.bad .err{display:block}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checks{display:flex;gap:18px;padding:6px 0}
+.checks label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;cursor:pointer;margin:0}
+.checks input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.count{font-size:11.5px;color:var(--text-3);text-align:right;margin-top:5px}
+.form-note{font-size:12px;color:var(--text-3);text-align:center;margin-top:13px;line-height:1.6}
+.success{text-align:center;padding:20px 4px}
+.success .big-ic{width:56px;height:56px;border-radius:50%;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.success .big-ic .ic{width:26px;height:26px}
+.success h2{font-size:21px;font-weight:800;margin-bottom:8px}
+.success p{font-size:14px;color:var(--text-2);max-width:38ch;margin:0 auto}
+.success .sum{background:var(--sunken);border:1px solid var(--soft);border-radius:8px;padding:13px;font-size:13px;font-weight:600;margin:18px 0 20px}
+.sub-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft);font-size:13.5px}
+.sub-item b{flex:1}
+.status-chip{font-size:11px;font-weight:700;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:3px 9px}
+
+/* ============ docs ============ */
+.docs{max-width:840px}
+.docs h1{font-size:31px;font-weight:800;letter-spacing:-.02em}
+.docs .lead{font-size:16px;color:var(--text-2);margin:12px 0 8px}
+.docs h2{font-size:20px;font-weight:700;margin:36px 0 12px;letter-spacing:-.01em}
+.docs p{font-size:14.5px;color:var(--text-2);margin-bottom:12px}
+.docs ul{margin:0 0 14px 22px;font-size:14px;color:var(--text-2)}
+.docs li{padding:4px 0}
+.docs kbd{background:var(--sunken);border:1px solid var(--border);border-radius:5px;padding:2px 7px;font:500 12.5px var(--font);color:var(--text)}
+.os-tabs{display:flex;background:var(--sunken);border:1px solid var(--soft);border-radius:var(--radius-sm);padding:3px;gap:3px;max-width:380px;margin:16px 0}
+.os-tabs button{flex:1;font-size:13px;font-weight:600;color:var(--text-3);padding:8px 6px;border-radius:6px}
+.os-tabs button.on{background:var(--accent);color:#fff}
+.path-block{margin-bottom:14px}
+.path-block .lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+
+/* ============ modal / toast ============ */
+.modal-scrim{position:fixed;inset:0;z-index:200;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .18s}
+.modal{background:var(--raise);border:1px solid var(--border);border-radius:14px;width:min(440px,100%);max-height:86vh;overflow-y:auto;padding:26px;position:relative;box-shadow:var(--shadow);animation:popIn .2s}
+.modal h2{font-size:18px;font-weight:800;margin-bottom:6px;padding-right:34px}
+.modal .m-sub{font-size:13.5px;color:var(--text-2);margin-bottom:18px}
+.modal-x{position:absolute;top:16px;right:16px}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}}
+#toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#141417;color:#f2f2f3;border:1px solid #3a3a40;font-size:13px;font-weight:600;padding:11px 17px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;animation:toastIn .25s;max-width:92vw}
+.toast .ic{width:16px;height:16px;color:var(--green)}
+.toast.warn .ic{color:var(--amber)}
+.toast.out{animation:toastOut .25s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+
+/* ============ footer ============ */
+footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;padding:44px 0 34px}
+.foot-brand p{font-size:13px;color:var(--text-3);max-width:34ch;margin-top:12px}
+.foot-col h5{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:13px}
+.foot-col a{display:block;font-size:13.5px;color:var(--text-2);padding:4.5px 0}
+.foot-col a:hover{color:var(--text);text-decoration:underline}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--soft);padding:18px 0 22px;font-size:12px;color:var(--text-3);flex-wrap:wrap}
+
+/* ============ v2 additions ============ */
+.btn-primary,.seg button.on,.view-toggle button.on,.os-tabs button.on,.badge-new,.avatar,.f-badge,.skip{background:var(--accent-btn)}
+.btn-primary:hover{background:var(--accent-btn-hover)}
+.hero-search{display:flex;align-items:center;gap:10px;margin-top:28px;max-width:560px;background:var(--raise);border:1px solid var(--border);border-radius:var(--radius);padding:0 8px 0 16px;height:54px;transition:border-color .15s,box-shadow .15s}
+.hero-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.hero-search .ic{color:var(--text-3)}
+.hero-search input{flex:1;min-width:0;background:none;border:0;font-size:15.5px;height:100%}
+.hero-search input:focus{outline:none}
+.hero-search input::placeholder{color:var(--text-3)}
+.hero-stats{display:flex;gap:30px;margin-top:26px;flex-wrap:wrap;font-size:13px;color:var(--text-3)}
+.hero-stats b{display:block;color:var(--text);font-size:19px;font-weight:700;line-height:1.2}
+/* ============ view transition / misc ============ */
+.view-enter{animation:viewIn .22s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
+.nf{text-align:center;padding:90px 0}
+.nf .code{font-size:64px;font-weight:800;color:var(--text-3);letter-spacing:-.03em}
+.nf h1{font-size:22px;font-weight:700;margin:10px 0 8px}
+.nf p{color:var(--text-3);font-size:14px;margin-bottom:24px}
+
+/* ============ responsive ============ */
+@media (max-width:1100px){
+  .grid4{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .nav-search-box{width:190px}
+}
+@media (max-width:940px){
+  .nav-links,.nav-search,.nav-upload{display:none}
+  #btnMenu{display:inline-flex}
+  .disc-layout{grid-template-columns:1fr}
+  #btnFilters{display:inline-flex}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(320px,88vw);max-height:none;background:var(--raise);z-index:150;padding:22px;transform:translateX(-105%);transition:transform .25s;border-right:1px solid var(--border);overflow-y:auto}
+  .sidebar.open{transform:none}
+  .sb-close{display:inline-flex}
+  .det-layout{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr;gap:30px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .det-stats{grid-template-columns:repeat(2,1fr);gap:12px 0}
+  .row-side .upd{display:none}
+  .hero{padding-top:calc(var(--nav-h) + 56px)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .grid4{grid-template-columns:1fr}
+  .disc-grid{grid-template-columns:1fr}
+  .row-icon{width:50px;height:50px}
+  .row-tags{display:none}
+  .field-row{grid-template-columns:1fr}
+  .det-actions{width:100%}
+  .cta{padding:22px}
+  .nav-in{padding:0 16px;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ============ browse / directory UI (from gimpplugins-fixed.html, scoped) ============ */
+[data-theme="dark"] .browse-shell{--bg:#15171b;--raise:#1c1f25;--sunken:#111318;--hover:#242932;--border:#363c47;--soft:#2a2f38;--text:#edf0f5;--text-2:#b5bdca;--text-3:#929cab;--accent:#8baef0;--accent-hover:#a9c4f5;--accent-soft:#26344b;--radius:8px;--radius-sm:6px}
+[data-theme="light"] .browse-shell{--bg:#f7f8fa;--raise:#fff;--sunken:#fff;--hover:#eef1f6;--soft:#e1e5eb;--border:#ccd3df;--text:#192333;--text-2:#46546a;--text-3:#637187;--accent:#315da9;--accent-hover:#284e91;--accent-soft:rgba(49,93,169,.1);--radius:8px;--radius-sm:6px}
+.browse-shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;max-width:1440px;margin:0 auto;padding:calc(var(--nav-h) + 30px) 24px 48px;color:var(--text)}
+.browse-shell .btn-primary,.browse-shell .seg button.on,.browse-shell .view-toggle button.on{background:#345fa8;color:#fff}
+.browse-shell .btn-primary:hover{background:#284e91}
+.home-nav{border-right:1px solid var(--soft);padding:0 18px 20px 0;align-self:start;position:sticky;top:calc(var(--nav-h) + 20px);max-height:calc(100vh - var(--nav-h) - 36px);overflow-y:auto}
+.home-nav-head{display:none;align-items:center;justify-content:space-between;margin-bottom:14px}
+.home-nav-head h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.nav-caption{font-size:10px;letter-spacing:.09em;font-weight:700;color:var(--text-3);margin:24px 10px 8px}
+.nav-caption:first-of-type{margin-top:0}
+.home-nav a{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text-2);padding:8px 10px;border-radius:5px;transition:background .12s,color .12s}
+.home-nav a:hover,.home-nav .home-active{background:var(--hover);color:var(--text)}
+.home-nav .home-active{font-weight:600}
+.home-nav small{margin-left:auto;color:var(--text-3);font-size:11.5px}
+.home-nav .ic{width:16px;height:16px}
+.home-nav .browse-filters{padding:0 10px}
+.home-nav .seg{margin-bottom:10px;border-radius:6px}
+.home-nav .sb-check{font-size:13px;padding:4px 0}
+.home-nav .sb-clear{display:inline-block;margin-top:6px;font-size:12px}
+.home-main{min-width:0}
+.home-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 32px;background:var(--raise);border:1px solid var(--soft);border-radius:10px}
+.intro-copy{flex:1;min-width:0}
+.intro-kicker{font-size:10px;font-weight:700;letter-spacing:.13em;color:var(--text-3)}
+.home-intro h1{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.15;margin:8px 0}
+.home-intro p{color:var(--text-2);font-size:15px}
+.intro-art{width:26%;max-width:240px;flex:none}
+.home-search{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);padding:5px 5px 5px 13px;border-radius:7px;margin-top:22px;max-width:590px}
+.home-search .ic{color:var(--text-3);width:17px;height:17px;flex:none}
+.home-search input{width:100%;min-width:0;border:0;background:none;outline:none;font-size:14px;color:var(--text)}
+.home-search input::placeholder{color:var(--text-3)}
+.home-search:focus-within{outline:2px solid var(--accent);outline-offset:-1px}
+.quick-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:13px;font-size:12px;color:var(--text-2)}
+.quick-links a,.quick-links button{color:var(--text-2);font-size:12px;font-weight:500;padding:0}
+.quick-links a:hover,.quick-links button:hover,.quick-links .on{color:var(--accent);text-decoration:underline}
+.home-notice{font-size:12px;color:var(--text-3);margin-top:12px}
+.browse-bar{display:flex;align-items:center;gap:12px;margin:20px 0 18px;flex-wrap:wrap}
+.browse-bar .disc-count{font-size:13px;color:var(--text-3);margin-right:auto}
+.browse-bar .sel-wrap select{border-radius:6px;padding:8px 32px 8px 12px;font-size:13px;border-color:var(--border)}
+.browse-bar .view-toggle{border-radius:6px;border-color:var(--border)}
+.browse-bar .view-toggle button{width:36px;height:36px}
+.home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.browse-shell .card{border-radius:8px;border-color:var(--soft);box-shadow:none;background:var(--raise)}
+.browse-shell .card:hover{transform:none;box-shadow:none;border-color:var(--accent)}
+.browse-shell .card-media{aspect-ratio:16/9;background:var(--sunken)}
+.browse-shell .card-media img{width:100%;height:100%;object-fit:cover;background:var(--sunken)}
+.browse-shell .card:hover .card-media img{transform:none}
+.browse-shell .card-body{padding:14px}
+.browse-shell .card-body h3{font-size:16px}
+.browse-shell .card-desc{font-size:13px;min-height:38px}
+.browse-shell .card-author{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:10px;margin-bottom:10px}
+.browse-shell .card-foot{display:flex;padding-top:10px;margin-top:auto}
+.browse-shell .badge-new{display:none}
+.browse-shell .row-card{border-radius:7px;border-color:var(--soft);background:var(--raise)}
+.browse-shell .row-card:hover{border-color:var(--accent);background:var(--hover)}
+.browse-shell .tag{border-radius:5px}
+.browse-shell .tag.ver{color:var(--green);border-color:var(--green)}
+.browse-shell .cta{margin-top:26px;border-radius:10px;border-color:var(--soft)}
+.browse-shell .empty{border-radius:8px}
+.card-media{aspect-ratio:16/9}
+.row-side{min-width:136px}
+.row-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.det-shot{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);border:1px solid var(--soft);margin-bottom:22px;background:var(--sunken)}
+@media (max-width:1050px){
+  .browse-shell{grid-template-columns:190px minmax(0,1fr);gap:22px}
+  .home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro-art{display:none}
+}
+@media (max-width:940px){
+  .browse-shell{display:block;padding-top:calc(var(--nav-h) + 20px)}
+  .home-nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,88vw);max-height:none;background:var(--raise);z-index:150;padding:22px;transform:translateX(-105%);transition:transform .25s;border-right:1px solid var(--border)}
+  .home-nav.open{transform:none}
+  .home-nav-head{display:flex}
+  .home-intro{padding:22px}
+}
+@media (max-width:560px){
+  .browse-shell{padding-left:16px;padding-right:16px}
+  .home-cards{grid-template-columns:1fr}
+  .home-intro{padding:18px}
+  .quick-links{gap:10px}
+  .home-search{gap:6px}
+  .home-search .btn{padding:8px 10px}
+}
+</style>
+<noscript><style>.needs-js{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+
+<header id="navbar">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="gimpplugins home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="5" y="0" width="4" height="4"/><rect x="10" y="0" width="4" height="4"/><rect x="15" y="0" width="4" height="4"/><rect x="0" y="5" width="4" height="4"/><rect x="0" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="15" y="10" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="0" y="15" width="4" height="4"/><rect x="20" y="15" width="4" height="4"/><rect x="5" y="20" width="4" height="4"/><rect x="10" y="20" width="4" height="4"/><rect x="15" y="20" width="4" height="4"/></svg></span>
+      gimpplugins
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/extensions/?type=plugin" data-nav="plugins">Plugins</a>
+      <a href="/extensions/?type=script" data-nav="scripts">Scripts</a>
+      <a href="/extensions/?type=brush" data-nav="brushes">Brushes</a>
+      <a href="/guides/install/" data-nav="docs">Docs</a>
+    </nav>
+    <div class="nav-right">
+      <div class="nav-search" id="navSearchWrap">
+        <form class="nav-search-box" id="searchForm" role="search">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+          <input id="navSearch" type="text" placeholder="Search extensions…" autocomplete="off" aria-label="Search extensions">
+          <kbd>/</kbd>
+        </form>
+        <div id="suggest" role="listbox"></div>
+      </div>
+      <a class="icon-btn saved-nav-btn" href="/extensions/?saved=1" id="navSaved" aria-label="Saved bookmarks (stored locally in this browser)" title="Saved bookmarks — stored locally in this browser"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.9-8-11a4.6 4.6 0 018-3.1 4.6 4.6 0 018 3.1c0 6.1-8 11-8 11z"/></svg><span class="saved-nav-cnt" id="navSavedCnt"></span></a>
+      <a class="btn btn-primary btn-sm nav-upload" href="/submit/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Submit</a>
+      <button class="icon-btn" id="btnTheme" aria-label="Toggle theme"></button>
+      <button class="icon-btn" id="btnMenu" aria-label="Menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="mobileMenu">
+  <form class="m-search" id="mSearchForm" role="search">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--text-3)"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+    <input id="mSearch" type="text" placeholder="Search extensions…" aria-label="Search extensions">
+  </form>
+  <a class="mlink" href="/extensions/?type=plugin">Plugins</a>
+  <a class="mlink" href="/extensions/?type=script">Scripts</a>
+  <a class="mlink" href="/extensions/?type=brush">Brushes</a>
+  <a class="mlink" href="/guides/install/">Docs</a>
+  <a class="mlink" href="/extensions/?saved=1">Saved bookmarks <span id="mSavedCnt" style="color:var(--text-3);font-weight:500"></span></a>
+  <div class="m-row">
+    <a class="btn btn-primary" href="/submit/">Submit an extension</a>
+  </div>
+</div>
+
+<main id="app" class="needs-js"></main>
+<noscript>
+  <div class="wrap" style="padding-top:100px;padding-bottom:60px">
+    <h1 style="font-size:28px;font-weight:800">gimpplugins — community extensions for GIMP</h1>
+    <p style="color:var(--text-2);margin:12px 0 20px">Enable JavaScript to browse the interactive directory. The essentials, straight from the authors:</p>
+    <ul style="margin-left:20px;line-height:2">
+      <li><a class="link" href="https://gmic.eu">G'MIC — 600+ filters</a></li>
+      <li><a class="link" href="https://github.com/bootchk/resynthesizer">Resynthesizer — content-aware fill</a></li>
+      <li><a class="link" href="https://github.com/alessandrofrancesconi/gimp-plugin-bimp">BIMP — batch processing</a></li>
+      <li><a class="link" href="https://www.darktable.org">darktable — RAW pipeline</a></li>
+      <li><a class="link" href="https://github.com/intel/openvino-ai-plugins-gimp">OpenVINO AI — local AI tools</a></li>
+      <li><a class="link" href="https://github.com/Diolinux/PhotoGIMP">PhotoGIMP — Photoshop-style layout</a></li>
+    </ul>
+  </div>
+</noscript>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="5" y="0" width="4" height="4"/><rect x="10" y="0" width="4" height="4"/><rect x="15" y="0" width="4" height="4"/><rect x="0" y="5" width="4" height="4"/><rect x="0" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="15" y="10" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="0" y="15" width="4" height="4"/><rect x="20" y="15" width="4" height="4"/><rect x="5" y="20" width="4" height="4"/><rect x="10" y="20" width="4" height="4"/><rect x="15" y="20" width="4" height="4"/></svg></span>gimpplugins</a>
+        <p>A community-maintained directory of free, open source extensions for GIMP. Every listing links directly to the author's official upstream source.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Discover</h5>
+        <a href="/extensions/?type=plugin">Plugins</a>
+        <a href="/extensions/?type=script">Scripts</a>
+        <a href="/extensions/?type=brush">Brush packs</a>
+        <a href="/extensions/?type=theme">Themes</a>
+        <a href="/extensions/?sort=updated">Recently updated</a>
+      </div>
+      <div class="foot-col">
+        <h5>Resources</h5>
+        <a href="/guides/install/">Install guide</a>
+        <a href="/guides/install/" data-action="docs-migration">GIMP 3.x migration</a>
+        <a href="/submit/">Submit an extension</a>
+        <a href="https://docs.gimp.org" target="_blank" rel="noopener noreferrer">GIMP documentation ↗</a>
+      </div>
+      <div class="foot-col">
+        <h5>Community</h5>
+        <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer">gimp.org ↗</a>
+        <a href="https://discuss.pixls.us" target="_blank" rel="noopener noreferrer">pixls.us forum ↗</a>
+        <a href="https://gitlab.gnome.org/GNOME/gimp" target="_blank" rel="noopener noreferrer">GIMP source ↗</a>
+        <a href="https://gmic.eu" target="_blank" rel="noopener noreferrer">G'MIC project ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 gimpplugins.com — independent community index, not affiliated with GIMP or GNOME.</span>
+      <span>All extensions remain the property of their authors.</span>
+    </div>
+  </div>
+</footer>
+
+<div id="scrim"></div>
+<div id="modalRoot"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ================= config ================= */
+const SITE_URL='https://gimpplugins.com';
+const DATA_VERIFIED=true;
+const SUBMIT_ISSUE_URL='https://github.com/gimpplugins/directory/issues/new?template=submit-extension.yml';
+const IS_FILE=location.protocol==='file:';
+
+/* ================= data ================= */
+const CATS=[
+ {id:'fx',name:'Filters & FX',icon:'wand'},{id:'retouch',name:'Retouch',icon:'heal'},
+ {id:'batch',name:'Batch',icon:'layers'},{id:'raw',name:'RAW & Color',icon:'aperture'},
+ {id:'transform',name:'Transform',icon:'crop'},{id:'ai',name:'AI & Upscale',icon:'cpu'},
+ {id:'export',name:'Export & Print',icon:'export'},{id:'script',name:'Scripting',icon:'terminal'},
+ {id:'paint',name:'Painting',icon:'brush'},{id:'correct',name:'Correction',icon:'sliders'},
+ {id:'anim',name:'Animation',icon:'film'},{id:'ui',name:'UI & Themes',icon:'palette'}
+];
+const TYPES={plugin:'Plugin',script:'Script',brush:'Brush pack',theme:'Theme'};
+const KIND_LABEL={GEGL:'GEGL',Python:'Python',Binary:'Binary','Script-Fu':'Script-Fu',Brushes:'Brushes',Theme:'Theme'};
+const P=[
+ {id:'gmic',slug:'gmic',name:"G'MIC",author:'GREYC / David Tschumperlé',type:'plugin',kind:'Binary',cat:'fx',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:1,upd:'2026-11-02',lic:'CeCILL v2.1',url:'https://gmic.eu',dlUrl:'https://gmic.eu/download.html',dlLabel:'Direct official file',img:'',tags:['filters','film','inpaint','denoise'],
+  desc:'600+ filters in one panel — film looks, inpainting, denoise, sharpening and more.',
+  about:"G'MIC (GREYC's Magic for Image Computing) is a full image-processing framework that plugs into GIMP as a single dockable dialog. It ships with over 600 filters, from subtle repair tools to complete film emulations, and refreshes its filter definitions on demand. Maintained by David Tschumperlé and the GREYC team since 2008.",
+  feat:['600+ filters with live preview and zoomable before/after','Film emulation packs measured from real stocks','Inpainting, denoise, deblur and frequency tools','Compatible with GIMP 2.10 and 3.x'],
+  note:'Install the package matching your OS and GIMP major version (2.10 vs 3.x).'},
+ {id:'gegl-effects',slug:'gegl-effects',name:'GEGL Effects',author:'LinuxBeaver',type:'plugin',kind:'GEGL',cat:'fx',v:['2.10','3.x'],os:['Win','Linux'],legacy:false,featured:2,upd:'2026-10-18',lic:'GPL-3.0',url:'https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects',dlUrl:'https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest',dlLabel:'Direct release',img:'',tags:['layer-effects','text','stroke','bevel','glow'],
+  desc:'Photoshop-style layer effects powered by GEGL — strokes, bevels, shadows, glows and gradients.',
+  about:'GEGL Effects brings non-destructive layer and text styling to GIMP using chained GEGL operations. In GIMP 3.x it integrates natively as a re-editable filter; in 2.10 it runs via the GEGL Operation dialog. Installed in your local gegl-0.4/plug-ins directory rather than the standard GIMP plug-ins folder.',
+  feat:['Drop shadow, outer/inner glow, stroke and bevel','Non-destructive, re-editable in GIMP 3.x','Compiled native GEGL operation (.dll / .so)','Works on text layers and alpha shapes'],
+  note:'Requires the GEGL plugins folder (gegl-0.4/plug-ins), not GIMP\u2019s main plug-ins directory.'},
+ {id:'resynthesizer',slug:'resynthesizer',name:'Resynthesizer',author:'Lloyd Konneker / Paul Harrison',type:'plugin',kind:'Binary',cat:'retouch',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:3,upd:'2024-06-18',lic:'GPL-3.0',url:'https://github.com/bootchk/resynthesizer',dlUrl:'https://github.com/bootchk/resynthesizer/releases/latest',dlLabel:'Direct release',img:'',tags:['heal','content-aware','texture'],
+  desc:'Content-aware fill for GIMP. Heal Selection removes objects like they were never there.',
+  about:"Resynthesizer synthesizes texture from the surrounding image to fill selections — GIMP's answer to content-aware fill. Heal Selection is the wrapper most users reach for daily: select the object, run it, and let it blend surrounding texture.",
+  feat:['Heal Selection: erase objects with surrounding texture','Heal transparency and texture transfer','Uncrop: extend canvases with plausible content','Scriptable wrappers for batch cleanup'],
+  note:'Classic 2.10 builds use Python 2 wrappers. Check upstream releases for GIMP 3.x port status.'},
+ {id:'bimp',slug:'bimp',name:'BIMP',author:'Alessandro Francesconi',type:'plugin',kind:'Binary',cat:'batch',v:['2.10','3.x'],os:['Win','Linux'],legacy:false,featured:4,upd:'2026-09-30',lic:'GPL-3.0',url:'https://github.com/alessandrofrancesconi/gimp-plugin-bimp',dlUrl:'https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest',dlLabel:'Direct release',img:'',tags:['batch','resize','watermark','convert'],
+  desc:'Batch process whole folders — resize, rename, watermark, convert and compress.',
+  about:'BIMP (Batch Image Manipulation Plugin) chains manipulations into a queue and runs them across entire folders. Resize, crop, watermark, rename, change format and adjust compression in one pass.',
+  feat:['Chain multiple operations in a single run','Watermarks with position, opacity and scaling','Per-format quality settings on conversion','Supports GIMP 2.10 and 3.x'],
+  note:'Test your queue on a handful of sample files before running it across a full archive.'},
+ {id:'darktable',slug:'darktable',name:'darktable',author:'darktable developers',type:'plugin',kind:'Binary',cat:'raw',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:5,upd:'2026-12-08',lic:'GPL-3.0',url:'https://www.darktable.org',dlUrl:'https://www.darktable.org/install/',dlLabel:'Direct official file',img:'',tags:['raw','color','non-destructive'],
+  desc:"Open RAW files through darktable's full non-destructive pipeline before GIMP sees them.",
+  about:"This integration routes RAW files through darktable's development engine — demosaicing, lens correction, exposure and color science — and hands GIMP a finished 16-bit image inside your session.",
+  feat:['Full darktable develop pipeline on import','Non-destructive edits stored as sidecars','16-bit handoff preserves editing headroom','Keeps your darktable styles and presets'],
+  note:'Keep both apps updated together; the handoff API occasionally shifts between minor releases.'},
+ {id:'photogimp',slug:'photogimp',name:'PhotoGIMP',author:'Diolinux',type:'theme',kind:'Theme',cat:'ui',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:6,upd:'2026-10-12',lic:'GPL-3.0',url:'https://github.com/Diolinux/PhotoGIMP',dlUrl:'https://github.com/Diolinux/PhotoGIMP/releases/latest',dlLabel:'Direct release',img:'',tags:['layout','shortcuts','photoshop','splash'],
+  desc:'A patch that makes GIMP feel like home for Photoshop users — layout, shortcuts, splash.',
+  about:"PhotoGIMP reorganizes GIMP's toolbox, shortcuts and theme to match Photoshop's muscle memory, with a cleaner splash screen and icon setup. It is a configuration patch rather than a fork.",
+  feat:['Photoshop-style tool grouping and panels','Familiar keyboard shortcuts out of the box','Refreshed splash screen and icons','Variants for GIMP 2.10 and 3.x'],
+  note:'Back up your existing GIMP config folder before applying the patch.'},
+ {id:'openvino',slug:'openvino',name:'OpenVINO AI Plugins',author:'Intel',type:'plugin',kind:'Python',cat:'ai',v:['3.x'],os:['Win','Linux'],legacy:false,featured:7,upd:'2026-10-21',lic:'Apache-2.0',url:'https://github.com/intel/openvino-ai-plugins-gimp',dlUrl:'https://github.com/intel/openvino-ai-plugins-gimp/releases/latest',dlLabel:'Direct release',img:'',tags:['ai','upscale','diffusion','segmentation'],
+  desc:'Local AI tools for GIMP 3.x — Stable Diffusion, super-resolution and segmentation.',
+  about:"Intel's OpenVINO plugins bring local ML workflows into GIMP 3.x: generate and inpaint with Stable Diffusion, upscale with super-resolution, and cut subjects out with semantic segmentation on your own hardware.",
+  feat:['Stable Diffusion txt2img / img2img / inpainting','Super-resolution upscaling','One-click subject masks via segmentation','Runs locally via OpenVINO on GPU or CPU'],
+  note:'Large model downloads; plan disk space and 16 GB+ RAM. GIMP 3.x only.'},
+ {id:'ofnuts',slug:'ofnuts',name:'Ofnuts Tools',author:'Ofnuts',type:'script',kind:'Python',cat:'script',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:8,upd:'2026-11-27',lic:'GPL-3.0',url:'https://sourceforge.net/projects/gimp-tools/',dlUrl:'https://sourceforge.net/projects/gimp-tools/files/',dlLabel:'Direct official file',img:'',tags:['paths','precision','arrows','measurement'],
+  desc:'60+ precision scripts: paths, arrows, tiling, averaging and exact measurement.',
+  about:'Ofnuts maintains a large collection of precision utilities: paths to arrows, text along path, layer averaging for noise reduction, tiling, precise guides and measurement helpers.',
+  feat:['Arrow and dimension annotation from paths','Layer averaging for tripod-free noise reduction','Tiling, guides and measurement utilities','Actively ported to GIMP 3.x Python 3'],
+  note:"Check each script's header for 3.x status — the collection is ported script by script."},
+ {id:'wavelet-decompose',slug:'wavelet-decompose',name:'Wavelet Decompose',author:'Marco Rossini',type:'plugin',kind:'Binary',cat:'retouch',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:9,upd:'2020-01-30',lic:'GPL-3.0',url:'https://github.com/pixlsus/wavelet-decompose',dlUrl:'https://github.com/pixlsus/wavelet-decompose/releases',dlLabel:'Direct release',img:'',tags:['frequency-separation','skin','detail'],
+  desc:'Splits an image into frequency scales for surgical skin retouching and detail control.',
+  about:'Wavelet Decompose splits an image into separate frequency scales — fine detail on one layer, broad tone on another — so you can clean skin without blurring texture or enhance detail cleanly.',
+  feat:['Decompose to any number of wavelet scales','Recompose non-destructively at any time','Skin retouching without blur','Works on portraits, landscapes and products'],
+  note:'GIMP 2.10+ also includes a built-in Wavelet Decompose filter under Filters \u2192 Enhance.'},
+ {id:'export-layers',slug:'export-layers',name:'Export Layers',author:'khalim19',type:'plugin',kind:'Python',cat:'export',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:10,upd:'2025-02-14',lic:'GPL-3.0',url:'https://github.com/khalim19/gimp-plugin-export-layers',dlUrl:'https://github.com/khalim19/gimp-plugin-export-layers/releases/latest',dlLabel:'Direct release',img:'',tags:['export','layers','sprites'],
+  desc:'Export every layer or group to numbered files with naming rules and formats.',
+  about:'Export Layers walks the layer stack and writes each layer or group to its own file, with naming rules, file formats and per-layer export options.',
+  feat:['Export every layer or group to files','Naming rules, formats and per-layer options','Sprite sheets and UI states in one dialog'],
+  note:'The upstream repository tracks Python 3 / GIMP 3.x migration separately.'},
+ {id:'lensfun',slug:'lensfun',name:'GIMP Lensfun',author:'Sebastian Kraft',type:'plugin',kind:'Binary',cat:'correct',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:11,upd:'2022-05-09',lic:'GPL-3.0',url:'https://lensfun.github.io',dlUrl:'https://github.com/seebk/GIMP-Lensfun/releases',dlLabel:'Direct release',img:'',tags:['lens','distortion','vignette'],
+  desc:'Automatic lens correction — distortion, vignetting, chromatic aberration — from a lens database.',
+  about:'GIMP Lensfun applies distortion, vignetting and chromatic-aberration correction using the community lensfun profile database.',
+  feat:['Automatic distortion, vignette and CA correction','Community-maintained lens database','Works cleanly on JPEG and TIFF exports'],
+  note:'The lens database updates independently from the plugin binary.'},
+ {id:'akkana',slug:'akkana',name:"Akkana's Scripts",author:'Akkana Peck',type:'script',kind:'Python',cat:'script',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:12,upd:'2026-08-05',lic:'GPL-2.0',url:'https://www.shallowsky.com/software/',dlUrl:'https://www.shallowsky.com/software/gimp/',dlLabel:'Direct official file',img:'',tags:['scripts','arrows','automation'],
+  desc:'Practical scripts for arrows, labels, layer tricks and workflow automation — actively maintained.',
+  about:"Akkana Peck's scripts are practical, readable and actively maintained — arrows, labels, layer tricks and automation helpers, with several already updated for GIMP 3.x Python 3.",
+  feat:['Practical arrows, labels and layer tricks','Readable code you can learn from','Several scripts already on Python 3'],
+  note:'Clean code and straightforward documentation for custom scripting.'},
+ {id:'gutenprint',slug:'gutenprint',name:'Gutenprint',author:'Gutenprint project',type:'plugin',kind:'Binary',cat:'export',v:['2.10'],os:['Linux','macOS'],legacy:false,featured:13,upd:'2026-03-17',lic:'GPL-2.0',url:'https://gutenprint.sourceforge.io',dlUrl:'https://sourceforge.net/projects/gimp-print/files/',dlLabel:'Direct official file',img:'',tags:['print','profiles','photo'],
+  desc:'Photo-grade printer drivers with fine control over ink, paper profiles and resolution.',
+  about:'Gutenprint provides high-quality printer drivers for hundreds of models, with fine ink and paper control directly from GIMP.',
+  feat:['Photo-grade drivers for hundreds of printers','Fine control over ink, paper and resolution','Profiles for consistent prints'],
+  note:'Match the Gutenprint plugin version with your system CUPS driver package.'},
+ {id:'fx-foundry',slug:'fx-foundry',name:'FX Foundry',author:'FX-Foundry contributors',type:'script',kind:'Script-Fu',cat:'script',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:14,upd:'2011-03-28',lic:'GPL-2.0',url:'https://gimpfx-foundry.sourceforge.net',dlUrl:'https://sourceforge.net/projects/gimpfx-foundry/files/',dlLabel:'Direct official file',img:'',tags:['script-fu','effects','archive'],
+  desc:'The classic 100+ Script-Fu collection: borders, shadows, photo effects, batch helpers.',
+  about:'FX Foundry collected over a hundred classic community Script-Fu scripts into one pack — borders, shadows, photo treatments and batch helpers.',
+  feat:['100+ classic Script-Fu effects','Borders, shadows and photo treatments','Archive pack targeting GIMP 2.10'],
+  note:'Unmaintained archive; some individual scripts need minor menu updates.'},
+ {id:'liquid-rescale',slug:'liquid-rescale',name:'Liquid Rescale',author:'Carlo Baldassi',type:'plugin',kind:'Binary',cat:'transform',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:15,upd:'2018-03-22',lic:'GPL-2.0',url:'https://liquidrescale.wikidot.com',dlUrl:'https://liquidrescale.wikidot.com/en:download-page',dlLabel:'Direct official file',img:'',tags:['seam-carving','resize'],
+  desc:'Seam carving: resize images while protecting faces and features from distortion.',
+  about:'Liquid Rescale implements seam carving — content-aware resizing that removes low-energy seams instead of squashing subjects. Paint a preservation mask over protected areas before resizing.',
+  feat:['Content-aware scaling via seam carving','Preservation masks protect faces and products','Resize without squashing subjects'],
+  note:'2.10 only; on modern Linux distros check your package manager for gimp-plugin-lqr.'},
+ {id:'save-for-web',slug:'save-for-web',name:'Save for Web',author:'Aurimas Juška',type:'plugin',kind:'Binary',cat:'export',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:16,upd:'2016-10-02',lic:'GPL-2.0',url:'https://github.com/auris/gimp-save-for-web',dlUrl:'https://github.com/auris/gimp-save-for-web/releases',dlLabel:'Direct release',img:'',tags:['jpeg','compression','web'],
+  desc:'Live side-by-side JPEG/GIF/PNG preview with quality sliders and file-size readout.',
+  about:'Save for Web displays the original and compressed output side by side with an updating file-size estimate as you drag the quality slider.',
+  feat:['Live side-by-side compression preview','File-size readout as you drag quality','Fast way to hit a kilobyte budget'],
+  note:'Legacy build targeting GIMP 2.10.'},
+ {id:'paint-studio',slug:'paint-studio',name:'GIMP Paint Studio',author:'Ramon Miranda',type:'brush',kind:'Brushes',cat:'paint',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:17,upd:'2015-07-15',lic:'GPL-2.0',url:'https://github.com/RamonMiranda/gimp-paint-studio',dlUrl:'https://github.com/RamonMiranda/gimp-paint-studio/releases',dlLabel:'Direct release',img:'',tags:['brushes','painting','presets'],
+  desc:'Brushes, presets and tool configs that turn GIMP into a natural-media painting rig.',
+  about:'GIMP Paint Studio bundles brushes, tool presets and configurations tuned for digital painting and illustration.',
+  feat:['Brushes, presets and configs for painters','Natural-media brush shapes and textures','Manual install into GIMP user folders'],
+  note:'Presets may require manual placement on GIMP 2.10; brushes load directly.'},
+ {id:'deevad',slug:'deevad',name:'Deevad Brush Kit',author:'David Revoy',type:'brush',kind:'Brushes',cat:'paint',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:18,upd:'2014-06-10',lic:'CC-BY-4.0',url:'https://www.davidrevoy.com',dlUrl:'https://www.davidrevoy.com/article239/krita-brushes-2015-for-krita-2-9',dlLabel:'Direct official file',img:'',tags:['brushes','sketch','painting'],
+  desc:"David Revoy's painting brush set — pressure-tuned tips for sketch and paint.",
+  about:"David Revoy's brush kit became a classic of the free-art community: pressure-tuned tips for sketching, inking and painting.",
+  feat:['Pressure-tuned tips for sketch and paint','CC-BY-4.0 licensed assets','From the artist behind Pepper & Carrot'],
+  note:'Archived GIMP edition; David now actively maintains brushes for Krita.'},
+ {id:'photoflow',slug:'photoflow',name:'PhotoFlow',author:'Andrea Ferrero',type:'plugin',kind:'Binary',cat:'raw',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:19,upd:'2021-08-19',lic:'GPL-3.0',url:'https://github.com/aferrero2707/PhFGimp',dlUrl:'https://github.com/aferrero2707/PhFGimp/releases',dlLabel:'Direct release',img:'',tags:['raw','layers','non-destructive'],
+  desc:'Layer-based non-destructive RAW editing piped into GIMP as a smart layer.',
+  about:'PhotoFlow offers layer-based, non-destructive RAW editing with GIMP plugin integration backed by a node graph.',
+  feat:['Layer-based non-destructive RAW editing','GIMP integration as a rendered layer','Lightweight node graph workflow'],
+  note:'Upstream development has slowed; darktable is more actively updated for RAW.'},
+ {id:'elsamuko',slug:'elsamuko',name:'Elsamuko Scripts',author:'elsamuko',type:'script',kind:'Script-Fu',cat:'fx',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:20,upd:'2013-05-06',lic:'GPL-3.0',url:'https://elsamuko.blogspot.com',dlUrl:'https://github.com/elsamuko/gimp-scripts',dlLabel:'Direct release',img:'',tags:['film','lomo','vintage','beautify'],
+  desc:'Lomo, cyanotype, vintage looks and a skin beautify script — one click each.',
+  about:'Elsamuko packaged one-click film moods — Lomo, cyanotype, vintage fade — plus a skin beautify script.',
+  feat:['One-click Lomo, cyanotype and vintage looks','Skin beautify script','Script-Fu files targeting GIMP 2.10'],
+  note:'2.10 only; check individual script headers for compatibility.'},
+ {id:'dds',slug:'dds',name:'DDS Plugin',author:'Shawn Hargreaves',type:'plugin',kind:'Binary',cat:'export',v:['2.10'],os:['Win','Linux'],legacy:true,featured:21,upd:'2013-11-05',lic:'GPL-2.0',url:'https://code.google.com/archive/p/gimp-dds/',dlUrl:'https://code.google.com/archive/p/gimp-dds/downloads',dlLabel:'Direct official file',img:'',tags:['dds','textures','game-dev'],
+  desc:'Read and write DirectDraw Surface textures with DXT compression and mipmaps.',
+  about:'The DDS plugin lets GIMP 2.10 read and write DirectDraw Surface textures with DXT compression and mipmap chains.',
+  feat:['Read and write DDS textures','DXT compression and mipmap chains','Useful for legacy game-dev pipelines'],
+  note:'GIMP 3.x includes built-in DDS support — this listing is for 2.10 users.'},
+ {id:'ufraw',slug:'ufraw',name:'UFRaw',author:'Udi Fuchs',type:'plugin',kind:'Binary',cat:'raw',v:['2.10'],os:['Win','Linux'],legacy:true,featured:22,upd:'2015-09-24',lic:'GPL-2.0',url:'https://ufraw.sourceforge.net',dlUrl:'https://sourceforge.net/projects/ufraw/files/',dlLabel:'Direct official file',img:'',tags:['raw','demosaic'],
+  desc:'The original RAW import pipeline: demosaic, white balance and curves before import.',
+  about:'UFRaw was the first major RAW developer integrated with GIMP — superseded by darktable for modern workflows.',
+  feat:['Demosaic and white balance before import','Exposure and curves on RAW data','Legacy GIMP 2.10 RAW plugin'],
+  note:'Prefer darktable for new projects.'},
+ {id:'dbp',slug:'dbp',name:"David's Batch Processor",author:'David Hodson',type:'plugin',kind:'Binary',cat:'batch',v:['2.10'],os:['Win','Linux'],legacy:true,featured:23,upd:'2009-06-30',lic:'GPL-2.0',url:'http://members.ozemail.com.au/~hodsond/dbp.html',dlUrl:'http://members.ozemail.com.au/~hodsond/dbp.html',dlLabel:'Direct official file',img:'',tags:['batch','convert'],
+  desc:'The original no-frills batch converter: resize, rotate, rename, reformat, done.',
+  about:'DBP provides minimal batch conversion — resize, rotate, rename and reformat — in a small dialog.',
+  feat:['Lightweight batch conversion','Resize, rotate, rename, reformat','Simple dialog for basic queues'],
+  note:'Legacy plugin; use BIMP for GIMP 3.x workflows.'},
+ {id:'gap',slug:'gap',name:'GIMP Animation Package',author:'GNOME / GIMP team',type:'plugin',kind:'Binary',cat:'anim',v:['2.10'],os:['Win','Linux'],legacy:true,featured:24,upd:'2010-08-14',lic:'GPL-2.0',url:'https://gitlab.gnome.org/GNOME/gimp-gap',dlUrl:'https://gitlab.gnome.org/GNOME/gimp-gap',dlLabel:'Direct official source',img:'',tags:['animation','frames','video'],
+  desc:'Frame-by-frame animation suite: onion skinning, morphing, video import and export.',
+  about:'GAP turns older GIMP releases into a frame-by-frame animation tool with onion skinning, morphing and video I/O.',
+  feat:['Frame-by-frame animation with onion skinning','Video import and export','Morphing and frame manipulation'],
+  note:'Frozen upstream; consider Krita if you need active animation tooling.'},
+ {id:'mathmap',slug:'mathmap',name:'MathMap',author:'Mark Probst',type:'plugin',kind:'Binary',cat:'fx',v:['2.8'],os:['Win','Linux'],legacy:true,featured:25,upd:'2010-04-19',lic:'GPL-2.0',url:'https://www.complang.tuwien.ac.at/schani/mathmap/',dlUrl:'https://www.complang.tuwien.ac.at/schani/mathmap/',dlLabel:'Direct official file',img:'',tags:['generative','expressions','warp'],
+  desc:'A compiler for pixel expressions: warp, swirl and generate imagery with pure math.',
+  about:'MathMap compiles mathematical expressions into pixel filters for warping, swirling and procedural generation.',
+  feat:['Compiler for pixel expressions','Warp, swirl and generate imagery with math','Legacy 2.6/2.8-era tool'],
+  note:'Archived; requires a legacy GIMP environment.'},
+ {id:'refocus-it',slug:'refocus-it',name:'Refocus-it',author:'Refocus-it project',type:'plugin',kind:'Binary',cat:'correct',v:['2.10'],os:['Win','Linux'],legacy:true,featured:26,upd:'2008-12-01',lic:'GPL-2.0',url:'https://sourceforge.net/projects/refocusit/',dlUrl:'https://sourceforge.net/projects/refocusit/files/',dlLabel:'Direct official file',img:'',tags:['deblur','sharpen','deconvolution'],
+  desc:'Iterative refocusing deconvolution to rescue motion blur and soft focus.',
+  about:'Refocus-it applies iterative deconvolution to reduce motion blur and soft focus fully offline.',
+  feat:['Iterative deconvolution deblurring','Targets motion blur and soft focus','Deterministic offline sharpening'],
+  note:'Legacy plugin targeting GIMP 2.10.'},
+ {id:'pandora',slug:'pandora',name:'Pandora',author:'Akkana Peck',type:'script',kind:'Script-Fu',cat:'transform',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:27,upd:'2014-02-08',lic:'GPL-2.0',url:'https://www.shallowsky.com/software/pandora/',dlUrl:'https://www.shallowsky.com/software/pandora/',dlLabel:'Direct official file',img:'',tags:['panorama','stitching'],
+  desc:'Stitches overlapping photos into panoramas with interactive control-point editing.',
+  about:'Pandora stitches overlapping photos into panoramas with manual control-point placement inside GIMP.',
+  feat:['Panorama stitching with control points','Interactive and scriptable','Script-Fu for GIMP 2.10'],
+  note:'For multi-row panoramas, Hugin is recommended.'}
+];
+
+const PATHS={
+ windows:{label:'Windows',v3:'%APPDATA%\\GIMP\\3.0\\plug-ins\\<plugin-folder>\\',v2:'%APPDATA%\\GIMP\\2.10\\plug-ins\\',gegl:'%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\',scripts3:'%APPDATA%\\GIMP\\3.0\\scripts\\',scripts2:'%APPDATA%\\GIMP\\2.10\\scripts\\',brushes3:'%APPDATA%\\GIMP\\3.0\\brushes\\',brushes2:'%APPDATA%\\GIMP\\2.10\\brushes\\',theme3:'%APPDATA%\\GIMP\\3.0\\',theme2:'%APPDATA%\\GIMP\\2.10\\'},
+ linux:{label:'Linux',v3:'~/.config/GIMP/3.0/plug-ins/<plugin-folder>/',v2:'~/.config/GIMP/2.10/plug-ins/',gegl:'~/.local/share/gegl-0.4/plug-ins/',scripts3:'~/.config/GIMP/3.0/scripts/',scripts2:'~/.config/GIMP/2.10/scripts/',brushes3:'~/.config/GIMP/3.0/brushes/',brushes2:'~/.config/GIMP/2.10/brushes/',theme3:'~/.config/GIMP/3.0/',theme2:'~/.config/GIMP/2.10/'},
+ mac:{label:'macOS',v3:'~/Library/Application Support/GIMP/3.0/plug-ins/<plugin-folder>/',v2:'~/Library/Application Support/GIMP/2.10/plug-ins/',gegl:'~/Library/Application Support/gegl-0.4/plug-ins/',scripts3:'~/Library/Application Support/GIMP/3.0/scripts/',scripts2:'~/Library/Application Support/GIMP/2.10/scripts/',brushes3:'~/Library/Application Support/GIMP/3.0/brushes/',brushes2:'~/Library/Application Support/GIMP/2.10/brushes/',theme3:'~/Library/Application Support/GIMP/3.0/',theme2:'~/Library/Application Support/GIMP/2.10/'}
+};
+
+/* ================= utils ================= */
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const catName=id=>{const c=CATS.find(c=>c.id===id);return c?c.name:id};
+const catIcon=id=>{const c=CATS.find(c=>c.id===id);return c?c.icon:'box'};
+const byId=id=>P.find(p=>p.id===id||p.slug===id);
+const debounce=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return'upstream source'}}
+function rel(iso){
+  const d=Math.floor((Date.now()-new Date(iso+'T00:00:00').getTime())/864e5);
+  if(d<=0)return'today';if(d===1)return'yesterday';if(d<30)return d+' days ago';
+  if(d<365){const m=Math.floor(d/30);return m+(m===1?' month ago':' months ago')}
+  return new Date(iso+'T00:00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'});
+}
+const isNew=p=>(Date.now()-new Date(p.upd+'T00:00:00').getTime())/864e5<=60;
+const OS=(()=>{const p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';if(/mac|iphone|ipad/i.test(p))return'mac';if(/win/i.test(p))return'windows';return'linux'})();
+
+/* ================= clean SEO route builders ================= */
+const pluginHref=p=>'/plugins/'+encodeURIComponent(p.slug||p.id)+'/';
+const catHref=id=>'/categories/'+encodeURIComponent(id)+'/';
+const extHref=params=>{
+  const q=new URLSearchParams(params||{}).toString();
+  return '/extensions/'+(q?'?'+q:'');
+};
+
+/* ================= icons ================= */
+const IC={
+ search:'<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
+ upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+ download:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
+ heart:'<path d="M12 20.5s-8-4.9-8-11a4.6 4.6 0 018-3.1 4.6 4.6 0 018 3.1c0 6.1-8 11-8 11z"/>',
+ sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/>',
+ x:'<path d="M5 5l14 14M19 5L5 19"/>',
+ check:'<path d="M4.5 12.5l5 5 10-11"/>',
+ chevR:'<path d="M9 5l7 7-7 7"/>',
+ arrowR:'<path d="M4 12h16M13 5l7 7-7 7"/>',
+ arrowL:'<path d="M20 12H4M11 5l-7 7 7 7"/>',
+ external:'<path d="M14 4h6v6M20 4L10 14M20 14v6H4V4h6"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>',
+ grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+ list:'<path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/>',
+ filter:'<path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+ tag:'<path d="M3 11V3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.4"/>',
+ globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.3 3.9 5.2 3.9 8.5s-1.3 6.2-3.9 8.5c-2.6-2.3-3.9-5.2-3.9-8.5s1.3-6.2 3.9-8.5z"/>',
+ code:'<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>',
+ flag:'<path d="M5 21V4c4-2.5 7 2.5 14 0v11c-7 2.5-10-2.5-14 0"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.3 10.8l7-4M8.3 13.2l7 4"/>',
+ bookmark:'<path d="M7 3h10v18l-5-4-5 4V3z"/>',
+ alert:'<path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9.5v4.5M12 17.2v.3"/>',
+ box:'<path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ wand:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 3v4M17 5h4"/>',
+ heal:'<circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ layers:'<path d="M12 3L3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/>',
+ aperture:'<circle cx="12" cy="12" r="9"/><path d="M12 3l4.5 7.8M21 12h-9M16.5 19.8L12 12M12 21l-4.5-7.8M3 12h9M7.5 4.2L12 12"/>',
+ crop:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+ cpu:'<rect x="7" y="7" width="10" height="10" rx="1"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+ export:'<path d="M12 14V4M7 9l5-5 5 5M4 16v4h16v-4"/>',
+ terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',
+ brush:'<path d="M14 4l6 6-9 9H5v-6l9-9Z"/><path d="M12 6l6 6"/>',
+ sliders:'<path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2.2"/><circle cx="12" cy="8" r="2.2"/><circle cx="18" cy="16" r="2.2"/>',
+ film:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ palette:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.5-2.5H18a3.5 3.5 0 003.5-3.5C21.5 7 17.2 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/>',
+ minus:'<path d="M5 12h14"/>'
+};
+const I=(n,cls)=>'<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||IC.box)+'</svg>';
+
+const DEF_DESC=document.querySelector('meta[name=description]').content;
+/* ================= state ================= */
+const S={
+  theme:LS.get('gp_theme','dark'),
+  saved:new Set(LS.get('gp_saved',[])),
+  subs:LS.get('gp_subs',[]),
+  os:OS,
+  route:{name:'home',path:'/'},
+  disc:{q:'',types:new Set(),cats:new Set(),ver:'all',oss:false,saved:false,sort:'featured',view:LS.get('gp_view','grid'),limit:12},
+  sugIdx:-1
+};
+function applyTheme(){
+  document.documentElement.dataset.theme=S.theme;
+  $('#btnTheme').innerHTML=I(S.theme==='dark'?'sun':'moon');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.theme==='dark'?'#1a1a1c':'#f6f6f7';
+}
+function syncSavedBadges(){
+  const n=S.saved.size;
+  const nb=$('#navSavedCnt');if(nb)nb.textContent=n?String(n):'';
+  const mb=$('#mSavedCnt');if(mb)mb.textContent=n?'('+n+')':'';
+}
+function toast(msg,warn){
+  const box=$('#toasts');while(box.children.length>=3)box.firstChild.remove();
+  const t=document.createElement('div');t.className='toast'+(warn?' warn':'');
+  t.innerHTML=I(warn?'alert':'check')+'<span>'+esc(msg)+'</span>';
+  const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),260)};
+  t.addEventListener('click',kill);box.appendChild(t);setTimeout(kill,3200);
+}
+async function copyText(text,label){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    try{const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}
+  }
+  toast(ok?'Copied '+(label||''):'Copy failed — select manually',!ok);
+}
+function toggleSave(id){
+  const on=!S.saved.has(id);
+  on?S.saved.add(id):S.saved.delete(id);
+  LS.set('gp_saved',Array.from(S.saved));
+  $$('[data-save-id="'+id+'"]').forEach(b=>{
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+    b.title=on?'Bookmarked locally — click to remove':'Bookmark locally in this browser';
+    const lbl=b.querySelector('.save-lbl');if(lbl)lbl.textContent=on?'Saved':'Save';
+  });
+  syncSavedBadges();
+  toast(on?'Bookmarked locally in this browser':'Removed from local bookmarks');
+  if(S.route.name==='discover'&&S.disc.saved)renderResults();
+}
+
+/* ================= thumbnail fallback / real screenshot support ================= */
+const thumbPH=p=>'<div class="thumb-ph" aria-hidden="true">'+I(catIcon(p.cat))+'<span>'+esc(catName(p.cat))+'</span></div>';
+function cardMediaHTML(p){
+  if(p.img){
+    return '<img class="shot" src="'+esc(p.img)+'" alt="'+esc(p.name)+' screenshot" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+
+      '<div class="thumb-ph" aria-hidden="true" style="display:none">'+I(catIcon(p.cat))+'<span>'+esc(catName(p.cat))+'</span></div>';
+  }
+  return thumbPH(p);
+}
+
+/* ================= tag / badge helpers (deduplicated) ================= */
+function cardTagsHTML(p,maxTags,longVer){
+  const seen=new Set();
+  const out=[];
+  if(p.v.includes('3.x')){
+    seen.add('3.0');seen.add('3.x');seen.add('gimp 3.0');seen.add('gimp 3.x');
+    out.push('<span class="tag ver">'+(longVer?'GIMP 3.x':'3.x')+'</span>');
+  }
+  if(p.kind==='GEGL'){
+    seen.add('gegl');
+    out.push('<span class="tag gegl">GEGL</span>');
+  }
+  if(p.legacy){
+    seen.add('legacy');
+    out.push('<span class="tag legacy">legacy</span>');
+  }
+  let added=0;
+  for(const raw of (p.tags||[])){
+    const key=String(raw).trim().toLowerCase();
+    if(!key||seen.has(key))continue;
+    seen.add(key);
+    out.push('<span class="tag">'+esc(raw)+'</span>');
+    added++;
+    if(added>=maxTags)break;
+  }
+  return out.join('');
+}
+function cardFootHTML(p){
+  const kindCls=p.kind==='GEGL'?'mbadge kind kind-gegl':'mbadge kind';
+  const osHTML=(p.os||[]).map(o=>'<span class="mbadge">'+esc(o)+'</span>').join('');
+  return '<div class="card-foot">'+
+    '<span class="meta-lic" title="License">'+esc(p.lic)+'</span>'+
+    '<div class="meta-badges">'+osHTML+'<span class="'+kindCls+'">'+esc(KIND_LABEL[p.kind]||p.kind)+'</span></div></div>';
+}
+
+/* ================= shared components ================= */
+function heartBtn(p,cls){
+  const on=S.saved.has(p.id);
+  const tip=on?'Bookmarked locally — click to remove':'Bookmark locally in this browser';
+  return '<button type="button" class="heart '+(cls||'')+(on?' on':'')+'" data-action="save" data-save-id="'+p.id+'" aria-pressed="'+on+'" aria-label="Bookmark '+esc(p.name)+' locally" title="'+tip+'">'+I('heart')+'</button>';
+}
+function cardHTML(p){
+  return '<article class="card" data-action="open" data-id="'+p.id+'" tabindex="0" role="link" aria-label="'+esc(p.name)+'">'+
+    '<div class="card-media">'+cardMediaHTML(p)+
+    (isNew(p)?'<span class="badge-new">NEW</span>':'')+heartBtn(p)+'</div>'+
+    '<div class="card-body"><span class="eyebrow">'+TYPES[p.type]+' · '+esc(catName(p.cat))+'</span><h3>'+esc(p.name)+'</h3>'+
+    '<p class="card-desc">'+esc(p.desc)+'</p>'+
+    '<div class="tags">'+cardTagsHTML(p,3,false)+'</div>'+
+    '<div class="card-author">by '+esc(p.author)+'</div>'+
+    cardFootHTML(p)+'</div></article>';
+}
+function rowHTML(p){
+  const kindCls=p.kind==='GEGL'?'mbadge kind kind-gegl':'mbadge kind';
+  return '<article class="row-card" data-action="open" data-id="'+p.id+'" tabindex="0" role="link" aria-label="'+esc(p.name)+'">'+
+    '<div class="row-icon thumb-icon" aria-hidden="true">'+I(catIcon(p.cat))+'</div>'+
+    '<div class="row-main"><div class="row-title"><h3>'+esc(p.name)+'</h3><span class="by">by '+esc(p.author)+'</span></div>'+
+    '<p class="row-desc">'+esc(p.desc)+'</p>'+
+    '<div class="row-tags"><span class="tag">'+TYPES[p.type]+'</span><span class="tag">'+esc(catName(p.cat))+'</span>'+
+    cardTagsHTML(p,2,true)+'</div></div>'+
+    '<div class="row-side"><div class="row-meta"><span class="'+kindCls+'">'+esc(KIND_LABEL[p.kind]||p.kind)+'</span><span class="meta-lic">'+esc(p.lic)+'</span></div>'+
+    '<div class="os-row">'+(p.os||[]).map(o=>'<span class="mbadge">'+esc(o)+'</span>').join('')+'</div>'+
+    '<span class="upd">'+I('clock')+rel(p.upd)+'</span>'+heartBtn(p,'row-heart')+'</div></article>';
+}
+
+/* ================= dynamic OS install path helper ================= */
+function installInfoFor(p,osKey){
+  const set=PATHS[osKey]||PATHS.windows;
+  const isV3=p.v.includes('3.x');
+  if(p.kind==='GEGL'){
+    const note=osKey==='linux'
+      ?'GEGL plugins go into gegl-0.4/plug-ins (for Flatpak: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/). Restart GIMP after copying.'
+      :'Copy the GEGL library file ('+(osKey==='windows'?'.dll':'.so / .dylib')+') into your local gegl-0.4/plug-ins folder, then restart GIMP.';
+    return {label:set.label+' — GEGL plug-ins folder',path:set.gegl,note};
+  }
+  if(p.type==='script'||p.kind==='Script-Fu'){
+    return {label:set.label+' — Scripts folder'+(isV3?' (GIMP 3.x)':' (GIMP 2.10)'),path:isV3?set.scripts3:set.scripts2,
+      note:'Copy the .scm or .py script file here, then run Filters \u2192 Script-Fu \u2192 Refresh Scripts in GIMP.'};
+  }
+  if(p.type==='brush'||p.kind==='Brushes'){
+    return {label:set.label+' — Brushes folder'+(isV3?' (GIMP 3.x)':' (GIMP 2.10)'),path:isV3?set.brushes3:set.brushes2,
+      note:'Copy the .gbr / .gih brush files here, then click Refresh in the Brushes dialog.'};
+  }
+  if(p.type==='theme'||p.kind==='Theme'){
+    return {label:set.label+' — GIMP config profile'+(isV3?' (3.x)':' (2.10)'),path:isV3?set.theme3:set.theme2,
+      note:'Back up your existing profile folder first, then follow the upstream README instructions.'};
+  }
+  if(isV3){
+    const folder=p.slug||p.id;
+    const path=set.v3.replace('<plugin-folder>',folder);
+    return {label:set.label+' — GIMP 3.x plug-ins (matching subfolder required)',path,
+      note:'GIMP 3.x requires each plug-in to live inside a subfolder whose name matches its executable ('+folder+'/)'+(osKey!=='windows'?' — run chmod +x on the executable.':'.')+(osKey==='linux'?' Flatpak: ~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/'+folder+'/':'')};
+  }
+  return {label:set.label+' — GIMP 2.10 plug-ins folder',path:set.v2,
+    note:'Copy the plug-in files directly into your 2.10 plug-ins folder'+(osKey!=='windows'?' and mark the executable with chmod +x':'')+'. Restart GIMP to load it.'};
+}
+function itemInstallHelperHTML(p){
+  const info=installInfoFor(p,S.os);
+  return '<div class="os-tabs" role="tablist">'+['windows','linux','mac'].map(o=>
+    '<button type="button" role="tab" data-action="os" data-os="'+o+'" class="'+(S.os===o?'on':'')+'" aria-selected="'+(S.os===o)+'">'+PATHS[o].label+'</button>').join('')+'</div>'+
+    '<div class="path-block"><div class="lbl">'+esc(info.label)+'</div>'+
+    '<div class="code-row"><code>'+esc(info.path)+'</code>'+
+    '<button type="button" class="copy-btn" data-action="copy" data-copy="'+esc(info.path)+'" aria-label="Copy install path" title="Copy path">'+I('copy')+'</button></div>'+
+    '<p class="install-note">'+esc(info.note)+'</p></div>';
+}
+function osPathsHTML(kind){
+  const set=PATHS[S.os];
+  const rows=kind==='full'?[
+    ['GIMP 3.x plug-ins (matching subfolder required)',set.v3],
+    ['GIMP 2.10 plug-ins',set.v2],
+    ['GEGL plug-ins (.dll / .so)',set.gegl],
+    ['Scripts (.scm / .py) — GIMP 3.x',set.scripts3],
+    ['Scripts (.scm / .py) — GIMP 2.10',set.scripts2],
+    ['Brushes (.gbr / .gih) — GIMP 3.x',set.brushes3]
+  ]:[['GIMP 3.x plug-ins',set.v3],['GIMP 2.10 plug-ins',set.v2]];
+  return rows.map(r=>'<div class="path-block"><div class="lbl">'+r[0]+'</div><div class="code-row"><code>'+esc(r[1])+'</code>'+
+    '<button type="button" class="copy-btn" data-action="copy" data-copy="'+esc(r[1])+'" aria-label="Copy path">'+I('copy')+'</button></div></div>').join('');
+}
+function osTabsHTML(){
+  return '<div class="os-tabs" role="tablist">'+['windows','linux','mac'].map(o=>
+    '<button type="button" role="tab" data-action="os" data-os="'+o+'" class="'+(S.os===o?'on':'')+'" aria-selected="'+(S.os===o)+'">'+PATHS[o].label+'</button>').join('')+'</div>';
+}
+
+/* ================= views ================= */
+function renderHome(){
+  const feat=P.filter(p=>p.type==='plugin').sort((a,b)=>a.featured-b.featured).slice(0,4);
+  const scripts=P.filter(p=>p.type==='script').sort((a,b)=>a.featured-b.featured).slice(0,4);
+  const recent=P.slice().sort((a,b)=>b.upd>a.upd?1:-1).slice(0,5);
+  const counts={};P.forEach(p=>counts[p.cat]=(counts[p.cat]||0)+1);
+  const v3=P.filter(p=>p.v.includes('3.x')).sort((a,b)=>a.featured-b.featured).slice(0,4);
+  const v3n=P.filter(p=>p.v.includes('3.x')).length;
+  const geglN=P.filter(p=>p.kind==='GEGL').length;
+  return '<section class="hero"><div class="wrap">'+
+    '<h1>GIMP Plugins</h1>'+
+    '<p class="sub">Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP. Direct links to official upstream sources.</p>'+
+    '<form class="hero-search" id="heroSearch" role="search">'+I('search')+'<input id="heroQ" type="text" placeholder="Search '+P.length+' extensions…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>'+
+    '<div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/guides/install/">Install guide</a></div>'+
+    '<div class="hero-stats"><div><b>'+P.length+'</b>extensions</div><div><b>'+v3n+'</b>for GIMP 3.x</div><div><b>'+geglN+'</b>GEGL filter'+(geglN===1?'':'s')+'</div></div>'+
+    '<div class="hero-pop"><span>Popular:</span>'+['gmic','gegl-effects','resynthesizer','bimp','photogimp'].map(id=>'<a class="pop-chip" href="'+pluginHref(byId(id))+'">'+esc(byId(id).name)+'</a>').join('')+'</div>'+
+    '</div></section>'+
+    '<div class="wrap">'+
+    '<section class="section"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Curated community tools with direct upstream links.</p></div>'+
+    '<a class="see-all" href="/extensions/?type=plugin">See all '+I('arrowR')+'</a></div>'+
+    '<div class="grid4">'+feat.map(cardHTML).join('')+'</div></section>'+
+    '<section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub">Ready for GIMP 3.0, 3.2 and newer releases.</p></div>'+
+    '<a class="see-all" href="/extensions/?ver=3.x">See all '+I('arrowR')+'</a></div><div class="grid4">'+v3.map(cardHTML).join('')+'</div></section>'+
+    '<section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div>'+
+    '<a class="see-all" href="/extensions/?type=script">See all '+I('arrowR')+'</a></div>'+
+    '<div class="grid4">'+scripts.map(cardHTML).join('')+'</div></section>'+
+    '<section class="section"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div>'+
+    '<a class="see-all" href="/extensions/?sort=updated">See all '+I('arrowR')+'</a></div>'+
+    '<div class="rows">'+recent.map(rowHTML).join('')+'</div></section>'+
+    '<section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div>'+
+    '<div class="cat-grid">'+CATS.map(c=>'<a class="cat-tile" href="'+catHref(c.id)+'">'+I(c.icon)+'<b>'+esc(c.name)+'</b><span>'+(counts[c.id]||0)+'</span></a>').join('')+'</div></section>'+
+    '<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div>'+
+    '<a class="btn btn-primary" href="/submit/">'+I('upload')+'Submit an extension</a></section>'+
+    '</div>';
+}
+function discFiltered(){
+  const d=S.disc,q=d.q.trim().toLowerCase();
+  let list=P.filter(p=>{
+    if(d.types.size&&!d.types.has(p.type))return false;
+    if(d.cats.size&&!d.cats.has(p.cat))return false;
+    if(d.ver==='3.x'&&!p.v.includes('3.x'))return false;
+    else if(d.ver==='2.10'&&!p.v.includes('2.10'))return false;
+    else if(d.ver==='GEGL'&&p.kind!=='GEGL')return false;
+    if(d.oss&&!/GPL|MIT|Apache|CeCILL|BSD|CC/.test(p.lic))return false;
+    if(d.saved&&!S.saved.has(p.id))return false;
+    if(q){const hay=(p.name+' '+p.author+' '+p.desc+' '+p.kind+' '+p.lic+' '+(p.os||[]).join(' ')+' '+p.tags.join(' ')+' '+catName(p.cat)+' '+TYPES[p.type]).toLowerCase();
+      if(!hay.includes(q))return false}
+    return true;
+  });
+  const s=d.sort;
+  if(s==='updated')list.sort((a,b)=>b.upd>a.upd?1:b.upd<a.upd?-1:a.featured-b.featured);
+  else if(s==='v3')list.sort((a,b)=>(b.v.includes('3.x')?1:0)-(a.v.includes('3.x')?1:0)||a.featured-b.featured);
+  else if(s==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
+  else{
+    if(q){
+      list.sort((a,b)=>{
+        const sc=p=>(p.name.toLowerCase().includes(q)?3:0)+(p.tags.join(' ').toLowerCase().includes(q)?2:0)+(p.desc.toLowerCase().includes(q)?1:0);
+        return sc(b)-sc(a)||a.featured-b.featured});
+    }else list.sort((a,b)=>a.featured-b.featured);
+  }
+  return list;
+}
+function renderDiscover(){
+  const d=S.disc;
+  const tc={},cc={};P.forEach(p=>{tc[p.type]=(tc[p.type]||0)+1;cc[p.cat]=(cc[p.cat]||0)+1});
+  const preset=d.types.size===1?Array.from(d.types)[0]:null;
+  const singleCat=d.cats.size===1?Array.from(d.cats)[0]:null;
+  const heading=singleCat?catName(singleCat):preset==='plugin'?'GIMP Plugins':preset?TYPES[preset]+'s':'All extensions';
+  const sub=singleCat?'Browse '+catName(singleCat).toLowerCase()+' extensions for GIMP.':
+    preset==='plugin'?'Find plugins, GEGL filters and tools for your GIMP workflow.':
+    preset==='script'?'Script-Fu and Python automation for repeatable workflows.':
+    preset==='brush'?'Natural-media brush sets and tool presets for painting.':
+    preset==='theme'?'Layout patches, icon sets and themes for GIMP.':'Browse and filter every extension in the community directory.';
+  const active=(d.types.size?1:0)+(d.cats.size?1:0)+(d.ver!=='all'?1:0)+(d.oss?1:0)+(d.saved?1:0);
+  const verPills=[['all','Any'],['3.x','3.x'],['2.10','2.10'],['GEGL','GEGL']];
+  const sidebar='<aside class="home-nav" id="sidebar" aria-label="Browse and filter">'+
+    '<div class="home-nav-head"><h2>'+I('filter')+'Browse</h2><button type="button" class="icon-btn sb-close" data-action="filters-close" aria-label="Close menu">'+I('x')+'</button></div>'+
+    '<div class="nav-caption">DISCOVER</div>'+
+    '<a href="/">'+I('grid')+' Overview</a>'+
+    '<a class="'+(!preset&&!singleCat&&!d.saved?'home-active':'')+'" href="/extensions/">'+I('search')+' All extensions <small>'+P.length+'</small></a>'+
+    '<a class="'+(preset==='plugin'&&!singleCat?'home-active':'')+'" href="/extensions/?type=plugin">'+I('layers')+' Plugins <small>'+(tc.plugin||0)+'</small></a>'+
+    '<a class="'+(preset==='script'&&!singleCat?'home-active':'')+'" href="/extensions/?type=script">'+I('terminal')+' Scripts <small>'+(tc.script||0)+'</small></a>'+
+    '<a class="'+(preset==='brush'&&!singleCat?'home-active':'')+'" href="/extensions/?type=brush">'+I('brush')+' Brushes <small>'+(tc.brush||0)+'</small></a>'+
+    '<a class="'+(preset==='theme'&&!singleCat?'home-active':'')+'" href="/extensions/?type=theme">'+I('palette')+' Themes <small>'+(tc.theme||0)+'</small></a>'+
+    '<div class="nav-caption">CATEGORIES</div>'+
+    CATS.map(c=>'<a class="'+(d.cats.has(c.id)?'home-active':'')+'" href="'+catHref(c.id)+'">'+I(c.icon)+' '+esc(c.name)+' <small>'+(cc[c.id]||0)+'</small></a>').join('')+
+    '<div class="nav-caption">FILTERS</div>'+
+    '<div class="browse-filters">'+
+    '<div class="seg" role="group" aria-label="GIMP version or engine">'+verPills.map(v=>
+      '<button type="button" data-action="ver" data-ver="'+v[0]+'" class="'+(d.ver===v[0]?'on':'')+'">'+v[1]+'</button>').join('')+'</div>'+
+    '<label class="sb-check"><input type="checkbox" data-filter-oss '+(d.oss?'checked':'')+'>Open source license</label>'+
+    '<label class="sb-check" title="Bookmarks are saved locally in this browser"><input type="checkbox" data-filter-saved '+(d.saved?'checked':'')+'>Saved locally<span class="cnt">'+S.saved.size+'</span></label>'+
+    '<button type="button" class="sb-clear" data-action="clear-filters">Clear filters</button>'+
+    '</div>'+
+    '<div class="nav-caption">RESOURCES</div>'+
+    '<a href="/guides/install/">'+I('box')+' Installation guide</a>'+
+    '<a href="/submit/">'+I('upload')+' Submit an extension</a>'+
+    '</aside>';
+  return '<div class="browse-shell">'+sidebar+
+    '<div class="home-main">'+
+    '<div class="home-intro"><div class="intro-copy">'+
+    '<div class="intro-kicker">THE COMMUNITY DIRECTORY</div>'+
+    '<h1>'+esc(heading)+'</h1>'+
+    '<p>'+esc(sub)+'</p>'+
+    '<form class="home-search" id="discSearchForm" role="search">'+I('search')+
+    '<input id="discSearch" type="text" value="'+esc(d.q)+'" autocomplete="off" aria-label="Search directory" placeholder="Search plugins, GEGL filters, scripts…">'+
+    '<button class="btn btn-primary btn-sm" type="submit">Search</button></form>'+
+    '<div class="quick-links" id="quickLinks">'+
+    '<button type="button" data-action="quick-ver" data-ver="3.x" class="'+(d.ver==='3.x'?'on':'')+'">GIMP 3.x</button>'+
+    '<button type="button" data-action="quick-ver" data-ver="2.10" class="'+(d.ver==='2.10'?'on':'')+'">GIMP 2.10</button>'+
+    '<button type="button" data-action="quick-ver" data-ver="GEGL" class="'+(d.ver==='GEGL'?'on':'')+'">GEGL</button>'+
+    '<button type="button" data-action="quick-saved" class="'+(d.saved?'on':'')+'" title="Bookmarks are saved locally in this browser">Saved locally</button>'+
+    '<a href="/guides/install/">Install guide \u2197</a></div></div>'+
+    '<div class="intro-art" aria-hidden="true"><svg viewBox="0 0 260 200" fill="none"><rect x="36" y="26" width="188" height="148" rx="9" fill="#202b3c" stroke="#64748b"/><path d="M36 51h188" stroke="#64748b"/><circle cx="49" cy="39" r="3" fill="#94a3b8"/><circle cx="60" cy="39" r="3" fill="#94a3b8"/><rect x="49" y="63" width="25" height="98" rx="3" fill="#344258"/><rect x="85" y="63" width="125" height="98" rx="3" fill="#c4cddd"/><path d="M85 142l43-54 31 35 22-24 29 43v19H85z" fill="#6783ad"/><circle cx="181" cy="84" r="10" fill="#f1d6a0"/><path d="M101 73h93v77h-93z" stroke="white" stroke-dasharray="4 4"/><rect x="159" y="119" width="80" height="62" rx="7" fill="#182337" stroke="#8298ba"/><path d="M174 136h50m-50 14h50m-50 14h50" stroke="#8298ba" stroke-width="2"/><circle cx="190" cy="136" r="4" fill="#e0eaff"/><circle cx="211" cy="150" r="4" fill="#e0eaff"/><circle cx="184" cy="164" r="4" fill="#e0eaff"/></svg></div></div>'+
+    (DATA_VERIFIED?'':'<div class="home-notice">Catalog preview · Compatibility and project metadata require verification.</div>')+
+    '<div class="browse-bar"><button type="button" class="btn btn-secondary btn-sm" id="btnFilters" data-action="filters-open">'+I('filter')+'Filters'+(active?'<span class="f-badge">'+active+'</span>':'')+'</button>'+
+    '<span class="disc-count" id="discCount"></span>'+
+    '<div class="sel-wrap"><select id="sortSel" aria-label="Sort by">'+
+    [['featured','Featured'],['updated','Recently updated'],['v3','GIMP 3.x first'],['az','Name (A\u2013Z)']].map(o=>
+      '<option value="'+o[0]+'" '+(d.sort===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'+
+    '<div class="view-toggle" role="group" aria-label="View"><button type="button" data-action="view" data-view="grid" class="'+(d.view==='grid'?'on':'')+'" aria-label="Grid view">'+I('grid')+'</button>'+
+    '<button type="button" data-action="view" data-view="list" class="'+(d.view==='list'?'on':'')+'" aria-label="List view">'+I('list')+'</button></div></div>'+
+    '<div id="results"></div>'+
+    '<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit an extension to the community directory with its official upstream link.</p></div>'+
+    '<a class="btn btn-secondary" href="/submit/">Submit an extension</a></section>'+
+    '</div></div>';
+}
+function syncBrowseControls(){
+  const d=S.disc;
+  $$('.seg [data-ver]').forEach(b=>b.classList.toggle('on',b.dataset.ver===d.ver));
+  $$('#quickLinks [data-ver]').forEach(b=>b.classList.toggle('on',b.dataset.ver===d.ver));
+  const qs=$('#quickLinks [data-action="quick-saved"]');if(qs)qs.classList.toggle('on',d.saved);
+  const o=$('[data-filter-oss]'),sv=$('[data-filter-saved]');if(o)o.checked=d.oss;if(sv){sv.checked=d.saved;const c=sv.parentElement.querySelector('.cnt');if(c)c.textContent=S.saved.size}
+}
+function renderResults(){
+  const box=$('#results');if(!box)return;
+  const d=S.disc,list=discFiltered(),shown=list.slice(0,d.limit);
+  let emptyHTML;
+  if(d.saved&&!S.saved.size){
+    emptyHTML='<div class="empty">'+I('heart')+'<h3>No saved bookmarks yet</h3><p>Click the heart on any extension to bookmark it. Bookmarks are saved locally in this browser — no sign-in required.</p><button type="button" class="btn btn-secondary" data-action="clear-filters">Browse all extensions</button></div>';
+  }else{
+    emptyHTML='<div class="empty">'+I('search')+'<h3>No results'+(d.q.trim()?' for \u201C'+esc(d.q.trim())+'\u201D':'')+'</h3><p>Try a different search or clear the active filters.</p><button type="button" class="btn btn-secondary" data-action="clear-filters">Clear all filters</button></div>';
+  }
+  box.innerHTML=list.length?
+    (d.view==='grid'?'<div class="home-cards">'+shown.map(cardHTML).join('')+'</div>':'<div class="rows">'+shown.map(rowHTML).join('')+'</div>')+
+    (list.length>shown.length?'<div class="load-row"><button type="button" class="btn btn-secondary" data-action="load-more">Load '+(Math.min(12,list.length-shown.length))+' more</button></div>':'')
+    :emptyHTML;
+  const cnt=$('#discCount');if(cnt)cnt.textContent='Showing '+shown.length+' of '+list.length+' extensions';
+  const bf=$('#btnFilters');
+  if(bf){const active=(d.types.size?1:0)+(d.cats.size?1:0)+(d.ver!=='all'?1:0)+(d.oss?1:0)+(d.saved?1:0);
+    bf.innerHTML=I('filter')+'Filters'+(active?'<span class="f-badge">'+active+'</span>':'')}
+  syncBrowseControls();
+}
+function renderDetail(p){
+  const more=P.filter(q=>q.id!==p.id&&q.cat===p.cat).sort((a,b)=>a.featured-b.featured).slice(0,4).map(q=>'<a class="side-link" href="'+pluginHref(q)+'">'+esc(q.name)+'</a>').join('');
+  const dlURL=p.dlUrl||p.url;
+  const dlHost=hostOf(dlURL);
+  const srcHost=hostOf(p.url);
+  const isSrc=/github|gitlab|sourceforge/.test(p.url);
+  const kindCls=p.kind==='GEGL'?'chip ok':'chip type';
+  return '<div class="page"><div class="wrap">'+
+    '<nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/extensions/?type='+p.type+'">'+TYPES[p.type]+'s</a><span>/</span><span>'+esc(p.name)+'</span></nav>'+
+    '<div class="det-head"><div class="det-icon thumb-icon" aria-hidden="true">'+I(catIcon(p.cat))+'</div>'+
+    '<div class="det-info"><h1>'+esc(p.name)+'</h1><div class="det-by">by <b>'+esc(p.author)+'</b></div>'+
+    '<div class="det-chips"><span class="'+kindCls+'">'+esc(KIND_LABEL[p.kind]||p.kind)+'</span><span class="chip">'+esc(catName(p.cat))+'</span>'+
+    p.v.map(v=>'<span class="chip ok">GIMP '+esc(v)+'</span>').join('')+
+    (p.legacy?'<span class="chip warn">legacy</span>':'')+'<span class="chip">'+esc(p.lic)+'</span></div></div>'+
+    '<div class="det-actions"><a class="btn btn-primary btn-lg" href="'+esc(dlURL)+'" target="_blank" rel="noopener noreferrer">'+I('download')+'Download</a>'+
+    '<span class="dl-trust">'+esc(p.dlLabel||'Direct official file')+' · hosted on <b>'+esc(dlHost)+'</b></span>'+
+    '<a class="dl-alt" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Official homepage / source '+I('external')+'</a>'+
+    '<div class="row"><button type="button" class="btn btn-secondary'+(S.saved.has(p.id)?' on':'')+'" data-action="save" data-save-id="'+p.id+'" aria-pressed="'+S.saved.has(p.id)+'" title="Bookmarks are saved locally in this browser">'+I('heart')+'<span class="save-lbl">'+(S.saved.has(p.id)?'Saved':'Save')+'</span></button>'+
+    '<button type="button" class="btn btn-secondary" data-action="share" data-id="'+p.id+'" aria-label="Copy link" title="Copy canonical link">'+I('share')+'</button></div></div>'+
+    '<div class="det-stats">'+
+    '<div class="det-stat">'+I('code')+'<div><b>'+esc(p.lic)+'</b><span>license</span></div></div>'+
+    '<div class="det-stat">'+I('layers')+'<div><b>'+esc(KIND_LABEL[p.kind]||p.kind)+'</b><span>plugin type</span></div></div>'+
+    '<div class="det-stat">'+I('globe')+'<div><b>'+esc((p.os||[]).join(' / '))+'</b><span>platforms</span></div></div>'+
+    '<div class="det-stat">'+I('clock')+'<div><b>'+rel(p.upd)+'</b><span>last updated</span></div></div></div></div>'+
+    '<div class="det-layout" style="margin-top:26px"><div class="det-content">'+
+    (p.img?'<img class="det-shot" src="'+esc(p.img)+'" alt="'+esc(p.name)+' screenshot" loading="lazy" onerror="this.remove()">':'')+
+    '<h2>About</h2><p>'+esc(p.about)+'</p>'+
+    '<div class="det-install-card" id="installHelper"><h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to copy the exact target folder for '+esc(p.name)+'.</p>'+itemInstallHelperHTML(p)+'</div>'+
+    '<h2>Features</h2><ul class="feat-list">'+p.feat.map(f=>'<li>'+I('check')+'<span>'+esc(f)+'</span></li>').join('')+'</ul>'+
+    (p.legacy?'<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>':'')+
+    (!p.v.includes('3.x')&&!p.legacy?'<div class="callout info"><b>GIMP 3.x:</b> not marked compatible yet. GIMP 3 moved to Python 3 and a new plug-in API — keep a 2.10 install for this extension or check upstream for updates.</div>':'')+
+    '<h2>Maintainer\u2019s note</h2><p>'+esc(p.note)+'</p>'+
+    '</div>'+
+    '<aside><div class="side-card"><h4>Compatibility</h4>'+
+    ['3.x','2.10'].map(v=>'<div class="side-row"><span class="l">GIMP '+v+'</span><span class="v '+(p.v.includes(v)?'yes':'no')+'">'+(p.v.includes(v)?I('check')+'Supported':I('minus')+'No')+'</span></div>').join('')+
+    '<div class="side-row"><span class="l">Platforms</span><span class="v">'+esc((p.os||[]).join(', '))+'</span></div></div>'+
+    '<div class="side-card"><h4>Details</h4>'+
+    '<div class="side-row"><span class="l">Type</span><span class="v">'+esc(KIND_LABEL[p.kind]||p.kind)+'</span></div>'+
+    '<div class="side-row"><span class="l">License</span><span class="v">'+esc(p.lic)+'</span></div>'+
+    '<div class="side-row"><span class="l">Updated</span><span class="v">'+esc(p.upd)+'</span></div>'+
+    '<div class="side-row"><span class="l">Host</span><span class="v">'+esc(srcHost)+'</span></div></div>'+
+    '<div class="side-card"><h4>Links</h4>'+
+    '<a class="side-link" href="'+esc(dlURL)+'" target="_blank" rel="noopener noreferrer">'+I('download')+'Direct download '+I('external')+'</a>'+
+    '<a class="side-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+I('globe')+'Official homepage '+I('external')+'</a>'+
+    (isSrc?'<a class="side-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+I('code')+'Source repository '+I('external')+'</a>':'')+
+    '<button type="button" class="side-link" data-action="report-open" data-id="'+p.id+'" style="width:100%;text-align:left">'+I('flag')+'Report a broken link</button></div>'+
+    (more?'<div class="side-card"><h4>More in '+esc(catName(p.cat))+'</h4>'+more+'</div>':'')+
+    '<div class="side-card"><h4>Tags</h4><div class="tags">'+cardTagsHTML(p,8,false)+'</div></div>'+
+    '</aside></div></div></div>';
+}
+function renderSubmit(){
+  return '<div class="page"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><span>Submit</span></nav>'+
+    '<div class="two-col"><div><h1 class="page-h1">Submit an extension</h1>'+
+    '<p class="page-lead">Every listing links directly to the author\u2019s official upstream source. Submit a GIMP plugin, GEGL filter, Script-Fu pack, brush set, or theme below.</p>'+
+    '<ul class="crit">'+
+    '<li>'+I('check')+'<span><b>Works today.</b> Runs on GIMP 2.10 or 3.x on at least one major OS.</span></li>'+
+    '<li>'+I('check')+'<span><b>Direct official link.</b> A stable upstream repo, release page, or project site. No login walls or ad-wrapped mirrors.</span></li>'+
+    '<li>'+I('check')+'<span><b>Clear license.</b> Open source preferred; redistribution terms clearly stated.</span></li>'+
+    '<li>'+I('check')+'<span><b>Accurate metadata.</b> License, OS support, and plugin type (GEGL / Python / Binary / Script-Fu).</span></li></ul>'+
+    '<div class="submit-alt"><span>Prefer GitHub?</span><a class="btn btn-secondary btn-sm" href="'+SUBMIT_ISSUE_URL+'" target="_blank" rel="noopener noreferrer">Submit via GitHub Issue '+I('external')+'</a></div></div>'+
+    '<div class="form-card" id="uploadCard"><form id="uploadForm" novalidate>'+
+    '<div class="field" id="wName"><label for="fName">Extension name</label><input type="text" id="fName" maxlength="60" placeholder="e.g. GEGL Drop Shadow Pro" autocomplete="off"><span class="err">Name required — at least 2 characters.</span></div>'+
+    '<div class="field-row"><div class="field" id="wType"><label for="fType">Type</label><select id="fType"><option value="">Select…</option>'+Object.keys(TYPES).map(t=>'<option value="'+t+'">'+TYPES[t]+'</option>').join('')+'</select><span class="err">Pick a type.</span></div>'+
+    '<div class="field" id="wCat"><label for="fCat">Category</label><select id="fCat"><option value="">Select…</option>'+CATS.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select><span class="err">Pick a category.</span></div></div>'+
+    '<div class="field-row"><div class="field" id="wKind"><label for="fKind">Engine / Format</label><select id="fKind"><option value="Binary">Binary</option><option value="GEGL">GEGL</option><option value="Python">Python</option><option value="Script-Fu">Script-Fu</option><option value="Brushes">Brushes</option><option value="Theme">Theme</option></select></div>'+
+    '<div class="field" id="wLic"><label for="fLic">License</label><select id="fLic"><option value="">Select…</option>'+['GPL-2.0','GPL-3.0','MIT','Apache-2.0','BSD-3-Clause','CeCILL v2.1','CC-BY-4.0','Other / see project'].map(l=>'<option>'+l+'</option>').join('')+'</select><span class="err">Pick a license.</span></div></div>'+
+    '<div class="field" id="wVer"><label>GIMP versions</label><div class="checks"><label><input type="checkbox" id="v210">2.10</label><label><input type="checkbox" id="v3x">3.x</label></div><span class="err">Pick at least one version.</span></div>'+
+    '<div class="field" id="wUrl"><label for="fUrl">Official upstream / release URL</label><input type="url" id="fUrl" placeholder="https://github.com/you/your-extension" autocomplete="off"><span class="err">A valid http(s) URL is required.</span></div>'+
+    '<div class="field" id="wDesc"><label for="fDesc">Short description</label><textarea id="fDesc" maxlength="160" placeholder="One clear sentence describing what it does."></textarea><div class="count"><span id="descCount">0</span> / 160 — min 20</div><span class="err">At least 20 characters.</span></div>'+
+    '<div class="field" id="wConfirm"><label class="checks" style="padding:0"><input type="checkbox" id="fConfirm"><span style="font-size:13px;font-weight:500">I confirm this links to an official source free of adware.</span></label><span class="err">Please confirm before submitting.</span></div>'+
+    '<button type="submit" class="btn btn-primary btn-block btn-lg">Submit extension</button>'+
+    '<p class="form-note">Drafts are saved locally in this browser, or open the pre-filled GitHub Issue template to submit publicly.</p>'+
+    '</form></div></div></div></div>';
+}
+function renderDocs(){
+  return '<div class="page"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><span>Install guide</span></nav>'+
+    '<div class="docs"><h1>Installing extensions in GIMP</h1>'+
+    '<p class="lead">Find the right folder for your OS and extension type, copy the files in, and restart GIMP.</p>'+
+    '<h2>1 · Know your GIMP version</h2><p>In GIMP, open <kbd>Help</kbd> \u2192 <kbd>About GIMP</kbd>. GIMP 3.x (3.0, 3.2 and newer) uses Python 3 and a new plug-in API — older Python 2 plug-ins won\u2019t load until ported. Every listing in this directory marks <b>3.x</b>, <b>2.10</b>, or <b>GEGL</b> explicitly.</p>'+
+    '<h2>2 · Find your folders</h2><p>Exact paths are also listed in GIMP under <kbd>Edit</kbd> \u2192 <kbd>Preferences</kbd> \u2192 <kbd>Folders</kbd>:</p>'+
+    osTabsHTML()+'<div data-os-paths="full">'+osPathsHTML('full')+'</div>'+
+    '<div class="callout info"><b>Flatpak on Linux:</b> GIMP config lives under <span class="mono">~/.var/app/org.gimp.GIMP/config/GIMP/</span>, and GEGL plugins under <span class="mono">~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/</span>.</div>'+
+    '<div class="callout"><b>GIMP 3.x subfolder rule:</b> each plug-in must sit inside its own subfolder named after the executable — e.g. <span class="mono">plug-ins/my-plugin/my-plugin</span>. On Linux/macOS also run <span class="mono">chmod +x</span>.</div>'+
+    '<h2>3 · Install by type</h2><ul>'+
+    '<li><b>GEGL plugins</b> — copy the <span class="mono">.dll</span> / <span class="mono">.so</span> into <span class="mono">gegl-0.4/plug-ins</span>, then restart GIMP.</li>'+
+    '<li><b>Standard plug-ins</b> — copy into your GIMP plug-ins folder (matching subfolder required on 3.x), restart GIMP, and look under <kbd>Filters</kbd>.</li>'+
+    '<li><b>Scripts</b> — copy <span class="mono">.scm</span> / <span class="mono">.py</span> into <span class="mono">scripts/</span>, then run <kbd>Filters</kbd> \u2192 <kbd>Script-Fu</kbd> \u2192 <kbd>Refresh Scripts</kbd>.</li>'+
+    '<li><b>Brushes</b> — copy <span class="mono">.gbr</span> / <span class="mono">.gih</span> into <span class="mono">brushes/</span>, then refresh the Brushes dialog.</li>'+
+    '<li><b>Themes &amp; patches</b> — back up your profile folder first and follow the upstream README.</li></ul>'+
+    '<h2 id="migration">4 · GIMP 3.x migration</h2><p>Filter the directory by <b>3.x</b> or <b>GEGL</b> to see what works on current GIMP releases today. Keep a 2.10 install alongside 3.x if you still rely on legacy plugins.</p>'+
+    '<h2>5 · Troubleshooting</h2><ul>'+
+    '<li><b>Plug-in doesn\u2019t appear:</b> check the executable bit (Linux/macOS), the 3.x subfolder rule, and OS architecture match.</li>'+
+    '<li><b>GEGL filter missing:</b> make sure it was placed in <span class="mono">gegl-0.4/plug-ins</span>, not GIMP\u2019s main plug-ins directory.</li>'+
+    '<li><b>Still stuck:</b> ask on the <a class="link" href="https://discuss.pixls.us" target="_blank" rel="noopener noreferrer">pixls.us forum</a>.</li></ul>'+
+    '</div></div></div>';
+}
+function render404(){
+  return '<div class="page"><div class="wrap"><div class="nf"><div class="code">404</div><h1>That page doesn\u2019t exist.</h1><p>The extension may have moved, or the URL is incorrect.</p><a class="btn btn-primary" href="/extensions/">Browse extensions</a></div></div></div>';
+}
+
+/* ================= router (clean SEO paths + file:// safe) ================= */
+let lastRouteKey=null;
+function normalizeLegacyHash(h){
+  const raw=(h||'').replace(/^#\/?/,'');
+  if(!raw)return'/';
+  const [p,qs]=raw.split('?');
+  const seg=p.split('/').filter(Boolean);
+  const q=new URLSearchParams(qs||'');
+  if(!seg.length)return'/';
+  if(seg[0]==='plugin'&&seg[1])return'/plugins/'+encodeURIComponent(seg[1])+'/';
+  if(seg[0]==='docs')return'/guides/install/';
+  if(seg[0]==='upload'||seg[0]==='submit')return'/submit/';
+  if(seg[0]==='all')return'/extensions/'+(qs?'?'+qs:'');
+  if(['plugins','scripts','brushes','themes'].includes(seg[0])){
+    const map={plugins:'plugin',scripts:'script',brushes:'brush',themes:'theme'};
+    q.set('type',map[seg[0]]);
+    return'/extensions/?'+q.toString();
+  }
+  return'/'+raw;
+}
+function parsePath(raw){
+  let input=raw;
+  if(input===undefined){
+    if(location.hash&&location.hash.startsWith('#/'))input=normalizeLegacyHash(location.hash);
+    else if(IS_FILE)input='/';
+    else input=location.pathname+location.search;
+  }
+  const [pathPart,qs='']=input.split('?');
+  const path=(pathPart||'/').replace(/\/{2,}/g,'/');
+  const seg=path.split('/').filter(Boolean);
+  const q=new URLSearchParams(qs);
+  if(!seg.length||path.endsWith('.html'))return{name:'home',path:'/'};
+  if(seg[0]==='plugins'&&seg[1]){
+    const p=byId(decodeURIComponent(seg[1]));
+    return p?{name:'detail',id:p.id,path:pluginHref(p)}:{name:'404',path};
+  }
+  if(seg[0]==='categories'&&seg[1]){
+    const cid=decodeURIComponent(seg[1]);
+    return CATS.some(c=>c.id===cid)?{name:'discover',preset:null,q:q.get('q')||'',cat:cid,saved:q.get('saved')==='1',sort:q.get('sort')||'',ver:q.get('ver')||'',path:catHref(cid)}:{name:'404',path};
+  }
+  if(seg[0]==='extensions'){
+    const t=q.get('type')||'';
+    const validType=TYPES[t]?t:null;
+    const rawVer=q.get('ver')||q.get('kind')||'';
+    const normVer=rawVer==='3.0'?'3.x':(['3.x','2.10','GEGL'].includes(rawVer)?rawVer:'');
+    const cleanQ=new URLSearchParams();
+    if(validType)cleanQ.set('type',validType);
+    if(q.get('cat'))cleanQ.set('cat',q.get('cat'));
+    if(normVer)cleanQ.set('ver',normVer);
+    if(q.get('q'))cleanQ.set('q',q.get('q'));
+    if(q.get('saved')==='1')cleanQ.set('saved','1');
+    if(q.get('sort'))cleanQ.set('sort',q.get('sort'));
+    return{name:'discover',preset:validType,q:q.get('q')||'',cat:q.get('cat')||'',saved:q.get('saved')==='1',sort:q.get('sort')||'',ver:normVer,path:'/extensions/'+(cleanQ.toString()?'?'+cleanQ.toString():'')};
+  }
+  if(seg[0]==='guides'&&seg[1]==='install')return{name:'docs',path:'/guides/install/'};
+  if(seg[0]==='submit')return{name:'submit',path:'/submit/'};
+  return{name:'404',path};
+}
+function updateSEO(r,pp){
+  let title='gimpplugins — community extensions for GIMP';
+  let desc=DEF_DESC;
+  let canonPath=r.path||'/';
+  if(r.name==='detail'&&pp){
+    title=pp.name+' — GIMP '+pp.v.join(' / ')+' '+KIND_LABEL[pp.kind]+' | gimpplugins';
+    desc=pp.desc+' Licensed under '+pp.lic+'. Direct official upstream link and OS install paths for '+((pp.os||[]).join(', '))+'.';
+    canonPath=pluginHref(pp);
+  }else if(r.name==='discover'){
+    const preset=r.preset;
+    const cat=r.cat;
+    title=(cat?catName(cat):preset?TYPES[preset]+'s':'All extensions')+' — gimpplugins';
+    desc=cat?'Free and open source '+catName(cat).toLowerCase()+' extensions for GIMP 2.10 and 3.x.':'Browse free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x.';
+  }else if(r.name==='docs'){
+    title='Install guide — GIMP 3.x, 2.10 & GEGL | gimpplugins';
+    desc='Copy-paste install paths for GIMP 3.x plugins, GIMP 2.10 plugins, GEGL filters, Script-Fu scripts and brush packs on Windows, Linux and macOS.';
+  }else if(r.name==='submit'){
+    title='Submit an extension — gimpplugins';
+    desc='Submit a free, open source GIMP plugin, GEGL filter, script, brush pack or theme with its official upstream link.';
+  }else if(r.name==='404'){
+    title='Page not found — gimpplugins';
+  }
+  document.title=title;
+  const fullCanon=SITE_URL+canonPath.split('?')[0];
+  let md=document.querySelector('meta[name=description]');if(md)md.content=desc;
+  let cn=document.querySelector('link[rel=canonical]');
+  if(!cn){cn=document.createElement('link');cn.rel='canonical';document.head.appendChild(cn)}
+  cn.href=fullCanon;
+  const setOG=(prop,val)=>{let el=document.querySelector('meta[property="'+prop+'"]');if(!el){el=document.createElement('meta');el.setAttribute('property',prop);document.head.appendChild(el)}el.content=val};
+  setOG('og:title',title);setOG('og:description',desc);setOG('og:url',fullCanon);
+  let ld=$('#ld');if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='ld';document.head.appendChild(ld)}
+  if(pp){
+    ld.textContent=JSON.stringify({
+      '@context':'https://schema.org',
+      '@type':'SoftwareApplication',
+      name:pp.name,
+      description:pp.desc,
+      applicationCategory:'MultimediaApplication',
+      operatingSystem:(pp.os||[]).map(o=>o==='Win'?'Windows':o).join(', '),
+      softwareRequirements:'GIMP '+pp.v.join(' / '),
+      license:pp.lic,
+      url:fullCanon,
+      sameAs:pp.url,
+      downloadUrl:pp.dlUrl||pp.url,
+      dateModified:pp.upd,
+      author:{'@type':'Person',name:pp.author},
+      offers:{'@type':'Offer',price:0,priceCurrency:'USD'}
+    });
+  }else ld.textContent='';
+}
+function go(target){
+  if(!target)return;
+  const norm=target.startsWith('#/')?normalizeLegacyHash(target):(target.startsWith('/')?target:'/'+target);
+  if(!IS_FILE&&(location.pathname+location.search)!==norm){
+    try{history.pushState(null,'',norm)}catch(err){}
+  }
+  route(norm);
+}
+let navSearchObs=null;
+function syncNavSearchObserver(){
+  if(navSearchObs){navSearchObs.disconnect();navSearchObs=null}
+  const target=$('#heroSearch')||$('#discSearchForm');
+  if(!target){
+    document.body.classList.remove('has-page-search');
+    document.body.classList.add('show-nav-search');
+    return;
+  }
+  document.body.classList.add('has-page-search');
+  const check=()=>{
+    const rect=target.getBoundingClientRect();
+    const visible=rect.bottom>64&&rect.top<window.innerHeight;
+    document.body.classList.toggle('show-nav-search',!visible);
+  };
+  if('IntersectionObserver' in window){
+    navSearchObs=new IntersectionObserver(entries=>{
+      document.body.classList.toggle('show-nav-search',!entries[0].isIntersecting);
+    },{rootMargin:'-64px 0px 0px 0px',threshold:0});
+    navSearchObs.observe(target);
+  }
+  check();
+}
+function route(rawPath){
+  const r=parsePath(rawPath);
+  lastRouteKey=r.path;
+  closeModal();closeFilters();closeMenu();closeSuggest();
+  S.route=r;
+  const app=$('#app');let html='',nav='';
+  if(r.name==='home'){html=renderHome()}
+  else if(r.name==='discover'){
+    const d=S.disc;d.q=r.q;d.types=new Set(r.preset?[r.preset]:[]);d.cats=new Set(r.cat?[r.cat]:[]);
+    d.ver=r.ver||'all';d.oss=false;d.saved=r.saved;
+    d.sort=['featured','updated','v3','az'].includes(r.sort)?r.sort:'featured';
+    d.limit=12;
+    html=renderDiscover();
+    nav=r.preset?{plugin:'plugins',script:'scripts',brush:'brushes',theme:'plugins'}[r.preset]:'plugins';
+  }
+  else if(r.name==='detail'){const p=byId(r.id);html=renderDetail(p);nav={plugin:'plugins',script:'scripts',brush:'brushes',theme:'plugins'}[p.type]}
+  else if(r.name==='submit'){html=renderSubmit()}
+  else if(r.name==='docs'){html=renderDocs();nav='docs'}
+  else{html=render404()}
+  app.innerHTML='<div class="view-enter">'+html+'</div>';
+  const pp=r.name==='detail'?byId(r.id):null;
+  updateSEO(r,pp);
+  $$('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.nav===nav));
+  window.scrollTo(0,0);
+  if(r.name==='discover')renderResults();
+  syncNavSearchObserver();
+  const ds=$('#discSearch');if(ds&&r.q)ds.focus();
+}
+window.addEventListener('popstate',()=>{if(!IS_FILE&&(location.pathname+location.search)!==lastRouteKey)route()});
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#/'))route(normalizeLegacyHash(location.hash))});
+window.addEventListener('scroll',()=>{
+  if(!document.body.classList.contains('has-page-search'))return;
+  const target=$('#heroSearch')||$('#discSearchForm');if(!target)return;
+  const rect=target.getBoundingClientRect();
+  document.body.classList.toggle('show-nav-search',rect.bottom<=64);
+},{passive:true});
+
+/* ================= navbar / suggest ================= */
+function closeSuggest(){$('#suggest').classList.remove('show');S.sugIdx=-1}
+function renderSuggest(){
+  const q=$('#navSearch').value.trim().toLowerCase(),box=$('#suggest');
+  if(q.length<2){closeSuggest();return}
+  const hits=P.filter(p=>(p.name+' '+p.tags.join(' ')+' '+p.author+' '+p.kind).toLowerCase().includes(q)).slice(0,5);
+  if(!hits.length){box.innerHTML='<div class="sug-all" data-action="sug-all" data-q="'+esc(q)+'">'+I('search')+'Search for \u201C'+esc(q)+'\u201D</div>'}
+  else{box.innerHTML=hits.map((p,i)=>'<div class="sug-item'+(i===S.sugIdx?' sel':'')+'" data-action="sug-item" data-id="'+p.id+'" role="option">'+
+    '<div class="sug-icon" aria-hidden="true">'+I(catIcon(p.cat))+'</div><div><div class="n">'+esc(p.name)+'</div><div class="t">'+esc(KIND_LABEL[p.kind]||p.kind)+' · '+esc(catName(p.cat))+'</div></div></div>').join('')+
+    '<div class="sug-all" data-action="sug-all" data-q="'+esc(q)+'">'+I('arrowR')+'All results for \u201C'+esc(q)+'\u201D</div>'}
+  box.classList.add('show');
+}
+function closeMenu(){$('#mobileMenu').classList.remove('show');$('#btnMenu').setAttribute('aria-expanded','false')}
+function openFilters(){const sb=$('#sidebar');if(sb){sb.classList.add('open');$('#scrim').classList.add('show')}}
+function closeFilters(){const sb=$('#sidebar');if(sb)sb.classList.remove('open');$('#scrim').classList.remove('show')}
+function updateOS(){
+  $$('[data-os-paths]').forEach(el=>el.innerHTML=osPathsHTML(el.dataset.osPaths));
+  $$('.os-tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.os===S.os);b.setAttribute('aria-selected',b.dataset.os===S.os)});
+  if(S.route.name==='detail'){
+    const p=byId(S.route.id),ih=$('#installHelper');
+    if(p&&ih)ih.innerHTML='<h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to copy the exact target folder for '+esc(p.name)+'.</p>'+itemInstallHelperHTML(p);
+  }
+}
+
+/* ================= modals ================= */
+let lastFocus=null;
+function openModal(html){
+  lastFocus=document.activeElement;
+  $('#modalRoot').innerHTML='<div class="modal-scrim" data-action="modal-scrim"><div class="modal" role="dialog" aria-modal="true">'+
+    '<button type="button" class="icon-btn modal-x" data-action="modal-close" aria-label="Close">'+I('x')+'</button>'+html+'</div></div>';
+  const f=$('#modalRoot').querySelector('input,select,textarea,button:not(.modal-x)');if(f)f.focus();
+}
+function closeModal(){$('#modalRoot').innerHTML='';if(lastFocus&&lastFocus.focus){lastFocus.focus({preventScroll:true});lastFocus=null}}
+function reportModal(id){
+  const p=byId(id);
+  openModal('<h2>Report a broken link</h2><p class="m-sub">'+esc(p?p.name:'This listing')+' — let maintainers know if the upstream URL or compatibility badge is outdated.</p>'+
+    '<form id="reportForm" data-id="'+esc(id||'')+'"><div class="field"><label for="rReason">Reason</label><select id="rReason">'+
+    ['Broken download link','Wrong compatibility info','Wrong license or OS tag','Other'].map(r=>'<option>'+r+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label for="rText">Details <span class="opt">(optional)</span></label><textarea id="rText" maxlength="400" placeholder="What did you see?"></textarea></div>'+
+    '<button type="submit" class="btn btn-primary btn-block">Save report</button></form>');
+}
+
+/* ================= events ================= */
+document.addEventListener('pointermove',e=>{
+  const hero=e.target&&e.target.closest?e.target.closest('.hero'):null;
+  if(!hero)return;
+  const r=hero.getBoundingClientRect();
+  hero.style.setProperty('--mx',(e.clientX-r.left)+'px');
+  hero.style.setProperty('--my',(e.clientY-r.top)+'px');
+},{passive:true});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-action]');
+  if(!e.target.closest('.nav-search'))closeSuggest();
+  if(t){
+    const a=t.dataset.action;
+    if(a==='open'){go(pluginHref(byId(t.dataset.id)));return}
+    else if(a==='save'){e.preventDefault();toggleSave(t.dataset.saveId);return}
+    else if(a==='copy'){copyText(t.dataset.copy,'path');return}
+    else if(a==='theme'){S.theme=S.theme==='dark'?'light':'dark';LS.set('gp_theme',S.theme);applyTheme();return}
+    else if(a==='ver'){S.disc.ver=t.dataset.ver;S.disc.limit=12;renderResults();return}
+    else if(a==='quick-ver'){S.disc.ver=S.disc.ver===t.dataset.ver?'all':t.dataset.ver;S.disc.limit=12;renderResults();return}
+    else if(a==='quick-saved'){S.disc.saved=!S.disc.saved;S.disc.limit=12;renderResults();return}
+    else if(a==='view'){S.disc.view=t.dataset.view;LS.set('gp_view',S.disc.view);$$('.view-toggle button').forEach(b=>b.classList.toggle('on',b.dataset.view===S.disc.view));renderResults();return}
+    else if(a==='load-more'){S.disc.limit+=12;renderResults();return}
+    else if(a==='clear-filters'){
+      const d=S.disc;d.q='';d.types=new Set();d.cats=new Set();d.ver='all';d.oss=false;d.saved=false;d.limit=12;
+      const ds=$('#discSearch');if(ds)ds.value='';
+      $$('[data-filter-type],[data-filter-cat]').forEach(c=>c.checked=false);
+      $$('.home-nav a').forEach(l=>l.classList.toggle('home-active',l.getAttribute('href')==='/extensions/'));
+      renderResults();return;
+    }
+    else if(a==='filters-open'){openFilters();return}
+    else if(a==='filters-close'){closeFilters();return}
+    else if(a==='os'){S.os=t.dataset.os;updateOS();return}
+    else if(a==='share'){const p=byId(t.dataset.id);copyText(SITE_URL+(p?pluginHref(p):'/'),'link');return}
+    else if(a==='report-open'){reportModal(t.dataset.id);return}
+    else if(a==='modal-close'){closeModal()}
+    else if(a==='modal-scrim'){if(e.target===t)closeModal();return}
+    else if(a==='sug-item'){closeSuggest();$('#navSearch').value='';go(pluginHref(byId(t.dataset.id)));return}
+    else if(a==='sug-all'){closeSuggest();go(extHref({q:t.dataset.q}));$('#navSearch').value='';return}
+    else if(a==='docs-migration'){setTimeout(()=>{const el=$('#migration');if(el)el.scrollIntoView({behavior:'smooth'})},60)}
+  }
+  const link=e.target.closest('a[href^="/"], a[href^="#/"]');
+  if(link&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0&&!link.hasAttribute('target')){
+    e.preventDefault();
+    go(link.getAttribute('href'));
+  }
+});
+$('#btnTheme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';LS.set('gp_theme',S.theme);applyTheme()});
+$('#btnMenu').addEventListener('click',()=>{
+  const open=!$('#mobileMenu').classList.contains('show');
+  $('#mobileMenu').classList.toggle('show',open);$('#btnMenu').setAttribute('aria-expanded',open);
+});
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click',closeMenu));
+$('#scrim').addEventListener('click',closeFilters);
+$('#searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const items=$$('#suggest .sug-item');
+  if(S.sugIdx>=0&&items[S.sugIdx]){go(pluginHref(byId(items[S.sugIdx].dataset.id)))}
+  else{const q=$('#navSearch').value.trim();go(q?extHref({q}):'/extensions/')}
+  closeSuggest();$('#navSearch').value='';$('#navSearch').blur();
+});
+$('#mSearchForm').addEventListener('submit',e=>{
+  e.preventDefault();const q=$('#mSearch').value.trim();
+  go(q?extHref({q}):'/extensions/');$('#mSearch').value='';closeMenu();
+});
+const sugInput=debounce(renderSuggest,90);
+$('#navSearch').addEventListener('input',()=>{S.sugIdx=-1;sugInput()});
+$('#navSearch').addEventListener('keydown',e=>{
+  const items=$$('#suggest .sug-item');
+  if(e.key==='ArrowDown'){e.preventDefault();S.sugIdx=Math.min(items.length-1,S.sugIdx+1);items.forEach((it,i)=>it.classList.toggle('sel',i===S.sugIdx))}
+  else if(e.key==='ArrowUp'){e.preventDefault();S.sugIdx=Math.max(-1,S.sugIdx-1);items.forEach((it,i)=>it.classList.toggle('sel',i===S.sugIdx))}
+  else if(e.key==='Escape'){closeSuggest();e.target.blur()}
+});
+const discInput=debounce(()=>{const ds=$('#discSearch');if(ds){S.disc.q=ds.value;S.disc.limit=12;renderResults()}},140);
+document.addEventListener('input',e=>{
+  if(e.target.id==='discSearch')discInput();
+  if(e.target.id==='fDesc'){const c=$('#descCount');if(c)c.textContent=e.target.value.length}
+  const f=e.target.closest('.field');if(f)f.classList.remove('bad');
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=S.disc;
+  if(t.dataset.filterType!==undefined){t.checked?d.types.add(t.dataset.filterType):d.types.delete(t.dataset.filterType);d.limit=12;renderResults()}
+  else if(t.dataset.filterCat!==undefined){t.checked?d.cats.add(t.dataset.filterCat):d.cats.delete(t.dataset.filterCat);d.limit=12;renderResults()}
+  else if(t.dataset.filterOss!==undefined){d.oss=t.checked;d.limit=12;renderResults()}
+  else if(t.dataset.filterSaved!==undefined){d.saved=t.checked;d.limit=12;renderResults()}
+  else if(t.id==='sortSel'){d.sort=t.value;d.limit=12;renderResults()}
+});
+document.addEventListener('submit',e=>{
+  const id=e.target.id;
+  if(id==='discSearchForm'){e.preventDefault();const ds=$('#discSearch');if(ds){S.disc.q=ds.value;S.disc.limit=12;renderResults()}}
+  else if(id==='heroSearch'){e.preventDefault();const q=$('#heroQ').value.trim();go(q?extHref({q}):'/extensions/')}
+  else if(id==='reportForm'){
+    e.preventDefault();closeModal();toast('Report saved locally for review');
+  }
+  else if(id==='uploadForm'){
+    e.preventDefault();
+    const name=$('#fName').value.trim(),type=$('#fType').value,cat=$('#fCat').value,kind=$('#fKind').value,lic=$('#fLic').value,
+      url=$('#fUrl').value.trim(),desc=$('#fDesc').value.trim(),
+      vers=[$('#v210').checked?'2.10':null,$('#v3x').checked?'3.x':null].filter(Boolean),
+      confirm=$('#fConfirm').checked;
+    let firstBad=null;
+    const checks=[['wName',name.length>=2],['wType',!!type],['wCat',!!cat],['wVer',vers.length>0],['wLic',!!lic],
+      ['wUrl',/^https?:\/\/[^\s]+\.[^\s]{2,}/.test(url)],['wDesc',desc.length>=20],['wConfirm',confirm]];
+    checks.forEach(c=>{$('#'+c[0]).classList.toggle('bad',!c[1]);if(!c[1]&&!firstBad)firstBad=c[0]});
+    if(firstBad){const el=$('#'+firstBad).querySelector('input,select,textarea');if(el)el.focus();toast('Fix the marked fields',true);return}
+    S.subs.push({name,type,cat,kind,lic,url,desc,vers,ts:Date.now()});
+    LS.set('gp_subs',S.subs);
+    const issueUrl=SUBMIT_ISSUE_URL+'&title='+encodeURIComponent('Add '+name)+'&body='+encodeURIComponent('Name: '+name+'\nType: '+TYPES[type]+' ('+kind+')\nCategory: '+catName(cat)+'\nVersions: GIMP '+vers.join(', ')+'\nLicense: '+lic+'\nURL: '+url+'\n\n'+desc);
+    $('#uploadCard').innerHTML='<div class="success"><div class="big-ic">'+I('check')+'</div><h2>Submission draft saved</h2>'+
+      '<p>Saved locally in this browser. To submit publicly for inclusion, open the pre-filled GitHub Issue below.</p>'+
+      '<div class="sum">'+esc(name)+' · '+esc(kind)+' · GIMP '+vers.join(' / ')+' · '+esc(lic)+'</div>'+
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="'+issueUrl+'" target="_blank" rel="noopener noreferrer">Open GitHub Issue '+I('external')+'</a>'+
+      '<button type="button" class="btn btn-secondary" id="submitAnother">Submit another</button></div></div>';
+    toast('Draft saved locally');
+  }
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#submitAnother')){route('/submit/');setTimeout(()=>{const f=$('#fName');if(f)f.focus()},50)}
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&(e.target.classList.contains('card')||e.target.classList.contains('row-card'))){
+    e.preventDefault();go(pluginHref(byId(e.target.dataset.id)));return;
+  }
+  if(e.key==='Escape'){
+    if($('#modalRoot').firstChild){closeModal();return}
+    if($('#sidebar')&&$('#sidebar').classList.contains('open')){closeFilters();return}
+    if($('#mobileMenu').classList.contains('show')){closeMenu();return}
+    closeSuggest();
+  }
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if(e.key==='/'&&!typing){e.preventDefault();
+    const ds=$('#discSearch')||$('#heroQ');
+    if(ds&&ds.getBoundingClientRect().bottom>64){ds.focus();ds.select()}
+    else{const ns=$('#navSearch');if(ns&&ns.offsetParent!==null){document.body.classList.add('show-nav-search');ns.focus();ns.select()}
+      else{$('#btnMenu').click();setTimeout(()=>$('#mSearch').focus(),60)}}}
+  if(e.key==='Tab'&&$('#modalRoot').firstChild){
+    const f=Array.from($('#modalRoot').querySelectorAll('button,input,select,textarea,a[href]')).filter(el=>el.offsetParent!==null);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+
+/* ================= init ================= */
+applyTheme();syncSavedBadges();route();
+})();
+</script>
+</body>
+</html>
