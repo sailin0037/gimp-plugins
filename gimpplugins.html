@@ -469,6 +469,7 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .field input[type=text],.field input[type=url],.field input[type=email],.field select,.field textarea{
   width:100%;background:var(--sunken);border:1px solid var(--soft);border-radius:8px;padding:11px 13px;font-size:14px;color:var(--text);transition:border-color .15s}
 .field textarea{min-height:88px;resize:vertical;line-height:1.55}
+.field .custom-input{margin-top:8px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
 .field .err{display:none;font-size:12px;color:var(--red);margin-top:6px;font-weight:500}
 .field.bad input,.field.bad select,.field.bad textarea{border-color:var(--red)}
@@ -1416,10 +1417,10 @@ function renderSubmit(){
     '<div class="submit-alt"><span>Prefer GitHub?</span><a class="btn btn-secondary btn-sm" href="'+SUBMIT_ISSUE_URL+'" target="_blank" rel="noopener noreferrer">Submit via GitHub Issue '+I('external')+'</a></div></div>'+
     '<div class="form-card" id="uploadCard"><form id="uploadForm" novalidate>'+
     '<div class="field" id="wName"><label for="fName">Extension name</label><input type="text" id="fName" maxlength="60" placeholder="e.g. GEGL Drop Shadow Pro" autocomplete="off"><span class="err">Name required — at least 2 characters.</span></div>'+
-    '<div class="field-row"><div class="field" id="wType"><label for="fType">Type</label><select id="fType"><option value="">Select…</option>'+Object.keys(TYPES).map(t=>'<option value="'+t+'">'+TYPES[t]+'</option>').join('')+'</select><span class="err">Pick a type.</span></div>'+
-    '<div class="field" id="wCat"><label for="fCat">Category</label><select id="fCat"><option value="">Select…</option>'+CATS.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select><span class="err">Pick a category.</span></div></div>'+
-    '<div class="field-row"><div class="field" id="wKind"><label for="fKind">Engine / Format</label><select id="fKind"><option value="Binary">Binary</option><option value="GEGL">GEGL</option><option value="Python">Python</option><option value="Script-Fu">Script-Fu</option><option value="Brushes">Brushes</option><option value="Theme">Theme</option></select></div>'+
-    '<div class="field" id="wLic"><label for="fLic">License</label><select id="fLic"><option value="">Select…</option>'+['GPL-2.0','GPL-3.0','MIT','Apache-2.0','BSD-3-Clause','CeCILL v2.1','CC-BY-4.0','Other / see project'].map(l=>'<option>'+l+'</option>').join('')+'</select><span class="err">Pick a license.</span></div></div>'+
+    '<div class="field-row"><div class="field" id="wType"><label for="fType">Type</label><select id="fType"><option value="">Select…</option>'+Object.keys(TYPES).map(t=>'<option value="'+t+'">'+TYPES[t]+'</option>').join('')+'<option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fTypeCustom" maxlength="32" placeholder="e.g. LUT pack, Palette, Pattern…" autocomplete="off" aria-label="Custom extension type" hidden><span class="err" id="errType">Pick a type.</span></div>'+
+    '<div class="field" id="wCat"><label for="fCat">Category</label><select id="fCat"><option value="">Select…</option>'+CATS.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'<option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fCatCustom" maxlength="32" placeholder="e.g. Color grading, Typography…" autocomplete="off" aria-label="Custom category" hidden><span class="err" id="errCat">Pick a category.</span></div></div>'+
+    '<div class="field-row"><div class="field" id="wKind"><label for="fKind">Engine / Format</label><select id="fKind"><option value="Binary">Binary</option><option value="GEGL">GEGL</option><option value="Python">Python</option><option value="Script-Fu">Script-Fu</option><option value="Brushes">Brushes</option><option value="Theme">Theme</option><option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fKindCustom" maxlength="32" placeholder="e.g. Rust, Lua, Scheme, AppImage…" autocomplete="off" aria-label="Custom engine or format" hidden><span class="err" id="errKind">Enter an engine or format (min 2 chars).</span></div>'+
+    '<div class="field" id="wLic"><label for="fLic">License</label><select id="fLic"><option value="">Select…</option>'+['GPL-2.0','GPL-3.0','MIT','Apache-2.0','BSD-3-Clause','CeCILL v2.1','CC-BY-4.0','Other / see project'].map(l=>'<option>'+l+'</option>').join('')+'</select><input type="text" class="custom-input" id="fLicCustom" maxlength="40" placeholder="Optional: SPDX / license (e.g. LGPL-2.1)" autocomplete="off" aria-label="Custom license" hidden><span class="err">Pick a license.</span></div></div>'+
     '<div class="field" id="wVer"><label>GIMP versions</label><div class="checks"><label><input type="checkbox" id="v210">2.10</label><label><input type="checkbox" id="v3x">3.x</label></div><span class="err">Pick at least one version.</span></div>'+
     '<div class="field" id="wUrl"><label for="fUrl">Official upstream / release URL</label><input type="url" id="fUrl" placeholder="https://github.com/you/your-extension" autocomplete="off"><span class="err">A valid http(s) URL is required.</span></div>'+
     '<div class="field" id="wDesc"><label for="fDesc">Short description</label><textarea id="fDesc" maxlength="160" placeholder="One clear sentence describing what it does."></textarea><div class="count"><span id="descCount">0</span> / 160 — min 20</div><span class="err">At least 20 characters.</span></div>'+
@@ -1781,9 +1782,21 @@ document.addEventListener('click',e=>{if(e.target.closest('#imgPrevRemove')){e.p
 document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('#imgDrop');if(!d||d.classList.contains('has-img'))return;e.preventDefault();d.classList.add('drag')});
 document.addEventListener('dragleave',e=>{const d=e.target.closest&&e.target.closest('#imgDrop');if(d&&!d.contains(e.relatedTarget))d.classList.remove('drag')});
 document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('#imgDrop');if(!d)return;e.preventDefault();d.classList.remove('drag');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)handleUploadFile(f)});
+const CUSTOM_FIELDS={
+  fType:{input:'fTypeCustom',match:'other',wrap:'wType'},
+  fCat:{input:'fCatCustom',match:'other',wrap:'wCat'},
+  fKind:{input:'fKindCustom',match:'other',wrap:'wKind'},
+  fLic:{input:'fLicCustom',match:'Other / see project',wrap:'wLic'}
+};
 document.addEventListener('change',e=>{
   const t=e.target,d=S.disc;
   if(t.id==='fImg'){handleUploadFile(t.files&&t.files[0]);return}
+  if(CUSTOM_FIELDS[t.id]){
+    const cfg=CUSTOM_FIELDS[t.id],inp=$('#'+cfg.input),wrap=$('#'+cfg.wrap),show=t.value===cfg.match;
+    if(inp){inp.hidden=!show;if(show)inp.focus();else inp.value=''}
+    if(wrap)wrap.classList.remove('bad');
+    return;
+  }
   if(t.dataset.filterType!==undefined){t.checked?d.types.add(t.dataset.filterType):d.types.delete(t.dataset.filterType);d.limit=12;renderResults()}
   else if(t.dataset.filterCat!==undefined){t.checked?d.cats.add(t.dataset.filterCat):d.cats.delete(t.dataset.filterCat);d.limit=12;renderResults()}
   else if(t.dataset.filterOss!==undefined){d.oss=t.checked;d.limit=12;renderResults()}
@@ -1799,24 +1812,38 @@ document.addEventListener('submit',e=>{
   }
   else if(id==='uploadForm'){
     e.preventDefault();
-    const name=$('#fName').value.trim(),type=$('#fType').value,cat=$('#fCat').value,kind=$('#fKind').value,lic=$('#fLic').value,
+    const name=$('#fName').value.trim(),typeRaw=$('#fType').value,typeCustom=($('#fTypeCustom')||{}).value?.trim()||'',
+      catRaw=$('#fCat').value,catCustom=($('#fCatCustom')||{}).value?.trim()||'',
+      kindRaw=$('#fKind').value,kindCustom=($('#fKindCustom')||{}).value?.trim()||'',
+      licRaw=$('#fLic').value,licCustom=($('#fLicCustom')||{}).value?.trim()||'',
       url=$('#fUrl').value.trim(),desc=$('#fDesc').value.trim(),
       vers=[$('#v210').checked?'2.10':null,$('#v3x').checked?'3.x':null].filter(Boolean),
       confirm=$('#fConfirm').checked;
+    const typeOk=!!typeRaw&&(typeRaw!=='other'||typeCustom.length>=2);
+    const catOk=!!catRaw&&(catRaw!=='other'||catCustom.length>=2);
+    const kindOk=!!kindRaw&&(kindRaw!=='other'||kindCustom.length>=2);
+    const errType=$('#errType');if(errType)errType.textContent=typeRaw==='other'?'Enter a custom type (at least 2 characters).':'Pick a type.';
+    const errCat=$('#errCat');if(errCat)errCat.textContent=catRaw==='other'?'Enter a custom category (at least 2 characters).':'Pick a category.';
+    const type=typeRaw==='other'?typeCustom:typeRaw;
+    const typeLabel=typeRaw==='other'?typeCustom:(TYPES[typeRaw]||typeRaw);
+    const cat=catRaw==='other'?catCustom:catRaw;
+    const catLabel=catRaw==='other'?catCustom:catName(catRaw);
+    const kind=kindRaw==='other'?kindCustom:kindRaw;
+    const lic=licRaw==='Other / see project'&&licCustom?licCustom:licRaw;
     let firstBad=null;
-    const checks=[['wName',name.length>=2],['wType',!!type],['wCat',!!cat],['wVer',vers.length>0],['wLic',!!lic],
+    const checks=[['wName',name.length>=2],['wType',typeOk],['wCat',catOk],['wKind',kindOk],['wVer',vers.length>0],['wLic',!!licRaw],
       ['wUrl',/^https?:\/\/[^\s]+\.[^\s]{2,}/.test(url)],['wDesc',desc.length>=20],['wConfirm',confirm]];
     checks.forEach(c=>{$('#'+c[0]).classList.toggle('bad',!c[1]);if(!c[1]&&!firstBad)firstBad=c[0]});
-    if(firstBad){const el=$('#'+firstBad).querySelector('input,select,textarea');if(el)el.focus();toast('Fix the marked fields',true);return}
+    if(firstBad){const w=$('#'+firstBad),vis=Array.from(w.querySelectorAll('input,select,textarea')).find(x=>!x.hidden);if(vis)vis.focus();toast('Fix the marked fields',true);return}
     const imgMeta=S.uploadImg?{name:S.uploadImg.name,size:S.uploadImg.size,width:S.uploadImg.width,height:S.uploadImg.height}:null;
     S.subs.push({name,type,cat,kind,lic,url,desc,vers,img:imgMeta,ts:Date.now()});
     LS.set('gp_subs',S.subs);
     const shotHTML=S.uploadImg?'<img class="success-shot" src="'+S.uploadImg.dataUrl+'" alt="'+esc(name)+' preview"><p style="font-size:12px;color:var(--text-3);margin-bottom:12px">Screenshot ready: <b>'+esc(S.uploadImg.name)+'</b> — drag &amp; drop this file into the GitHub Issue after it opens.</p>':'';
-    const issueUrl=SUBMIT_ISSUE_URL+'&title='+encodeURIComponent('Add '+name)+'&body='+encodeURIComponent('Name: '+name+'\nType: '+TYPES[type]+' ('+kind+')\nCategory: '+catName(cat)+'\nVersions: GIMP '+vers.join(', ')+'\nLicense: '+lic+'\nURL: '+url+'\nScreenshot: '+(imgMeta?imgMeta.name+' (attach below)':'none')+'\n\n'+desc);
+    const issueUrl=SUBMIT_ISSUE_URL+'&title='+encodeURIComponent('Add '+name)+'&body='+encodeURIComponent('Name: '+name+'\nType: '+typeLabel+' ('+kind+')\nCategory: '+catLabel+'\nVersions: GIMP '+vers.join(', ')+'\nLicense: '+lic+'\nURL: '+url+'\nScreenshot: '+(imgMeta?imgMeta.name+' (attach below)':'none')+'\n\n'+desc);
     S.uploadImg=null;
     $('#uploadCard').innerHTML='<div class="success"><div class="big-ic">'+I('check')+'</div><h2>Submission draft saved</h2>'+
       '<p>Saved locally in this browser. To submit publicly for inclusion, open the pre-filled GitHub Issue below.</p>'+shotHTML+
-      '<div class="sum">'+esc(name)+' · '+esc(kind)+' · GIMP '+vers.join(' / ')+' · '+esc(lic)+'</div>'+
+      '<div class="sum">'+esc(name)+' · '+esc(typeLabel)+' · '+esc(kind)+' · GIMP '+vers.join(' / ')+' · '+esc(lic)+'</div>'+
       '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="'+issueUrl+'" target="_blank" rel="noopener noreferrer">Open GitHub Issue '+I('external')+'</a>'+
       '<button type="button" class="btn btn-secondary" id="submitAnother">Submit another</button></div></div>';
     toast('Draft saved locally');

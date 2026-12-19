@@ -533,9 +533,22 @@
     if (file) handleUploadFile(file);
   });
 
+  const CUSTOM_FIELDS = {
+    fType: { input: 'fTypeCustom', match: 'other', wrap: 'wType' },
+    fCat: { input: 'fCatCustom', match: 'other', wrap: 'wCat' },
+    fKind: { input: 'fKindCustom', match: 'other', wrap: 'wKind' },
+    fLic: { input: 'fLicCustom', match: 'Other / see project', wrap: 'wLic' }
+  };
   document.addEventListener('change', async (e) => {
     const t = e.target;
     if (t.id === 'fImg') { handleUploadFile(t.files && t.files[0]); return; }
+    if (CUSTOM_FIELDS[t.id]) {
+      const cfg = CUSTOM_FIELDS[t.id], inp = $('#' + cfg.input), wrap = $('#' + cfg.wrap);
+      const show = t.value === cfg.match;
+      if (inp) { inp.hidden = !show; if (show) inp.focus(); else inp.value = ''; }
+      if (wrap) wrap.classList.remove('bad');
+      return;
+    }
     if (t.dataset.filterOss !== undefined) { await loadCatalog(); S.disc.oss = t.checked; S.disc.limit = 12; renderResults(); }
     else if (t.dataset.filterSaved !== undefined) { await loadCatalog(); S.disc.saved = t.checked; S.disc.limit = 12; renderResults(); }
     else if (t.id === 'sortSel') { await loadCatalog(); S.disc.sort = t.value; S.disc.limit = 12; renderResults(); }
@@ -551,22 +564,41 @@
       closeModal(); window.open(url, '_blank', 'noopener,noreferrer'); toast('Opened GitHub report template');
     } else if (id === 'uploadForm') {
       e.preventDefault();
-      const name = $('#fName').value.trim(), type = $('#fType').value, cat = $('#fCat').value, kind = $('#fKind').value, lic = $('#fLic').value,
+      const name = $('#fName').value.trim(), typeRaw = $('#fType').value, typeCustom = ($('#fTypeCustom') || {}).value?.trim() || '',
+        catRaw = $('#fCat').value, catCustom = ($('#fCatCustom') || {}).value?.trim() || '',
+        kindRaw = $('#fKind').value, kindCustom = ($('#fKindCustom') || {}).value?.trim() || '',
+        licRaw = $('#fLic').value, licCustom = ($('#fLicCustom') || {}).value?.trim() || '',
         url = $('#fUrl').value.trim(), desc = $('#fDesc').value.trim(),
         vers = [$('#v210').checked ? '2.10' : null, $('#v3x').checked ? '3.x' : null].filter(Boolean),
         confirm = $('#fConfirm').checked;
+      const typeOk = !!typeRaw && (typeRaw !== 'other' || typeCustom.length >= 2);
+      const catOk = !!catRaw && (catRaw !== 'other' || catCustom.length >= 2);
+      const kindOk = !!kindRaw && (kindRaw !== 'other' || kindCustom.length >= 2);
+      const errType = $('#errType'); if (errType) errType.textContent = typeRaw === 'other' ? 'Enter a custom type (at least 2 characters).' : 'Pick a type.';
+      const errCat = $('#errCat'); if (errCat) errCat.textContent = catRaw === 'other' ? 'Enter a custom category (at least 2 characters).' : 'Pick a category.';
+      const type = typeRaw === 'other' ? typeCustom : typeRaw;
+      const typeLabel = typeRaw === 'other' ? typeCustom : (TYPES[typeRaw] || typeRaw);
+      const cat = catRaw === 'other' ? catCustom : catRaw;
+      const catLabel = catRaw === 'other' ? catCustom : catName(catRaw);
+      const kind = kindRaw === 'other' ? kindCustom : kindRaw;
+      const lic = licRaw === 'Other / see project' && licCustom ? licCustom : licRaw;
       let firstBad = null;
-      const checks = [['wName', name.length >= 2], ['wType', !!type], ['wCat', !!cat], ['wVer', vers.length > 0], ['wLic', !!lic],
+      const checks = [['wName', name.length >= 2], ['wType', typeOk], ['wCat', catOk], ['wKind', kindOk], ['wVer', vers.length > 0], ['wLic', !!licRaw],
         ['wUrl', /^https?:\/\/[^\s]+\.[^\s]{2,}/.test(url)], ['wDesc', desc.length >= 20], ['wConfirm', confirm]];
       checks.forEach((c) => { $('#' + c[0]).classList.toggle('bad', !c[1]); if (!c[1] && !firstBad) firstBad = c[0]; });
-      if (firstBad) { const el = $('#' + firstBad).querySelector('input,select,textarea'); if (el) el.focus(); toast('Fix the marked fields', true); return; }
+      if (firstBad) {
+        const w = $('#' + firstBad);
+        const vis = Array.from(w.querySelectorAll('input,select,textarea')).find((x) => !x.hidden);
+        if (vis) vis.focus();
+        toast('Fix the marked fields', true); return;
+      }
       const imgMeta = S.uploadImg ? { name: S.uploadImg.name, size: S.uploadImg.size, width: S.uploadImg.width, height: S.uploadImg.height } : null;
       S.subs.push({ name, type, cat, kind, lic, url, desc, vers, img: imgMeta, ts: Date.now() });
       LS.set('gp_subs', S.subs);
       const shotHTML = S.uploadImg ? `<img class="success-shot" src="${S.uploadImg.dataUrl}" alt="${esc(name)} preview"><p style="font-size:12px;color:var(--text-3);margin-bottom:12px">Screenshot ready: <b>${esc(S.uploadImg.name)}</b> — drag &amp; drop this file into the GitHub Issue after it opens.</p>` : '';
-      const issueUrl = `${SUBMIT_ISSUE_URL}&title=${encodeURIComponent(`Add ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nType: ${TYPES[type]} (${kind})\nCategory: ${cat}\nVersions: GIMP ${vers.join(', ')}\nLicense: ${lic}\nURL: ${url}\nScreenshot: ${imgMeta ? `${imgMeta.name} (attach below)` : 'none'}\n\n${desc}`)}`;
+      const issueUrl = `${SUBMIT_ISSUE_URL}&title=${encodeURIComponent(`Add ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nType: ${typeLabel} (${kind})\nCategory: ${catLabel}\nVersions: GIMP ${vers.join(', ')}\nLicense: ${lic}\nURL: ${url}\nScreenshot: ${imgMeta ? `${imgMeta.name} (attach below)` : 'none'}\n\n${desc}`)}`;
       S.uploadImg = null;
-      $('#uploadCard').innerHTML = `<div class="success"><div class="big-ic">${I('check')}</div><h2>Submission draft saved</h2><p>Saved locally in this browser. Open the pre-filled GitHub Issue below to submit publicly.</p>${shotHTML}<div class="sum">${esc(name)} · ${esc(kind)} · GIMP ${vers.join(' / ')} · ${esc(lic)}</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="${issueUrl}" target="_blank" rel="noopener noreferrer">Open GitHub Issue ${I('external')}</a><a class="btn btn-secondary" href="/submit/">Submit another</a></div></div>`;
+      $('#uploadCard').innerHTML = `<div class="success"><div class="big-ic">${I('check')}</div><h2>Submission draft saved</h2><p>Saved locally in this browser. Open the pre-filled GitHub Issue below to submit publicly.</p>${shotHTML}<div class="sum">${esc(name)} · ${esc(typeLabel)} · ${esc(kind)} · GIMP ${vers.join(' / ')} · ${esc(lic)}</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="${issueUrl}" target="_blank" rel="noopener noreferrer">Open GitHub Issue ${I('external')}</a><a class="btn btn-secondary" href="/submit/">Submit another</a></div></div>`;
       toast('Draft saved locally');
     }
   });
