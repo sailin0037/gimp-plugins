@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="DDS Plugin">
+  <defs>
+    <linearGradient id="bg-dds" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#233631"/><stop offset="100%" stop-color="#1b2926"/>
+    </linearGradient>
+    <radialGradient id="gl-dds" cx="18%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#3fb67f" stop-opacity="0.22"/><stop offset="100%" stop-color="#3fb67f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-dds)"/>
+  <rect width="640" height="360" fill="url(#gl-dds)"/>
+  
+        
+  <rect x="46" y="36" width="548" height="256" rx="10" fill="#181a1f" stroke="#363b45" stroke-width="1.5"/>
+  <path d="M46 66 H594" stroke="#2b303a" stroke-width="1"/>
+  <circle cx="62" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="74" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="86" cy="51" r="3.5" fill="#464d5b"/>
+  <text x="102" y="55" fill="#a4aab8" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600">DDS Plugin — Textures &amp; Mipmaps</text>
+
+        <rect x="64" y="80" width="512" height="194" rx="7" fill="#16201f"/>
+        
+          <rect x="88" y="108" width="148" height="140" rx="6" fill="#213532" stroke="#4cc38a" stroke-width="1.8"/>
+          <path d="M88 178 H236 M162 108 V248" stroke="#33544e" stroke-width="1"/>
+          <text x="162" y="264" text-anchor="middle" fill="#a7e6cb" font-family="ui-monospace,monospace" font-size="9.5">Mip 0</text>
+        
+          <rect x="264" y="136" width="110" height="104" rx="6" fill="#213532" stroke="#3c5e58" stroke-width="1.8"/>
+          <path d="M264 188 H374 M319 136 V240" stroke="#33544e" stroke-width="1"/>
+          <text x="319" y="256" text-anchor="middle" fill="#a7e6cb" font-family="ui-monospace,monospace" font-size="9.5">Mip 1</text>
+        
+          <rect x="402" y="160" width="80" height="76" rx="6" fill="#213532" stroke="#3c5e58" stroke-width="1.8"/>
+          <path d="M402 198 H482 M442 160 V236" stroke="#33544e" stroke-width="1"/>
+          <text x="442" y="252" text-anchor="middle" fill="#a7e6cb" font-family="ui-monospace,monospace" font-size="9.5">Mip 2</text>
+        
+          <rect x="508" y="182" width="50" height="48" rx="6" fill="#213532" stroke="#3c5e58" stroke-width="1.8"/>
+          <path d="M508 206 H558 M533 182 V230" stroke="#33544e" stroke-width="1"/>
+          <text x="533" y="246" text-anchor="middle" fill="#a7e6cb" font-family="ui-monospace,monospace" font-size="9.5">Mip 3</text>
+        
+      
+  <g transform="translate(46, 306)">
+    <text x="0" y="18" fill="#f2f4f8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">DDS Plugin</text>
+    <rect x="472" y="1" width="76" height="24" rx="5" fill="#141820" stroke="#4cc38a" stroke-opacity="0.6"/>
+    <text x="510" y="17" text-anchor="middle" fill="#4cc38a" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">Binary</text>
+  </g>
+</svg>

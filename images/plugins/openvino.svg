@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="OpenVINO AI Plugins">
+  <defs>
+    <linearGradient id="bg-openvino" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f2b48"/><stop offset="100%" stop-color="#232036"/>
+    </linearGradient>
+    <radialGradient id="gl-openvino" cx="18%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#8b78ff" stop-opacity="0.22"/><stop offset="100%" stop-color="#8b78ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-openvino)"/>
+  <rect width="640" height="360" fill="url(#gl-openvino)"/>
+  
+        
+  <rect x="46" y="36" width="548" height="256" rx="10" fill="#181a1f" stroke="#363b45" stroke-width="1.5"/>
+  <path d="M46 66 H594" stroke="#2b303a" stroke-width="1"/>
+  <circle cx="62" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="74" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="86" cy="51" r="3.5" fill="#464d5b"/>
+  <text x="102" y="55" fill="#a4aab8" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600">OpenVINO AI — Local Super-Resolution &amp; Inpaint</text>
+
+        <g opacity="0.72">
+  <defs>
+    <clipPath id="clip-openvinol"><rect x="64" y="80" width="256" height="194" rx="6"/></clipPath>
+    <linearGradient id="sky-openvinol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4f"/><stop offset="100%" stop-color="#1d2430"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-openvinol)">
+    <rect x="64" y="80" width="256" height="194" fill="url(#sky-openvinol)"/>
+    <circle cx="263.68" cy="134.32" r="21.34" fill="#c8b8f0" opacity="0.82"/>
+    <path d="M64 219.68 L125.44 161.48000000000002 L181.76 204.16 L238.08 149.84 L320 208.04 V274 H64Z" fill="#5f558c" opacity="0.55"/>
+    <path d="M64 242.96 L151.04000000000002 188.64000000000001 L212.48 227.44 L273.91999999999996 180.88 L320 219.68 V274 H64Z" fill="#18202c" opacity="0.85"/>
+  </g>
+</g>
+        <g stroke="#2a243d" stroke-width="1" opacity="0.55">
+          <line x1="64" y1="80" x2="64" y2="274"/><line x1="96" y1="80" x2="96" y2="274"/><line x1="128" y1="80" x2="128" y2="274"/><line x1="160" y1="80" x2="160" y2="274"/><line x1="192" y1="80" x2="192" y2="274"/><line x1="224" y1="80" x2="224" y2="274"/><line x1="256" y1="80" x2="256" y2="274"/><line x1="288" y1="80" x2="288" y2="274"/>
+          <line x1="64" y1="80" x2="320" y2="80"/><line x1="64" y1="112" x2="320" y2="112"/><line x1="64" y1="144" x2="320" y2="144"/><line x1="64" y1="176" x2="320" y2="176"/><line x1="64" y1="208" x2="320" y2="208"/><line x1="64" y1="240" x2="320" y2="240"/>
+        </g>
+        
+  <defs>
+    <clipPath id="clip-openvinor"><rect x="320" y="80" width="256" height="194" rx="6"/></clipPath>
+    <linearGradient id="sky-openvinor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4f"/><stop offset="100%" stop-color="#1d2430"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-openvinor)">
+    <rect x="320" y="80" width="256" height="194" fill="url(#sky-openvinor)"/>
+    <circle cx="519.6800000000001" cy="134.32" r="21.34" fill="#e2d7ff" opacity="0.82"/>
+    <path d="M320 219.68 L381.44 161.48000000000002 L437.76 204.16 L494.08000000000004 149.84 L576 208.04 V274 H320Z" fill="#8574db" opacity="0.55"/>
+    <path d="M320 242.96 L407.04 188.64000000000001 L468.48 227.44 L529.92 180.88 L576 219.68 V274 H320Z" fill="#18202c" opacity="0.85"/>
+  </g>
+
+        <line x1="320" y1="80" x2="320" y2="274" stroke="#9e8cff" stroke-width="2.5"/>
+        <circle cx="320" cy="177" r="14" fill="#181a24" stroke="#9e8cff" stroke-width="2"/>
+        <text x="320" y="181" text-anchor="middle" fill="#e6e0ff" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">4×</text>
+        <rect x="76" y="246" width="84" height="20" rx="4" fill="#141820" opacity="0.86"/>
+        <text x="118" y="260" text-anchor="middle" fill="#c7d0de" font-family="Inter,system-ui,sans-serif" font-size="10">Input 512px</text>
+        <rect x="478" y="246" width="86" height="20" rx="4" fill="#141820" opacity="0.86"/>
+        <text x="521" y="260" text-anchor="middle" fill="#ded6ff" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600">Local GPU/CPU</text>
+      
+  <g transform="translate(46, 306)">
+    <text x="0" y="18" fill="#f2f4f8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">OpenVINO AI Plugins</text>
+    <rect x="472" y="1" width="76" height="24" rx="5" fill="#141820" stroke="#9e8cff" stroke-opacity="0.6"/>
+    <text x="510" y="17" text-anchor="middle" fill="#9e8cff" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">Python</text>
+  </g>
+</svg>

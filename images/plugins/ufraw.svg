@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="UFRaw">
+  <defs>
+    <linearGradient id="bg-ufraw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#392f25"/><stop offset="100%" stop-color="#2b241d"/>
+    </linearGradient>
+    <radialGradient id="gl-ufraw" cx="18%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#e69b4f" stop-opacity="0.22"/><stop offset="100%" stop-color="#e69b4f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-ufraw)"/>
+  <rect width="640" height="360" fill="url(#gl-ufraw)"/>
+  
+        
+  <rect x="46" y="36" width="548" height="256" rx="10" fill="#181a1f" stroke="#363b45" stroke-width="1.5"/>
+  <path d="M46 66 H594" stroke="#2b303a" stroke-width="1"/>
+  <circle cx="62" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="74" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="86" cy="51" r="3.5" fill="#464d5b"/>
+  <text x="102" y="55" fill="#a4aab8" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600">UFRaw — Legacy RAW Importer</text>
+
+        
+  <defs>
+    <clipPath id="clip-ufraw"><rect x="64" y="80" width="314" height="194" rx="6"/></clipPath>
+    <linearGradient id="sky-ufraw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4f"/><stop offset="100%" stop-color="#1d2430"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-ufraw)">
+    <rect x="64" y="80" width="314" height="194" fill="url(#sky-ufraw)"/>
+    <circle cx="308.92" cy="134.32" r="21.34" fill="#f0cf8c" opacity="0.82"/>
+    <path d="M64 219.68 L139.36 161.48000000000002 L208.44 204.16 L277.52 149.84 L378 208.04 V274 H64Z" fill="#b88c63" opacity="0.55"/>
+    <path d="M64 242.96 L170.76 188.64000000000001 L246.11999999999998 227.44 L321.47999999999996 180.88 L378 219.68 V274 H64Z" fill="#18202c" opacity="0.85"/>
+  </g>
+
+        <rect x="394" y="80" width="182" height="194" rx="7" fill="#1e2127" stroke="#313640"/>
+        <text x="410" y="108" fill="#a8b0be" font-family="Inter,system-ui,sans-serif" font-size="10.5">White Balance</text>
+        
+  <rect x="410" y="118" width="150" height="4" rx="2" fill="#3a3f4a"/>
+  <rect x="410" y="118" width="78" height="4" rx="2" fill="#f0a458"/>
+  <circle cx="488" cy="120" r="5.5" fill="#f0f2f6"/>
+
+        <text x="410" y="150" fill="#a8b0be" font-family="Inter,system-ui,sans-serif" font-size="10.5">Exposure</text>
+        
+  <rect x="410" y="160" width="150" height="4" rx="2" fill="#3a3f4a"/>
+  <rect x="410" y="160" width="96" height="4" rx="2" fill="#f0a458"/>
+  <circle cx="506" cy="162" r="5.5" fill="#f0f2f6"/>
+
+        <text x="410" y="192" fill="#a8b0be" font-family="Inter,system-ui,sans-serif" font-size="10.5">Tone Curve</text>
+        <path d="M410 250 Q456 238 485 218 T560 202" fill="none" stroke="#f0a458" stroke-width="2"/>
+      
+  <g transform="translate(46, 306)">
+    <text x="0" y="18" fill="#f2f4f8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">UFRaw</text>
+    <rect x="472" y="1" width="76" height="24" rx="5" fill="#141820" stroke="#f0a458" stroke-opacity="0.6"/>
+    <text x="510" y="17" text-anchor="middle" fill="#f0a458" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">Binary</text>
+  </g>
+</svg>

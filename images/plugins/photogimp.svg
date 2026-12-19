@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="PhotoGIMP">
+  <defs>
+    <linearGradient id="bg-photogimp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#273042"/><stop offset="100%" stop-color="#1d2330"/>
+    </linearGradient>
+    <radialGradient id="gl-photogimp" cx="18%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#6b96e8" stop-opacity="0.22"/><stop offset="100%" stop-color="#6b96e8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-photogimp)"/>
+  <rect width="640" height="360" fill="url(#gl-photogimp)"/>
+  
+        
+  <rect x="46" y="36" width="548" height="256" rx="10" fill="#181a1f" stroke="#363b45" stroke-width="1.5"/>
+  <path d="M46 66 H594" stroke="#2b303a" stroke-width="1"/>
+  <circle cx="62" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="74" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="86" cy="51" r="3.5" fill="#464d5b"/>
+  <text x="102" y="55" fill="#a4aab8" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600">PhotoGIMP — Familiar Dark Workspace</text>
+
+        <rect x="60" y="80" width="38" height="194" rx="5" fill="#20242c"/>
+        <rect x="69" y="90" width="20" height="18" rx="4" fill="#353c49"/><rect x="69" y="116" width="20" height="18" rx="4" fill="#353c49"/><rect x="69" y="142" width="20" height="18" rx="4" fill="#8baef0"/><rect x="69" y="168" width="20" height="18" rx="4" fill="#353c49"/><rect x="69" y="194" width="20" height="18" rx="4" fill="#353c49"/><rect x="69" y="220" width="20" height="18" rx="4" fill="#353c49"/><rect x="69" y="246" width="20" height="18" rx="4" fill="#353c49"/>
+        
+  <defs>
+    <clipPath id="clip-photogimp"><rect x="110" y="80" width="322" height="194" rx="6"/></clipPath>
+    <linearGradient id="sky-photogimp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4f"/><stop offset="100%" stop-color="#1d2430"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-photogimp)">
+    <rect x="110" y="80" width="322" height="194" fill="url(#sky-photogimp)"/>
+    <circle cx="361.15999999999997" cy="134.32" r="21.34" fill="#f0cf8c" opacity="0.82"/>
+    <path d="M110 219.68 L187.28 161.48000000000002 L258.12 204.16 L328.96000000000004 149.84 L432 208.04 V274 H110Z" fill="#6c8bd0" opacity="0.55"/>
+    <path d="M110 242.96 L219.48000000000002 188.64000000000001 L296.76 227.44 L374.03999999999996 180.88 L432 219.68 V274 H110Z" fill="#18202c" opacity="0.85"/>
+  </g>
+
+        <rect x="444" y="80" width="134" height="194" rx="5" fill="#20242c"/>
+        <text x="456" y="100" fill="#9ea7b8" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">LAYERS</text>
+        
+          <rect x="454" y="112" width="114" height="28" rx="4" fill="#272c36"/>
+          <rect x="462" y="119" width="18" height="14" rx="2" fill="#53688c"/>
+          <text x="488" y="130" fill="#dbe1ee" font-family="Inter,system-ui,sans-serif" font-size="10.5">Highlights</text>
+        
+          <rect x="454" y="148" width="114" height="28" rx="4" fill="#2e3c57"/>
+          <rect x="462" y="155" width="18" height="14" rx="2" fill="#53688c"/>
+          <text x="488" y="166" fill="#dbe1ee" font-family="Inter,system-ui,sans-serif" font-size="10.5">Curves 1</text>
+        
+          <rect x="454" y="184" width="114" height="28" rx="4" fill="#272c36"/>
+          <rect x="462" y="191" width="18" height="14" rx="2" fill="#53688c"/>
+          <text x="488" y="202" fill="#dbe1ee" font-family="Inter,system-ui,sans-serif" font-size="10.5">Subject</text>
+        
+          <rect x="454" y="220" width="114" height="28" rx="4" fill="#272c36"/>
+          <rect x="462" y="227" width="18" height="14" rx="2" fill="#53688c"/>
+          <text x="488" y="238" fill="#dbe1ee" font-family="Inter,system-ui,sans-serif" font-size="10.5">Background</text>
+        
+      
+  <g transform="translate(46, 306)">
+    <text x="0" y="18" fill="#f2f4f8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">PhotoGIMP</text>
+    <rect x="472" y="1" width="76" height="24" rx="5" fill="#141820" stroke="#8baef0" stroke-opacity="0.6"/>
+    <text x="510" y="17" text-anchor="middle" fill="#8baef0" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">Theme</text>
+  </g>
+</svg>

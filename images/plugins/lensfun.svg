@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="GIMP Lensfun">
+  <defs>
+    <linearGradient id="bg-lensfun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#23333d"/><stop offset="100%" stop-color="#1b262d"/>
+    </linearGradient>
+    <radialGradient id="gl-lensfun" cx="18%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#54a9c9" stop-opacity="0.22"/><stop offset="100%" stop-color="#54a9c9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-lensfun)"/>
+  <rect width="640" height="360" fill="url(#gl-lensfun)"/>
+  
+        
+  <rect x="46" y="36" width="548" height="256" rx="10" fill="#181a1f" stroke="#363b45" stroke-width="1.5"/>
+  <path d="M46 66 H594" stroke="#2b303a" stroke-width="1"/>
+  <circle cx="62" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="74" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="86" cy="51" r="3.5" fill="#464d5b"/>
+  <text x="102" y="55" fill="#a4aab8" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600">GIMP Lensfun — Optical Distortion Correction</text>
+
+        
+  <defs>
+    <clipPath id="clip-lensfun"><rect x="64" y="80" width="512" height="194" rx="6"/></clipPath>
+    <linearGradient id="sky-lensfun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4f"/><stop offset="100%" stop-color="#1d2430"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-lensfun)">
+    <rect x="64" y="80" width="512" height="194" fill="url(#sky-lensfun)"/>
+    <circle cx="463.36" cy="134.32" r="21.34" fill="#e8d7a6" opacity="0.82"/>
+    <path d="M64 219.68 L186.88 161.48000000000002 L299.52 204.16 L412.16 149.84 L576 208.04 V274 H64Z" fill="#56a4c2" opacity="0.55"/>
+    <path d="M64 242.96 L238.08 188.64000000000001 L360.96 227.44 L483.84 180.88 L576 219.68 V274 H64Z" fill="#18202c" opacity="0.85"/>
+  </g>
+
+        <g fill="none" stroke="#67b8d6" stroke-width="1.5" opacity="0.88">
+          <path d="M128 80 Q98 177 128 274"/><path d="M192 80 Q172 177 192 274"/><path d="M256 80 Q246 177 256 274"/><path d="M320 80 Q320 177 320 274"/><path d="M384 80 Q394 177 384 274"/><path d="M448 80 Q468 177 448 274"/><path d="M512 80 Q542 177 512 274"/>
+          <path d="M64 118 Q320 103 576 118"/><path d="M64 158 Q320 153 576 158"/><path d="M64 198 Q320 203 576 198"/><path d="M64 238 Q320 253 576 238"/>
+        </g>
+      
+  <g transform="translate(46, 306)">
+    <text x="0" y="18" fill="#f2f4f8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">GIMP Lensfun</text>
+    <rect x="472" y="1" width="76" height="24" rx="5" fill="#141820" stroke="#67b8d6" stroke-opacity="0.6"/>
+    <text x="510" y="17" text-anchor="middle" fill="#67b8d6" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">Binary</text>
+  </g>
+</svg>

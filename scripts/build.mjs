@@ -47,9 +47,10 @@ function rowHTML(p) {
   return `<article class="row-card" data-action="open" data-href="${pluginHref(p)}" tabindex="0" role="link" aria-label="${esc(p.name)}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3><span class="by">by ${esc(p.author)}</span></div><p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><span class="meta-lic">${esc(p.lic)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${formatDate(p.upd)}</span><button type="button" class="heart row-heart" data-action="save" data-save-id="${p.id}" aria-pressed="false" aria-label="Bookmark ${esc(p.name)} locally" title="Bookmark locally in this browser">${I('heart')}</button></div></article>`;
 }
 
-function layout({ title, description, canonicalPath, nav = '', body, jsonLd = null, noindex = false }) {
+function layout({ title, description, canonicalPath, nav = '', body, jsonLd = null, noindex = false, ogImage = '' }) {
   const canonical = `${SITE_URL}${canonicalPath}`;
   const ldTag = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : '';
+  const ogImgTag = ogImage ? `\n<meta property="og:image" content="${esc(ogImage)}">` : '';
   return `<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -63,7 +64,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:site_name" content="gimpplugins">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:url" content="${esc(canonical)}">${ogImgTag}
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/site.webmanifest">
@@ -157,11 +158,15 @@ ${ldTag}
 // Clean dist/
 fs.rmSync(dist, { recursive: true, force: true });
 
-// Write hashed assets + data + static metadata
+// Write hashed assets + data + static metadata + images
 writeFile(cssFile.slice(1), css);
 writeFile(jsFile.slice(1), js);
 writeFile('data/categories.json', JSON.stringify(cats, null, 2) + '\n');
 writeFile('data/plugins.json', JSON.stringify(plugins, null, 2) + '\n');
+const srcImgDir = path.join(root, 'images');
+if (fs.existsSync(srcImgDir)) {
+  fs.cpSync(srcImgDir, path.join(dist, 'images'), { recursive: true });
+}
 writeFile('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4d8dff"/><g fill="#fff"><rect x="9" y="4" width="4" height="4"/><rect x="14" y="4" width="4" height="4"/><rect x="19" y="4" width="4" height="4"/><rect x="4" y="9" width="4" height="4"/><rect x="4" y="14" width="4" height="4"/><rect x="14" y="14" width="4" height="4"/><rect x="19" y="14" width="4" height="4"/><rect x="24" y="14" width="4" height="4"/><rect x="4" y="19" width="4" height="4"/><rect x="24" y="19" width="4" height="4"/><rect x="9" y="24" width="4" height="4"/><rect x="14" y="24" width="4" height="4"/><rect x="19" y="24" width="4" height="4"/></g></svg>\n`);
 writeFile('site.webmanifest', JSON.stringify({
   name: 'gimpplugins',
@@ -255,12 +260,14 @@ for (const p of plugins) {
   const canon = pluginHref(p);
   const body = `<div class="page"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/extensions/?type=${p.type}">${TYPES[p.type]}s</a><span>/</span><span>${esc(p.name)}</span></nav><div class="det-head"><div class="det-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="det-info"><h1>${esc(p.name)}</h1><div class="det-by">by <b>${esc(p.author)}</b></div><div class="det-chips"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><span class="chip">${esc(catName(p.cat))}</span>${p.v.map((v) => `<span class="chip ok">GIMP ${esc(v)}</span>`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}<span class="chip">${esc(p.lic)}</span></div></div><div class="det-actions"><a class="btn btn-primary btn-lg" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('download')}Download</a><span class="dl-trust">${esc(p.dlLabel || 'Direct official file')} · hosted on <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(KIND_LABEL[p.kind] || p.kind)}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc((p.os || []).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b>${formatDate(p.upd)}</b><span>last updated</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content">${p.img ? `<img class="det-shot" src="${esc(p.img)}" alt="${esc(p.name)} screenshot" loading="lazy" onerror="this.remove()">` : ''}<h2>About</h2><p>${esc(p.about)}</p><div class="det-install-card" id="installHelper" data-plugin-id="${esc(p.id)}"><h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to copy the exact target folder for ${esc(p.name)}.</p><div class="os-tabs" role="tablist"><button type="button" role="tab" data-action="os" data-os="windows" class="on" aria-selected="true">Windows</button><button type="button" role="tab" data-action="os" data-os="linux" aria-selected="false">Linux</button><button type="button" role="tab" data-action="os" data-os="mac" aria-selected="false">macOS</button></div><div class="path-block"><div class="lbl">${esc(info.label)}</div><div class="code-row"><code>${esc(info.path)}</code><button type="button" class="copy-btn" data-action="copy" data-copy="${esc(info.path)}" aria-label="Copy install path" title="Copy path">${I('copy')}</button></div><p class="install-note">${esc(info.note)}</p></div></div><h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}${!p.v.includes('3.x') && !p.legacy ? '<div class="callout info"><b>GIMP 3.x:</b> not marked compatible yet. Keep a 2.10 install for this extension or check upstream for updates.</div>' : ''}<h2>Maintainer\u2019s note</h2><p>${esc(p.note)}</p></div><aside><div class="side-card"><h4>Compatibility</h4>${['3.x', '2.10'].map((v) => `<div class="side-row"><span class="l">GIMP ${v}</span><span class="v ${p.v.includes(v) ? 'yes' : 'no'}">${p.v.includes(v) ? `${I('check')}Supported` : `${I('minus')}No`}</span></div>`).join('')}<div class="side-row"><span class="l">Platforms</span><span class="v">${esc((p.os || []).join(', '))}</span></div></div><div class="side-card"><h4>Details</h4><div class="side-row"><span class="l">Type</span><span class="v">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="side-row"><span class="l">License</span><span class="v">${esc(p.lic)}</span></div><div class="side-row"><span class="l">Updated</span><span class="v">${esc(p.upd)}</span></div><div class="side-row"><span class="l">Host</span><span class="v">${esc(srcHost)}</span></div></div><div class="side-card"><h4>Links</h4><a class="side-link" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('download')}Direct download ${I('external')}</a><a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('globe')}Official homepage ${I('external')}</a>${isSrc ? `<a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('code')}Source repository ${I('external')}</a>` : ''}<button type="button" class="side-link" data-action="report-open" data-name="${esc(p.name)}" style="width:100%;text-align:left">${I('flag')}Report a broken link</button></div>${more.length ? `<div class="side-card"><h4>More in ${esc(catName(p.cat))}</h4>${more.map((q) => `<a class="side-link" href="${pluginHref(q)}">${esc(q.name)}</a>`).join('')}</div>` : ''}<div class="side-card"><h4>Tags</h4><div class="tags">${cardTagsHTML(p, 8, false)}</div></div></aside></div></div></div>`;
 
+  const ogImage = p.img ? (p.img.startsWith('/') ? `${SITE_URL}${p.img}` : p.img) : '';
   writeFile(`plugins/${p.slug}/index.html`, layout({
     title: `${p.name} — GIMP ${p.v.join(' / ')} ${KIND_LABEL[p.kind]} | gimpplugins`,
     description: `${p.desc} Licensed under ${p.lic}. Direct official upstream link and OS install paths for ${(p.os || []).join(', ')}.`,
     canonicalPath: canon,
     nav: p.type === 'script' ? 'scripts' : p.type === 'brush' ? 'brushes' : 'plugins',
     body,
+    ogImage,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
@@ -273,6 +280,7 @@ for (const p of plugins) {
       url: `${SITE_URL}${canon}`,
       sameAs: p.url,
       downloadUrl: dlURL,
+      ...(ogImage ? { image: ogImage } : {}),
       dateModified: p.upd,
       author: { '@type': 'Person', name: p.author },
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
@@ -334,6 +342,9 @@ writeFile('_headers', `/*
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=86400
 
 /data/*
   Cache-Control: public, max-age=300

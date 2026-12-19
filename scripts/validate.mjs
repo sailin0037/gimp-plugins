@@ -69,7 +69,12 @@ for (const p of plugins) {
   }
   if (!isValidHttpUrl(p.url)) errors.push(`${label}: invalid url "${p.url}"`);
   if (!isValidHttpUrl(p.dlUrl)) errors.push(`${label}: invalid dlUrl "${p.dlUrl}"`);
-  if (p.img && !isValidHttpUrl(p.img) && !p.img.startsWith('/')) {
+  if (!p.img) {
+    warnings.push(`${label}: missing img preview`);
+  } else if (p.img.startsWith('/')) {
+    const imgFile = path.join(root, p.img.slice(1));
+    if (!fs.existsSync(imgFile)) errors.push(`${label}: local image missing at "${p.img}"`);
+  } else if (!isValidHttpUrl(p.img)) {
     errors.push(`${label}: invalid img "${p.img}"`);
   }
   if (p.url.startsWith('http://')) warnings.push(`${label}: url uses plain http:// (${p.url})`);

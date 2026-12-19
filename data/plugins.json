@@ -23,7 +23,7 @@
     "url": "https://gmic.eu",
     "dlUrl": "https://gmic.eu/download.html",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/gmic.svg",
     "tags": [
       "filters",
       "film",
@@ -63,7 +63,7 @@
     "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects",
     "dlUrl": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/gegl-effects.svg",
     "tags": [
       "layer-effects",
       "text",
@@ -104,7 +104,7 @@
     "url": "https://github.com/bootchk/resynthesizer",
     "dlUrl": "https://github.com/bootchk/resynthesizer/releases/latest",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/resynthesizer.svg",
     "tags": [
       "heal",
       "content-aware",
@@ -143,7 +143,7 @@
     "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
     "dlUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/bimp.svg",
     "tags": [
       "batch",
       "resize",
@@ -184,7 +184,7 @@
     "url": "https://www.darktable.org",
     "dlUrl": "https://www.darktable.org/install/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/darktable.svg",
     "tags": [
       "raw",
       "color",
@@ -224,7 +224,7 @@
     "url": "https://github.com/Diolinux/PhotoGIMP",
     "dlUrl": "https://github.com/Diolinux/PhotoGIMP/releases/latest",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/photogimp.svg",
     "tags": [
       "layout",
       "shortcuts",
@@ -263,7 +263,7 @@
     "url": "https://github.com/intel/openvino-ai-plugins-gimp",
     "dlUrl": "https://github.com/intel/openvino-ai-plugins-gimp/releases/latest",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/openvino.svg",
     "tags": [
       "ai",
       "upscale",
@@ -304,7 +304,7 @@
     "url": "https://sourceforge.net/projects/gimp-tools/",
     "dlUrl": "https://sourceforge.net/projects/gimp-tools/files/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/ofnuts.svg",
     "tags": [
       "paths",
       "precision",
@@ -344,7 +344,7 @@
     "url": "https://github.com/pixlsus/wavelet-decompose",
     "dlUrl": "https://github.com/pixlsus/wavelet-decompose/releases",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/wavelet-decompose.svg",
     "tags": [
       "frequency-separation",
       "skin",
@@ -383,7 +383,7 @@
     "url": "https://github.com/khalim19/gimp-plugin-export-layers",
     "dlUrl": "https://github.com/khalim19/gimp-plugin-export-layers/releases/latest",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/export-layers.svg",
     "tags": [
       "export",
       "layers",
@@ -421,7 +421,7 @@
     "url": "https://lensfun.github.io",
     "dlUrl": "https://github.com/seebk/GIMP-Lensfun/releases",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/lensfun.svg",
     "tags": [
       "lens",
       "distortion",
@@ -460,7 +460,7 @@
     "url": "https://www.shallowsky.com/software/",
     "dlUrl": "https://www.shallowsky.com/software/gimp/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/akkana.svg",
     "tags": [
       "scripts",
       "arrows",
@@ -497,7 +497,7 @@
     "url": "https://gutenprint.sourceforge.io",
     "dlUrl": "https://sourceforge.net/projects/gimp-print/files/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/gutenprint.svg",
     "tags": [
       "print",
       "profiles",
@@ -535,7 +535,7 @@
     "url": "https://gimpfx-foundry.sourceforge.net",
     "dlUrl": "https://sourceforge.net/projects/gimpfx-foundry/files/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/fx-foundry.svg",
     "tags": [
       "script-fu",
       "effects",
@@ -573,7 +573,7 @@
     "url": "https://liquidrescale.wikidot.com",
     "dlUrl": "https://liquidrescale.wikidot.com/en:download-page",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/liquid-rescale.svg",
     "tags": [
       "seam-carving",
       "resize"
@@ -610,7 +610,7 @@
     "url": "https://github.com/auris/gimp-save-for-web",
     "dlUrl": "https://github.com/auris/gimp-save-for-web/releases",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/save-for-web.svg",
     "tags": [
       "jpeg",
       "compression",
@@ -648,7 +648,7 @@
     "url": "https://github.com/RamonMiranda/gimp-paint-studio",
     "dlUrl": "https://github.com/RamonMiranda/gimp-paint-studio/releases",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/paint-studio.svg",
     "tags": [
       "brushes",
       "painting",
@@ -686,7 +686,7 @@
     "url": "https://www.davidrevoy.com",
     "dlUrl": "https://www.davidrevoy.com/article239/krita-brushes-2015-for-krita-2-9",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/deevad.svg",
     "tags": [
       "brushes",
       "sketch",
@@ -724,7 +724,7 @@
     "url": "https://github.com/aferrero2707/PhFGimp",
     "dlUrl": "https://github.com/aferrero2707/PhFGimp/releases",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/photoflow.svg",
     "tags": [
       "raw",
       "layers",
@@ -762,7 +762,7 @@
     "url": "https://elsamuko.blogspot.com",
     "dlUrl": "https://github.com/elsamuko/gimp-scripts",
     "dlLabel": "Direct release",
-    "img": "",
+    "img": "/images/plugins/elsamuko.svg",
     "tags": [
       "film",
       "lomo",
@@ -800,7 +800,7 @@
     "url": "https://code.google.com/archive/p/gimp-dds/",
     "dlUrl": "https://code.google.com/archive/p/gimp-dds/downloads",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/dds.svg",
     "tags": [
       "dds",
       "textures",
@@ -837,7 +837,7 @@
     "url": "https://ufraw.sourceforge.net",
     "dlUrl": "https://sourceforge.net/projects/ufraw/files/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/ufraw.svg",
     "tags": [
       "raw",
       "demosaic"
@@ -873,7 +873,7 @@
     "url": "http://members.ozemail.com.au/~hodsond/dbp.html",
     "dlUrl": "http://members.ozemail.com.au/~hodsond/dbp.html",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/dbp.svg",
     "tags": [
       "batch",
       "convert"
@@ -909,7 +909,7 @@
     "url": "https://gitlab.gnome.org/GNOME/gimp-gap",
     "dlUrl": "https://gitlab.gnome.org/GNOME/gimp-gap",
     "dlLabel": "Direct official source",
-    "img": "",
+    "img": "/images/plugins/gap.svg",
     "tags": [
       "animation",
       "frames",
@@ -946,7 +946,7 @@
     "url": "https://www.complang.tuwien.ac.at/schani/mathmap/",
     "dlUrl": "https://www.complang.tuwien.ac.at/schani/mathmap/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/mathmap.svg",
     "tags": [
       "generative",
       "expressions",
@@ -983,7 +983,7 @@
     "url": "https://sourceforge.net/projects/refocusit/",
     "dlUrl": "https://sourceforge.net/projects/refocusit/files/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/refocus-it.svg",
     "tags": [
       "deblur",
       "sharpen",
@@ -1021,7 +1021,7 @@
     "url": "https://www.shallowsky.com/software/pandora/",
     "dlUrl": "https://www.shallowsky.com/software/pandora/",
     "dlLabel": "Direct official file",
-    "img": "",
+    "img": "/images/plugins/pandora.svg",
     "tags": [
       "panorama",
       "stitching"

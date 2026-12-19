@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Pandora">
+  <defs>
+    <linearGradient id="bg-pandora" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#243244"/><stop offset="100%" stop-color="#1c2633"/>
+    </linearGradient>
+    <radialGradient id="gl-pandora" cx="18%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.22"/><stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-pandora)"/>
+  <rect width="640" height="360" fill="url(#gl-pandora)"/>
+  
+        
+  <rect x="46" y="36" width="548" height="256" rx="10" fill="#181a1f" stroke="#363b45" stroke-width="1.5"/>
+  <path d="M46 66 H594" stroke="#2b303a" stroke-width="1"/>
+  <circle cx="62" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="74" cy="51" r="3.5" fill="#464d5b"/>
+  <circle cx="86" cy="51" r="3.5" fill="#464d5b"/>
+  <text x="102" y="55" fill="#a4aab8" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="600">Pandora — Panorama Control Points</text>
+
+        
+  <defs>
+    <clipPath id="clip-pandoraa"><rect x="64" y="80" width="310" height="194" rx="6"/></clipPath>
+    <linearGradient id="sky-pandoraa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4f"/><stop offset="100%" stop-color="#1d2430"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-pandoraa)">
+    <rect x="64" y="80" width="310" height="194" fill="url(#sky-pandoraa)"/>
+    <circle cx="305.8" cy="134.32" r="21.34" fill="#f0cf8c" opacity="0.82"/>
+    <path d="M64 219.68 L138.39999999999998 161.48000000000002 L206.6 204.16 L274.8 149.84 L374 208.04 V274 H64Z" fill="#5f9ae0" opacity="0.55"/>
+    <path d="M64 242.96 L169.4 188.64000000000001 L243.79999999999998 227.44 L318.2 180.88 L374 219.68 V274 H64Z" fill="#18202c" opacity="0.85"/>
+  </g>
+
+        <g opacity="0.82">
+  <defs>
+    <clipPath id="clip-pandorab"><rect x="266" y="80" width="310" height="194" rx="6"/></clipPath>
+    <linearGradient id="sky-pandorab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3a4f"/><stop offset="100%" stop-color="#1d2430"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-pandorab)">
+    <rect x="266" y="80" width="310" height="194" fill="url(#sky-pandorab)"/>
+    <circle cx="507.8" cy="134.32" r="21.34" fill="#f0cf8c" opacity="0.82"/>
+    <path d="M266 219.68 L340.4 161.48000000000002 L408.6 204.16 L476.8 149.84 L576 208.04 V274 H266Z" fill="#4d82bf" opacity="0.55"/>
+    <path d="M266 242.96 L371.4 188.64000000000001 L445.79999999999995 227.44 L520.2 180.88 L576 219.68 V274 H266Z" fill="#18202c" opacity="0.85"/>
+  </g>
+</g>
+        <line x1="320" y1="80" x2="320" y2="274" stroke="#6cb6ff" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="294" cy="132" r="6" fill="#6cb6ff" stroke="#fff" stroke-width="2"/><circle cx="344" cy="178" r="6" fill="#6cb6ff" stroke="#fff" stroke-width="2"/><circle cx="306" cy="232" r="6" fill="#6cb6ff" stroke="#fff" stroke-width="2"/>
+      
+  <g transform="translate(46, 306)">
+    <text x="0" y="18" fill="#f2f4f8" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4">Pandora</text>
+    <rect x="472" y="1" width="76" height="24" rx="5" fill="#141820" stroke="#6cb6ff" stroke-opacity="0.6"/>
+    <text x="510" y="17" text-anchor="middle" fill="#6cb6ff" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700">Script-Fu</text>
+  </g>
+</svg>
