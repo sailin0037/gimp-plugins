@@ -77,10 +77,11 @@ body:
       description: One clear sentence describing what it does (no marketing hype).
     validations:
       required: true
-  - type: input
+  - type: textarea
     id: screenshot
     attributes:
-      label: 16:9 screenshot URL (optional)
+      label: 16:9 screenshot (optional)
+      description: Drag and drop a PNG/JPG/WebP screenshot here, or paste a direct image URL.
       placeholder: https://raw.githubusercontent.com/.../preview.png
   - type: checkboxes
     id: confirm
