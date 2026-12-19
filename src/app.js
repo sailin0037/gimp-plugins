@@ -2,7 +2,7 @@
   'use strict';
 
   const SITE_URL = 'https://gimpplugins.com';
-  const SUBMIT_ISSUE_URL = 'https://github.com/gimpplugins/directory/issues/new?template=submit-extension.yml';
+  const SUBMIT_ISSUE_URL = 'https://github.com/sailin0037/gimp-plugins/issues/new?template=submit-extension.yml';
   const TYPES = { plugin: 'Plugin', script: 'Script', brush: 'Brush pack', theme: 'Theme' };
   const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python', Binary: 'Binary', 'Script-Fu': 'Script-Fu', Brushes: 'Brushes', Theme: 'Theme' };
   const PATHS = {

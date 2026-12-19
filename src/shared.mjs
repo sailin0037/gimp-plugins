@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://gimpplugins.com';
-export const SUBMIT_ISSUE_URL = 'https://github.com/gimpplugins/directory/issues/new?template=submit-extension.yml';
+export const SUBMIT_ISSUE_URL = 'https://github.com/sailin0037/gimp-plugins/issues/new?template=submit-extension.yml';
 
 export const TYPES = { plugin: 'Plugin', script: 'Script', brush: 'Brush pack', theme: 'Theme' };
 export const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python', Binary: 'Binary', 'Script-Fu': 'Script-Fu', Brushes: 'Brushes', Theme: 'Theme' };
