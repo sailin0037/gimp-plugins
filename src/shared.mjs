@@ -92,6 +92,14 @@ export function cardFootHTML(p) {
   return `<div class="card-foot"><span class="meta-lic" title="License">${esc(p.lic)}</span><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div>`;
 }
 
+export function titleCoverHTML(p, categoryLabel, extraCls = '') {
+  const kindLabel = KIND_LABEL[p.kind] || p.kind;
+  const verLabel = (p.v || []).map((v) => `GIMP ${v}`).join(' / ');
+  const kicker = `${TYPES[p.type] || p.type} · ${categoryLabel}`;
+  const meta = [kindLabel, verLabel, p.lic].filter(Boolean).join(' · ');
+  return `<div class="thumb-title${extraCls ? ' ' + extraCls : ''}" aria-hidden="true"><span class="tt-kicker">${esc(kicker)}</span><div class="tt-name">${esc(p.name)}</div><span class="tt-meta">${esc(meta)}</span></div>`;
+}
+
 export function installInfoFor(p, osKey) {
   const set = PATHS[osKey] || PATHS.windows;
   const isV3 = p.v.includes('3.x');

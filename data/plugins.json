@@ -460,7 +460,7 @@
     "url": "https://www.shallowsky.com/software/",
     "dlUrl": "https://www.shallowsky.com/software/gimp/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/akkana.svg",
+    "img": "",
     "tags": [
       "scripts",
       "arrows",
@@ -497,7 +497,7 @@
     "url": "https://gutenprint.sourceforge.io",
     "dlUrl": "https://sourceforge.net/projects/gimp-print/files/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/gutenprint.svg",
+    "img": "",
     "tags": [
       "print",
       "profiles",
@@ -535,7 +535,7 @@
     "url": "https://gimpfx-foundry.sourceforge.net",
     "dlUrl": "https://sourceforge.net/projects/gimpfx-foundry/files/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/fx-foundry.svg",
+    "img": "",
     "tags": [
       "script-fu",
       "effects",
@@ -686,7 +686,7 @@
     "url": "https://www.davidrevoy.com",
     "dlUrl": "https://www.davidrevoy.com/article239/krita-brushes-2015-for-krita-2-9",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/deevad.svg",
+    "img": "",
     "tags": [
       "brushes",
       "sketch",
@@ -762,7 +762,7 @@
     "url": "https://elsamuko.blogspot.com",
     "dlUrl": "https://github.com/elsamuko/gimp-scripts",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/elsamuko.svg",
+    "img": "",
     "tags": [
       "film",
       "lomo",
@@ -800,7 +800,7 @@
     "url": "https://code.google.com/archive/p/gimp-dds/",
     "dlUrl": "https://code.google.com/archive/p/gimp-dds/downloads",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/dds.svg",
+    "img": "",
     "tags": [
       "dds",
       "textures",
@@ -873,7 +873,7 @@
     "url": "http://members.ozemail.com.au/~hodsond/dbp.html",
     "dlUrl": "http://members.ozemail.com.au/~hodsond/dbp.html",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/dbp.svg",
+    "img": "",
     "tags": [
       "batch",
       "convert"
@@ -909,7 +909,7 @@
     "url": "https://gitlab.gnome.org/GNOME/gimp-gap",
     "dlUrl": "https://gitlab.gnome.org/GNOME/gimp-gap",
     "dlLabel": "Direct official source",
-    "img": "/images/plugins/gap.svg",
+    "img": "",
     "tags": [
       "animation",
       "frames",
@@ -946,7 +946,7 @@
     "url": "https://www.complang.tuwien.ac.at/schani/mathmap/",
     "dlUrl": "https://www.complang.tuwien.ac.at/schani/mathmap/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/mathmap.svg",
+    "img": "",
     "tags": [
       "generative",
       "expressions",
@@ -983,7 +983,7 @@
     "url": "https://sourceforge.net/projects/refocusit/",
     "dlUrl": "https://sourceforge.net/projects/refocusit/files/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/refocus-it.svg",
+    "img": "",
     "tags": [
       "deblur",
       "sharpen",

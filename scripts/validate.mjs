@@ -70,7 +70,7 @@ for (const p of plugins) {
   if (!isValidHttpUrl(p.url)) errors.push(`${label}: invalid url "${p.url}"`);
   if (!isValidHttpUrl(p.dlUrl)) errors.push(`${label}: invalid dlUrl "${p.dlUrl}"`);
   if (!p.img) {
-    warnings.push(`${label}: missing img preview`);
+    warnings.push(`${label}: no screenshot (using title cover)`);
   } else if (p.img.startsWith('/')) {
     const imgFile = path.join(root, p.img.slice(1));
     if (!fs.existsSync(imgFile)) errors.push(`${label}: local image missing at "${p.img}"`);
