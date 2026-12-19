@@ -2,61 +2,73 @@
   {
     "id": "fx",
     "name": "Filters & FX",
-    "icon": "wand"
+    "icon": "wand",
+    "description": "Explore layer effects, film looks, denoising, and generative filters. Check the GIMP version on each listing before choosing a release."
   },
   {
     "id": "retouch",
     "name": "Retouch",
-    "icon": "heal"
+    "icon": "heal",
+    "description": "Compare content-aware object removal and frequency-based retouching. Use the version and platform details to find a compatible tool."
   },
   {
     "id": "batch",
     "name": "Batch",
-    "icon": "layers"
+    "icon": "layers",
+    "description": "Resize, rename, watermark, or convert multiple images in one pass. This collection includes older GIMP batch tools, with compatibility listed on each page."
   },
   {
     "id": "raw",
     "name": "RAW & Color",
-    "icon": "aperture"
+    "icon": "aperture",
+    "description": "Compare RAW development tools used alongside GIMP for tasks such as demosaicing, white balance, and color adjustment."
   },
   {
     "id": "transform",
     "name": "Transform",
-    "icon": "crop"
+    "icon": "crop",
+    "description": "Find tools for content-aware resizing and stitching overlapping photos into panoramas."
   },
   {
     "id": "ai",
     "name": "AI & Upscale",
-    "icon": "cpu"
+    "icon": "cpu",
+    "description": "Explore local AI plugins for operations such as inpainting, super-resolution, and segmentation. Check upstream hardware requirements before installing."
   },
   {
     "id": "export",
     "name": "Export & Print",
-    "icon": "export"
+    "icon": "export",
+    "description": "Find tools for exporting layers, optimizing web images, saving DDS textures, and controlling photo prints."
   },
   {
     "id": "script",
     "name": "Scripting",
-    "icon": "terminal"
+    "icon": "terminal",
+    "description": "Browse Python and Script-Fu collections for drawing paths, adding labels, applying effects, and automating repeated edits."
   },
   {
     "id": "paint",
     "name": "Painting",
-    "icon": "brush"
+    "icon": "brush",
+    "description": "Find brush packs and painting presets for sketching and natural-media work. Check the package instructions for brush and settings files."
   },
   {
     "id": "correct",
     "name": "Correction",
-    "icon": "sliders"
+    "icon": "sliders",
+    "description": "Find tools for correcting lens distortion, vignetting, chromatic aberration, and some types of image blur."
   },
   {
     "id": "anim",
     "name": "Animation",
-    "icon": "film"
+    "icon": "film",
+    "description": "Explore frame-by-frame animation tools for GIMP. Check the listed GIMP version before using a legacy package."
   },
   {
     "id": "ui",
     "name": "UI & Themes",
-    "icon": "palette"
+    "icon": "palette",
+    "description": "Find GIMP themes and configuration packs that change the workspace, keyboard shortcuts, or splash screen."
   }
 ]

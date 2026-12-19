@@ -1,13 +1,29 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { IC } from '../src/shared.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const cats = JSON.parse(fs.readFileSync(path.join(root, 'data/categories.json'), 'utf8'));
-const plugins = JSON.parse(fs.readFileSync(path.join(root, 'data/plugins.json'), 'utf8'));
-
 const errors = [];
 const warnings = [];
+
+function readEntries(file) {
+  try {
+    const entries = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    if (!Array.isArray(entries)) throw new Error('expected an array');
+    return entries.filter((entry, index) => {
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) return true;
+      errors.push(`${file} entry ${index + 1}: expected an object`);
+      return false;
+    });
+  } catch (err) {
+    errors.push(`${file}: ${err.message}`);
+    return [];
+  }
+}
+
+const cats = readEntries('data/categories.json');
+const plugins = readEntries('data/plugins.json');
 
 const VALID_TYPES = new Set(['plugin', 'script', 'brush', 'theme']);
 const VALID_KINDS = new Set(['GEGL', 'Python', 'Binary', 'Script-Fu', 'Brushes', 'Theme']);
@@ -16,16 +32,30 @@ const VALID_OS = new Set(['Win', 'Linux', 'macOS']);
 const FORBIDDEN_FIELDS = ['inst', 'rate', 'downloads', 'rating', 'reviews'];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const isText = (value, min = 1) => typeof value === 'string' && value.trim().length >= min;
+const isSlug = (value) => typeof value === 'string' && SLUG_RE.test(value);
+const isTextList = (value) => Array.isArray(value) && value.every((item) => isText(item));
+const isChoiceList = (value, choices) => Array.isArray(value) && value.length > 0 &&
+  value.every((item) => choices.has(item)) && new Set(value).size === value.length;
+
+function isDate(value) {
+  if (typeof value !== 'string' || !DATE_RE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().startsWith(`${value}T`);
+}
 
 const catIds = new Set();
 for (const c of cats) {
-  if (!c.id || !SLUG_RE.test(c.id)) errors.push(`Category invalid id: ${JSON.stringify(c)}`);
+  if (!isSlug(c.id)) errors.push(`Category invalid id: ${JSON.stringify(c)}`);
   if (catIds.has(c.id)) errors.push(`Duplicate category id: ${c.id}`);
   catIds.add(c.id);
-  if (!c.name || !c.icon) errors.push(`Category ${c.id} missing name/icon`);
+  if (!isText(c.name)) errors.push(`Category ${c.id} missing name`);
+  if (!isText(c.description, 20)) errors.push(`Category ${c.id} needs a short description`);
+  if (typeof c.icon !== 'string' || !Object.hasOwn(IC, c.icon)) errors.push(`Category ${c.id} has an unknown icon`);
 }
 
 const isValidHttpUrl = (u) => {
+  if (typeof u !== 'string' || !/^https?:\/\//i.test(u)) return false;
   try {
     const parsed = new URL(u);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
@@ -43,56 +73,65 @@ for (const p of plugins) {
   for (const f of FORBIDDEN_FIELDS) {
     if (f in p) errors.push(`${label}: forbidden placeholder field "${f}" found`);
   }
-  if (!p.id || !SLUG_RE.test(p.id)) errors.push(`${label}: invalid id`);
-  if (!p.slug || !SLUG_RE.test(p.slug)) errors.push(`${label}: invalid slug`);
+  if (!isSlug(p.id)) errors.push(`${label}: invalid id`);
+  if (!isSlug(p.slug)) errors.push(`${label}: invalid slug`);
   if (ids.has(p.id)) errors.push(`Duplicate id: ${p.id}`);
   if (slugs.has(p.slug)) errors.push(`Duplicate slug: ${p.slug}`);
   ids.add(p.id);
   slugs.add(p.slug);
 
-  if (!p.name || typeof p.name !== 'string') errors.push(`${label}: missing name`);
-  if (!p.author || typeof p.author !== 'string') errors.push(`${label}: missing author`);
+  if (!isText(p.name)) errors.push(`${label}: missing name`);
+  if (!isText(p.author)) errors.push(`${label}: missing author`);
   if (!VALID_TYPES.has(p.type)) errors.push(`${label}: invalid type "${p.type}"`);
   if (!VALID_KINDS.has(p.kind)) errors.push(`${label}: invalid kind "${p.kind}"`);
   if (!catIds.has(p.cat)) errors.push(`${label}: unknown category "${p.cat}"`);
-  if (!p.lic || typeof p.lic !== 'string') errors.push(`${label}: missing license`);
-  if (!DATE_RE.test(p.upd || '')) errors.push(`${label}: invalid upd date "${p.upd}"`);
+  if (!isText(p.lic)) errors.push(`${label}: missing license`);
+  if (!isDate(p.upd)) errors.push(`${label}: invalid upd date "${p.upd}"`);
+  if (typeof p.legacy !== 'boolean') errors.push(`${label}: legacy must be a boolean`);
+  if (p.dlLabel !== undefined && !isText(p.dlLabel)) errors.push(`${label}: invalid download label`);
+  if (p.imgIllustration !== undefined && (typeof p.imgIllustration !== 'boolean' || !p.img)) {
+    errors.push(`${label}: imgIllustration must be a boolean and requires an image`);
+  }
   if (!Number.isInteger(p.featured) || p.featured < 1) errors.push(`${label}: invalid featured rank`);
   if (featuredRanks.has(p.featured)) warnings.push(`${label}: duplicate featured rank ${p.featured}`);
   featuredRanks.add(p.featured);
 
-  if (!Array.isArray(p.v) || !p.v.length || p.v.some((v) => !VALID_VERSIONS.has(v))) {
+  if (!isChoiceList(p.v, VALID_VERSIONS)) {
     errors.push(`${label}: invalid versions ${JSON.stringify(p.v)}`);
   }
-  if (!Array.isArray(p.os) || !p.os.length || p.os.some((o) => !VALID_OS.has(o))) {
+  if (!isChoiceList(p.os, VALID_OS)) {
     errors.push(`${label}: invalid os list ${JSON.stringify(p.os)}`);
   }
   if (!isValidHttpUrl(p.url)) errors.push(`${label}: invalid url "${p.url}"`);
   if (!isValidHttpUrl(p.dlUrl)) errors.push(`${label}: invalid dlUrl "${p.dlUrl}"`);
-  if (!p.img) {
-    warnings.push(`${label}: no screenshot (using title cover)`);
-  } else if (p.img.startsWith('/')) {
+  if (p.img == null || p.img === '') {
+    warnings.push(`${label}: no preview image (using title cover)`);
+  } else if (typeof p.img === 'string' && /^\/images\/(?:[\w-]+\/)*[\w.-]+\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(p.img)) {
     const imgFile = path.join(root, p.img.slice(1));
-    if (!fs.existsSync(imgFile)) errors.push(`${label}: local image missing at "${p.img}"`);
+    if (!fs.statSync(imgFile, { throwIfNoEntry: false })?.isFile()) errors.push(`${label}: local image missing at "${p.img}"`);
   } else if (!isValidHttpUrl(p.img)) {
     errors.push(`${label}: invalid img "${p.img}"`);
   }
-  if (p.url.startsWith('http://')) warnings.push(`${label}: url uses plain http:// (${p.url})`);
-  if (p.dlUrl.startsWith('http://')) warnings.push(`${label}: dlUrl uses plain http:// (${p.dlUrl})`);
+  if (typeof p.url === 'string' && /^http:\/\//i.test(p.url)) warnings.push(`${label}: url uses plain http:// (${p.url})`);
+  if (typeof p.dlUrl === 'string' && /^http:\/\//i.test(p.dlUrl)) warnings.push(`${label}: dlUrl uses plain http:// (${p.dlUrl})`);
 
-  if (!p.desc || p.desc.length < 20) errors.push(`${label}: desc too short`);
-  if (!p.about || p.about.length < 30) errors.push(`${label}: about too short`);
-  if (!Array.isArray(p.feat) || !p.feat.length) errors.push(`${label}: missing feat list`);
-  if (!p.note) errors.push(`${label}: missing note`);
+  if (!isText(p.desc, 20)) errors.push(`${label}: desc must have at least 20 characters`);
+  if (!isText(p.about, 30)) errors.push(`${label}: about must have at least 30 characters`);
+  if (!isTextList(p.feat) || !p.feat.length) errors.push(`${label}: invalid feat list`);
+  if (!isText(p.note)) errors.push(`${label}: missing note`);
+  if (!isTextList(p.tags)) {
+    errors.push(`${label}: invalid tags list`);
+    continue;
+  }
 
   // Check duplicate / status-colliding tags
   const seenTags = new Set();
-  for (const t of p.tags || []) {
-    const k = String(t).trim().toLowerCase();
+  for (const t of p.tags) {
+    const k = t.trim().toLowerCase();
     if (seenTags.has(k)) errors.push(`${label}: duplicate tag "${t}"`);
     seenTags.add(k);
     if (p.legacy && k === 'legacy') errors.push(`${label}: redundant "legacy" tag (already legacy:true)`);
-    if (p.v.includes('3.x') && (k === '3.0' || k === '3.x')) errors.push(`${label}: redundant version tag "${t}"`);
+    if (Array.isArray(p.v) && p.v.includes('3.x') && (k === '3.0' || k === '3.x')) errors.push(`${label}: redundant version tag "${t}"`);
   }
 }
 

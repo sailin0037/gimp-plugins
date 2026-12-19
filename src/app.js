@@ -1,53 +1,16 @@
+import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, installInfoFor } from './shared.mjs';
+
 (function () {
   'use strict';
 
-  const SITE_URL = 'https://gimpplugins.com';
-  const SUBMIT_ISSUE_URL = 'https://github.com/sailin0037/gimp-plugins/issues/new?template=submit-extension.yml';
-  const TYPES = { plugin: 'Plugin', script: 'Script', brush: 'Brush pack', theme: 'Theme' };
-  const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python', Binary: 'Binary', 'Script-Fu': 'Script-Fu', Brushes: 'Brushes', Theme: 'Theme' };
-  const PATHS = {
-    windows: { label: 'Windows', v3: '%APPDATA%\\GIMP\\3.0\\plug-ins\\<plugin-folder>\\', v2: '%APPDATA%\\GIMP\\2.10\\plug-ins\\', gegl: '%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\', scripts3: '%APPDATA%\\GIMP\\3.0\\scripts\\', scripts2: '%APPDATA%\\GIMP\\2.10\\scripts\\', brushes3: '%APPDATA%\\GIMP\\3.0\\brushes\\', brushes2: '%APPDATA%\\GIMP\\2.10\\brushes\\', theme3: '%APPDATA%\\GIMP\\3.0\\', theme2: '%APPDATA%\\GIMP\\2.10\\' },
-    linux: { label: 'Linux', v3: '~/.config/GIMP/3.0/plug-ins/<plugin-folder>/', v2: '~/.config/GIMP/2.10/plug-ins/', gegl: '~/.local/share/gegl-0.4/plug-ins/', scripts3: '~/.config/GIMP/3.0/scripts/', scripts2: '~/.config/GIMP/2.10/scripts/', brushes3: '~/.config/GIMP/3.0/brushes/', brushes2: '~/.config/GIMP/2.10/brushes/', theme3: '~/.config/GIMP/3.0/', theme2: '~/.config/GIMP/2.10/' },
-    mac: { label: 'macOS', v3: '~/Library/Application Support/GIMP/3.0/plug-ins/<plugin-folder>/', v2: '~/Library/Application Support/GIMP/2.10/plug-ins/', gegl: '~/Library/Application Support/gegl-0.4/plug-ins/', scripts3: '~/Library/Application Support/GIMP/3.0/scripts/', scripts2: '~/Library/Application Support/GIMP/2.10/scripts/', brushes3: '~/Library/Application Support/GIMP/3.0/brushes/', brushes2: '~/Library/Application Support/GIMP/2.10/brushes/', theme3: '~/Library/Application Support/GIMP/3.0/', theme2: '~/Library/Application Support/GIMP/2.10/' }
-  };
-  const IC = {
-    search: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
-    heart: '<path d="M12 20.5s-8-4.9-8-11a4.6 4.6 0 018-3.1 4.6 4.6 0 018 3.1c0 6.1-8 11-8 11z"/>',
-    sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
-    moon: '<path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/>',
-    x: '<path d="M5 5l14 14M19 5L5 19"/>',
-    check: '<path d="M4.5 12.5l5 5 10-11"/>',
-    arrowR: '<path d="M4 12h16M13 5l7 7-7 7"/>',
-    external: '<path d="M14 4h6v6M20 4L10 14M20 14v6H4V4h6"/>',
-    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/>',
-    filter: '<path d="M4 5h16l-6 7v6l-4 2v-8L4 5z"/>',
-    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
-    alert: '<path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9.5v4.5M12 17.2v.3"/>',
-    box: '<path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
-    wand: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 3v4M17 5h4"/>',
-    heal: '<circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
-    layers: '<path d="M12 3L3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/>',
-    aperture: '<circle cx="12" cy="12" r="9"/><path d="M12 3l4.5 7.8M21 12h-9M16.5 19.8L12 12M12 21l-4.5-7.8M3 12h9M7.5 4.2L12 12"/>',
-    crop: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
-    cpu: '<rect x="7" y="7" width="10" height="10" rx="1"/><rect x="10.5" y="10.5" width="3" height="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
-    export: '<path d="M12 14V4M7 9l5-5 5 5M4 16v4h16v-4"/>',
-    terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',
-    brush: '<path d="M14 4l6 6-9 9H5v-6l9-9Z"/><path d="M12 6l6 6"/>',
-    sliders: '<path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2.2"/><circle cx="12" cy="8" r="2.2"/><circle cx="18" cy="16" r="2.2"/>',
-    film: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
-    palette: '<path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.5-2.5H18a3.5 3.5 0 003.5-3.5C21.5 7 17.2 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/>'
-  };
-
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => Array.from(document.querySelectorAll(s));
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const I = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || IC.box}</svg>`;
+  const issueDraftURL = (title, body) => ISSUE_URL + '?' + new URLSearchParams({ title, body });
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
   };
   const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-  const pluginHref = (p) => `/plugins/${encodeURIComponent(p.slug || p.id)}/`;
   const extHref = (params) => { const q = new URLSearchParams(params || {}).toString(); return '/extensions/' + (q ? '?' + q : ''); };
   const rel = (iso) => {
     const d = Math.floor((Date.now() - new Date(`${iso}T00:00:00`).getTime()) / 864e5);
@@ -68,14 +31,30 @@
   let CATS = [];
   let P = [];
   let catalogPromise = null;
-  const loadCatalog = () => {
-    if (catalogPromise) return catalogPromise;
-    catalogPromise = Promise.all([
-      fetch('/data/categories.json').then((r) => r.json()),
-      fetch('/data/plugins.json').then((r) => r.json())
-    ]).then(([c, p]) => { CATS = c; P = p; return { CATS, P }; });
+  async function fetchCatalogFile(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
+    const entries = await response.json();
+    if (!Array.isArray(entries)) throw new Error('Invalid catalog data');
+    return entries;
+  }
+  function loadCatalog() {
+    if (!catalogPromise) {
+      catalogPromise = Promise.all([
+        fetchCatalogFile('/data/categories.json'),
+        fetchCatalogFile('/data/plugins.json')
+      ]).then(([c, p]) => {
+        CATS = c;
+        P = p;
+        return true;
+      }).catch(() => {
+        catalogPromise = null;
+        toast('Could not load the catalog. Try again in a moment.', true);
+        return false;
+      });
+    }
     return catalogPromise;
-  };
+  }
   const catName = (id) => (CATS.find((c) => c.id === id) || {}).name || id;
   const catIcon = (id) => (CATS.find((c) => c.id === id) || {}).icon || 'box';
   const byId = (id) => P.find((p) => p.id === id || p.slug === id);
@@ -140,9 +119,10 @@
   function toggleSave(id) {
     const on = !S.saved.has(id);
     if (on) S.saved.add(id); else S.saved.delete(id);
-    LS.set('gp_saved', Array.from(S.saved));
+    const saved = LS.set('gp_saved', Array.from(S.saved));
     syncSavedUI();
-    toast(on ? 'Bookmarked locally in this browser' : 'Removed from local bookmarks');
+    if (saved) toast(on ? 'Bookmarked locally in this browser' : 'Removed from local bookmarks');
+    else toast('Bookmark change applies only to this page. Browser storage is unavailable.', true);
     if ($('#results') && S.disc.saved) renderResults();
   }
 
@@ -174,7 +154,7 @@
   function cardMediaHTML(p) {
     const cover = titleCoverHTML(p);
     if (p.img) {
-      return `<img class="shot" src="${esc(p.img)}" alt="${esc(p.name)} screenshot" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">${cover.replace('aria-hidden="true"', 'aria-hidden="true" style="display:none"')}`;
+      return `<img class="shot" src="${esc(p.img)}" alt="${esc(p.name)} ${p.imgIllustration ? 'illustration' : 'screenshot'}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">${cover.replace('aria-hidden="true"', 'aria-hidden="true" style="display:none"')}`;
     }
     return cover;
   }
@@ -185,36 +165,11 @@
   function cardHTML(p) {
     const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
     const osHTML = (p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('');
-    return `<article class="card" data-action="open" data-href="${pluginHref(p)}" tabindex="0" role="link" aria-label="${esc(p.name)}"><div class="card-media">${cardMediaHTML(p)}${isNew(p) ? '<span class="badge-new">NEW</span>' : ''}${heartBtn(p)}</div><div class="card-body"><span class="eyebrow">${TYPES[p.type]} · ${esc(catName(p.cat))}</span><h3>${esc(p.name)}</h3><p class="card-desc">${esc(p.desc)}</p><div class="tags">${cardTagsHTML(p, 3, false)}</div><div class="card-author">by ${esc(p.author)}</div><div class="card-foot"><span class="meta-lic" title="License">${esc(p.lic)}</span><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div></div></article>`;
+    return `<article class="card" data-action="open" data-href="${pluginHref(p)}"><div class="card-media">${cardMediaHTML(p)}${isNew(p) ? '<span class="badge-new">NEW</span>' : ''}${heartBtn(p)}</div><div class="card-body"><span class="eyebrow">${TYPES[p.type]} · ${esc(catName(p.cat))}</span><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3><p class="card-desc">${esc(p.desc)}</p><div class="tags">${cardTagsHTML(p, 3, false)}</div><div class="card-author">by ${esc(p.author)}</div><div class="card-foot"><span class="meta-lic" title="License">${esc(p.lic)}</span><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div></div></article>`;
   }
   function rowHTML(p) {
     const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-    return `<article class="row-card" data-action="open" data-href="${pluginHref(p)}" tabindex="0" role="link" aria-label="${esc(p.name)}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3>${esc(p.name)}</h3><span class="by">by ${esc(p.author)}</span></div><p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><span class="meta-lic">${esc(p.lic)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${rel(p.upd)}</span>${heartBtn(p, 'row-heart')}</div></article>`;
-  }
-
-  function installInfoFor(p, osKey) {
-    const set = PATHS[osKey] || PATHS.windows;
-    const isV3 = p.v.includes('3.x');
-    if (p.kind === 'GEGL') {
-      const note = osKey === 'linux'
-        ? 'GEGL plugins go into gegl-0.4/plug-ins (for Flatpak: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/). Restart GIMP after copying.'
-        : `Copy the GEGL library file (${osKey === 'windows' ? '.dll' : '.so / .dylib'}) into your local gegl-0.4/plug-ins folder, then restart GIMP.`;
-      return { label: `${set.label} — GEGL plug-ins folder`, path: set.gegl, note };
-    }
-    if (p.type === 'script' || p.kind === 'Script-Fu') {
-      return { label: `${set.label} — Scripts folder${isV3 ? ' (GIMP 3.x)' : ' (GIMP 2.10)'}`, path: isV3 ? set.scripts3 : set.scripts2, note: 'Copy the .scm or .py script file here, then run Filters \u2192 Script-Fu \u2192 Refresh Scripts in GIMP.' };
-    }
-    if (p.type === 'brush' || p.kind === 'Brushes') {
-      return { label: `${set.label} — Brushes folder${isV3 ? ' (GIMP 3.x)' : ' (GIMP 2.10)'}`, path: isV3 ? set.brushes3 : set.brushes2, note: 'Copy the .gbr / .gih brush files here, then click Refresh in the Brushes dialog.' };
-    }
-    if (p.type === 'theme' || p.kind === 'Theme') {
-      return { label: `${set.label} — GIMP config profile${isV3 ? ' (3.x)' : ' (2.10)'}`, path: isV3 ? set.theme3 : set.theme2, note: 'Back up your existing profile folder first, then follow the upstream README instructions.' };
-    }
-    if (isV3) {
-      const folder = p.slug || p.id;
-      return { label: `${set.label} — GIMP 3.x plug-ins (matching subfolder required)`, path: set.v3.replace('<plugin-folder>', folder), note: `GIMP 3.x requires each plug-in to live inside a subfolder whose name matches its executable (${folder}/)${osKey !== 'windows' ? ' — run chmod +x on the executable.' : '.'}${osKey === 'linux' ? ` Flatpak: ~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/${folder}/` : ''}` };
-    }
-    return { label: `${set.label} — GIMP 2.10 plug-ins folder`, path: set.v2, note: `Copy the plug-in files directly into your 2.10 plug-ins folder${osKey !== 'windows' ? ' and mark the executable with chmod +x' : ''}. Restart GIMP to load it.` };
+    return `<article class="row-card" data-action="open" data-href="${pluginHref(p)}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3><span class="by">by ${esc(p.author)}</span></div><p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><span class="meta-lic">${esc(p.lic)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${rel(p.upd)}</span>${heartBtn(p, 'row-heart')}</div></article>`;
   }
 
   function updateInstallHelper() {
@@ -236,8 +191,8 @@
         ['GIMP 3.x plug-ins (matching subfolder required)', set.v3],
         ['GIMP 2.10 plug-ins', set.v2],
         ['GEGL plug-ins (.dll / .so)', set.gegl],
-        ['Scripts (.scm / .py) — GIMP 3.x', set.scripts3],
-        ['Scripts (.scm / .py) — GIMP 2.10', set.scripts2],
+        ['Traditional Script-Fu (.scm) — GIMP 3.x', set.scripts3],
+        ['Traditional Script-Fu (.scm) — GIMP 2.10', set.scripts2],
         ['Brushes (.gbr / .gih) — GIMP 3.x', set.brushes3]
       ];
       el.innerHTML = rows.map((r) => `<div class="path-block"><div class="lbl">${r[0]}</div><div class="code-row"><code>${esc(r[1])}</code><button type="button" class="copy-btn" data-action="copy" data-copy="${esc(r[1])}" aria-label="Copy path">${I('copy')}</button></div></div>`).join('');
@@ -285,10 +240,11 @@
   }
 
   function renderResults() {
-    const box = $('#results'); if (!box || !P.length) return;
+    const box = $('#results'); if (!box) return;
     const d = S.disc, list = discFiltered(), shown = list.slice(0, d.limit);
+    const browseLabel = $('.browse-shell').dataset.cat ? 'Browse this category' : 'Browse all extensions';
     const emptyHTML = d.saved && !S.saved.size
-      ? `<div class="empty">${I('heart')}<h3>No saved bookmarks yet</h3><p>Click the heart on any extension to bookmark it. Bookmarks are saved locally in this browser — no sign-in required.</p><button type="button" class="btn btn-secondary" data-action="clear-filters">Browse all extensions</button></div>`
+      ? `<div class="empty">${I('heart')}<h3>No saved bookmarks yet</h3><p>Click the heart on any extension to bookmark it. Bookmarks are saved locally in this browser — no sign-in required.</p><button type="button" class="btn btn-secondary" data-action="clear-filters">${browseLabel}</button></div>`
       : `<div class="empty">${I('search')}<h3>No results${d.q.trim() ? ` for \u201C${esc(d.q.trim())}\u201D` : ''}</h3><p>Try a different search or clear the active filters.</p><button type="button" class="btn btn-secondary" data-action="clear-filters">Clear all filters</button></div>`;
     box.innerHTML = list.length
       ? (d.view === 'grid' ? `<div class="home-cards">${shown.map(cardHTML).join('')}</div>` : `<div class="rows">${shown.map(rowHTML).join('')}</div>`) +
@@ -307,7 +263,7 @@
     const shell = $('.browse-shell'); if (!shell) return;
     const q = new URLSearchParams(location.search);
     const d = S.disc;
-    d.types = new Set(shell.dataset.preset ? [shell.dataset.preset] : (TYPES[q.get('type')] ? [q.get('type')] : []));
+    d.types = new Set(Object.hasOwn(TYPES, q.get('type')) ? [q.get('type')] : []);
     d.cats = new Set(shell.dataset.cat ? [shell.dataset.cat] : (q.get('cat') ? [q.get('cat')] : []));
     const rawVer = q.get('ver') || q.get('kind') || '';
     d.ver = rawVer === '3.0' ? '3.x' : (['3.x', '2.10', 'GEGL'].includes(rawVer) ? rawVer : 'all');
@@ -343,13 +299,20 @@
     check();
   }
 
-  function closeSuggest() { const s = $('#suggest'); if (s) s.classList.remove('show'); S.sugIdx = -1; }
+  let suggestRequest = 0;
+  function closeSuggest() {
+    suggestRequest++;
+    const s = $('#suggest'); if (s) s.classList.remove('show');
+    S.sugIdx = -1;
+  }
   async function renderSuggest() {
     const input = $('#navSearch'), box = $('#suggest');
     if (!input || !box) return;
     const q = input.value.trim().toLowerCase();
     if (q.length < 2) { closeSuggest(); return; }
-    await loadCatalog();
+    if (document.activeElement !== input) return;
+    const request = ++suggestRequest;
+    if (!await loadCatalog() || request !== suggestRequest || input.value.trim().toLowerCase() !== q) return;
     const hits = P.filter((p) => `${p.name} ${(p.tags || []).join(' ')} ${p.author} ${p.kind}`.toLowerCase().includes(q)).slice(0, 5);
     box.innerHTML = hits.length
       ? hits.map((p, i) => `<a class="sug-item${i === S.sugIdx ? ' sel' : ''}" href="${pluginHref(p)}" role="option"><div class="sug-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div><div class="n">${esc(p.name)}</div><div class="t">${esc(KIND_LABEL[p.kind] || p.kind)} · ${esc(catName(p.cat))}</div></div></a>`).join('') +
@@ -365,12 +328,12 @@
   let lastFocus = null;
   function openModal(html) {
     lastFocus = document.activeElement;
-    $('#modalRoot').innerHTML = `<div class="modal-scrim" data-action="modal-scrim"><div class="modal" role="dialog" aria-modal="true"><button type="button" class="icon-btn modal-x" data-action="modal-close" aria-label="Close">${I('x')}</button>${html}</div></div>`;
+    $('#modalRoot').innerHTML = `<div class="modal-scrim" data-action="modal-scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button type="button" class="icon-btn modal-x" data-action="modal-close" aria-label="Close">${I('x')}</button>${html}</div></div>`;
     const f = $('#modalRoot').querySelector('input,select,textarea,button:not(.modal-x)'); if (f) f.focus();
   }
   function closeModal() { $('#modalRoot').innerHTML = ''; if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); lastFocus = null; } }
   function reportModal(name) {
-    openModal(`<h2>Report a broken link</h2><p class="m-sub">${esc(name || 'This listing')} — let maintainers know if the upstream URL or compatibility badge is outdated.</p><form id="reportForm"><div class="field"><label for="rReason">Reason</label><select id="rReason"><option>Broken download link</option><option>Wrong compatibility info</option><option>Wrong license or OS tag</option><option>Other</option></select></div><div class="field"><label for="rText">Details <span class="opt">(optional)</span></label><textarea id="rText" maxlength="400" placeholder="What did you see?"></textarea></div><button type="submit" class="btn btn-primary btn-block">Open GitHub Issue</button></form>`);
+    openModal(`<h2 id="modalTitle">Report a listing</h2><p class="m-sub">${esc(name || 'This listing')} — let maintainers know if the upstream URL or compatibility badge is outdated.</p><form id="reportForm"><div class="field"><label for="rReason">Reason</label><select id="rReason"><option>Broken download link</option><option>Wrong compatibility info</option><option>Wrong license or OS tag</option><option>Other</option></select></div><div class="field"><label for="rText">Details <span class="opt">(optional)</span></label><textarea id="rText" maxlength="400" placeholder="What did you see?"></textarea></div><button type="submit" class="btn btn-primary btn-block">Open GitHub Issue</button></form>`);
   }
 
   // Events
@@ -393,24 +356,30 @@
     const t = e.target.closest('[data-action]');
     if (!t) return;
     const a = t.dataset.action;
-    if (a === 'open') { location.href = t.dataset.href; }
+    if (a === 'open') {
+      if (!e.target.closest('a') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        location.href = t.dataset.href;
+      }
+    }
     else if (a === 'save') { e.preventDefault(); e.stopPropagation(); toggleSave(t.dataset.saveId); }
     else if (a === 'copy') { copyText(t.dataset.copy, 'path'); }
     else if (a === 'share') { copyText(t.dataset.shareUrl || location.href, 'link'); }
-    else if (a === 'ver') { await loadCatalog(); S.disc.ver = t.dataset.ver; S.disc.limit = 12; renderResults(); }
-    else if (a === 'quick-ver') { await loadCatalog(); S.disc.ver = S.disc.ver === t.dataset.ver ? 'all' : t.dataset.ver; S.disc.limit = 12; renderResults(); }
-    else if (a === 'quick-saved') { await loadCatalog(); S.disc.saved = !S.disc.saved; S.disc.limit = 12; renderResults(); }
-    else if (a === 'view') { await loadCatalog(); S.disc.view = t.dataset.view; LS.set('gp_view', S.disc.view); renderResults(); }
-    else if (a === 'load-more') { await loadCatalog(); S.disc.limit += 12; renderResults(); }
+    else if (a === 'ver' && await loadCatalog()) { S.disc.ver = t.dataset.ver; S.disc.limit = 12; renderResults(); }
+    else if (a === 'quick-ver' && await loadCatalog()) { S.disc.ver = S.disc.ver === t.dataset.ver ? 'all' : t.dataset.ver; S.disc.limit = 12; renderResults(); }
+    else if (a === 'quick-saved' && await loadCatalog()) { S.disc.saved = !S.disc.saved; S.disc.limit = 12; renderResults(); }
+    else if (a === 'view' && await loadCatalog()) { S.disc.view = t.dataset.view; LS.set('gp_view', S.disc.view); renderResults(); }
+    else if (a === 'load-more' && await loadCatalog()) { S.disc.limit += 12; renderResults(); }
     else if (a === 'clear-filters') {
-      await loadCatalog();
-      const d = S.disc; d.q = ''; d.types = new Set(); d.cats = new Set(); d.ver = 'all'; d.oss = false; d.saved = false; d.limit = 12;
-      const ds = $('#discSearch'); if (ds) ds.value = '';
-      renderResults();
+      if (!await loadCatalog()) return;
+      history.replaceState(null, '', location.pathname);
+      hydrateDirectoryFromURL();
     }
     else if (a === 'filters-open') { openFilters(); }
     else if (a === 'filters-close') { closeFilters(); }
-    else if (a === 'os') { await loadCatalog(); S.os = t.dataset.os; updateInstallHelper(); }
+    else if (a === 'os') {
+      S.os = t.dataset.os;
+      if (!$('#installHelper') || await loadCatalog()) updateInstallHelper();
+    }
     else if (a === 'report-open') { reportModal(t.dataset.name); }
     else if (a === 'modal-close') { closeModal(); }
     else if (a === 'modal-scrim' && e.target === t) { closeModal(); }
@@ -454,7 +423,7 @@
 
   const discInput = debounce(async () => {
     const ds = $('#discSearch');
-    if (ds) { await loadCatalog(); S.disc.q = ds.value; S.disc.limit = 12; renderResults(); }
+    if (ds && await loadCatalog()) { S.disc.q = ds.value; S.disc.limit = 12; renderResults(); }
   }, 140);
   document.addEventListener('input', (e) => {
     if (e.target.id === 'discSearch') discInput();
@@ -464,7 +433,9 @@
   const MAX_IMG_BYTES = 5 * 1024 * 1024;
   const ALLOWED_IMG_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
   const fmtBytes = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+  let uploadRequest = 0;
   function clearUploadImg() {
+    uploadRequest++;
     S.uploadImg = null;
     const f = $('#fImg'), drop = $('#imgDrop'), empty = $('#imgDropEmpty'), prev = $('#imgDropPrev'), el = $('#imgPrevEl');
     if (f) f.value = '';
@@ -473,10 +444,12 @@
     if (prev) prev.hidden = true;
     if (el) el.removeAttribute('src');
     const w = $('#wImg'); if (w) w.classList.remove('bad');
+    const submit = $('#uploadForm button[type="submit"]'); if (submit) submit.disabled = false;
   }
   function handleUploadFile(file) {
     const w = $('#wImg'), err = $('#imgErr');
     if (!file) return;
+    clearUploadImg();
     if (!ALLOWED_IMG_TYPES.has(file.type)) {
       if (err) err.textContent = 'Unsupported format — please choose a PNG, JPG, or WebP image.';
       if (w) w.classList.add('bad');
@@ -489,11 +462,23 @@
       toast('Image exceeds 5 MB limit', true);
       return;
     }
+    const request = uploadRequest;
+    const submit = $('#uploadForm button[type="submit"]');
+    submit.disabled = true;
+    const showError = () => {
+      if (request !== uploadRequest) return;
+      err.textContent = 'Could not read that image file. Try another PNG, JPG, or WebP.';
+      w.classList.add('bad');
+      submit.disabled = false;
+    };
     const reader = new FileReader();
+    reader.onerror = showError;
     reader.onload = () => {
       const dataUrl = String(reader.result || '');
       const probe = new Image();
       probe.onload = () => {
+        if (request !== uploadRequest) return;
+        submit.disabled = false;
         S.uploadImg = { name: file.name, type: file.type, size: file.size, width: probe.naturalWidth, height: probe.naturalHeight, dataUrl };
         if (w) w.classList.remove('bad');
         const drop = $('#imgDrop'), empty = $('#imgDropEmpty'), prev = $('#imgDropPrev'), el = $('#imgPrevEl'), meta = $('#imgPrevMeta');
@@ -503,10 +488,7 @@
         if (prev) prev.hidden = false;
         if (drop) drop.classList.add('has-img');
       };
-      probe.onerror = () => {
-        if (err) err.textContent = 'Could not read that image file. Try another PNG, JPG, or WebP.';
-        if (w) w.classList.add('bad');
-      };
+      probe.onerror = showError;
       probe.src = dataUrl;
     };
     reader.readAsDataURL(file);
@@ -549,19 +531,21 @@
       if (wrap) wrap.classList.remove('bad');
       return;
     }
-    if (t.dataset.filterOss !== undefined) { await loadCatalog(); S.disc.oss = t.checked; S.disc.limit = 12; renderResults(); }
-    else if (t.dataset.filterSaved !== undefined) { await loadCatalog(); S.disc.saved = t.checked; S.disc.limit = 12; renderResults(); }
-    else if (t.id === 'sortSel') { await loadCatalog(); S.disc.sort = t.value; S.disc.limit = 12; renderResults(); }
+    if (t.dataset.filterOss !== undefined && await loadCatalog()) { S.disc.oss = t.checked; S.disc.limit = 12; renderResults(); }
+    else if (t.dataset.filterSaved !== undefined && await loadCatalog()) { S.disc.saved = t.checked; S.disc.limit = 12; renderResults(); }
+    else if (t.id === 'sortSel' && await loadCatalog()) { S.disc.sort = t.value; S.disc.limit = 12; renderResults(); }
   });
   document.addEventListener('submit', async (e) => {
     const id = e.target.id;
     if (id === 'heroSearch') { e.preventDefault(); const q = $('#heroQ').value.trim(); location.href = q ? extHref({ q }) : '/extensions/'; }
-    else if (id === 'discSearchForm') { e.preventDefault(); await loadCatalog(); S.disc.q = $('#discSearch').value; S.disc.limit = 12; renderResults(); }
+    else if (id === 'discSearchForm') { e.preventDefault(); if (!await loadCatalog()) return; S.disc.q = $('#discSearch').value; S.disc.limit = 12; renderResults(); }
     else if (id === 'reportForm') {
       e.preventDefault();
       const reason = $('#rReason').value, text = $('#rText').value.trim();
-      const url = `${SUBMIT_ISSUE_URL}&title=${encodeURIComponent(`Report: ${reason}`)}&body=${encodeURIComponent(`Page: ${location.href}\nReason: ${reason}\n\n${text}`)}`;
-      closeModal(); window.open(url, '_blank', 'noopener,noreferrer'); toast('Opened GitHub report template');
+      const page = $('link[rel="canonical"]')?.href || location.href;
+      const url = issueDraftURL(`Report: ${reason}`, `Page: ${page}\nReason: ${reason}\n\n${text}`);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeModal();
     } else if (id === 'uploadForm') {
       e.preventDefault();
       const name = $('#fName').value.trim(), typeRaw = $('#fType').value, typeCustom = ($('#fTypeCustom') || {}).value?.trim() || '',
@@ -579,12 +563,12 @@
       const type = typeRaw === 'other' ? typeCustom : typeRaw;
       const typeLabel = typeRaw === 'other' ? typeCustom : (TYPES[typeRaw] || typeRaw);
       const cat = catRaw === 'other' ? catCustom : catRaw;
-      const catLabel = catRaw === 'other' ? catCustom : catName(catRaw);
+      const catLabel = catRaw === 'other' ? catCustom : $('#fCat').selectedOptions[0]?.textContent;
       const kind = kindRaw === 'other' ? kindCustom : kindRaw;
       const lic = licRaw === 'Other / see project' && licCustom ? licCustom : licRaw;
       let firstBad = null;
       const checks = [['wName', name.length >= 2], ['wType', typeOk], ['wCat', catOk], ['wKind', kindOk], ['wVer', vers.length > 0], ['wLic', !!licRaw],
-        ['wUrl', /^https?:\/\/[^\s]+\.[^\s]{2,}/.test(url)], ['wDesc', desc.length >= 20], ['wConfirm', confirm]];
+        ['wUrl', /^https?:\/\//i.test(url) && !$('#fUrl').validity.typeMismatch], ['wDesc', desc.length >= 20], ['wConfirm', confirm]];
       checks.forEach((c) => { $('#' + c[0]).classList.toggle('bad', !c[1]); if (!c[1] && !firstBad) firstBad = c[0]; });
       if (firstBad) {
         const w = $('#' + firstBad);
@@ -593,19 +577,17 @@
         toast('Fix the marked fields', true); return;
       }
       const imgMeta = S.uploadImg ? { name: S.uploadImg.name, size: S.uploadImg.size, width: S.uploadImg.width, height: S.uploadImg.height } : null;
+      if (!Array.isArray(S.subs)) S.subs = [];
       S.subs.push({ name, type, cat, kind, lic, url, desc, vers, img: imgMeta, ts: Date.now() });
-      LS.set('gp_subs', S.subs);
+      const saved = LS.set('gp_subs', S.subs);
       const shotHTML = S.uploadImg ? `<img class="success-shot" src="${S.uploadImg.dataUrl}" alt="${esc(name)} preview"><p style="font-size:12px;color:var(--text-3);margin-bottom:12px">Screenshot ready: <b>${esc(S.uploadImg.name)}</b> — drag &amp; drop this file into the GitHub Issue after it opens.</p>` : '';
-      const issueUrl = `${SUBMIT_ISSUE_URL}&title=${encodeURIComponent(`Add ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nType: ${typeLabel} (${kind})\nCategory: ${catLabel}\nVersions: GIMP ${vers.join(', ')}\nLicense: ${lic}\nURL: ${url}\nScreenshot: ${imgMeta ? `${imgMeta.name} (attach below)` : 'none'}\n\n${desc}`)}`;
+      const issueUrl = issueDraftURL(`Add: ${name}`, `Name: ${name}\nType: ${typeLabel} (${kind})\nCategory: ${catLabel}\nVersions: GIMP ${vers.join(', ')}\nLicense: ${lic}\nURL: ${url}\nOfficial source confirmed by submitter.\nScreenshot: ${imgMeta ? `${imgMeta.name} (attach below)` : 'none'}\n\n${desc}`);
       S.uploadImg = null;
-      $('#uploadCard').innerHTML = `<div class="success"><div class="big-ic">${I('check')}</div><h2>Submission draft saved</h2><p>Saved locally in this browser. Open the pre-filled GitHub Issue below to submit publicly.</p>${shotHTML}<div class="sum">${esc(name)} · ${esc(typeLabel)} · ${esc(kind)} · GIMP ${vers.join(' / ')} · ${esc(lic)}</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="${issueUrl}" target="_blank" rel="noopener noreferrer">Open GitHub Issue ${I('external')}</a><a class="btn btn-secondary" href="/submit/">Submit another</a></div></div>`;
-      toast('Draft saved locally');
+      $('#uploadCard').innerHTML = `<div class="success"><h2>${saved ? 'Submission draft saved' : 'Submission draft ready'}</h2><p>${saved ? 'Saved locally in this browser.' : 'Browser storage is unavailable.'} Open the pre-filled GitHub Issue below to submit publicly.</p>${shotHTML}<div class="sum">${esc(name)} · ${esc(typeLabel)} · ${esc(kind)} · GIMP ${vers.join(' / ')} · ${esc(lic)}</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="${esc(issueUrl)}" target="_blank" rel="noopener noreferrer">Open GitHub Issue ${I('external')}</a><a class="btn btn-secondary" href="/submit/">Submit another</a></div></div>`;
+      $('#uploadCard a').focus();
     }
   });
   document.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('card') || e.target.classList.contains('row-card'))) {
-      e.preventDefault(); location.href = e.target.dataset.href; return;
-    }
     if (e.key === 'Escape') {
       if ($('#modalRoot').firstChild) { closeModal(); return; }
       if ($('#sidebar') && $('#sidebar').classList.contains('open')) { closeFilters(); return; }
@@ -636,7 +618,8 @@
   syncSavedUI();
   syncNavSearchObserver();
   if ($('.browse-shell') || $('#installHelper') || $('[data-os-paths]')) {
-    loadCatalog().then(() => {
+    loadCatalog().then((loaded) => {
+      if (!loaded) return;
       if ($('.browse-shell')) hydrateDirectoryFromURL();
       if ($('#installHelper') || $('[data-os-paths]')) updateInstallHelper();
     });

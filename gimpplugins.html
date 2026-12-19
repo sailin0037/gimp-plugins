@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gimpplugins — community extensions for GIMP</title>
 <meta name="description" content="Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x. Direct links to official upstream sources.">
-<link rel="canonical" href="https://gimpplugins.com/">
+<link rel="canonical" href="https://gimpplugins.pages.dev/">
 <meta name="theme-color" content="#1a1a1c">
-<meta property="og:type" content="website"><meta property="og:site_name" content="gimpplugins"><meta property="og:title" content="gimpplugins — community extensions for GIMP"><meta property="og:description" content="Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x."><meta property="og:url" content="https://gimpplugins.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="gimpplugins"><meta property="og:title" content="gimpplugins — community extensions for GIMP"><meta property="og:description" content="Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x."><meta property="og:url" content="https://gimpplugins.pages.dev/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234d8dff'/%3E%3Cg fill='%23fff'%3E%3Crect x='9' y='4' width='4' height='4'/%3E%3Crect x='14' y='4' width='4' height='4'/%3E%3Crect x='19' y='4' width='4' height='4'/%3E%3Crect x='4' y='9' width='4' height='4'/%3E%3Crect x='4' y='14' width='4' height='4'/%3E%3Crect x='14' y='14' width='4' height='4'/%3E%3Crect x='19' y='14' width='4' height='4'/%3E%3Crect x='24' y='14' width='4' height='4'/%3E%3Crect x='4' y='19' width='4' height='4'/%3E%3Crect x='24' y='19' width='4' height='4'/%3E%3Crect x='9' y='24' width='4' height='4'/%3E%3Crect x='14' y='24' width='4' height='4'/%3E%3Crect x='19' y='24' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -393,6 +393,7 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .det-content h2{font-size:18px;font-weight:700;margin:26px 0 10px}
 .det-content h2:first-child{margin-top:0}
 .det-content p{font-size:14.5px;color:var(--text-2);margin-bottom:12px}
+.det-content .preview-label{margin:0 0 6px;font-size:12px;color:var(--text-3)}
 .det-shot{border-radius:var(--radius);border:1px solid var(--soft);width:100%;margin-bottom:22px}
 .feat-list{list-style:none;margin:4px 0 14px}
 .feat-list li{display:flex;gap:10px;font-size:14px;color:var(--text-2);padding:5px 0}
@@ -769,7 +770,7 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 gimpplugins.com — independent community index, not affiliated with GIMP or GNOME.</span>
+      <span>© 2026 gimpplugins — independent community index, not affiliated with GIMP or GNOME.</span>
       <span>All extensions remain the property of their authors.</span>
     </div>
   </div>
@@ -783,9 +784,11 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 (function(){
 'use strict';
 /* ================= config ================= */
-const SITE_URL='https://gimpplugins.com';
+const SITE_URL='https://gimpplugins.pages.dev';
 const DATA_VERIFIED=true;
-const SUBMIT_ISSUE_URL='https://github.com/sailin0037/gimp-plugins/issues/new?template=submit-extension.yml';
+const ISSUE_URL='https://github.com/sailin0037/gimp-plugins/issues/new';
+const SUBMIT_ISSUE_URL=ISSUE_URL+'?template=submit-extension.yml';
+const issueDraftURL=(title,body)=>ISSUE_URL+'?'+new URLSearchParams({title,body});
 const IS_FILE=location.protocol==='file:';
 
 /* ================= data ================= */
@@ -810,16 +813,87 @@ const P=[
   about:'GEGL Effects brings non-destructive layer and text styling to GIMP using chained GEGL operations. In GIMP 3.x it integrates natively as a re-editable filter; in 2.10 it runs via the GEGL Operation dialog. Installed in your local gegl-0.4/plug-ins directory rather than the standard GIMP plug-ins folder.',
   feat:['Drop shadow, outer/inner glow, stroke and bevel','Non-destructive, re-editable in GIMP 3.x','Compiled native GEGL operation (.dll / .so)','Works on text layers and alpha shapes'],
   note:'Requires the GEGL plugins folder (gegl-0.4/plug-ins), not GIMP\u2019s main plug-ins directory.'},
- {id:'resynthesizer',slug:'resynthesizer',name:'Resynthesizer',author:'Lloyd Konneker / Paul Harrison',type:'plugin',kind:'Binary',cat:'retouch',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:3,upd:'2024-06-18',lic:'GPL-3.0',url:'https://github.com/bootchk/resynthesizer',dlUrl:'https://github.com/bootchk/resynthesizer/releases/latest',dlLabel:'Direct release',img:'images/plugins/resynthesizer.webp',tags:['heal','content-aware','texture'],
-  desc:'Content-aware fill for GIMP. Heal Selection removes objects like they were never there.',
-  about:"Resynthesizer synthesizes texture from the surrounding image to fill selections — GIMP's answer to content-aware fill. Heal Selection is the wrapper most users reach for daily: select the object, run it, and let it blend surrounding texture.",
-  feat:['Heal Selection: erase objects with surrounding texture','Heal transparency and texture transfer','Uncrop: extend canvases with plausible content','Scriptable wrappers for batch cleanup'],
-  note:'Classic 2.10 builds use Python 2 wrappers. Check upstream releases for GIMP 3.x port status.'},
- {id:'bimp',slug:'bimp',name:'BIMP',author:'Alessandro Francesconi',type:'plugin',kind:'Binary',cat:'batch',v:['2.10','3.x'],os:['Win','Linux'],legacy:false,featured:4,upd:'2026-09-30',lic:'GPL-3.0',url:'https://github.com/alessandrofrancesconi/gimp-plugin-bimp',dlUrl:'https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest',dlLabel:'Direct release',img:'images/plugins/bimp.webp',tags:['batch','resize','watermark','convert'],
-  desc:'Batch process whole folders — resize, rename, watermark, convert and compress.',
-  about:'BIMP (Batch Image Manipulation Plugin) chains manipulations into a queue and runs them across entire folders. Resize, crop, watermark, rename, change format and adjust compression in one pass.',
-  feat:['Chain multiple operations in a single run','Watermarks with position, opacity and scaling','Per-format quality settings on conversion','Supports GIMP 2.10 and 3.x'],
-  note:'Test your queue on a handful of sample files before running it across a full archive.'},
+ {
+   "id": "resynthesizer",
+   "slug": "resynthesizer",
+   "name": "Resynthesizer",
+   "author": "Lloyd Konneker / Paul Harrison",
+   "type": "plugin",
+   "kind": "Binary",
+   "cat": "retouch",
+   "v": [
+     "2.10",
+     "3.x"
+   ],
+   "os": [
+     "Win",
+     "Linux",
+     "macOS"
+   ],
+   "legacy": false,
+   "featured": 3,
+   "upd": "2026-03-31",
+   "lic": "GPL-3.0",
+   "url": "https://github.com/bootchk/resynthesizer",
+   "dlUrl": "https://github.com/bootchk/resynthesizer/releases",
+   "dlLabel": "Official releases",
+   "imgIllustration": true,
+   "tags": [
+     "heal",
+     "content-aware",
+     "texture"
+   ],
+   "desc": "Content-aware fill for GIMP. Heal Selection removes objects like they were never there.",
+   "about": "Resynthesizer synthesizes texture from the surrounding image to fill selections — GIMP's answer to content-aware fill. Heal Selection is the wrapper most users reach for daily: select the object, run it, and let it blend surrounding texture.",
+   "feat": [
+     "Heal Selection: erase objects with surrounding texture",
+     "Heal transparency and texture transfer",
+     "Uncrop: extend canvases with plausible content",
+     "Scriptable wrappers for batch cleanup"
+   ],
+   "note": "Choose Resynthesizer 3 for GIMP 3.x and an older release for GIMP 2.10. Upstream provides Linux and macOS instructions. Windows support for GIMP 3.x depends on community builds.",
+   "img": "images/plugins/resynthesizer.webp"
+ },
+ {
+   "id": "bimp",
+   "slug": "bimp",
+   "name": "BIMP",
+   "author": "Alessandro Francesconi",
+   "type": "plugin",
+   "kind": "Binary",
+   "cat": "batch",
+   "v": [
+     "2.10"
+   ],
+   "os": [
+     "Win",
+     "Linux",
+     "macOS"
+   ],
+   "legacy": false,
+   "featured": 4,
+   "upd": "2021-08-03",
+   "lic": "GPL-3.0",
+   "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
+   "dlUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest",
+   "dlLabel": "Direct release",
+   "tags": [
+     "batch",
+     "resize",
+     "watermark",
+     "convert"
+   ],
+   "desc": "Batch process whole folders — resize, rename, watermark, convert and compress.",
+   "about": "BIMP (Batch Image Manipulation Plugin) chains manipulations into a queue and runs them across entire folders. Resize, crop, watermark, rename, change format and adjust compression in one pass.",
+   "feat": [
+     "Chain multiple operations in a single run",
+     "Watermarks with position, opacity and scaling",
+     "Per-format quality settings on conversion",
+     "Supports GIMP 2.10"
+   ],
+   "note": "The original BIMP release is for GIMP 2.10. Check the release notes for macOS requirements.",
+   "img": "images/plugins/bimp.webp"
+ },
  {id:'darktable',slug:'darktable',name:'darktable',author:'darktable developers',type:'plugin',kind:'Binary',cat:'raw',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:5,upd:'2026-12-08',lic:'GPL-3.0',url:'https://www.darktable.org',dlUrl:'https://www.darktable.org/install/',dlLabel:'Direct official file',img:'images/plugins/darktable.webp',tags:['raw','color','non-destructive'],
   desc:"Open RAW files through darktable's full non-destructive pipeline before GIMP sees them.",
   about:"This integration routes RAW files through darktable's development engine — demosaicing, lens correction, exposure and color science — and hands GIMP a finished 16-bit image inside your session.",
@@ -835,12 +909,12 @@ const P=[
   about:"Intel's OpenVINO plugins bring local ML workflows into GIMP 3.x: generate and inpaint with Stable Diffusion, upscale with super-resolution, and cut subjects out with semantic segmentation on your own hardware.",
   feat:['Stable Diffusion txt2img / img2img / inpainting','Super-resolution upscaling','One-click subject masks via segmentation','Runs locally via OpenVINO on GPU or CPU'],
   note:'Large model downloads; plan disk space and 16 GB+ RAM. GIMP 3.x only.'},
- {id:'ofnuts',slug:'ofnuts',name:'Ofnuts Tools',author:'Ofnuts',type:'script',kind:'Python',cat:'script',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:8,upd:'2026-11-27',lic:'GPL-3.0',url:'https://sourceforge.net/projects/gimp-tools/',dlUrl:'https://sourceforge.net/projects/gimp-tools/files/',dlLabel:'Direct official file',img:'images/plugins/ofnuts.webp',tags:['paths','precision','arrows','measurement'],
+ {id:'ofnuts',slug:'ofnuts',name:'Ofnuts Tools',author:'Ofnuts',type:'script',kind:'Python',cat:'script',v:['2.10','3.x'],os:['Win','Linux','macOS'],legacy:false,featured:8,upd:'2026-11-27',lic:'GPL-3.0',url:'https://sourceforge.net/projects/gimp-tools/',dlUrl:'https://sourceforge.net/projects/gimp-tools/files/',dlLabel:'Direct official file',img:'images/plugins/ofnuts.webp',imgIllustration:true,tags:['paths','precision','arrows','measurement'],
   desc:'60+ precision scripts: paths, arrows, tiling, averaging and exact measurement.',
   about:'Ofnuts maintains a large collection of precision utilities: paths to arrows, text along path, layer averaging for noise reduction, tiling, precise guides and measurement helpers.',
   feat:['Arrow and dimension annotation from paths','Layer averaging for tripod-free noise reduction','Tiling, guides and measurement utilities','Actively ported to GIMP 3.x Python 3'],
   note:"Check each script's header for 3.x status — the collection is ported script by script."},
- {id:'wavelet-decompose',slug:'wavelet-decompose',name:'Wavelet Decompose',author:'Marco Rossini',type:'plugin',kind:'Binary',cat:'retouch',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:9,upd:'2020-01-30',lic:'GPL-3.0',url:'https://github.com/pixlsus/wavelet-decompose',dlUrl:'https://github.com/pixlsus/wavelet-decompose/releases',dlLabel:'Direct release',img:'images/plugins/wavelet-decompose.webp',tags:['frequency-separation','skin','detail'],
+ {id:'wavelet-decompose',slug:'wavelet-decompose',name:'Wavelet Decompose',author:'Marco Rossini',type:'plugin',kind:'Binary',cat:'retouch',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:9,upd:'2020-01-30',lic:'GPL-3.0',url:'https://github.com/pixlsus/wavelet-decompose',dlUrl:'https://github.com/pixlsus/wavelet-decompose/releases',dlLabel:'Direct release',img:'images/plugins/wavelet-decompose.webp',imgIllustration:true,tags:['frequency-separation','skin','detail'],
   desc:'Splits an image into frequency scales for surgical skin retouching and detail control.',
   about:'Wavelet Decompose splits an image into separate frequency scales — fine detail on one layer, broad tone on another — so you can clean skin without blurring texture or enhance detail cleanly.',
   feat:['Decompose to any number of wavelet scales','Recompose non-destructively at any time','Skin retouching without blur','Works on portraits, landscapes and products'],
@@ -850,7 +924,7 @@ const P=[
   about:'Export Layers walks the layer stack and writes each layer or group to its own file, with naming rules, file formats and per-layer export options.',
   feat:['Export every layer or group to files','Naming rules, formats and per-layer options','Sprite sheets and UI states in one dialog'],
   note:'The upstream repository tracks Python 3 / GIMP 3.x migration separately.'},
- {id:'lensfun',slug:'lensfun',name:'GIMP Lensfun',author:'Sebastian Kraft',type:'plugin',kind:'Binary',cat:'correct',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:11,upd:'2022-05-09',lic:'GPL-3.0',url:'https://lensfun.github.io',dlUrl:'https://github.com/seebk/GIMP-Lensfun/releases',dlLabel:'Direct release',img:'images/plugins/lensfun.webp',tags:['lens','distortion','vignette'],
+ {id:'lensfun',slug:'lensfun',name:'GIMP Lensfun',author:'Sebastian Kraft',type:'plugin',kind:'Binary',cat:'correct',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:11,upd:'2022-05-09',lic:'GPL-3.0',url:'https://lensfun.github.io',dlUrl:'https://github.com/seebk/GIMP-Lensfun/releases',dlLabel:'Direct release',img:'images/plugins/lensfun.webp',imgIllustration:true,tags:['lens','distortion','vignette'],
   desc:'Automatic lens correction — distortion, vignetting, chromatic aberration — from a lens database.',
   about:'GIMP Lensfun applies distortion, vignetting and chromatic-aberration correction using the community lensfun profile database.',
   feat:['Automatic distortion, vignette and CA correction','Community-maintained lens database','Works cleanly on JPEG and TIFF exports'],
@@ -870,17 +944,17 @@ const P=[
   about:'FX Foundry collected over a hundred classic community Script-Fu scripts into one pack — borders, shadows, photo treatments and batch helpers.',
   feat:['100+ classic Script-Fu effects','Borders, shadows and photo treatments','Archive pack targeting GIMP 2.10'],
   note:'Unmaintained archive; some individual scripts need minor menu updates.'},
- {id:'liquid-rescale',slug:'liquid-rescale',name:'Liquid Rescale',author:'Carlo Baldassi',type:'plugin',kind:'Binary',cat:'transform',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:15,upd:'2018-03-22',lic:'GPL-2.0',url:'https://liquidrescale.wikidot.com',dlUrl:'https://liquidrescale.wikidot.com/en:download-page',dlLabel:'Direct official file',img:'images/plugins/liquid-rescale.webp',tags:['seam-carving','resize'],
+ {id:'liquid-rescale',slug:'liquid-rescale',name:'Liquid Rescale',author:'Carlo Baldassi',type:'plugin',kind:'Binary',cat:'transform',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:15,upd:'2018-03-22',lic:'GPL-2.0',url:'https://liquidrescale.wikidot.com',dlUrl:'https://liquidrescale.wikidot.com/en:download-page',dlLabel:'Direct official file',img:'images/plugins/liquid-rescale.webp',imgIllustration:true,tags:['seam-carving','resize'],
   desc:'Seam carving: resize images while protecting faces and features from distortion.',
   about:'Liquid Rescale implements seam carving — content-aware resizing that removes low-energy seams instead of squashing subjects. Paint a preservation mask over protected areas before resizing.',
   feat:['Content-aware scaling via seam carving','Preservation masks protect faces and products','Resize without squashing subjects'],
   note:'2.10 only; on modern Linux distros check your package manager for gimp-plugin-lqr.'},
- {id:'save-for-web',slug:'save-for-web',name:'Save for Web',author:'Aurimas Juška',type:'plugin',kind:'Binary',cat:'export',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:16,upd:'2016-10-02',lic:'GPL-2.0',url:'https://github.com/auris/gimp-save-for-web',dlUrl:'https://github.com/auris/gimp-save-for-web/releases',dlLabel:'Direct release',img:'images/plugins/save-for-web.webp',tags:['jpeg','compression','web'],
+ {id:'save-for-web',slug:'save-for-web',name:'Save for Web',author:'Aurimas Juška',type:'plugin',kind:'Binary',cat:'export',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:16,upd:'2016-10-02',lic:'GPL-2.0',url:'https://github.com/auris/gimp-save-for-web',dlUrl:'https://github.com/auris/gimp-save-for-web/releases',dlLabel:'Direct release',img:'images/plugins/save-for-web.webp',imgIllustration:true,tags:['jpeg','compression','web'],
   desc:'Live side-by-side JPEG/GIF/PNG preview with quality sliders and file-size readout.',
   about:'Save for Web displays the original and compressed output side by side with an updating file-size estimate as you drag the quality slider.',
   feat:['Live side-by-side compression preview','File-size readout as you drag quality','Fast way to hit a kilobyte budget'],
   note:'Legacy build targeting GIMP 2.10.'},
- {id:'paint-studio',slug:'paint-studio',name:'GIMP Paint Studio',author:'Ramon Miranda',type:'brush',kind:'Brushes',cat:'paint',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:17,upd:'2015-07-15',lic:'GPL-2.0',url:'https://github.com/RamonMiranda/gimp-paint-studio',dlUrl:'https://github.com/RamonMiranda/gimp-paint-studio/releases',dlLabel:'Direct release',img:'images/plugins/paint-studio.webp',tags:['brushes','painting','presets'],
+ {id:'paint-studio',slug:'paint-studio',name:'GIMP Paint Studio',author:'Ramon Miranda',type:'brush',kind:'Brushes',cat:'paint',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:17,upd:'2015-07-15',lic:'GPL-2.0',url:'https://github.com/RamonMiranda/gimp-paint-studio',dlUrl:'https://github.com/RamonMiranda/gimp-paint-studio/releases',dlLabel:'Direct release',img:'images/plugins/paint-studio.webp',imgIllustration:true,tags:['brushes','painting','presets'],
   desc:'Brushes, presets and tool configs that turn GIMP into a natural-media painting rig.',
   about:'GIMP Paint Studio bundles brushes, tool presets and configurations tuned for digital painting and illustration.',
   feat:['Brushes, presets and configs for painters','Natural-media brush shapes and textures','Manual install into GIMP user folders'],
@@ -890,7 +964,7 @@ const P=[
   about:"David Revoy's brush kit became a classic of the free-art community: pressure-tuned tips for sketching, inking and painting.",
   feat:['Pressure-tuned tips for sketch and paint','CC-BY-4.0 licensed assets','From the artist behind Pepper & Carrot'],
   note:'Archived GIMP edition; David now actively maintains brushes for Krita.'},
- {id:'photoflow',slug:'photoflow',name:'PhotoFlow',author:'Andrea Ferrero',type:'plugin',kind:'Binary',cat:'raw',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:19,upd:'2021-08-19',lic:'GPL-3.0',url:'https://github.com/aferrero2707/PhFGimp',dlUrl:'https://github.com/aferrero2707/PhFGimp/releases',dlLabel:'Direct release',img:'images/plugins/photoflow.webp',tags:['raw','layers','non-destructive'],
+ {id:'photoflow',slug:'photoflow',name:'PhotoFlow',author:'Andrea Ferrero',type:'plugin',kind:'Binary',cat:'raw',v:['2.10'],os:['Win','Linux','macOS'],legacy:false,featured:19,upd:'2021-08-19',lic:'GPL-3.0',url:'https://github.com/aferrero2707/PhFGimp',dlUrl:'https://github.com/aferrero2707/PhFGimp/releases',dlLabel:'Direct release',img:'images/plugins/photoflow.webp',imgIllustration:true,tags:['raw','layers','non-destructive'],
   desc:'Layer-based non-destructive RAW editing piped into GIMP as a smart layer.',
   about:'PhotoFlow offers layer-based, non-destructive RAW editing with GIMP plugin integration backed by a node graph.',
   feat:['Layer-based non-destructive RAW editing','GIMP integration as a rendered layer','Lightweight node graph workflow'],
@@ -930,7 +1004,7 @@ const P=[
   about:'Refocus-it applies iterative deconvolution to reduce motion blur and soft focus fully offline.',
   feat:['Iterative deconvolution deblurring','Targets motion blur and soft focus','Deterministic offline sharpening'],
   note:'Legacy plugin targeting GIMP 2.10.'},
- {id:'pandora',slug:'pandora',name:'Pandora',author:'Akkana Peck',type:'script',kind:'Script-Fu',cat:'transform',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:27,upd:'2014-02-08',lic:'GPL-2.0',url:'https://www.shallowsky.com/software/pandora/',dlUrl:'https://www.shallowsky.com/software/pandora/',dlLabel:'Direct official file',img:'images/plugins/pandora.webp',tags:['panorama','stitching'],
+ {id:'pandora',slug:'pandora',name:'Pandora',author:'Akkana Peck',type:'script',kind:'Script-Fu',cat:'transform',v:['2.10'],os:['Win','Linux','macOS'],legacy:true,featured:27,upd:'2014-02-08',lic:'GPL-2.0',url:'https://www.shallowsky.com/software/pandora/',dlUrl:'https://www.shallowsky.com/software/pandora/',dlLabel:'Direct official file',img:'images/plugins/pandora.webp',imgIllustration:true,tags:['panorama','stitching'],
   desc:'Stitches overlapping photos into panoramas with interactive control-point editing.',
   about:'Pandora stitches overlapping photos into panoramas with manual control-point placement inside GIMP.',
   feat:['Panorama stitching with control points','Interactive and scriptable','Script-Fu for GIMP 2.10'],
@@ -1074,7 +1148,7 @@ const thumbPH=p=>titleCoverHTML(p);
 function cardMediaHTML(p){
   const cover=titleCoverHTML(p);
   if(p.img){
-    return '<img class="shot" src="'+esc(p.img)+'" alt="'+esc(p.name)+' screenshot" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+
+    return '<img class="shot" src="'+esc(p.img)+'" alt="'+esc(p.name)+(p.imgIllustration?' illustration':' screenshot')+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+
       cover.replace('aria-hidden="true"','aria-hidden="true" style="display:none"');
   }
   return cover;
@@ -1145,38 +1219,53 @@ function rowHTML(p){
 }
 
 /* ================= dynamic OS install path helper ================= */
-function installInfoFor(p,osKey){
-  const set=PATHS[osKey]||PATHS.windows;
-  const isV3=p.v.includes('3.x');
-  if(p.kind==='GEGL'){
-    const note=osKey==='linux'
-      ?'GEGL plugins go into gegl-0.4/plug-ins (for Flatpak: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/). Restart GIMP after copying.'
-      :'Copy the GEGL library file ('+(osKey==='windows'?'.dll':'.so / .dylib')+') into your local gegl-0.4/plug-ins folder, then restart GIMP.';
-    return {label:set.label+' — GEGL plug-ins folder',path:set.gegl,note};
+function installInfoFor(p, osKey) {
+  const set = PATHS[osKey] || PATHS.windows;
+  const isV3 = p.v.includes('3.x');
+  if (!isV3 && !p.v.includes('2.10')) return null;
+  if (p.kind === 'GEGL') {
+    const note = osKey === 'linux'
+      ? 'GEGL plugins go into gegl-0.4/plug-ins (for Flatpak: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/). Restart GIMP after copying.'
+      : `Copy the GEGL library file (${osKey === 'windows' ? '.dll' : '.so / .dylib'}) into your local gegl-0.4/plug-ins folder, then restart GIMP.`;
+    return { label: `${set.label} — GEGL plug-ins folder`, path: set.gegl, note };
   }
-  if(p.type==='script'||p.kind==='Script-Fu'){
-    return {label:set.label+' — Scripts folder'+(isV3?' (GIMP 3.x)':' (GIMP 2.10)'),path:isV3?set.scripts3:set.scripts2,
-      note:'Copy the .scm or .py script file here, then run Filters \u2192 Script-Fu \u2192 Refresh Scripts in GIMP.'};
+  if (p.kind === 'Script-Fu') {
+    return {
+      label: `${set.label} — Scripts folder${isV3 ? ' (GIMP 3.x)' : ' (GIMP 2.10)'}`,
+      path: isV3 ? set.scripts3 : set.scripts2,
+      note: 'Traditional Script-Fu scripts (.scm) go here. For a standalone Script-Fu plug-in, follow the upstream installation instructions.'
+    };
   }
-  if(p.type==='brush'||p.kind==='Brushes'){
-    return {label:set.label+' — Brushes folder'+(isV3?' (GIMP 3.x)':' (GIMP 2.10)'),path:isV3?set.brushes3:set.brushes2,
-      note:'Copy the .gbr / .gih brush files here, then click Refresh in the Brushes dialog.'};
+  if (p.type === 'brush' || p.kind === 'Brushes') {
+    return {
+      label: `${set.label} — Brushes folder${isV3 ? ' (GIMP 3.x)' : ' (GIMP 2.10)'}`,
+      path: isV3 ? set.brushes3 : set.brushes2,
+      note: 'Copy the .gbr / .gih brush files here, then click Refresh in the Brushes dialog.'
+    };
   }
-  if(p.type==='theme'||p.kind==='Theme'){
-    return {label:set.label+' — GIMP config profile'+(isV3?' (3.x)':' (2.10)'),path:isV3?set.theme3:set.theme2,
-      note:'Back up your existing profile folder first, then follow the upstream README instructions.'};
+  if (p.type === 'theme' || p.kind === 'Theme') {
+    return {
+      label: `${set.label} — GIMP config profile${isV3 ? ' (3.x)' : ' (2.10)'}`,
+      path: isV3 ? set.theme3 : set.theme2,
+      note: 'Back up your existing profile folder first, then follow the upstream README instructions.'
+    };
   }
-  if(isV3){
-    const folder=p.slug||p.id;
-    const path=set.v3.replace('<plugin-folder>',folder);
-    return {label:set.label+' — GIMP 3.x plug-ins (matching subfolder required)',path,
-      note:'GIMP 3.x requires each plug-in to live inside a subfolder whose name matches its executable ('+folder+'/)'+(osKey!=='windows'?' — run chmod +x on the executable.':'.')+(osKey==='linux'?' Flatpak: ~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/'+folder+'/':'')};
+  if (isV3) {
+    return {
+      label: `${set.label} — GIMP 3.x plug-ins (matching subfolder required)`,
+      path: set.v3.split('<plugin-folder>')[0],
+      note: `Follow the project's install instructions. For a manual install, use a subfolder named after the plug-in file without its extension${osKey !== 'windows' ? ' and make the file executable.' : '.'}${osKey === 'linux' ? ' Flatpak: ~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/' : ''}`
+    };
   }
-  return {label:set.label+' — GIMP 2.10 plug-ins folder',path:set.v2,
-    note:'Copy the plug-in files directly into your 2.10 plug-ins folder'+(osKey!=='windows'?' and mark the executable with chmod +x':'')+'. Restart GIMP to load it.'};
+  return {
+    label: `${set.label} — GIMP 2.10 plug-ins folder`,
+    path: set.v2,
+    note: `Copy the plug-in files directly into your 2.10 plug-ins folder${osKey !== 'windows' ? ' and mark the executable with chmod +x' : ''}. Restart GIMP to load it.`
+  };
 }
 function itemInstallHelperHTML(p){
   const info=installInfoFor(p,S.os);
+  if(!info)return '<div class="callout">Check the upstream instructions for this older GIMP release.</div>';
   return '<div class="os-tabs" role="tablist">'+['windows','linux','mac'].map(o=>
     '<button type="button" role="tab" data-action="os" data-os="'+o+'" class="'+(S.os===o?'on':'')+'" aria-selected="'+(S.os===o)+'">'+PATHS[o].label+'</button>').join('')+'</div>'+
     '<div class="path-block"><div class="lbl">'+esc(info.label)+'</div>'+
@@ -1190,8 +1279,8 @@ function osPathsHTML(kind){
     ['GIMP 3.x plug-ins (matching subfolder required)',set.v3],
     ['GIMP 2.10 plug-ins',set.v2],
     ['GEGL plug-ins (.dll / .so)',set.gegl],
-    ['Scripts (.scm / .py) — GIMP 3.x',set.scripts3],
-    ['Scripts (.scm / .py) — GIMP 2.10',set.scripts2],
+    ['Traditional Script-Fu (.scm) — GIMP 3.x',set.scripts3],
+    ['Traditional Script-Fu (.scm) — GIMP 2.10',set.scripts2],
     ['Brushes (.gbr / .gih) — GIMP 3.x',set.brushes3]
   ]:[['GIMP 3.x plug-ins',set.v3],['GIMP 2.10 plug-ins',set.v2]];
   return rows.map(r=>'<div class="path-block"><div class="lbl">'+r[0]+'</div><div class="code-row"><code>'+esc(r[1])+'</code>'+
@@ -1380,9 +1469,10 @@ function renderDetail(p){
     '<div class="det-stat">'+I('globe')+'<div><b>'+esc((p.os||[]).join(' / '))+'</b><span>platforms</span></div></div>'+
     '<div class="det-stat">'+I('clock')+'<div><b>'+rel(p.upd)+'</b><span>last updated</span></div></div></div></div>'+
     '<div class="det-layout" style="margin-top:26px"><div class="det-content">'+
-    (p.img?'<img class="det-shot" src="'+esc(p.img)+'" alt="'+esc(p.name)+' screenshot" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+titleCoverHTML(p,'det-shot-title').replace('aria-hidden="true"','aria-hidden="true" style="display:none"'):titleCoverHTML(p,'det-shot-title'))+
+    (p.imgIllustration?'<p class="preview-label">Illustrative preview</p>':'')+
+    (p.img?'<img class="det-shot" src="'+esc(p.img)+'" alt="'+esc(p.name)+(p.imgIllustration?' illustration':' screenshot')+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'+titleCoverHTML(p,'det-shot-title').replace('aria-hidden="true"','aria-hidden="true" style="display:none"'):titleCoverHTML(p,'det-shot-title'))+
     '<h2>About</h2><p>'+esc(p.about)+'</p>'+
-    '<div class="det-install-card" id="installHelper"><h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to copy the exact target folder for '+esc(p.name)+'.</p>'+itemInstallHelperHTML(p)+'</div>'+
+    '<div class="det-install-card" id="installHelper"><h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to find the standard install folder for '+esc(p.name)+'.</p>'+itemInstallHelperHTML(p)+'</div>'+
     '<h2>Features</h2><ul class="feat-list">'+p.feat.map(f=>'<li>'+I('check')+'<span>'+esc(f)+'</span></li>').join('')+'</ul>'+
     (p.legacy?'<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>':'')+
     (!p.v.includes('3.x')&&!p.legacy?'<div class="callout info"><b>GIMP 3.x:</b> not marked compatible yet. GIMP 3 moved to Python 3 and a new plug-in API — keep a 2.10 install for this extension or check upstream for updates.</div>':'')+
@@ -1400,7 +1490,7 @@ function renderDetail(p){
     '<a class="side-link" href="'+esc(dlURL)+'" target="_blank" rel="noopener noreferrer">'+I('download')+'Direct download '+I('external')+'</a>'+
     '<a class="side-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+I('globe')+'Official homepage '+I('external')+'</a>'+
     (isSrc?'<a class="side-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+I('code')+'Source repository '+I('external')+'</a>':'')+
-    '<button type="button" class="side-link" data-action="report-open" data-id="'+p.id+'" style="width:100%;text-align:left">'+I('flag')+'Report a broken link</button></div>'+
+    '<button type="button" class="side-link" data-action="report-open" data-id="'+p.id+'" style="width:100%;text-align:left">'+I('flag')+'Report a listing</button></div>'+
     (more?'<div class="side-card"><h4>More in '+esc(catName(p.cat))+'</h4>'+more+'</div>':'')+
     '<div class="side-card"><h4>Tags</h4><div class="tags">'+cardTagsHTML(p,8,false)+'</div></div>'+
     '</aside></div></div></div>';
@@ -1652,7 +1742,7 @@ function updateOS(){
   $$('.os-tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.os===S.os);b.setAttribute('aria-selected',b.dataset.os===S.os)});
   if(S.route.name==='detail'){
     const p=byId(S.route.id),ih=$('#installHelper');
-    if(p&&ih)ih.innerHTML='<h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to copy the exact target folder for '+esc(p.name)+'.</p>'+itemInstallHelperHTML(p);
+    if(p&&ih)ih.innerHTML='<h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to find the standard install folder for '+esc(p.name)+'.</p>'+itemInstallHelperHTML(p);
   }
 }
 
@@ -1667,11 +1757,11 @@ function openModal(html){
 function closeModal(){$('#modalRoot').innerHTML='';if(lastFocus&&lastFocus.focus){lastFocus.focus({preventScroll:true});lastFocus=null}}
 function reportModal(id){
   const p=byId(id);
-  openModal('<h2>Report a broken link</h2><p class="m-sub">'+esc(p?p.name:'This listing')+' — let maintainers know if the upstream URL or compatibility badge is outdated.</p>'+
+  openModal('<h2>Report a listing</h2><p class="m-sub">'+esc(p?p.name:'This listing')+' — let maintainers know if the upstream URL or compatibility badge is outdated.</p>'+
     '<form id="reportForm" data-id="'+esc(id||'')+'"><div class="field"><label for="rReason">Reason</label><select id="rReason">'+
     ['Broken download link','Wrong compatibility info','Wrong license or OS tag','Other'].map(r=>'<option>'+r+'</option>').join('')+'</select></div>'+
     '<div class="field"><label for="rText">Details <span class="opt">(optional)</span></label><textarea id="rText" maxlength="400" placeholder="What did you see?"></textarea></div>'+
-    '<button type="submit" class="btn btn-primary btn-block">Save report</button></form>');
+    '<button type="submit" class="btn btn-primary btn-block">Open GitHub Issue</button></form>');
 }
 
 /* ================= events ================= */
@@ -1697,7 +1787,7 @@ document.addEventListener('click',e=>{
     else if(a==='view'){S.disc.view=t.dataset.view;LS.set('gp_view',S.disc.view);$$('.view-toggle button').forEach(b=>b.classList.toggle('on',b.dataset.view===S.disc.view));renderResults();return}
     else if(a==='load-more'){S.disc.limit+=12;renderResults();return}
     else if(a==='clear-filters'){
-      const d=S.disc;d.q='';d.types=new Set();d.cats=new Set();d.ver='all';d.oss=false;d.saved=false;d.limit=12;
+      const d=S.disc;d.q='';d.types=new Set();d.cats=new Set(S.route.path.startsWith('/categories/')?[S.route.cat]:[]);d.ver='all';d.oss=false;d.saved=false;d.limit=12;
       const ds=$('#discSearch');if(ds)ds.value='';
       $$('[data-filter-type],[data-filter-cat]').forEach(c=>c.checked=false);
       $$('.home-nav a').forEach(l=>l.classList.toggle('home-active',l.getAttribute('href')==='/extensions/'));
@@ -1808,7 +1898,11 @@ document.addEventListener('submit',e=>{
   if(id==='discSearchForm'){e.preventDefault();const ds=$('#discSearch');if(ds){S.disc.q=ds.value;S.disc.limit=12;renderResults()}}
   else if(id==='heroSearch'){e.preventDefault();const q=$('#heroQ').value.trim();go(q?extHref({q}):'/extensions/')}
   else if(id==='reportForm'){
-    e.preventDefault();closeModal();toast('Report saved locally for review');
+    e.preventDefault();
+    const reason=$('#rReason').value,text=$('#rText').value.trim(),p=byId(e.target.dataset.id);
+    const page=SITE_URL+(p?pluginHref(p):'/');
+    window.open(issueDraftURL('Report: '+reason,'Page: '+page+'\nReason: '+reason+'\n\n'+text),'_blank','noopener,noreferrer');
+    closeModal();
   }
   else if(id==='uploadForm'){
     e.preventDefault();
@@ -1827,7 +1921,7 @@ document.addEventListener('submit',e=>{
     const type=typeRaw==='other'?typeCustom:typeRaw;
     const typeLabel=typeRaw==='other'?typeCustom:(TYPES[typeRaw]||typeRaw);
     const cat=catRaw==='other'?catCustom:catRaw;
-    const catLabel=catRaw==='other'?catCustom:catName(catRaw);
+    const catLabel=catRaw==='other'?catCustom:$('#fCat').selectedOptions[0]?.textContent;
     const kind=kindRaw==='other'?kindCustom:kindRaw;
     const lic=licRaw==='Other / see project'&&licCustom?licCustom:licRaw;
     let firstBad=null;
@@ -1839,12 +1933,12 @@ document.addEventListener('submit',e=>{
     S.subs.push({name,type,cat,kind,lic,url,desc,vers,img:imgMeta,ts:Date.now()});
     LS.set('gp_subs',S.subs);
     const shotHTML=S.uploadImg?'<img class="success-shot" src="'+S.uploadImg.dataUrl+'" alt="'+esc(name)+' preview"><p style="font-size:12px;color:var(--text-3);margin-bottom:12px">Screenshot ready: <b>'+esc(S.uploadImg.name)+'</b> — drag &amp; drop this file into the GitHub Issue after it opens.</p>':'';
-    const issueUrl=SUBMIT_ISSUE_URL+'&title='+encodeURIComponent('Add '+name)+'&body='+encodeURIComponent('Name: '+name+'\nType: '+typeLabel+' ('+kind+')\nCategory: '+catLabel+'\nVersions: GIMP '+vers.join(', ')+'\nLicense: '+lic+'\nURL: '+url+'\nScreenshot: '+(imgMeta?imgMeta.name+' (attach below)':'none')+'\n\n'+desc);
+    const issueUrl=issueDraftURL('Add: '+name,'Name: '+name+'\nType: '+typeLabel+' ('+kind+')\nCategory: '+catLabel+'\nVersions: GIMP '+vers.join(', ')+'\nLicense: '+lic+'\nURL: '+url+'\nScreenshot: '+(imgMeta?imgMeta.name+' (attach below)':'none')+'\n\n'+desc);
     S.uploadImg=null;
     $('#uploadCard').innerHTML='<div class="success"><div class="big-ic">'+I('check')+'</div><h2>Submission draft saved</h2>'+
       '<p>Saved locally in this browser. To submit publicly for inclusion, open the pre-filled GitHub Issue below.</p>'+shotHTML+
       '<div class="sum">'+esc(name)+' · '+esc(typeLabel)+' · '+esc(kind)+' · GIMP '+vers.join(' / ')+' · '+esc(lic)+'</div>'+
-      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="'+issueUrl+'" target="_blank" rel="noopener noreferrer">Open GitHub Issue '+I('external')+'</a>'+
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="'+esc(issueUrl)+'" target="_blank" rel="noopener noreferrer">Open GitHub Issue '+I('external')+'</a>'+
       '<button type="button" class="btn btn-secondary" id="submitAnother">Submit another</button></div></div>';
     toast('Draft saved locally');
   }

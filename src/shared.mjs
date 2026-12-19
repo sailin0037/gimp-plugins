@@ -1,5 +1,7 @@
 export const SITE_URL = 'https://gimpplugins.com';
-export const SUBMIT_ISSUE_URL = 'https://github.com/sailin0037/gimp-plugins/issues/new?template=submit-extension.yml';
+export const INDEXNOW_KEY = 'a68321a3376ef6c679f0bc6ba8a70d53';
+export const ISSUE_URL = 'https://github.com/sailin0037/gimp-plugins/issues/new';
+export const SUBMIT_ISSUE_URL = `${ISSUE_URL}?template=submit-extension.yml`;
 
 export const TYPES = { plugin: 'Plugin', script: 'Script', brush: 'Brush pack', theme: 'Theme' };
 export const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python', Binary: 'Binary', 'Script-Fu': 'Script-Fu', Brushes: 'Brushes', Theme: 'Theme' };
@@ -103,17 +105,18 @@ export function titleCoverHTML(p, categoryLabel, extraCls = '') {
 export function installInfoFor(p, osKey) {
   const set = PATHS[osKey] || PATHS.windows;
   const isV3 = p.v.includes('3.x');
+  if (!isV3 && !p.v.includes('2.10')) return null;
   if (p.kind === 'GEGL') {
     const note = osKey === 'linux'
       ? 'GEGL plugins go into gegl-0.4/plug-ins (for Flatpak: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/). Restart GIMP after copying.'
       : `Copy the GEGL library file (${osKey === 'windows' ? '.dll' : '.so / .dylib'}) into your local gegl-0.4/plug-ins folder, then restart GIMP.`;
     return { label: `${set.label} — GEGL plug-ins folder`, path: set.gegl, note };
   }
-  if (p.type === 'script' || p.kind === 'Script-Fu') {
+  if (p.kind === 'Script-Fu') {
     return {
       label: `${set.label} — Scripts folder${isV3 ? ' (GIMP 3.x)' : ' (GIMP 2.10)'}`,
       path: isV3 ? set.scripts3 : set.scripts2,
-      note: 'Copy the .scm or .py script file here, then run Filters \u2192 Script-Fu \u2192 Refresh Scripts in GIMP.'
+      note: 'Traditional Script-Fu scripts (.scm) go here. For a standalone Script-Fu plug-in, follow the upstream installation instructions.'
     };
   }
   if (p.type === 'brush' || p.kind === 'Brushes') {
@@ -131,12 +134,10 @@ export function installInfoFor(p, osKey) {
     };
   }
   if (isV3) {
-    const folder = p.slug || p.id;
-    const pth = set.v3.replace('<plugin-folder>', folder);
     return {
       label: `${set.label} — GIMP 3.x plug-ins (matching subfolder required)`,
-      path: pth,
-      note: `GIMP 3.x requires each plug-in to live inside a subfolder whose name matches its executable (${folder}/)${osKey !== 'windows' ? ' — run chmod +x on the executable.' : '.'}${osKey === 'linux' ? ` Flatpak: ~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/${folder}/` : ''}`
+      path: set.v3.split('<plugin-folder>')[0],
+      note: `Follow the project's install instructions. For a manual install, use a subfolder named after the plug-in file without its extension${osKey !== 'windows' ? ' and make the file executable.' : '.'}${osKey === 'linux' ? ' Flatpak: ~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/' : ''}`
     };
   }
   return {

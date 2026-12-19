@@ -1,5 +1,5 @@
 name: Submit a GIMP extension
-description: Propose a new plugin, GEGL filter, Script-Fu script, brush pack, or theme for gimpplugins.com.
+description: Propose a new plugin, GEGL filter, Script-Fu script, brush pack, or theme for the gimpplugins directory.
 title: "Add: "
 labels: ["submission"]
 body:

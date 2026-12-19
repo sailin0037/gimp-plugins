@@ -90,7 +90,8 @@
     "kind": "Binary",
     "cat": "retouch",
     "v": [
-      "2.10"
+      "2.10",
+      "3.x"
     ],
     "os": [
       "Win",
@@ -99,12 +100,13 @@
     ],
     "legacy": false,
     "featured": 3,
-    "upd": "2024-06-18",
+    "upd": "2026-03-31",
     "lic": "GPL-3.0",
     "url": "https://github.com/bootchk/resynthesizer",
-    "dlUrl": "https://github.com/bootchk/resynthesizer/releases/latest",
-    "dlLabel": "Direct release",
+    "dlUrl": "https://github.com/bootchk/resynthesizer/releases",
+    "dlLabel": "Official releases",
     "img": "/images/plugins/resynthesizer.webp",
+    "imgIllustration": true,
     "tags": [
       "heal",
       "content-aware",
@@ -118,7 +120,7 @@
       "Uncrop: extend canvases with plausible content",
       "Scriptable wrappers for batch cleanup"
     ],
-    "note": "Classic 2.10 builds use Python 2 wrappers. Check upstream releases for GIMP 3.x port status."
+    "note": "Choose Resynthesizer 3 for GIMP 3.x and an older release for GIMP 2.10. Upstream provides Linux and macOS instructions. Windows support for GIMP 3.x depends on community builds."
   },
   {
     "id": "bimp",
@@ -129,16 +131,16 @@
     "kind": "Binary",
     "cat": "batch",
     "v": [
-      "2.10",
-      "3.x"
+      "2.10"
     ],
     "os": [
       "Win",
-      "Linux"
+      "Linux",
+      "macOS"
     ],
     "legacy": false,
     "featured": 4,
-    "upd": "2026-09-30",
+    "upd": "2021-08-03",
     "lic": "GPL-3.0",
     "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
     "dlUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest",
@@ -156,9 +158,9 @@
       "Chain multiple operations in a single run",
       "Watermarks with position, opacity and scaling",
       "Per-format quality settings on conversion",
-      "Supports GIMP 2.10 and 3.x"
+      "Supports GIMP 2.10"
     ],
-    "note": "Test your queue on a handful of sample files before running it across a full archive."
+    "note": "The original BIMP release is for GIMP 2.10. Check the release notes for macOS requirements."
   },
   {
     "id": "darktable",
@@ -305,6 +307,7 @@
     "dlUrl": "https://sourceforge.net/projects/gimp-tools/files/",
     "dlLabel": "Direct official file",
     "img": "/images/plugins/ofnuts.webp",
+    "imgIllustration": true,
     "tags": [
       "paths",
       "precision",
@@ -345,6 +348,7 @@
     "dlUrl": "https://github.com/pixlsus/wavelet-decompose/releases",
     "dlLabel": "Direct release",
     "img": "/images/plugins/wavelet-decompose.webp",
+    "imgIllustration": true,
     "tags": [
       "frequency-separation",
       "skin",
@@ -422,6 +426,7 @@
     "dlUrl": "https://github.com/seebk/GIMP-Lensfun/releases",
     "dlLabel": "Direct release",
     "img": "/images/plugins/lensfun.webp",
+    "imgIllustration": true,
     "tags": [
       "lens",
       "distortion",
@@ -574,6 +579,7 @@
     "dlUrl": "https://liquidrescale.wikidot.com/en:download-page",
     "dlLabel": "Direct official file",
     "img": "/images/plugins/liquid-rescale.webp",
+    "imgIllustration": true,
     "tags": [
       "seam-carving",
       "resize"
@@ -611,6 +617,7 @@
     "dlUrl": "https://github.com/auris/gimp-save-for-web/releases",
     "dlLabel": "Direct release",
     "img": "/images/plugins/save-for-web.webp",
+    "imgIllustration": true,
     "tags": [
       "jpeg",
       "compression",
@@ -649,6 +656,7 @@
     "dlUrl": "https://github.com/RamonMiranda/gimp-paint-studio/releases",
     "dlLabel": "Direct release",
     "img": "/images/plugins/paint-studio.webp",
+    "imgIllustration": true,
     "tags": [
       "brushes",
       "painting",
@@ -725,6 +733,7 @@
     "dlUrl": "https://github.com/aferrero2707/PhFGimp/releases",
     "dlLabel": "Direct release",
     "img": "/images/plugins/photoflow.webp",
+    "imgIllustration": true,
     "tags": [
       "raw",
       "layers",
@@ -1022,6 +1031,7 @@
     "dlUrl": "https://www.shallowsky.com/software/pandora/",
     "dlLabel": "Direct official file",
     "img": "/images/plugins/pandora.webp",
+    "imgIllustration": true,
     "tags": [
       "panorama",
       "stitching"
