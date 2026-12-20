@@ -209,7 +209,7 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
     syncBrowseControls();
   }
 
-  function hydrateDirectoryFromURL() {
+  async function hydrateDirectoryFromURL() {
     const shell = $('.browse-shell'); if (!shell) return;
     const q = new URLSearchParams(location.search);
     const d = S.disc;
@@ -223,7 +223,9 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
     d.sort = ['featured', 'updated', 'v3', 'az'].includes(q.get('sort')) ? q.get('sort') : 'featured';
     d.limit = q.size ? 12 : Number(shell.dataset.limit);
     const ds = $('#discSearch'); if (ds) ds.value = d.q;
-    renderResults();
+    // The initial unfiltered grid is already rendered by the build.
+    if (!q.size && d.view === 'grid' && !catalogPromise) return;
+    if (await loadCatalog()) renderResults();
   }
 
   let navSearchObs = null;
@@ -438,9 +440,5 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
   const folders = $$('#installHelper details');
   const preferred = folders.find(el => el.dataset.platform === S.os);
   if (preferred) preferred.open = true;
-  if ($('.browse-shell')) {
-    loadCatalog().then(loaded => {
-      if (loaded) hydrateDirectoryFromURL();
-    });
-  }
+  if ($('.browse-shell')) hydrateDirectoryFromURL();
 })();

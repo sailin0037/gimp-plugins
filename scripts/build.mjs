@@ -32,7 +32,16 @@ const readModule = name => fs.readFileSync(path.join(root, 'src', name), 'utf8')
   .replace('./shared.mjs', `./${sharedName}`);
 const submit = readModule('submit.js');
 const submitName = `submit.${assetHash(submit)}.js`;
-const catalog = JSON.stringify({ categories: cats, plugins });
+// Keep the browser cache valid when only installation notes or citations change.
+const catalog = JSON.stringify({
+  categories: cats.map(({ id, name, icon }) => ({ id, name, icon })),
+  plugins: plugins.map(p => ({
+    id: p.id, slug: p.slug, name: p.name, author: p.author, url: p.url,
+    type: p.type, kind: p.kind, cat: p.cat, lic: p.lic, os: p.os, v: p.v,
+    desc: p.desc, about: p.about, tags: p.tags, feat: p.feat,
+    legacy: p.legacy, featured: p.featured, upd: p.upd, releaseAssets: p.releaseAssets
+  }))
+});
 const catalogFile = `/assets/catalog.${assetHash(catalog)}.json`;
 const js = readModule('app.js').replace('./submit.js', `./${submitName}`);
 const cssFile = `/assets/styles.${assetHash(css)}.css`;
@@ -123,6 +132,8 @@ function layout({ title, description, canonicalPath, nav = '', body, schema = nu
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>${themeScript}</script>
+<link rel="stylesheet" href="${cssFile}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eace6e18" />\n' : ''}${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
@@ -143,9 +154,6 @@ ${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eac
 <link rel="modulepreload" href="${jsFile}">
 <link rel="modulepreload" href="/assets/${sharedName}">
 <meta name="catalog" content="${catalogFile}">
-${body.includes('class="browse-shell"') ? `<link rel="preload" href="${catalogFile}" as="fetch" crossorigin>` : ''}
-<script>${themeScript}</script>
-${canonicalPath === '/' ? `<style>${css}</style>` : `<link rel="stylesheet" href="${cssFile}">`}
 ${ldTag}
 </head>
 <body${body.includes('id="heroSearch"') || body.includes('id="discSearchForm"') ? ' class="has-page-search"' : ''}>
@@ -558,6 +566,12 @@ ${pageHeaders}
 
 /site.webmanifest
   Cache-Control: public, max-age=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
 
 /data/*
   Cache-Control: public, max-age=300
