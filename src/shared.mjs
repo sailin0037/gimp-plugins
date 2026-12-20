@@ -88,35 +88,52 @@ export function cardTagsHTML(p, maxTags = 3, longVer = false) {
   return out.join('');
 }
 
-export function cardFootHTML(p) {
-  const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-  const osHTML = (p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('');
-  return `<div class="card-foot"><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div>`;
-}
-
-export function listingCreditHTML(p) {
+export function reportURL(p) {
   const report = new URL(ISSUE_URL);
   report.searchParams.set('title', 'Correction or removal: ' + p.name);
   report.searchParams.set('body', 'Listing: ' + SITE_URL + pluginHref(p) + '\nUpstream: ' + p.url + '\n\nRequested correction or removal:\n');
+  return report.href;
+}
+
+export function listingCreditHTML(p) {
   return `<div class="listing-credit">
     <span>by <b>${esc(p.author)}</b> &middot; ${esc(p.lic)}</span>
     <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(p.url))} ${I('external')}</a>
-    <a class="report-link" href="${esc(report.href)}" target="_blank" rel="noopener noreferrer">Report Error / Request Removal</a>
+    <a class="report-link" href="${esc(reportURL(p))}" target="_blank" rel="noopener noreferrer">Report Error / Request Removal</a>
   </div>`;
 }
 
-export function listingViews({ catName, catIcon, saved = new Set(), dateLabel = formatDate }) {
-  function heartBtn(p, cls = '') {
+export function listingViews({ catName, saved = new Set(), dateLabel = formatDate }) {
+  function saveButton(p, row) {
     const on = saved.has(p.id);
-    return `<button type="button" class="heart ${cls}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${I('heart')}</button>`;
+    return `<button type="button" class="${row ? 'row-save' : 'heart'}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${row ? `<span class="save-lbl">${on ? 'Saved' : 'Save'}</span>` : I('heart')}</button>`;
   }
-  function cardHTML(p) {
-    return `<article class="card" data-action="open" data-href="${pluginHref(p)}"><div class="card-body">${heartBtn(p)}<span class="eyebrow">${TYPES[p.type]} · ${esc(catName(p.cat))}</span><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3>${listingCreditHTML(p)}<p class="card-desc">${esc(p.desc)}</p><div class="tags">${cardTagsHTML(p, 3, false)}</div>${cardFootHTML(p)}</div></article>`;
+  function listingHTML(p, row) {
+    const platforms = p.os.map(os => os === 'Win' ? 'Windows' : os);
+    const status = p.v.length ? p.v.join(' \u00b7 ') : p.kind === 'GEGL' ? 'GEGL' : '';
+    const topics = p.tags.slice(0, status || p.legacy ? 2 : 3);
+    return `<article class="card${row ? ' row-card' : ''}" data-action="open" data-href="${pluginHref(p)}">
+      <small class="eyebrow">${esc(catName(p.cat))}</small>
+      ${row ? `<div class="row-controls"><time datetime="${p.upd}">${dateLabel(p.upd)}</time>${saveButton(p, true)}</div>` : saveButton(p, false)}
+      <h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3>
+      <p class="card-desc">${esc(p.desc)}</p>
+      <p class="card-credit">By ${esc(p.author)}<span>${esc(p.lic)}${p.v.length ? '' : ' &middot; Compatibility unverified'}</span></p>
+      <div class="tags">
+        ${status ? `<span class="tag ver">${esc(status)}</span>` : ''}
+        ${p.legacy ? '<span class="tag legacy">Legacy</span>' : ''}
+        ${topics.map(tag => `<span class="tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}
+      </div>
+      <div class="card-foot">
+        ${esc([...platforms, KIND_LABEL[p.kind]].join(' \u00b7 '))}
+        <div class="card-actions">
+          <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View project${row ? '' : ' <span aria-hidden="true">&nearr;</span>'}</a>
+          <a class="report-link" href="${esc(reportURL(p))}" title="Report Error / Request Removal" aria-label="Report issue or request removal of ${esc(p.name)}" target="_blank" rel="noopener noreferrer">Report issue</a>
+        </div>
+      </div>
+    </article>`;
   }
-  function rowHTML(p) {
-    const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-    return `<article class="row-card" data-action="open" data-href="${pluginHref(p)}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3></div>${listingCreditHTML(p)}<p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${dateLabel(p.upd)}</span>${heartBtn(p, 'row-heart')}</div></article>`;
-  }
+  const cardHTML = p => listingHTML(p, false);
+  const rowHTML = p => listingHTML(p, true);
   return { cardHTML, rowHTML };
 }
 

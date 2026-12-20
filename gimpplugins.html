@@ -25,7 +25,7 @@
 }
 [data-theme="dark"]{
   color-scheme:dark;
-  --bg:#202022;--raise:#28282b;--sunken:#1a1a1c;--hover:#303034;
+  --bg:#1c1d20;--raise:#28282b;--sunken:#1a1a1c;--hover:#303034;
   --border:#3a3a3f;--soft:#313136;
   --text:#f2f2f3;--text-2:#b9b9bf;--text-3:#8f8f97;
   --scrim:rgba(10,10,12,.62);--shadow:0 8px 28px rgba(0,0,0,.35);
@@ -200,36 +200,61 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .see-all{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent);flex:none}
 .see-all:hover{text-decoration:underline}
 .see-all .ic{width:15px;height:15px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-
-/* ============ cards ============ */
-.card{background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
-  transition:border-color .15s,transform .15s,box-shadow .15s}
-.card:hover{border-color:var(--border);transform:translateY(-2px);box-shadow:var(--shadow)}
-.thumb-icon{display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--accent-soft);border:1px solid var(--soft)}
-.row-icon.thumb-icon .ic{width:24px;height:24px}
+.home-sections{width:92%;max-width:1392px;margin:auto}
+:is(#featured,#recent){scroll-margin-top:var(--nav-h)}
+:is(#featured,#recent) .sec-head{margin-bottom:25px}
+:is(#featured,#recent) h2{font-size:clamp(26px,2.5vw,34px);line-height:1.2;letter-spacing:-.035em}
+:is(#featured,#recent) .sub{margin-top:7px;font-size:16px;line-height:1.55;color:var(--text-2)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+[data-theme="dark"] .card{
+  --raise:#26272b;--soft:#393a40;--border:#555860;--text:#f7f8fb;
+  --text-2:#d2d5dd;--text-3:#aeb4c0;--sunken:#33353b;--accent:#91bcff;
+  --green:#88e0bc;--green-soft:#203c34;--hover:#393a41;
+}
+.card{
+  background:var(--raise);color:var(--text);border:1px solid var(--soft);border-radius:16px;
+  padding:21px;display:flex;flex-direction:column;position:relative;min-width:0;
+  font:400 15px/1.55 var(--font);cursor:pointer;transition:border-color .15s;
+}
+.card:hover{border-color:var(--border)}
+.card .eyebrow{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--text-3);line-height:20px;padding-right:32px}
+.card h3{margin:8px 0;font-size:23px;line-height:1.25;letter-spacing:-.028em;overflow-wrap:anywhere}
+.card a:hover{text-decoration:underline;text-underline-offset:4px}
+.card .heart{right:14px;top:13px;width:34px;height:34px;color:var(--text-2);background:none;backdrop-filter:none;transform:none}
+.card .heart:hover{background:var(--hover)}
+.card .heart .ic{width:18px;height:18px}
+.card .heart.on .ic{fill:#ff91a6;stroke:#ff91a6}
+.card-desc{color:var(--text-2);min-height:4.65em;text-wrap:pretty}
+.card-credit{font-size:13px;color:var(--text-3);margin:13px 0 18px}
+.card-credit span{display:block}
+.card .tags{margin-top:auto}
+.card .tags .tag{background:var(--sunken);color:var(--text-2);border:none;border-radius:6px;font-size:12px;font-weight:400;line-height:23px;padding:1px 8px}
+.card .tags .tag::first-letter{text-transform:uppercase}
+.card .tags .ver{color:var(--green);background:var(--green-soft)}
+.card-foot{border-top:1px solid var(--soft);padding-top:14px;margin-top:18px;color:var(--text-3);font-size:12.5px}
+.card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;gap:6px;flex-wrap:wrap}
+.card-actions a:first-child{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:600}
+@media(max-width:1270px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:645px){
+  .grid4{grid-template-columns:1fr}
+  .card-desc{min-height:0}
+  .card{padding:19px}
+  :is(#featured,#recent) .sec-head{align-items:flex-start;flex-direction:column;gap:10px}
+}
 .badge-new{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:6px}
 .heart{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(15,15,18,.55);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s,transform .1s;backdrop-filter:blur(4px)}
 .heart:hover{background:rgba(15,15,18,.8);transform:scale(1.08)}
 .heart .ic{width:16px;height:16px}
 .heart.on{color:var(--accent)}
 .heart.on .ic{fill:var(--accent);stroke:var(--accent)}
-.card-body{position:relative}
-.card-body .eyebrow,.card-body h3{padding-right:30px}
-.card-body .tags{margin-bottom:14px}
 .listing-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:4px 0 10px;color:var(--text-2);font-size:13px;overflow-wrap:anywhere}
 .listing-credit a{color:var(--accent);font-weight:600}
 .listing-credit a:hover{text-decoration:underline}
 .listing-credit .ic{width:12px;height:12px}
 .listing-credit .report-link{font-size:12px;font-weight:500;color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
 .det-info .listing-credit{font-size:15px}
-.card-body{padding:16px 18px 15px;display:flex;flex-direction:column;flex:1}
-.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
-.card-body h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:5px 0 5px}
-.card-desc{font-size:13.5px;color:var(--text-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .tag{font-size:11.5px;font-weight:500;color:var(--text-2);border:1px solid var(--border);border-radius:6px;padding:2px 9px}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid var(--soft);font-size:11.5px;color:var(--text-2);flex-wrap:wrap}
 .meta-lic{font-family:var(--mono);font-size:11px;color:var(--text-3);white-space:nowrap}
 .meta-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-left:auto}
 .mbadge{font-size:10.5px;font-weight:600;padding:1.5px 6px;border-radius:4px;background:var(--sunken);border:1px solid var(--soft);color:var(--text-2);white-space:nowrap}
@@ -267,25 +292,25 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 
 /* ============ list rows ============ */
 .rows{display:flex;flex-direction:column;gap:12px}
-.row-card{display:flex;gap:16px;background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:15px 18px;cursor:pointer;transition:border-color .15s,background .15s;align-items:flex-start}
-.row-card:hover{border-color:var(--border);background:var(--hover)}
-.row-icon{width:62px;height:62px;border-radius:10px;object-fit:cover;background:var(--sunken);flex:none}
-.row-main{flex:1;min-width:0}
-.row-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.row-title h3{font-size:15.5px;font-weight:700}
-.row-title .by{font-size:12.5px;color:var(--text-3)}
-.row-desc{font-size:13.5px;color:var(--text-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.row-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.row-tags .tag{font-size:11px;padding:1px 8px}
-.tag.ver{color:var(--green);border-color:var(--green)}
-.tag.legacy{color:var(--amber);border-color:var(--amber)}
-.row-side{flex:none;text-align:right;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--text-2);align-items:flex-end}
-.row-side .dl{display:flex;align-items:center;gap:5px;font-weight:700;font-size:13.5px;color:var(--text)}
-.row-side .dl .ic{width:14px;height:14px;color:var(--text-3)}
-.row-side .upd{color:var(--text-3);font-size:12px;display:flex;align-items:center;gap:5px}
-.row-side .upd .ic{width:12px;height:12px}
-.row-heart{position:static;background:var(--sunken);color:var(--text-3);width:30px;height:30px}
-.row-heart:hover{background:var(--border);color:var(--text)}
+.card.row-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,auto);column-gap:32px;align-items:start}
+.row-card .eyebrow{grid-area:1/1}
+.row-card h3{grid-area:2/1;margin:4px 0}
+.row-card .card-desc{grid-area:3/1;min-height:0}
+.row-card .card-credit{grid-area:4/1;margin:7px 0 0}
+.row-card .card-credit span{display:inline}
+.row-card .card-credit span::before{content:" \00b7  "}
+.row-card .tags{grid-area:5/1;margin-top:12px}
+.row-card .card-foot{grid-area:2/2/6/3;align-self:end;margin:0;border:0;padding:0;text-align:right}
+.row-card .card-actions{justify-content:flex-end;gap:20px}
+.row-controls{grid-area:1/2;display:flex;align-items:center;justify-content:flex-end;gap:20px;color:var(--text-3);font-size:13px;line-height:20px}
+.row-controls button{color:var(--accent);font-weight:600}
+.row-controls button:hover{text-decoration:underline}
+@media(max-width:760px){
+  .card.row-card{display:flex;align-items:stretch;gap:0}
+  .row-card .card-foot{align-self:stretch;text-align:left;margin-top:16px;padding-top:12px;border-top:1px solid var(--soft)}
+  .row-card .card-actions,.row-controls{justify-content:space-between}
+  .row-controls{order:-1;margin-bottom:8px}
+}
 
 /* ============ category tiles / cta ============ */
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -533,7 +558,6 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 
 /* ============ responsive ============ */
 @media (max-width:1100px){
-  .grid4{grid-template-columns:repeat(3,1fr)}
   .cat-grid{grid-template-columns:repeat(3,1fr)}
   .nav-search-box{width:190px}
 }
@@ -551,20 +575,13 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
   .foot-brand{grid-column:1/-1}
 }
 @media (max-width:760px){
-  .grid4{grid-template-columns:repeat(2,1fr)}
   .cat-grid{grid-template-columns:repeat(2,1fr)}
   .det-stats{grid-template-columns:repeat(2,1fr);gap:12px 0}
-  .row-side .upd{display:none}
   .hero{padding-top:calc(var(--nav-h) + 56px)}
 }
 @media (max-width:560px){
   .wrap{padding:0 16px}
-  .grid4{grid-template-columns:1fr}
   .disc-grid{grid-template-columns:1fr}
-  .row-card{flex-direction:column;gap:10px}
-  .row-card .row-icon{display:none}
-  .row-card .row-side{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
-  .row-heart{margin-left:auto}
   .field-row{grid-template-columns:1fr}
   .det-actions{width:100%}
   .cta{padding:22px}
@@ -616,21 +633,11 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 .browse-bar .view-toggle{border-radius:6px;border-color:var(--border)}
 .browse-bar .view-toggle button{width:36px;height:36px}
 .home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.browse-shell .card{border-radius:8px;border-color:var(--soft);box-shadow:none;background:var(--raise)}
-.browse-shell .card:hover{transform:none;box-shadow:none;border-color:var(--accent)}
-.browse-shell .card-body{padding:14px}
-.browse-shell .card-body h3{font-size:16px}
-.browse-shell .card-desc{font-size:13px;min-height:38px}
-.browse-shell .card-foot{display:flex;padding-top:10px;margin-top:auto}
 .browse-shell .badge-new{display:none}
-.browse-shell .row-card{border-radius:7px;border-color:var(--soft);background:var(--raise)}
-.browse-shell .row-card:hover{border-color:var(--accent);background:var(--hover)}
 .browse-shell .tag{border-radius:5px}
 .browse-shell .tag.ver{color:var(--green);border-color:var(--green)}
 .browse-shell .cta{margin-top:26px;border-radius:10px;border-color:var(--soft)}
 .browse-shell .empty{border-radius:8px}
-.row-side{min-width:136px}
-.row-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:1050px){
   .browse-shell{grid-template-columns:190px minmax(0,1fr);gap:22px}
   .home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -809,7 +816,7 @@ const P=[
       "inpaint",
       "denoise"
     ],
-    "desc": "G'MIC-Qt adds filters for denoising, film looks, and sharpening. Choose the build for GIMP 3 or 2.10.",
+    "desc": "Reduce noise, sharpen details and give photos a film look with G’MIC filters.",
     "about": "G'MIC (GREYC's Magic for Image Computing) is a full image-processing framework that plugs into GIMP as a single dockable dialog. It ships with over 600 filters, from subtle repair tools to complete film emulations, and refreshes its filter definitions on demand. Maintained by David Tschumperlé and the GREYC team since 2008.",
     "feat": [
       "600+ filters with live preview and zoomable before/after",
@@ -851,13 +858,13 @@ const P=[
     "dlUrl": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest",
     "dlLabel": "Direct release",
     "tags": [
-      "layer-effects",
+      "layers",
       "text",
       "stroke",
       "bevel",
       "glow"
     ],
-    "desc": "Photoshop-style layer effects powered by GEGL — strokes, bevels, shadows, glows and gradients.",
+    "desc": "Add outlines, bevels and drop shadows to text and layers in GIMP.",
     "about": "GEGL Effects brings non-destructive layer and text styling to GIMP using chained GEGL operations. Installed in your local gegl-0.4/plug-ins directory rather than the standard GIMP plug-ins folder.",
     "feat": [
       "Drop shadow, outer/inner glow, stroke and bevel",
@@ -891,10 +898,10 @@ const P=[
     "dlLabel": "Upstream project",
     "tags": [
       "heal",
-      "content-aware",
-      "texture"
+      "texture",
+      "content-aware"
     ],
-    "desc": "Content-aware fill for GIMP. Heal Selection removes objects like they were never there.",
+    "desc": "Remove unwanted objects and fill the gaps with texture from nearby areas.",
     "about": "Resynthesizer synthesizes texture from the surrounding image to fill selections — GIMP's answer to content-aware fill. Heal Selection is the wrapper most users reach for daily: select the object, run it, and let it blend surrounding texture.",
     "feat": [
       "Heal Selection: erase objects with surrounding texture",
@@ -944,7 +951,7 @@ const P=[
       "watermark",
       "convert"
     ],
-    "desc": "Batch process whole folders — resize, rename, watermark, convert and compress.",
+    "desc": "Resize, rename, watermark or convert a whole folder of images at once.",
     "about": "BIMP (Batch Image Manipulation Plugin) chains manipulations into a queue and runs them across entire folders. Resize, crop, watermark, rename, change format and adjust compression in one pass.",
     "feat": [
       "Chain multiple operations in a single run",
@@ -1920,39 +1927,56 @@ function cardTagsHTML(p, maxTags = 3, longVer = false) {
   return out.join('');
 }
 
-function cardFootHTML(p) {
-  const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-  const osHTML = (p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('');
-  return `<div class="card-foot"><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div>`;
-}
-
-function listingCreditHTML(p) {
+function reportURL(p) {
   const report = new URL(ISSUE_URL);
   report.searchParams.set('title', 'Correction or removal: ' + p.name);
   report.searchParams.set('body', 'Listing: ' + SITE_URL + pluginHref(p) + '\nUpstream: ' + p.url + '\n\nRequested correction or removal:\n');
+  return report.href;
+}
+
+function listingCreditHTML(p) {
   return `<div class="listing-credit">
     <span>by <b>${esc(p.author)}</b> &middot; ${esc(p.lic)}</span>
     <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(p.url))} ${I('external')}</a>
-    <a class="report-link" href="${esc(report.href)}" target="_blank" rel="noopener noreferrer">Report Error / Request Removal</a>
+    <a class="report-link" href="${esc(reportURL(p))}" target="_blank" rel="noopener noreferrer">Report Error / Request Removal</a>
   </div>`;
 }
 
-function listingViews({ catName, catIcon, saved = new Set(), dateLabel = rel }) {
-  function heartBtn(p, cls = '') {
+function listingViews({ catName, saved = new Set(), dateLabel = rel }) {
+  function saveButton(p, row) {
     const on = saved.has(p.id);
-    return `<button type="button" class="heart ${cls}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${I('heart')}</button>`;
+    return `<button type="button" class="${row ? 'row-save' : 'heart'}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${row ? `<span class="save-lbl">${on ? 'Saved' : 'Save'}</span>` : I('heart')}</button>`;
   }
-  function cardHTML(p) {
-    return `<article class="card" data-action="open" data-id="${p.id}"><div class="card-body">${heartBtn(p)}<span class="eyebrow">${TYPES[p.type]} · ${esc(catName(p.cat))}</span><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3>${listingCreditHTML(p)}<p class="card-desc">${esc(p.desc)}</p><div class="tags">${cardTagsHTML(p, 3, false)}</div>${cardFootHTML(p)}</div></article>`;
+  function listingHTML(p, row) {
+    const platforms = p.os.map(os => os === 'Win' ? 'Windows' : os);
+    const status = p.v.length ? p.v.join(' \u00b7 ') : p.kind === 'GEGL' ? 'GEGL' : '';
+    const topics = p.tags.slice(0, status || p.legacy ? 2 : 3);
+    return `<article class="card${row ? ' row-card' : ''}" data-action="open" data-id="${p.id}">
+      <small class="eyebrow">${esc(catName(p.cat))}</small>
+      ${row ? `<div class="row-controls"><time datetime="${p.upd}">${dateLabel(p.upd)}</time>${saveButton(p, true)}</div>` : saveButton(p, false)}
+      <h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3>
+      <p class="card-desc">${esc(p.desc)}</p>
+      <p class="card-credit">By ${esc(p.author)}<span>${esc(p.lic)}${p.v.length ? '' : ' &middot; Compatibility unverified'}</span></p>
+      <div class="tags">
+        ${status ? `<span class="tag ver">${esc(status)}</span>` : ''}
+        ${p.legacy ? '<span class="tag legacy">Legacy</span>' : ''}
+        ${topics.map(tag => `<span class="tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}
+      </div>
+      <div class="card-foot">
+        ${esc([...platforms, KIND_LABEL[p.kind]].join(' \u00b7 '))}
+        <div class="card-actions">
+          <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View project${row ? '' : ' <span aria-hidden="true">&nearr;</span>'}</a>
+          <a class="report-link" href="${esc(reportURL(p))}" title="Report Error / Request Removal" aria-label="Report issue or request removal of ${esc(p.name)}" target="_blank" rel="noopener noreferrer">Report issue</a>
+        </div>
+      </div>
+    </article>`;
   }
-  function rowHTML(p) {
-    const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-    return `<article class="row-card" data-action="open" data-id="${p.id}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3></div>${listingCreditHTML(p)}<p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${dateLabel(p.upd)}</span>${heartBtn(p, 'row-heart')}</div></article>`;
-  }
+  const cardHTML = p => listingHTML(p, false);
+  const rowHTML = p => listingHTML(p, true);
   return { cardHTML, rowHTML };
 }
 
-const { cardHTML, rowHTML } = listingViews({ catName, catIcon, saved: S.saved });
+const { cardHTML, rowHTML } = listingViews({ catName, saved: S.saved });
 
 /* ================= dynamic OS install path helper ================= */
 function installInfoFor(p, osKey, version) {
@@ -2061,8 +2085,8 @@ function renderHome(){
     '<div class="hero-stats"><div><b>'+P.length+'</b>extensions</div><div><b>'+v3n+'</b>for GIMP 3.x</div><div><b>'+geglN+'</b>GEGL filter'+(geglN===1?'':'s')+'</div></div>'+
     '<div class="hero-pop"><span>Popular:</span>'+['gmic','gegl-effects','resynthesizer','bimp','photogimp'].map(id=>'<a class="pop-chip" href="'+pluginHref(byId(id))+'">'+esc(byId(id).name)+'</a>').join('')+'</div>'+
     '</div></section>'+
-    '<div class="wrap">'+
-    '<section class="section"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Curated community tools with direct upstream links.</p></div>'+
+    '<div class="home-sections">'+
+    '<section class="section" id="featured"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Explore community tools for GIMP and visit their project pages.</p></div>'+
     '<a class="see-all" href="/extensions/?type=plugin">See all '+I('arrowR')+'</a></div>'+
     '<div class="grid4">'+feat.map(cardHTML).join('')+'</div></section>'+
     '<section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub">Ready for GIMP 3.0, 3.2 and newer releases.</p></div>'+
@@ -2070,8 +2094,8 @@ function renderHome(){
     '<section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div>'+
     '<a class="see-all" href="/extensions/?type=script">See all '+I('arrowR')+'</a></div>'+
     '<div class="grid4">'+scripts.map(cardHTML).join('')+'</div></section>'+
-    '<section class="section"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div>'+
-    '<a class="see-all" href="/extensions/?sort=updated">See all '+I('arrowR')+'</a></div>'+
+    '<section class="section" id="recent"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div>'+
+    '<a class="see-all" href="/extensions/?sort=updated">See all</a></div>'+
     '<div class="rows">'+recent.map(rowHTML).join('')+'</div></section>'+
     '<section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div>'+
     '<div class="cat-grid">'+CATS.map(c=>'<a class="cat-tile" href="'+catHref(c.id)+'">'+I(c.icon)+'<b>'+esc(c.name)+'</b><span>'+(counts[c.id]||0)+'</span></a>').join('')+'</div></section>'+

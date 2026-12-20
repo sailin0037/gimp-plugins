@@ -29,7 +29,7 @@
       "inpaint",
       "denoise"
     ],
-    "desc": "G'MIC-Qt adds filters for denoising, film looks, and sharpening. Choose the build for GIMP 3 or 2.10.",
+    "desc": "Reduce noise, sharpen details and give photos a film look with G’MIC filters.",
     "about": "G'MIC (GREYC's Magic for Image Computing) is a full image-processing framework that plugs into GIMP as a single dockable dialog. It ships with over 600 filters, from subtle repair tools to complete film emulations, and refreshes its filter definitions on demand. Maintained by David Tschumperlé and the GREYC team since 2008.",
     "feat": [
       "600+ filters with live preview and zoomable before/after",
@@ -71,13 +71,13 @@
     "dlUrl": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest",
     "dlLabel": "Direct release",
     "tags": [
-      "layer-effects",
+      "layers",
       "text",
       "stroke",
       "bevel",
       "glow"
     ],
-    "desc": "Photoshop-style layer effects powered by GEGL — strokes, bevels, shadows, glows and gradients.",
+    "desc": "Add outlines, bevels and drop shadows to text and layers in GIMP.",
     "about": "GEGL Effects brings non-destructive layer and text styling to GIMP using chained GEGL operations. Installed in your local gegl-0.4/plug-ins directory rather than the standard GIMP plug-ins folder.",
     "feat": [
       "Drop shadow, outer/inner glow, stroke and bevel",
@@ -111,10 +111,10 @@
     "dlLabel": "Upstream project",
     "tags": [
       "heal",
-      "content-aware",
-      "texture"
+      "texture",
+      "content-aware"
     ],
-    "desc": "Content-aware fill for GIMP. Heal Selection removes objects like they were never there.",
+    "desc": "Remove unwanted objects and fill the gaps with texture from nearby areas.",
     "about": "Resynthesizer synthesizes texture from the surrounding image to fill selections — GIMP's answer to content-aware fill. Heal Selection is the wrapper most users reach for daily: select the object, run it, and let it blend surrounding texture.",
     "feat": [
       "Heal Selection: erase objects with surrounding texture",
@@ -164,7 +164,7 @@
       "watermark",
       "convert"
     ],
-    "desc": "Batch process whole folders — resize, rename, watermark, convert and compress.",
+    "desc": "Resize, rename, watermark or convert a whole folder of images at once.",
     "about": "BIMP (Batch Image Manipulation Plugin) chains manipulations into a queue and runs them across entire folders. Resize, crop, watermark, rename, change format and adjust compression in one pass.",
     "feat": [
       "Chain multiple operations in a single run",

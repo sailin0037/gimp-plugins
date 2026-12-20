@@ -125,7 +125,7 @@ import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, inst
     if ($('#results') && S.disc.saved) renderResults();
   }
 
-  const { cardHTML, rowHTML } = listingViews({ catName, catIcon, saved: S.saved, dateLabel: rel });
+  const { cardHTML, rowHTML } = listingViews({ catName, saved: S.saved, dateLabel: rel });
 
   function updateInstallHelper() {
     const ih = $('#installHelper');
