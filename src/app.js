@@ -1,4 +1,4 @@
-import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, installPathsHTML } from './shared.mjs';
+import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, pluginHref, guidePathsFor, installPathsHTML } from './shared.mjs';
 
 (function () {
   'use strict';
@@ -126,22 +126,44 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
     $$('.os-tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.os === S.os); b.setAttribute('aria-selected', b.dataset.os === S.os); });
   }
 
+  function normalizeSearch(value) {
+    return value.toLowerCase().replace(/['\u2019]/g, '').replace(/[-_]/g, ' ').trim();
+  }
+
+  function searchScore(p, query, category) {
+    const q = normalizeSearch(query);
+    const name = normalizeSearch(p.name);
+    const tags = normalizeSearch(p.tags.join(' '));
+    const fields = normalizeSearch([name, tags, category, p.author, p.kind, p.lic, TYPES[p.type],
+      p.os.join(' '), p.os.includes('Win') ? 'Windows' : '', p.desc, p.about, ...p.feat].join(' '));
+    const words = q.split(/\s+/).filter(word => !['gimp', 'plugin', 'plugins', 'for', 'in', 'to', 'how', 'a', 'an'].includes(word));
+    for (const word of words) {
+      if (['3', '3.x', '3.0', '3.2', '2.10', '2.8'].includes(word)) {
+        if (!matchesVersion(p, word === '3' ? '3.x' : word)) return 0;
+      } else if (!fields.includes(word)) return 0;
+    }
+    if (name.includes(q)) return 10;
+    if (tags.includes(q)) return 6;
+    return 1 + words.filter(word => name.includes(word) || tags.includes(word)).length;
+  }
+
+  function matchesVersion(p, version) {
+    if (version === '3.x') return supportsGimp3(p);
+    if (version === '3.0') return p.v.includes('3.x') || p.v.includes('3.0');
+    if (version === '3.2') return p.v.some(v => ['3.x', '3.2', '3.2+'].includes(v));
+    return p.v.includes(version);
+  }
+
   function discFiltered() {
     const d = S.disc, q = d.q.trim().toLowerCase();
     const list = P.filter((p) => {
       if (d.types.size && !d.types.has(p.type)) return false;
       if (d.cats.size && !d.cats.has(p.cat)) return false;
-      if (d.ver === '3.0' && !p.v.includes('3.x') && !p.v.includes('3.0')) return false;
-      if (d.ver === '3.x' && !supportsGimp3(p)) return false;
-      if (d.ver === '3.2' && !p.v.some(v => ['3.x', '3.2', '3.2+'].includes(v))) return false;
-      if (d.ver === '2.10' && !p.v.includes('2.10')) return false;
+      if (!['all', 'GEGL'].includes(d.ver) && !matchesVersion(p, d.ver)) return false;
       if (d.ver === 'GEGL' && p.kind !== 'GEGL') return false;
       if (d.oss && !/GPL|MIT|Apache|CeCILL|BSD|CC/.test(p.lic)) return false;
       if (d.saved && !S.saved.has(p.id)) return false;
-      if (q) {
-        const hay = `${p.name} ${p.author} ${p.desc} ${p.kind} ${p.lic} ${(p.os || []).join(' ')} ${(p.tags || []).join(' ')} ${catName(p.cat)} ${TYPES[p.type]}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !searchScore(p, q, catName(p.cat))) return false;
       return true;
     });
     if (d.sort === 'updated') list.sort((a, b) => (b.upd > a.upd ? 1 : b.upd < a.upd ? -1 : a.featured - b.featured));
@@ -149,7 +171,7 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
     else if (d.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
     else if (q) {
       list.sort((a, b) => {
-        const sc = (p) => (p.name.toLowerCase().includes(q) ? 3 : 0) + ((p.tags || []).join(' ').toLowerCase().includes(q) ? 2 : 0) + (p.desc.toLowerCase().includes(q) ? 1 : 0);
+        const sc = p => searchScore(p, q, catName(p.cat));
         return sc(b) - sc(a) || a.featured - b.featured;
       });
     } else list.sort((a, b) => a.featured - b.featured);
@@ -245,7 +267,10 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
     if (document.activeElement !== input) return;
     const request = ++suggestRequest;
     if (!await loadCatalog() || request !== suggestRequest || input.value.trim().toLowerCase() !== q) return;
-    const hits = P.filter((p) => `${p.name} ${(p.tags || []).join(' ')} ${p.author} ${p.kind}`.toLowerCase().includes(q)).slice(0, 5);
+    const hits = P.map(p => ({ p, score: searchScore(p, q, catName(p.cat)) }))
+      .filter(hit => hit.score)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5).map(hit => hit.p);
     box.innerHTML = hits.length
       ? hits.map((p, i) => `<a class="sug-item${i === S.sugIdx ? ' sel' : ''}" href="${pluginHref(p)}" role="option"><div class="sug-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div><div class="n">${esc(p.name)}</div><div class="t">${esc(KIND_LABEL[p.kind] || p.kind)} · ${esc(catName(p.cat))}</div></div></a>`).join('') +
         `<a class="sug-all" href="${extHref({ q })}">${I('arrowR')}All results for \u201C${esc(q)}\u201D</a>`

@@ -1,0 +1,120 @@
+[
+  {
+    "slug": "batch-resize-images",
+    "label": "Batch resize images",
+    "title": "How to batch resize images in GIMP 3",
+    "answer": "Use Batcher to resize a folder of photos in GIMP 3. Open File → Batch Convert, add the folder, set a scaling action and choose a separate output folder. GIMP 3.2 requires Batcher 1.2.2 or later.",
+    "steps": [
+      "Install Batcher and restart GIMP. Open File → Batch Convert and drag two test images into Input Images. Pick a landscape and a portrait so you can check both orientations.",
+      "Add a scaling action. For a gallery with a 1600-pixel width limit, set the width to 1600 pixels and preserve the aspect ratio. A 4000 × 3000 photo should become 1600 × 1200.",
+      "Choose an empty output folder. Set the extension to jpg for photographs or png for graphics that need transparency. Check the proposed filenames before clicking Run.",
+      "Open both exports and check their dimensions. If the gallery limits the longest edge, use a height limit for portraits. Once the sample looks right, repeat with the full folder."
+    ],
+    "question": "Which batch tool fits my files?",
+    "choices": [
+      [
+        "batcher",
+        "Use this for a folder of files in GIMP 3. You can also export layers or combine resizing with a watermark."
+      ],
+      [
+        "export-layers",
+        "Choose this for layers inside one XCF in GIMP 2.10 with Python 2 support."
+      ],
+      [
+        "bimp",
+        "The original BIMP targets the GIMP 2 API. Check your exact release before installing. For GIMP 3, start with Batcher."
+      ]
+    ],
+    "sources": [
+      [
+        "Batcher installation requirements",
+        "https://kamilburda.github.io/batcher/docs/installation/"
+      ],
+      [
+        "Batcher input and export settings",
+        "https://kamilburda.github.io/batcher/docs/usage/"
+      ]
+    ],
+    "description": "Resize a folder of images in GIMP 3 with Batcher. Set dimensions, preserve proportions, choose an output format and check portrait and landscape photos."
+  },
+  {
+    "slug": "remove-objects",
+    "label": "Remove an object",
+    "title": "How to remove unwanted objects in GIMP",
+    "answer": "Use GIMP’s built-in Heal tool for a small blemish. For a larger selection surrounded by grass, sand or another repeating texture, try Resynthesizer’s Heal Selection. OpenFill can generate replacement content in GIMP 3.2.",
+    "steps": [
+      "Duplicate the photo layer and zoom in until you can see the edge of the unwanted object. Keep the original layer underneath for comparison.",
+      "For a small spot, choose Heal and a brush slightly larger than the mark. Ctrl-click a clean area with similar light and texture, then paint over the spot. Sample again when the background changes.",
+      "For a larger object, select its outline with a small margin of background. If Resynthesizer is installed, press / in GIMP, search for Heal Selection and run it on the duplicate layer.",
+      "Toggle the edited layer off and on at 100% zoom. Check for repeated patterns and broken edges. Repair straight lines with Clone and blend the surrounding texture with Heal."
+    ],
+    "question": "When do I need a plugin?",
+    "choices": [
+      [
+        "resynthesizer",
+        "Use it when the replacement texture already exists nearby. Release 3.0.1 supports GIMP 3. The source archive requires a build, including the companion commands."
+      ],
+      [
+        "openfill",
+        "Use it when the missing area needs new content. The GIMP 3.2 beta needs ComfyUI and local models. Choose the GIMP package from the releases."
+      ]
+    ],
+    "sources": [
+      [
+        "GIMP manual for the Heal tool",
+        "https://docs.gimp.org/3.2/en/gimp-tool-heal.html"
+      ],
+      [
+        "Resynthesizer installation notes",
+        "https://github.com/bootchk/resynthesizer#installation"
+      ],
+      [
+        "OpenFill setup and model requirements",
+        "https://github.com/beckettharriman/openfill#readme"
+      ]
+    ],
+    "description": "Remove a distracting object with Heal, Resynthesizer or OpenFill. Learn when to use each tool and how to clean up edges in GIMP."
+  },
+  {
+    "slug": "upscale-images",
+    "label": "Upscale an image",
+    "title": "How to upscale images in GIMP",
+    "answer": "For a quick enlargement, choose Image → Scale Image and keep width and height linked. For photos, compare that result with a local AI upscaler. For pixel art, try nearest-neighbor scaling first to preserve the original grid.",
+    "steps": [
+      "Open a copy of your image. In Image → Scale Image, select pixels and enter the target width. For a 2× enlargement, an 800 × 600 image should become 1600 × 1200.",
+      "For a photograph, compare cubic interpolation with the original. For a sprite, set interpolation to None and use a whole-number scale factor so each original pixel occupies an even block.",
+      "To compare Real-ESRGAN on GIMP 2.10 or 3.0, install the GIMP Upscale ZIP for your version. Reopen the original, choose Filters → Enhance → AI Upscale and select a model for photos or illustrations.",
+      "Compare the results at the same pixel dimensions. Inspect small lettering, hair and repeating patterns at 100% zoom. AI models can invent fine details, so keep the original when accuracy matters."
+    ],
+    "question": "Which upscaler works with my version?",
+    "choices": [
+      [
+        "gimp-upscale",
+        "Separate downloads cover GIMP 2.10 and 3.0 on Windows and Linux. The local Real-ESRGAN runtime uses Vulkan."
+      ],
+      [
+        "openvino",
+        "For GIMP 3 on Windows or Linux, Intel’s super-resolution tools require an OpenVINO environment and model files."
+      ],
+      [
+        "pixel-art-scalers",
+        "For GIMP 2 sprites, compare hqx, xBR and ScaleX against the original grid. The Windows package targets 2.10.12 or newer."
+      ]
+    ],
+    "sources": [
+      [
+        "GIMP Scale Image manual",
+        "https://docs.gimp.org/3.2/en/gimp-image-scale.html"
+      ],
+      [
+        "GIMP Upscale installation and usage",
+        "https://github.com/Nenotriple/gimp_upscale#readme"
+      ],
+      [
+        "Pixel Art Scalers platform notes",
+        "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers#readme"
+      ]
+    ],
+    "description": "Enlarge photos and pixel art in GIMP. Compare built-in interpolation, Real-ESRGAN and pixel art scalers by version and operating system."
+  }
+]

@@ -2824,7 +2824,7 @@ function renderHome(){
     '<form class="hero-search" id="heroSearch" role="search">'+I('search')+'<input id="heroQ" type="text" placeholder="Search '+P.length+' extensions…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form>'+
     '<div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/guides/install/">Install guide</a></div>'+
     '<div class="hero-stats"><div><b>'+P.length+'</b>extensions</div><div><b>'+v3n+'</b>for GIMP 3.x</div><div><b>'+geglN+'</b>GEGL filter'+(geglN===1?'':'s')+'</div></div>'+
-    '<div class="hero-pop"><span>Popular:</span>'+['gmic','gegl-effects','resynthesizer','bimp','photogimp'].map(id=>'<a class="pop-chip" href="'+pluginHref(byId(id))+'">'+esc(byId(id).name)+'</a>').join('')+'</div>'+
+    '<div class="hero-pop"><span>How to</span><a class="pop-chip" href="https://gimpplugins.com/guides/batch-resize-images/">Batch resize images</a><a class="pop-chip" href="https://gimpplugins.com/guides/remove-objects/">Remove an object</a><a class="pop-chip" href="https://gimpplugins.com/guides/upscale-images/">Upscale an image</a></div>'+
     '</div></section>'+
     '<div class="home-sections">'+
     '<section class="section" id="featured"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Explore community tools for GIMP and visit their project pages.</p></div>'+
@@ -2844,20 +2844,44 @@ function renderHome(){
     '<a class="btn btn-primary" href="/submit/">'+I('upload')+'Submit an extension</a></section>'+
     '</div>';
 }
+function normalizeSearch(value) {
+  return value.toLowerCase().replace(/['\u2019]/g, '').replace(/[-_]/g, ' ').trim();
+}
+
+function searchScore(p, query, category) {
+  const q = normalizeSearch(query);
+  const name = normalizeSearch(p.name);
+  const tags = normalizeSearch(p.tags.join(' '));
+  const fields = normalizeSearch([name, tags, category, p.author, p.kind, p.lic, TYPES[p.type],
+    p.os.join(' '), p.os.includes('Win') ? 'Windows' : '', p.desc, p.about, ...p.feat].join(' '));
+  const words = q.split(/\s+/).filter(word => !['gimp', 'plugin', 'plugins', 'for', 'in', 'to', 'how', 'a', 'an'].includes(word));
+  for (const word of words) {
+    if (['3', '3.x', '3.0', '3.2', '2.10', '2.8'].includes(word)) {
+      if (!matchesVersion(p, word === '3' ? '3.x' : word)) return 0;
+    } else if (!fields.includes(word)) return 0;
+  }
+  if (name.includes(q)) return 10;
+  if (tags.includes(q)) return 6;
+  return 1 + words.filter(word => name.includes(word) || tags.includes(word)).length;
+}
+
+function matchesVersion(p, version) {
+  if (version === '3.x') return supportsGimp3(p);
+  if (version === '3.0') return p.v.includes('3.x') || p.v.includes('3.0');
+  if (version === '3.2') return p.v.some(v => ['3.x', '3.2', '3.2+'].includes(v));
+  return p.v.includes(version);
+}
+
 function discFiltered(){
   const d=S.disc,q=d.q.trim().toLowerCase();
   let list=P.filter(p=>{
     if(d.types.size&&!d.types.has(p.type))return false;
     if(d.cats.size&&!d.cats.has(p.cat))return false;
-    if (d.ver === '3.0' && !p.v.includes('3.x') && !p.v.includes('3.0')) return false;
-    if (d.ver === '3.x' && !supportsGimp3(p)) return false;
-    if (d.ver === '3.2' && !p.v.some(v => ['3.x', '3.2', '3.2+'].includes(v))) return false;
-    else if(d.ver==='2.10'&&!p.v.includes('2.10'))return false;
+    if (!['all', 'GEGL'].includes(d.ver) && !matchesVersion(p, d.ver)) return false;
     else if(d.ver==='GEGL'&&p.kind!=='GEGL')return false;
     if(d.oss&&!/GPL|MIT|Apache|CeCILL|BSD|CC/.test(p.lic))return false;
     if(d.saved&&!S.saved.has(p.id))return false;
-    if(q){const hay=(p.name+' '+p.author+' '+p.desc+' '+p.kind+' '+p.lic+' '+(p.os||[]).join(' ')+' '+p.tags.join(' ')+' '+catName(p.cat)+' '+TYPES[p.type]).toLowerCase();
-      if(!hay.includes(q))return false}
+    if (q && !searchScore(p, q, catName(p.cat))) return false;
     return true;
   });
   const s=d.sort;
@@ -2867,7 +2891,7 @@ function discFiltered(){
   else{
     if(q){
       list.sort((a,b)=>{
-        const sc=p=>(p.name.toLowerCase().includes(q)?3:0)+(p.tags.join(' ').toLowerCase().includes(q)?2:0)+(p.desc.toLowerCase().includes(q)?1:0);
+        const sc = p => searchScore(p, q, catName(p.cat));
         return sc(b)-sc(a)||a.featured-b.featured});
     }else list.sort((a,b)=>a.featured-b.featured);
   }
@@ -3240,7 +3264,7 @@ function closeSuggest(){$('#suggest').classList.remove('show');S.sugIdx=-1}
 function renderSuggest(){
   const q=$('#navSearch').value.trim().toLowerCase(),box=$('#suggest');
   if(q.length<2){closeSuggest();return}
-  const hits=P.filter(p=>(p.name+' '+p.tags.join(' ')+' '+p.author+' '+p.kind).toLowerCase().includes(q)).slice(0,5);
+  const hits = P.filter(p => searchScore(p, q, catName(p.cat))).sort((a,b) => searchScore(b,q,catName(b.cat)) - searchScore(a,q,catName(a.cat))).slice(0,5);
   if(!hits.length){box.innerHTML='<div class="sug-all" data-action="sug-all" data-q="'+esc(q)+'">'+I('search')+'Search for \u201C'+esc(q)+'\u201D</div>'}
   else{box.innerHTML=hits.map((p,i)=>'<div class="sug-item'+(i===S.sugIdx?' sel':'')+'" data-action="sug-item" data-id="'+p.id+'" role="option">'+
     '<div class="sug-icon" aria-hidden="true">'+I(catIcon(p.cat))+'</div><div><div class="n">'+esc(p.name)+'</div><div class="t">'+esc(KIND_LABEL[p.kind]||p.kind)+' · '+esc(catName(p.cat))+'</div></div></div>').join('')+

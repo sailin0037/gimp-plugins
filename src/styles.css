@@ -665,3 +665,11 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
   .home-search{gap:6px}
   .home-search .btn{padding:8px 10px}
 }
+
+.task-guide{margin-inline:auto}
+.task-guide ol{margin:22px 0;padding-left:24px}
+.task-guide ol li{padding:7px 0 7px 6px;line-height:1.7}
+.task-guide ol li::marker{color:var(--accent);font-weight:700}
+.task-guide .related-plugins h2{margin-top:0}
+.task-guide .related-plugins>div{grid-template-columns:1fr}
+.task-guide .related-plugins a{padding:14px 18px}
