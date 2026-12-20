@@ -1,4 +1,4 @@
-import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, installOptionsFor, installPathsHTML } from './shared.mjs';
+import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, installPathsHTML } from './shared.mjs';
 
 (function () {
   'use strict';
@@ -51,7 +51,6 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
   }
   const catName = (id) => (CATS.find((c) => c.id === id) || {}).name || id;
   const catIcon = (id) => (CATS.find((c) => c.id === id) || {}).icon || 'box';
-  const byId = (id) => P.find((p) => p.id === id || p.slug === id);
 
   const S = {
     theme: document.documentElement.dataset.theme || LS.get('gp_theme', 'dark'),
@@ -121,11 +120,6 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
   const { cardHTML, rowHTML } = listingViews({ catName, saved: S.saved, dateLabel: rel });
 
   function updateInstallHelper() {
-    const ih = $('#installHelper');
-    if (ih && ih.dataset.pluginId) {
-      const p = byId(ih.dataset.pluginId);
-      if (p) ih.querySelector('[data-plugin-paths]').innerHTML = installPathsHTML(installOptionsFor(p, S.os));
-    }
     $$('[data-os-paths]').forEach((el) => {
       el.innerHTML = installPathsHTML(guidePathsFor(S.os));
     });
@@ -309,7 +303,7 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
     else if (a === 'filters-close') { closeFilters(); }
     else if (a === 'os') {
       S.os = t.dataset.os;
-      if (!$('#installHelper') || await loadCatalog()) updateInstallHelper();
+      updateInstallHelper();
     }
     else if (a === 'report-open') { reportModal(t.dataset.name); }
     else if (a === 'modal-close') { closeModal(); }
@@ -415,11 +409,12 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
   syncSavedUI();
   syncNavSearchObserver();
   if ($('[data-os-paths]')) updateInstallHelper();
-  if ($('.browse-shell') || $('#installHelper')) {
-    loadCatalog().then((loaded) => {
-      if (!loaded) return;
-      if ($('.browse-shell')) hydrateDirectoryFromURL();
-      if ($('#installHelper')) updateInstallHelper();
+  const folders = $$('#installHelper details');
+  const preferred = folders.find(el => el.dataset.platform === S.os);
+  if (preferred) preferred.open = true;
+  if ($('.browse-shell')) {
+    loadCatalog().then(loaded => {
+      if (loaded) hydrateDirectoryFromURL();
     });
   }
 })();

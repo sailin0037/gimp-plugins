@@ -141,67 +141,43 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
   return { cardHTML, rowHTML };
 }
 
-function installInfoFor(p, osKey, version) {
-  const set = PATHS[osKey] || PATHS.windows;
-  const isV3 = version.startsWith('3.');
-  const profilePath = (folder) => folder.replace('3.0', version);
-  const profileLabel = `GIMP ${version}`;
-  if (p.kind === 'GEGL') {
-    const note = osKey === 'linux'
-      ? 'GEGL plugins go into gegl-0.4/plug-ins (for Flatpak: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/). Restart GIMP after copying.'
-      : `Copy the GEGL library file (${osKey === 'windows' ? '.dll' : '.so / .dylib'}) into your local gegl-0.4/plug-ins folder, then restart GIMP.`;
-    return { label: `${set.label} — GEGL plug-ins folder`, path: set.gegl, note };
-  }
-  if (p.kind === 'Script-Fu') {
-    return {
-      label: `${set.label} — Scripts folder (${profileLabel})`,
-      path: isV3 ? profilePath(set.scripts3) : set.scripts2,
-      note: 'Traditional Script-Fu scripts (.scm) go here. For a standalone Script-Fu plug-in, follow the upstream installation instructions.'
-    };
-  }
-  if (p.type === 'brush' || p.kind === 'Brushes') {
-    return {
-      label: `${set.label} — Brushes folder (${profileLabel})`,
-      path: isV3 ? profilePath(set.brushes3) : set.brushes2,
-      note: 'Copy the .gbr / .gih brush files here, then click Refresh in the Brushes dialog.'
-    };
-  }
-  if (p.type === 'theme' || p.kind === 'Theme') {
-    return {
-      label: `${set.label} — Configuration folder (${profileLabel})`,
-      path: isV3 ? profilePath(set.theme3) : set.theme2,
-      note: 'Back up your existing profile folder first, then follow the upstream README instructions.'
-    };
-  }
-  if (isV3) {
-    return {
-      label: `${set.label} — ${profileLabel} plug-ins`,
-      path: profilePath(set.v3.split('<plugin-folder>')[0]),
-      note: `For a manual install, use a subfolder named after the plug-in file without its extension${osKey !== 'windows' ? ' and make the file executable.' : '.'}`
-    };
-  }
-  return {
-    label: `${set.label} — GIMP 2.10 plug-ins folder`,
-    path: set.v2,
-    note: `Copy the plug-in files directly into your 2.10 plug-ins folder${osKey !== 'windows' ? ' and mark the executable with chmod +x' : ''}. Restart GIMP to load it.`
-  };
-}
+export const platforms = { Win: 'windows', Linux: 'linux', macOS: 'mac' };
 
 export function installOptionsFor(p, osKey) {
-  if (p.builtIn || p.kind === 'Source') return [];
-  const versions = [];
-  if (p.v.includes('3.x')) versions.push('3.2', '3.0');
-  else if (supportsGimp3(p)) versions.push('3.2');
-  if (p.v.includes('2.10')) versions.push('2.10');
-  if (p.pythonFolder && versions.length) {
-    const platform = { windows: 'Win', linux: 'Linux', mac: 'macOS' }[osKey];
-    if (!p.os.includes(platform)) return [];
-    const folder = installInfoFor({ kind: 'Python' }, osKey, versions[0]);
-    folder.note = `Place the ${p.pythonFolder} folder here. Follow the upstream instructions for the matching GEGL library.`;
-    return [folder];
+  if (p.builtIn || !p.os.some(os => platforms[os] === osKey)) return [];
+  const set = PATHS[osKey];
+  const windows = osKey === 'windows';
+  const separator = windows ? '\\' : '/';
+  const rows = [];
+  if (p.kind === 'GEGL') {
+    rows.push({ label: 'GEGL operation', path: set.gegl });
+    if (osKey === 'linux') {
+      rows.push({ label: 'GEGL operation (Flatpak)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
+    }
+    if (!p.pythonFolder) return rows;
   }
-  if (p.kind === 'GEGL') return versions.length ? [installInfoFor(p, osKey, versions[0])] : [];
-  return versions.map((version) => installInfoFor(p, osKey, version));
+
+  const versions = [];
+  if (!p.v.length || p.v.includes('3.x')) versions.push('3.2', '3.0');
+  else if (supportsGimp3(p)) versions.push('3.2');
+  if (!p.v.length || p.v.includes('2.10')) versions.push('2.10');
+  if (p.v.includes('2.8')) versions.push('2.8');
+  const classic = { windows: '%USERPROFILE%\\.gimp-2.8\\', linux: '~/.gimp-2.8/', mac: '~/Library/Application Support/GIMP/2.8/' };
+  for (const version of versions) {
+    const profile = version === '2.8' ? classic[osKey] : set.theme3.replace('3.0', version);
+    const label = 'GIMP ' + version;
+    if (p.kind === 'Theme') {
+      rows.push({ label: label + ' profile', path: profile });
+    } else if (p.kind === 'Script-Fu') {
+      rows.push({ label: label + ' scripts (.scm)', path: profile + 'scripts' + separator });
+    } else if (p.kind === 'Brushes') {
+      rows.push({ label: label + ' brushes', path: profile + 'brushes' + separator });
+    } else {
+      const subfolder = p.pythonFolder ? p.pythonFolder + separator : '';
+      rows.push({ label: label + ' plug-ins', path: profile + 'plug-ins' + separator + subfolder });
+    }
+  }
+  return rows;
 }
 
 export function guidePathsFor(osKey) {

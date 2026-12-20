@@ -30,14 +30,14 @@
       "denoise"
     ],
     "desc": "Reduce noise, sharpen details and give photos a film look with G’MIC filters.",
-    "about": "G'MIC (GREYC's Magic for Image Computing) is a full image-processing framework that plugs into GIMP as a single dockable dialog. It ships with over 600 filters, from subtle repair tools to complete film emulations, and refreshes its filter definitions on demand. Maintained by David Tschumperlé and the GREYC team since 2008.",
+    "about": "G'MIC-Qt opens a searchable collection of filters inside GIMP. Preview a denoising or sharpening filter on part of the image, then adjust the settings before applying it to the full layer.",
     "feat": [
       "600+ filters with live preview and zoomable before/after",
       "Film emulation packs measured from real stocks",
       "Inpainting, denoise, deblur and frequency tools",
       "Compatible with GIMP 2.10 and 3.x"
     ],
-    "note": "The download page lists separate GIMP 3 and 2.10 builds for Windows and Linux. For macOS, the project points to community packages through MacPorts and Homebrew.",
+    "note": "Choose the GIMP plug-in build that matches your GIMP version and platform. Use the supplied installer or extract the complete package as directed. Restart GIMP and look under Filters for G'MIC-Qt. For macOS, check the community packages linked upstream.",
     "sources": [
       {
         "label": "GIMP downloads and platform support",
@@ -48,7 +48,12 @@
         ]
       }
     ],
-    "binaryUrl": "https://gmic.eu/get_file.php?file=windows%2Fgmic_4.1.1_gimp3.2_win64.exe"
+    "binaryUrl": "https://gmic.eu/get_file.php?file=windows%2Fgmic_4.1.1_gimp3.2_win64.exe",
+    "related": [
+      "gegl-effects",
+      "elsamuko",
+      "mathmap"
+    ]
   },
   {
     "id": "gegl-effects",
@@ -58,7 +63,10 @@
     "type": "plugin",
     "kind": "GEGL",
     "cat": "fx",
-    "v": [],
+    "v": [
+      "2.10",
+      "3.x"
+    ],
     "os": [
       "Win",
       "Linux"
@@ -78,13 +86,28 @@
       "glow"
     ],
     "desc": "Add outlines, bevels and drop shadows to text and layers in GIMP.",
-    "about": "GEGL Effects brings non-destructive layer and text styling to GIMP using chained GEGL operations. Installed in your local gegl-0.4/plug-ins directory rather than the standard GIMP plug-ins folder.",
+    "about": "GEGL Effects combines outlines, shadows, bevels and fills on a single layer. Try it on text with transparent edges to see how the outline and shadow interact.",
     "feat": [
       "Drop shadow, outer/inner glow, stroke and bevel",
       "Compiled native GEGL operation (.dll / .so)",
       "Works on text layers and alpha shapes"
     ],
-    "note": "Requires the GEGL plugins folder (gegl-0.4/plug-ins), not GIMP’s main plug-ins directory."
+    "note": "Copy the release libraries (.dll on Windows or .so on Linux) for your system into the GEGL folder and restart GIMP. In GIMP 3, search for GEGL Effects Continual. In 2.10, first expand the layer to the image size and select the filter in GEGL Operation.",
+    "related": [
+      "gmic",
+      "smart-objects",
+      "mesh-warp"
+    ],
+    "sources": [
+      {
+        "label": "Author installation and version notes",
+        "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects#readme",
+        "versions": [
+          "2.10",
+          "3.x"
+        ]
+      }
+    ]
   },
   {
     "id": "resynthesizer",
@@ -115,14 +138,14 @@
       "content-aware"
     ],
     "desc": "Remove unwanted objects and fill the gaps with texture from nearby areas.",
-    "about": "Resynthesizer synthesizes texture from the surrounding image to fill selections — GIMP's answer to content-aware fill. Heal Selection is the wrapper most users reach for daily: select the object, run it, and let it blend surrounding texture.",
+    "about": "Resynthesizer fills a selection with texture sampled from nearby pixels. Use Heal Selection for small distractions on a textured background, or use texture transfer to fill an area from a separate sample.",
     "feat": [
       "Heal Selection: erase objects with surrounding texture",
       "Heal transparency and texture transfer",
       "Uncrop: extend canvases with plausible content",
       "Scriptable wrappers for batch cleanup"
     ],
-    "note": "Release 3.0.1 supports GIMP 3.0 or later. See upstream for build instructions.",
+    "note": "Choose the GIMP 3 branch or release 3.0.1. Follow the upstream Flatpak or macOS steps where available. A manual build needs the synthesis engine and the companion plug-ins for commands such as Heal Selection.",
     "sources": [
       {
         "label": "Resynthesizer release for GIMP 3",
@@ -135,6 +158,10 @@
         "label": "Upstream installation notes",
         "url": "https://github.com/bootchk/resynthesizer#installation"
       }
+    ],
+    "related": [
+      "openfill",
+      "wavelet-decompose"
     ]
   },
   {
@@ -165,13 +192,13 @@
       "convert"
     ],
     "desc": "Resize, rename, watermark or convert a whole folder of images at once.",
-    "about": "BIMP (Batch Image Manipulation Plugin) chains manipulations into a queue and runs them across entire folders. Resize, crop, watermark, rename, change format and adjust compression in one pass.",
+    "about": "BIMP applies an ordered list of edits to a folder of images. For a product gallery, resize the originals, add a watermark, and export renamed copies in one run.",
     "feat": [
       "Chain multiple operations in a single run",
       "Watermarks with position, opacity and scaling",
       "Per-format quality settings on conversion"
     ],
-    "note": "Choose the installer for your platform and check the release requirements before installing.",
+    "note": "The original BIMP project uses the GIMP 2 API. Check the release for an installer matching your editor and platform. On Linux, follow the build instructions for the GIMP and GEGL development packages.",
     "sources": [
       {
         "label": "BIMP official release",
@@ -182,7 +209,11 @@
         "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/issues/433"
       }
     ],
-    "binaryUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_win32.exe"
+    "binaryUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_win32.exe",
+    "related": [
+      "batcher",
+      "dbp"
+    ]
   },
   {
     "id": "photogimp",
@@ -214,13 +245,13 @@
       "splash"
     ],
     "desc": "A patch that makes GIMP feel like home for Photoshop users — layout, shortcuts, splash.",
-    "about": "PhotoGIMP reorganizes GIMP's toolbox, shortcuts and theme to match Photoshop's muscle memory, with a cleaner splash screen and icon setup. It is a configuration patch rather than a fork.",
+    "about": "PhotoGIMP changes the toolbox layout, keyboard shortcuts and startup artwork in your GIMP profile. It helps users moving from Photoshop keep familiar tools and shortcuts close at hand.",
     "feat": [
       "Photoshop-style tool grouping and panels",
       "Familiar keyboard shortcuts out of the box",
       "Refreshed splash screen and icons"
     ],
-    "note": "Choose a release built for your GIMP version and back up your profile. GIMP 3.0 and 3.2 use different profile folders, so confirm where your installation reads settings before applying the patch.",
+    "note": "Start GIMP once, close it, and back up your profile. Copy the contents of the package's 3.0 folder into the profile for the installed version, including 3.2 if applicable. This edition requires GIMP 3.",
     "sources": [
       {
         "url": "https://github.com/Diolinux/PhotoGIMP",
@@ -229,7 +260,12 @@
           "3.x"
         ]
       }
-    ]
+    ],
+    "related": [
+      "paint-studio",
+      "smart-objects"
+    ],
+    "status210": "Requires GIMP 3"
   },
   {
     "id": "openvino",
@@ -260,14 +296,14 @@
       "segmentation"
     ],
     "desc": "Local AI tools for GIMP 3.x — Stable Diffusion, super-resolution and segmentation.",
-    "about": "Intel's OpenVINO plugins bring local ML workflows into GIMP 3.x: generate and inpaint with Stable Diffusion, upscale with super-resolution, and cut subjects out with semantic segmentation on your own hardware.",
+    "about": "Intel's OpenVINO tools run image models locally for tasks such as upscaling, inpainting and segmentation. Use a segmentation model to isolate a subject or an upscaler to enlarge a small crop.",
     "feat": [
       "Stable Diffusion txt2img / img2img / inpainting",
       "Super-resolution upscaling",
       "One-click subject masks via segmentation",
       "Runs locally via OpenVINO on GPU or CPU"
     ],
-    "note": "Check the hardware requirements and model download sizes before installing.",
+    "note": "Use Intel's setup instructions for Windows or Linux to install the Python environment and download the models for the tools you need. The plug-in folder alone does not contain the runtime or model weights.",
     "sources": [
       {
         "url": "https://github.com/intel/openvino-ai-plugins-gimp",
@@ -276,7 +312,12 @@
           "3.x"
         ]
       }
-    ]
+    ],
+    "related": [
+      "openfill",
+      "resynthesizer"
+    ],
+    "status210": "Requires GIMP 3"
   },
   {
     "id": "ofnuts",
@@ -306,13 +347,17 @@
       "measurement"
     ],
     "desc": "60+ precision scripts: paths, arrows, tiling, averaging and exact measurement.",
-    "about": "Ofnuts maintains a large collection of precision utilities: paths to arrows, text along path, layer averaging for noise reduction, tiling, precise guides and measurement helpers.",
+    "about": "Ofnuts Tools is a collection of small utilities for paths, layers and guides. Pick a path tool to draw arrows along a curve or use layer averaging to reduce noise in aligned exposures.",
     "feat": [
       "Arrow and dimension annotation from paths",
       "Layer averaging for tripod-free noise reduction",
       "Tiling, guides and measurement utilities"
     ],
-    "note": "Check the header of each script for version requirements."
+    "note": "Choose one tool from the files archive and read its bundled documentation. Match its Python API to the editor before copying files. A Python 2 script needs a compatible GIMP 2 installation with Python support. For a GIMP 3 port, use a folder that matches the Python filename without its .py extension.",
+    "related": [
+      "akkana",
+      "pandora"
+    ]
   },
   {
     "id": "wavelet-decompose",
@@ -366,6 +411,10 @@
           "3.x"
         ]
       }
+    ],
+    "related": [
+      "resynthesizer",
+      "refocus-it"
     ]
   },
   {
@@ -398,12 +447,12 @@
       "sprites"
     ],
     "desc": "Export layers as separate image files in GIMP 2.10 or 2.8. The maintainer recommends Batcher for GIMP 3.",
-    "about": "Export Layers writes GIMP layers to separate image files and applies processing rules to selected layers. It is a legacy Python plug-in.",
+    "about": "Export Layers writes a separate image for each selected layer. Use naming rules to turn a layered XCF into a set of icons or game sprites without exporting each one by hand.",
     "feat": [
       "Export layers as separate files",
       "Apply procedures and constraints to layer selection"
     ],
-    "note": "The maintainer recommends Batcher for GIMP 3. The older release requires GIMP’s Python 2 support.",
+    "note": "Use the legacy release with GIMP 2.8 or 2.10 and Python 2 support. Extract the package with its supporting files together. For GIMP 3 the author recommends Batcher.",
     "sources": [
       {
         "label": "Upstream compatibility and successor",
@@ -413,7 +462,14 @@
           "2.8"
         ]
       }
-    ]
+    ],
+    "related": [
+      "batcher",
+      "save-for-web",
+      "gap",
+      "dds"
+    ],
+    "status3": "Use Batcher"
   },
   {
     "id": "lensfun",
@@ -442,13 +498,17 @@
       "vignette"
     ],
     "desc": "Automatic lens correction — distortion, vignetting, chromatic aberration — from a lens database.",
-    "about": "GIMP Lensfun applies distortion, vignetting and chromatic-aberration correction using the community lensfun profile database.",
+    "about": "GIMP Lensfun uses a camera and lens profile to correct optical distortion, dark corners and colored fringes. Choose a matching profile and check straight edges near the frame before cropping.",
     "feat": [
       "Automatic distortion, vignette and CA correction",
       "Community-maintained lens database",
       "Works cleanly on JPEG and TIFF exports"
     ],
-    "note": "Check the plug-in build instructions and lens database requirements."
+    "note": "Build the plug-in against compatible GIMP and Lensfun libraries. Install the Lensfun profile database separately and check that it contains your camera and lens.",
+    "related": [
+      "photoflow",
+      "refocus-it"
+    ]
   },
   {
     "id": "akkana",
@@ -458,7 +518,9 @@
     "type": "script",
     "kind": "Python",
     "cat": "script",
-    "v": [],
+    "v": [
+      "3.x"
+    ],
     "os": [
       "Win",
       "Linux",
@@ -477,13 +539,28 @@
       "automation"
     ],
     "desc": "Practical scripts for arrows, labels, layer tricks and workflow automation — actively maintained.",
-    "about": "Akkana Peck's scripts are practical, readable and actively maintained — arrows, labels, layer tricks and automation helpers.",
+    "about": "Akkana Peck's collection includes utilities for drawing arrows, labeling images and manipulating layers. Each tool runs independently, so you can install just the one you need.",
     "feat": [
       "Practical arrows, labels and layer tricks",
       "Readable code you can learn from",
       "Several scripts already on Python 3"
     ],
-    "note": "Clean code and straightforward documentation for custom scripting."
+    "note": "Use the gimp3 directory for ported Python tools and gimp2 for the classic API. Check the individual script before installing it. For GIMP 3, put each entry point in a folder with the same base name.",
+    "related": [
+      "ofnuts",
+      "pandora"
+    ],
+    "sources": [
+      {
+        "label": "Author installation and version notes",
+        "url": "https://github.com/akkana/gimp-plugins#readme",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ],
+    "status3": "Ported scripts only",
+    "status210": "Check each GIMP 2 script"
   },
   {
     "id": "fx-foundry",
@@ -512,12 +589,16 @@
       "archive"
     ],
     "desc": "The classic 100+ Script-Fu collection: borders, shadows, photo effects, batch helpers.",
-    "about": "FX Foundry collected over a hundred classic community Script-Fu scripts into one pack — borders, shadows, photo treatments and batch helpers.",
+    "about": "FX Foundry collects Script-Fu effects for borders, shadows and photographic treatments. Pick a single script to try a frame or color treatment before loading the entire collection.",
     "feat": [
       "100+ classic Script-Fu effects",
       "Borders, shadows and photo treatments"
     ],
-    "note": "Unmaintained archive; some individual scripts need minor menu updates."
+    "note": "The archive targets GIMP 2.6. Check each .scm file for obsolete procedures before trying it on a newer version. Copy a compatible script to the scripts folder and restart GIMP.",
+    "related": [
+      "elsamuko",
+      "gmic"
+    ]
   },
   {
     "id": "liquid-rescale",
@@ -538,20 +619,24 @@
     "upd": "2018-03-22",
     "lic": "GPL-2.0",
     "url": "https://liquidrescale.wikidot.com",
-    "dlUrl": "https://liquidrescale.wikidot.com",
+    "dlUrl": "https://liquidrescale.wikidot.com/en:download-page",
     "dlLabel": "Upstream project",
     "tags": [
       "seam-carving",
       "resize"
     ],
     "desc": "Seam carving: resize images while protecting faces and features from distortion.",
-    "about": "Liquid Rescale implements seam carving — content-aware resizing that removes low-energy seams instead of squashing subjects. Paint a preservation mask over protected areas before resizing.",
+    "about": "Liquid Rescale changes an image's proportions by removing or inserting narrow seams of pixels. Paint a preservation mask over a subject so that resizing affects the background first.",
     "feat": [
       "Content-aware scaling via seam carving",
       "Preservation masks protect faces and products",
       "Resize without squashing subjects"
     ],
-    "note": "Check the project instructions for build dependencies and installation paths."
+    "note": "The author lists GIMP 2.6 or newer for version 0.7.1. Check the build instructions for the liblqr dependency and use a package compiled against your editor's API.",
+    "related": [
+      "mesh-warp",
+      "puppet-warp"
+    ]
   },
   {
     "id": "save-for-web",
@@ -580,13 +665,17 @@
       "web"
     ],
     "desc": "Live side-by-side JPEG/GIF/PNG preview with quality sliders and file-size readout.",
-    "about": "Save for Web displays the original and compressed output side by side with an updating file-size estimate as you drag the quality slider.",
+    "about": "Save for Web compares a compressed image with the original while you adjust export settings. Watch the size estimate and inspect fine edges to choose a quality level for the web.",
     "feat": [
       "Live side-by-side compression preview",
       "File-size readout as you drag quality",
       "Fast way to hit a kilobyte budget"
     ],
-    "note": "Check the upstream project for build instructions and supported versions."
+    "note": "Build the project with the GIMP 2 development libraries. For a compatible manual installation, copy the compiled webexport executable from the build output into the plug-ins folder and restart GIMP.",
+    "related": [
+      "export-layers",
+      "bimp"
+    ]
   },
   {
     "id": "paint-studio",
@@ -617,13 +706,13 @@
       "presets"
     ],
     "desc": "Brushes, presets and tool configs that turn GIMP into a natural-media painting rig.",
-    "about": "GIMP Paint Studio bundles brushes, tool presets and configurations tuned for digital painting and illustration.",
+    "about": "GIMP Paint Studio bundles brushes and presets for digital illustration. Try a textured brush for a pencil sketch, then switch presets to build up color with a different stroke.",
     "feat": [
       "Brushes, presets and configs for painters",
       "Natural-media brush shapes and textures",
       "Manual install into GIMP user folders"
     ],
-    "note": "Check the pack instructions for brush and preset locations.",
+    "note": "The artist identifies this pack as a GIMP 2.8 resource. For newer editors, try individual compatible .gbr or .gih files in Brushes and refresh the brush list. Keep tool presets and configuration files separate. For a 2.8 profile, confirm the brush directory under Preferences before copying files.",
     "sources": [
       {
         "label": "Artist version requirements",
@@ -632,6 +721,10 @@
           "2.8"
         ]
       }
+    ],
+    "related": [
+      "photogimp",
+      "gegl-effects"
     ]
   },
   {
@@ -683,7 +776,14 @@
         "label": "Source code and license",
         "url": "https://github.com/kamilburda/batcher"
       }
-    ]
+    ],
+    "related": [
+      "bimp",
+      "export-layers",
+      "dbp"
+    ],
+    "pythonFolder": "batcher",
+    "status210": "Requires GIMP 3"
   },
   {
     "id": "photoflow",
@@ -712,12 +812,16 @@
       "non-destructive"
     ],
     "desc": "Open RAW files and edit GIMP layers using the PhotoFlow plug-ins.",
-    "about": "PhFGimp adds two plug-ins to GIMP. One opens RAW files through PhotoFlow and the other sends layer data to PhotoFlow for editing.",
+    "about": "PhFGimp opens RAW files in PhotoFlow and returns the rendered image to GIMP. Its second plug-in lets you send an existing layer to PhotoFlow for further editing.",
     "feat": [
       "RAW file import",
       "Non-destructive layer editing"
     ],
-    "note": "These plug-ins require a separate installation of the PhotoFlow editor."
+    "note": "Install PhotoFlow separately. Build both plug-ins with the GIMP development files and use the project's CMake installation steps. If the editor is in a custom location, set PHOTOFLOW_PATH to its executable.",
+    "related": [
+      "lensfun",
+      "gmic"
+    ]
   },
   {
     "id": "elsamuko",
@@ -727,7 +831,9 @@
     "type": "script",
     "kind": "Script-Fu",
     "cat": "fx",
-    "v": [],
+    "v": [
+      "2.10"
+    ],
     "os": [
       "Win",
       "Linux",
@@ -747,12 +853,25 @@
       "beautify"
     ],
     "desc": "Lomo, cyanotype, vintage looks and a skin beautify script — one click each.",
-    "about": "Elsamuko packaged one-click film moods — Lomo, cyanotype, vintage fade — plus a skin beautify script.",
+    "about": "Elsamuko Scripts apply film-inspired color treatments and decorative effects. Use the cyanotype script to create a blue print effect or try an antique border on a photograph.",
     "feat": [
       "One-click Lomo, cyanotype and vintage looks",
       "Skin beautify script"
     ],
-    "note": "Check individual script headers for compatibility."
+    "note": "Copy the selected .scm files into the scripts folder. In GIMP 2.10, refresh Script-Fu scripts or restart the editor. The upstream file list gives the menu location for each effect.",
+    "related": [
+      "fx-foundry",
+      "gmic"
+    ],
+    "sources": [
+      {
+        "label": "Author installation and version notes",
+        "url": "https://github.com/elsamuko/gimp-elsamuko#readme",
+        "versions": [
+          "2.10"
+        ]
+      }
+    ]
   },
   {
     "id": "dds",
@@ -807,7 +926,12 @@
           "3.x"
         ]
       }
-    ]
+    ],
+    "related": [
+      "export-layers",
+      "batcher"
+    ],
+    "status210": "Since 2.10.10"
   },
   {
     "id": "dbp",
@@ -834,13 +958,17 @@
       "convert"
     ],
     "desc": "The original no-frills batch converter: resize, rotate, rename, reformat, done.",
-    "about": "DBP provides minimal batch conversion — resize, rotate, rename and reformat — in a small dialog.",
+    "about": "David's Batch Processor converts a group of images with the same resize, rotation and output settings. Use it to prepare consistently sized copies while keeping the original filenames or applying a naming rule.",
     "feat": [
       "Lightweight batch conversion",
       "Resize, rotate, rename, reformat",
       "Simple dialog for basic queues"
     ],
-    "note": "Check the upstream project for build instructions and supported versions."
+    "note": "Check the DBP build instructions for the GIMP libraries required by this older C++ plug-in. Install the compiled executable for a matching editor and test the output settings on a small batch.",
+    "related": [
+      "bimp",
+      "batcher"
+    ]
   },
   {
     "id": "gap",
@@ -868,13 +996,17 @@
       "video"
     ],
     "desc": "Frame-by-frame animation suite: onion skinning, morphing, video import and export.",
-    "about": "GAP turns older GIMP releases into a frame-by-frame animation tool with onion skinning, morphing and video I/O.",
+    "about": "GIMP Animation Package manages an animation as a sequence of image files. Onion skinning shows adjacent frames while you adjust a moving object or refine a transition.",
     "feat": [
       "Frame-by-frame animation with onion skinning",
       "Video import and export",
       "Morphing and frame manipulation"
     ],
-    "note": "Frozen upstream; consider Krita if you need active animation tooling."
+    "note": "Use a build of GAP matched to your GIMP release. Follow the project's installation process so the frame tools, scripts and video components are installed together.",
+    "related": [
+      "export-layers",
+      "batcher"
+    ]
   },
   {
     "id": "mathmap",
@@ -902,12 +1034,16 @@
       "warp"
     ],
     "desc": "A compiler for pixel expressions: warp, swirl and generate imagery with pure math.",
-    "about": "MathMap compiles mathematical expressions into pixel filters for warping, swirling and procedural generation.",
+    "about": "MathMap turns mathematical expressions into image filters. Change how the filter samples pixels to create a swirl, or generate a repeating pattern from coordinates.",
     "feat": [
       "Compiler for pixel expressions",
       "Warp, swirl and generate imagery with math"
     ],
-    "note": "Archived; requires a legacy GIMP environment."
+    "note": "Build the GIMP plug-in component for a compatible editor. Install the accompanying expression files using the project instructions so the filter can find its examples.",
+    "related": [
+      "gmic",
+      "mesh-warp"
+    ]
   },
   {
     "id": "refocus-it",
@@ -935,13 +1071,17 @@
       "deconvolution"
     ],
     "desc": "Iterative refocusing deconvolution to rescue motion blur and soft focus.",
-    "about": "Refocus-it applies iterative deconvolution to reduce motion blur and soft focus fully offline.",
+    "about": "Refocus-it uses iterative deconvolution to sharpen a blurred photograph. Test a small crop with high-contrast edges and stop when halos or amplified noise begin to appear.",
     "feat": [
       "Iterative deconvolution deblurring",
       "Targets motion blur and soft focus",
       "Deterministic offline sharpening"
     ],
-    "note": "Check the upstream project for build instructions and supported versions."
+    "note": "Check the archive for a build matching your GIMP release. If compiling, install the required development libraries first and use the resulting plug-in executable in your editor.",
+    "related": [
+      "wavelet-decompose",
+      "gmic"
+    ]
   },
   {
     "id": "pandora",
@@ -971,12 +1111,12 @@
       "stitching"
     ],
     "desc": "Arrange overlapping photos as layers for manual panorama stitching.",
-    "about": "Pandora positions images on a larger canvas and adds layer masks to blend overlapping edges. Adjust each layer to align the photos.",
+    "about": "Pandora arranges overlapping photographs on a larger canvas and adds masks along the seams. Align the layers by hand, then paint on the masks to blend visible joins.",
     "feat": [
       "Layer positioning",
       "Overlap and layer masks"
     ],
-    "note": "Download pandora.py for GIMP 3. The author also provides an older Script-Fu edition.",
+    "note": "For GIMP 3, put pandora.py in a folder named pandora and make the file executable on Linux or macOS. The author's separate GIMP 2 edition uses pandora-combine-0.9.3.scm in the scripts folder.",
     "sources": [
       {
         "url": "https://www.shallowsky.com/software/pandora/",
@@ -985,7 +1125,13 @@
           "3.x"
         ]
       }
-    ]
+    ],
+    "related": [
+      "lensfun",
+      "akkana"
+    ],
+    "pythonFolder": "pandora",
+    "status210": "Unverified for 2.10"
   },
   {
     "id": "smart-objects",
@@ -1011,7 +1157,7 @@
       "embed"
     ],
     "desc": "Keep layers editable inside a Smart Object and update every linked copy when you save the original.",
-    "about": "Select one or more layers and choose Layer > Smart Object. Embed the contents in your XCF for a portable document, or link to an external XCF to reuse artwork. Edit Contents opens a separate tab. Saving there refreshes the parent image.",
+    "about": "Smart Objects keeps selected layers editable in an embedded or linked XCF. Open Edit Contents in a separate tab and save to refresh the parent image. Choose Layer > Smart Object to embed the contents for portability or link a file for reuse.",
     "feat": [
       "Scale and rotate a layer while keeping its source editable",
       "Replace linked artwork without rebuilding the composition",
@@ -1037,7 +1183,13 @@
         "label": "GIMP release v2.0.0",
         "url": "https://github.com/hexsian/smart-objects-gimp3.2/releases/tag/v2.0.0"
       }
-    ]
+    ],
+    "related": [
+      "mesh-warp",
+      "gegl-effects"
+    ],
+    "pythonFolder": "smart-objects",
+    "status210": "Requires 3.2+"
   },
   {
     "id": "puppet-warp",
@@ -1069,7 +1221,7 @@
       "Adjust pin depth to control which parts overlap",
       "Reopen the filter to refine the pose"
     ],
-    "note": "Use the Windows x64 or Linux x86_64 archive. Keep the Python files and GEGL library together in the puppet-warp folder. Run the filter once and restart GIMP to register the operation. The Linux release requires glibc 2.38 or newer.",
+    "note": "Use the Windows x64 or Linux x86_64 archive. Keep the Python files and bundled library together in the puppet-warp folder. The first launch handles GEGL registration. Run the filter once and restart GIMP to register the operation. The Linux release requires glibc 2.38 or newer.",
     "slug": "puppet-warp",
     "type": "plugin",
     "legacy": false,
@@ -1089,6 +1241,10 @@
         "label": "GIMP release v.1.4.1",
         "url": "https://github.com/hexsian/puppet-warp-gimp/releases/tag/v.1.4.1"
       }
+    ],
+    "related": [
+      "mesh-warp",
+      "liquid-rescale"
     ]
   },
   {
@@ -1116,13 +1272,13 @@
       "transform"
     ],
     "desc": "Bend an image with a custom grid, add control lines where you need detail, or start with a transform preset.",
-    "about": "This GIMP 3.2 fork of bunnywaffle's Mesh Warp pairs a Python editor with a GEGL layer effect. With an image open, choose Filters > Deform > Mesh Warp. Move grid points and handles to fit artwork to a curved surface, then reopen the effect to adjust it.",
+    "about": "This fork of bunnywaffle's Mesh Warp pairs a Python editor with a GEGL layer effect. Choose Filters > Deform > Mesh Warp and move grid points to fit artwork to a curved surface. Reopen the effect to refine it later.",
     "feat": [
       "Insert horizontal or vertical grid lines at precise locations",
       "Add a partial line to refine one part of the mesh",
       "Keep the transformation editable in the layer effects list"
     ],
-    "note": "Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux the .so belongs in the GEGL plug-ins folder. The upstream macOS build is untested and requires compilation.",
+    "note": "Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux put the .so in the GEGL folder. Windows also accepts the DLL beside the Python file. The upstream macOS build is untested and requires compilation.",
     "slug": "mesh-warp",
     "type": "plugin",
     "legacy": false,
@@ -1142,7 +1298,12 @@
         "label": "GIMP release v2.2.0",
         "url": "https://github.com/hexsian/gimp-mesh-warp/releases/tag/v2.2.0"
       }
-    ]
+    ],
+    "related": [
+      "puppet-warp",
+      "smart-objects"
+    ],
+    "status210": "Requires 3.2+"
   },
   {
     "id": "openfill",
@@ -1195,6 +1356,11 @@
         "label": "GIMP release v2.0.0-beta.8",
         "url": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.8"
       }
-    ]
+    ],
+    "related": [
+      "openvino",
+      "resynthesizer"
+    ],
+    "pythonFolder": "gimp-openfill"
   }
 ]

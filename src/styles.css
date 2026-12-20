@@ -257,7 +257,17 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .dl-alt .ic{width:13px;height:13px}
 .det-install-card{background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:18px;margin-top:20px}
 .det-install-card h2{font-size:16px;font-weight:700;margin:0 0 6px}
-.det-install-card .os-tabs{margin:12px 0}
+.det-install-card details{border-top:1px solid var(--soft)}
+.det-install-card summary{padding:12px 0;font-size:14px;font-weight:600;cursor:pointer}
+.det-install-card summary:hover{color:var(--accent)}
+.det-install-card .code-row code{white-space:pre-wrap;overflow-wrap:anywhere}
+.related-plugins{margin:32px 0;border-top:1px solid var(--soft);padding-top:24px}
+.related-plugins h2{font-size:20px;margin-bottom:14px}
+.related-plugins>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.related-plugins a{border:1px solid var(--border);border-radius:var(--radius);padding:18px;background:var(--raise)}
+.related-plugins a:hover{border-color:var(--accent)}
+.related-plugins strong{color:var(--accent)}
+.related-plugins span{display:block;color:var(--text-2);font-size:14px;margin-top:6px}
 .det-install-card .install-note{font-size:13px;color:var(--text-2);margin-top:10px}
 .submit-alt{margin-top:16px;padding-top:16px;border-top:1px solid var(--soft);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-2)}
 .img-drop{position:relative;border:1.5px dashed var(--border);border-radius:10px;background:var(--sunken);padding:20px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}

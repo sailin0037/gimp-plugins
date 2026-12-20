@@ -84,8 +84,8 @@ for (const p of plugins) {
   if (!isText(p.author)) errors.push(`${label}: missing author`);
   if (!VALID_TYPES.has(p.type)) errors.push(`${label}: invalid type "${p.type}"`);
   if (!VALID_KINDS.has(p.kind)) errors.push(`${label}: invalid kind "${p.kind}"`);
-  if (p.pythonFolder !== undefined && (p.kind !== 'GEGL' || !isSlug(p.pythonFolder))) {
-    errors.push(`${label}: invalid Python folder for GEGL plug-in`);
+  if (p.pythonFolder !== undefined && (!['GEGL', 'Python'].includes(p.kind) || !isSlug(p.pythonFolder))) {
+    errors.push(`${label}: invalid Python plug-in folder`);
   }
   if (!catIds.has(p.cat)) errors.push(`${label}: unknown category "${p.cat}"`);
   if (!isText(p.lic)) errors.push(`${label}: missing license`);
@@ -134,6 +134,9 @@ for (const p of plugins) {
   if (!isText(p.desc, 20)) errors.push(`${label}: desc must have at least 20 characters`);
   if (!isText(p.about, 30)) errors.push(`${label}: about must have at least 30 characters`);
   if (!isTextList(p.feat) || !p.feat.length) errors.push(`${label}: invalid feat list`);
+  for (const field of ['status3', 'status210']) {
+    if (p[field] !== undefined && !isText(p[field])) errors.push(`${label}: invalid ${field}`);
+  }
   if (!isText(p.note)) errors.push(`${label}: missing note`);
   if (!isTextList(p.tags)) {
     errors.push(`${label}: invalid tags list`);
@@ -148,6 +151,14 @@ for (const p of plugins) {
     seenTags.add(k);
     if (p.legacy && k === 'legacy') errors.push(`${label}: redundant "legacy" tag (already legacy:true)`);
     if (/^(gimp\s*)?[23]\.(x|\d+)$|^binary$/.test(k)) errors.push(`${label}: use structured metadata for ${t}`);
+  }
+}
+
+for (const p of plugins) {
+  if (p.related === undefined) continue;
+  if (!isTextList(p.related) || !p.related.length || new Set(p.related).size !== p.related.length ||
+      p.related.some(id => id === p.id || !ids.has(id))) {
+    errors.push(`${p.id}: related must contain distinct IDs of other listings`);
   }
 }
 
