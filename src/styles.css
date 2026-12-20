@@ -383,6 +383,7 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .chip.ok{color:var(--green);border-color:var(--green)}
 .chip.warn{color:var(--amber);border-color:var(--amber)}
 .det-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:190px}
+#downloads{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .det-actions .row{display:flex;gap:8px}
 .det-actions .row .btn{flex:1}
 .det-actions .note{font-size:11px;color:var(--text-3);text-align:center;line-height:1.45}

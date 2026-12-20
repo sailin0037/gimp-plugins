@@ -162,6 +162,12 @@
     "related": [
       "openfill",
       "wavelet-decompose"
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download source ZIP",
+        "url": "https://github.com/bootchk/resynthesizer/archive/refs/tags/v3.0.1.zip"
+      }
     ]
   },
   {
@@ -213,6 +219,16 @@
     "related": [
       "batcher",
       "dbp"
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download Windows installer",
+        "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_win32.exe"
+      },
+      {
+        "label": "Download macOS archive",
+        "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_macos.tar.gz"
+      }
     ]
   },
   {
@@ -315,7 +331,8 @@
     ],
     "related": [
       "openfill",
-      "resynthesizer"
+      "resynthesizer",
+      "gimp-upscale"
     ],
     "status210": "Requires GIMP 3"
   },
@@ -469,7 +486,13 @@
       "gap",
       "dds"
     ],
-    "status3": "Use Batcher"
+    "status3": "Use Batcher",
+    "releaseAssets": [
+      {
+        "label": "Download GIMP 2 ZIP",
+        "url": "https://github.com/kamilburda/gimp-export-layers/releases/download/4.1/export_layers-4.1.zip"
+      }
+    ]
   },
   {
     "id": "lensfun",
@@ -783,7 +806,13 @@
       "dbp"
     ],
     "pythonFolder": "batcher",
-    "status210": "Requires GIMP 3"
+    "status210": "Requires GIMP 3",
+    "releaseAssets": [
+      {
+        "label": "Download GIMP 3 ZIP",
+        "url": "https://github.com/kamilburda/batcher/releases/download/1.2.10/batcher-1.2.10.zip"
+      }
+    ]
   },
   {
     "id": "photoflow",
@@ -929,7 +958,8 @@
     ],
     "related": [
       "export-layers",
-      "batcher"
+      "batcher",
+      "tilemap-gb"
     ],
     "status210": "Since 2.10.10"
   },
@@ -1189,7 +1219,17 @@
       "gegl-effects"
     ],
     "pythonFolder": "smart-objects",
-    "status210": "Requires 3.2+"
+    "status210": "Requires 3.2+",
+    "releaseAssets": [
+      {
+        "label": "Download Windows ZIP",
+        "url": "https://github.com/hexsian/smart-objects-gimp3.2/releases/download/v2.0.0/smart-objects-windows.zip"
+      },
+      {
+        "label": "Download Linux ZIP",
+        "url": "https://github.com/hexsian/smart-objects-gimp3.2/releases/download/v2.0.0/smart-objects-linux.zip"
+      }
+    ]
   },
   {
     "id": "puppet-warp",
@@ -1245,6 +1285,16 @@
     "related": [
       "mesh-warp",
       "liquid-rescale"
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download Windows ZIP",
+        "url": "https://github.com/hexsian/puppet-warp-gimp/releases/download/v.1.4.1/puppet-warp-windows.zip"
+      },
+      {
+        "label": "Download Linux ZIP",
+        "url": "https://github.com/hexsian/puppet-warp-gimp/releases/download/v.1.4.1/puppet-warp-linux.zip"
+      }
     ]
   },
   {
@@ -1301,9 +1351,20 @@
     ],
     "related": [
       "puppet-warp",
-      "smart-objects"
+      "smart-objects",
+      "pixel-art-scalers"
     ],
-    "status210": "Requires 3.2+"
+    "status210": "Requires 3.2+",
+    "releaseAssets": [
+      {
+        "label": "Download Windows ZIP",
+        "url": "https://github.com/hexsian/gimp-mesh-warp/releases/download/v2.2.0/mesh-warp-windows.zip"
+      },
+      {
+        "label": "Download Linux ZIP",
+        "url": "https://github.com/hexsian/gimp-mesh-warp/releases/download/v2.2.0/mesh-warp-linux.zip"
+      }
+    ]
   },
   {
     "id": "openfill",
@@ -1359,8 +1420,263 @@
     ],
     "related": [
       "openvino",
-      "resynthesizer"
+      "resynthesizer",
+      "gimp-ml"
     ],
-    "pythonFolder": "gimp-openfill"
+    "pythonFolder": "gimp-openfill",
+    "releaseAssets": [
+      {
+        "label": "Download GIMP 3.2 beta ZIP",
+        "url": "https://github.com/beckettharriman/openfill/releases/download/v2.0.0-beta.8/openfill-2.0.0-beta.8.zip"
+      }
+    ]
+  },
+  {
+    "id": "gimp-upscale",
+    "slug": "gimp-upscale",
+    "name": "GIMP Upscale",
+    "author": "Nenotriple",
+    "type": "plugin",
+    "kind": "Python",
+    "cat": "ai",
+    "v": [
+      "3.0",
+      "2.10"
+    ],
+    "os": [
+      "Win",
+      "Linux"
+    ],
+    "legacy": false,
+    "featured": 32,
+    "upd": "2025-08-09",
+    "lic": "MIT",
+    "url": "https://github.com/Nenotriple/gimp_upscale",
+    "dlUrl": "https://github.com/Nenotriple/gimp_upscale/releases/tag/v1.04",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "upscale",
+      "realesrgan",
+      "vulkan"
+    ],
+    "desc": "Enlarge images and illustrations inside GIMP with a local Real-ESRGAN model.",
+    "about": "GIMP Upscale runs Real-ESRGAN through ncnn and Vulkan. Use its photo and illustration models to enlarge a small source before applying final sharpening.",
+    "feat": [
+      "Local Vulkan inference",
+      "Separate packages for GIMP 2.10 and 3.0"
+    ],
+    "note": "Extract the ZIP matching your GIMP version into the plug-ins folder. Keep the resrgan files and models together with the Python entry point, then restart GIMP and open Filters > Enhance > AI Upscale. Use the upstream instructions for runtime setup.",
+    "related": [
+      "openvino",
+      "openfill"
+    ],
+    "sources": [
+      {
+        "label": "Upstream requirements and installation",
+        "url": "https://github.com/Nenotriple/gimp_upscale#readme",
+        "versions": [
+          "3.0",
+          "2.10"
+        ]
+      },
+      {
+        "label": "Release files",
+        "url": "https://github.com/Nenotriple/gimp_upscale/releases/tag/v1.04"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download GIMP 2.10 ZIP",
+        "url": "https://github.com/Nenotriple/gimp_upscale/releases/download/v1.04/gimp2_upscale.zip"
+      },
+      {
+        "label": "Download GIMP 3.0 ZIP",
+        "url": "https://github.com/Nenotriple/gimp_upscale/releases/download/v1.04/gimp3_upscale.zip"
+      }
+    ]
+  },
+  {
+    "id": "pixel-art-scalers",
+    "slug": "pixel-art-scalers",
+    "name": "Pixel Art Scalers",
+    "author": "bbbbbr",
+    "type": "plugin",
+    "kind": "Binary",
+    "cat": "transform",
+    "v": [
+      "2.10",
+      "2.8"
+    ],
+    "os": [
+      "Win",
+      "Linux",
+      "macOS"
+    ],
+    "legacy": true,
+    "featured": 33,
+    "upd": "2019-12-14",
+    "lic": "GPL-3.0",
+    "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers",
+    "dlUrl": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/tag/v1.1",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "pixel-art",
+      "scaling",
+      "sprites"
+    ],
+    "desc": "Enlarge pixel art using hqx, xBR and ScaleX algorithms.",
+    "about": "This plug-in adds scaling algorithms designed for hard edges and limited palettes. Try several on a small sprite and compare corners and outlines.",
+    "feat": [
+      "Pixel-aware scaling algorithms",
+      "Native GIMP filter"
+    ],
+    "note": "Copy the binary to the GIMP 2 plug-ins folder and restart. The packaged Windows build is 32-bit and targets GIMP 2.10.12 or newer. Linux has an x64 build and the README describes an optional Homebrew build for macOS. Look under Filters > Render > Pixel Art Scalers.",
+    "related": [
+      "gimp-upscale",
+      "mesh-warp"
+    ],
+    "sources": [
+      {
+        "label": "Upstream requirements and installation",
+        "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers#readme",
+        "versions": [
+          "2.10",
+          "2.8"
+        ]
+      },
+      {
+        "label": "Release files",
+        "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/tag/v1.1"
+      }
+    ],
+    "binaryUrl": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/download/v1.1/Windows_plugin-pixel-art-scalers.exe",
+    "releaseAssets": [
+      {
+        "label": "Download Windows executable",
+        "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/download/v1.1/Windows_plugin-pixel-art-scalers.exe"
+      },
+      {
+        "label": "Download Linux executable",
+        "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/download/v1.1/Linux_plugin-pixel-art-scalers"
+      }
+    ]
+  },
+  {
+    "id": "tilemap-gb",
+    "slug": "tilemap-gb",
+    "name": "Tilemap GB",
+    "author": "bbbbbr",
+    "type": "plugin",
+    "kind": "Binary",
+    "cat": "export",
+    "v": [
+      "2.10",
+      "2.8"
+    ],
+    "os": [
+      "Win",
+      "Linux"
+    ],
+    "legacy": true,
+    "featured": 34,
+    "upd": "2024-04-16",
+    "lic": "GPL-3.0",
+    "url": "https://github.com/bbbbbr/gimp-tilemap-gb",
+    "dlUrl": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "game-boy",
+      "tilemaps",
+      "tilesets"
+    ],
+    "desc": "Import and export Game Boy tilemaps and tilesets from GIMP.",
+    "about": "Tilemap GB lets you lay out a Game Boy map as an image and export assets for a game project. Use it to exchange maps and tilesets with Game Boy Map Builder tools or to produce C data for GBDK.",
+    "feat": [
+      "GBM tilemap and GBR tileset support",
+      "GBDK C export"
+    ],
+    "note": "For Linux, extract the file-tilemap binary from the ZIP into your GIMP 2 plug-ins folder and make it executable. For Windows, use the build linked in the upstream README for GIMP 2.10.12 or newer.",
+    "related": [
+      "dds",
+      "pixel-art-scalers"
+    ],
+    "sources": [
+      {
+        "label": "Upstream requirements and installation",
+        "url": "https://github.com/bbbbbr/gimp-tilemap-gb#readme",
+        "versions": [
+          "2.10",
+          "2.8"
+        ]
+      },
+      {
+        "label": "Release files",
+        "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download Linux ZIP",
+        "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip"
+      }
+    ],
+    "binaryUrl": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip"
+  },
+  {
+    "id": "gimp-ml",
+    "slug": "gimp-ml",
+    "name": "GIMP-ML",
+    "author": "Kritik Soman",
+    "type": "plugin",
+    "kind": "Python",
+    "cat": "ai",
+    "v": [
+      "3.x"
+    ],
+    "os": [
+      "macOS"
+    ],
+    "legacy": false,
+    "featured": 35,
+    "upd": "2026-11-04",
+    "lic": "MIT",
+    "url": "https://github.com/kritiksoman/GIMP-ML",
+    "dlUrl": "https://github.com/kritiksoman/GIMP-ML/releases/tag/v1.3",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "image-editing",
+      "generation",
+      "api"
+    ],
+    "desc": "Generate and edit images using provider APIs through native GIMP dialogs.",
+    "about": "GIMP-ML adds generation and editing dialogs under Filters > GIMP-ML. It connects to the selected provider over the internet and can use the active image as input for an edit.",
+    "feat": [
+      "OpenRouter and Google provider support",
+      "Native GIMP 3 dialogs"
+    ],
+    "note": "On macOS 13 or newer, use the upstream disk image and follow its installation instructions for the GIMP 3 profile. Set up a provider account and key before running a command. Upstream notes that API use may incur charges.",
+    "related": [
+      "openfill",
+      "openvino"
+    ],
+    "sources": [
+      {
+        "label": "Upstream requirements and installation",
+        "url": "https://github.com/kritiksoman/GIMP-ML#readme",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "Release files",
+        "url": "https://github.com/kritiksoman/GIMP-ML/releases/tag/v1.3"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download macOS disk image",
+        "url": "https://github.com/kritiksoman/GIMP-ML/releases/download/v1.3/GIMP-ML-v1.3-macOS.dmg"
+      }
+    ]
   }
 ]

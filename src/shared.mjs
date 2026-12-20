@@ -107,6 +107,11 @@ export function listingCreditHTML(p) {
   </div>`;
 }
 
+export function downloadButtonsHTML(p) {
+  return (p.releaseAssets || []).map(({ label, url }) =>
+    `<a class="btn btn-primary" href="${esc(url)}">${I('download')}${esc(label)}</a>`).join('');
+}
+
 export function listingViews({ catName, saved = new Set(), dateLabel = formatDate }) {
   function saveButton(p, row) {
     const on = saved.has(p.id);
@@ -130,6 +135,8 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
       <div class="card-foot">
         ${esc([...platforms, KIND_LABEL[p.kind]].join(' \u00b7 '))}
         <div class="card-actions">
+          ${p.releaseAssets?.length === 1 ? `<a href="${esc(p.releaseAssets[0].url)}" aria-label="${esc(p.releaseAssets[0].label)} for ${esc(p.name)}">${p.kind === 'Source' ? 'Download source' : 'Download'}</a>` : ''}
+          ${p.releaseAssets?.length > 1 ? `<a href="${pluginHref(p)}#downloads">Downloads</a>` : ''}
           <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View project${row ? '' : ' <span aria-hidden="true">&nearr;</span>'}</a>
           <a class="report-link" href="${esc(reportURL(p))}" title="Report Error / Request Removal" aria-label="Report issue or request removal of ${esc(p.name)}" target="_blank" rel="noopener noreferrer">Report issue</a>
         </div>
@@ -159,7 +166,10 @@ export function installOptionsFor(p, osKey) {
 
   const versions = [];
   if (!p.v.length || p.v.includes('3.x')) versions.push('3.2', '3.0');
-  else if (supportsGimp3(p)) versions.push('3.2');
+  else {
+    if (p.v.includes('3.2') || p.v.includes('3.2+')) versions.push('3.2');
+    if (p.v.includes('3.0')) versions.push('3.0');
+  }
   if (!p.v.length || p.v.includes('2.10')) versions.push('2.10');
   if (p.v.includes('2.8')) versions.push('2.8');
   const classic = { windows: '%USERPROFILE%\\.gimp-2.8\\', linux: '~/.gimp-2.8/', mac: '~/Library/Application Support/GIMP/2.8/' };

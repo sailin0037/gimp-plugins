@@ -27,7 +27,7 @@ const plugins = readEntries('data/plugins.json');
 
 const VALID_TYPES = new Set(['plugin', 'script', 'brush', 'theme']);
 const VALID_KINDS = new Set(Object.keys(KIND_LABEL));
-const VALID_VERSIONS = new Set(['3.x', '3.2', '3.2+', '2.10', '2.8']);
+const VALID_VERSIONS = new Set(['3.x', '3.0', '3.2', '3.2+', '2.10', '2.8']);
 const VALID_OS = new Set(['Win', 'Linux', 'macOS']);
 const FORBIDDEN_FIELDS = ['img', 'imgIllustration', 'inst', 'rate', 'downloads', 'rating', 'reviews'];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -99,12 +99,25 @@ for (const p of plugins) {
     !p.sources.every((source) => isText(source?.label) && isValidHttpUrl(source?.url)))) {
     errors.push(`${label}: sources must contain labels and valid URLs`);
   }
+  if (p.releaseAssets !== undefined) {
+    const repo = isValidHttpUrl(p.url) && new URL(p.url);
+    const githubRepo = repo?.hostname === 'github.com' && repo.origin + repo.pathname.replace(/\/$/, '');
+    if (!githubRepo || !Array.isArray(p.releaseAssets) || !p.releaseAssets.length || !p.releaseAssets.every(file =>
+      isText(file?.label) && isValidHttpUrl(file.url) && (
+        (file.url.startsWith(githubRepo + '/releases/download/') && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/[^/?#]+\/[^/?#]+$/.test(file.url)) ||
+        (p.kind === 'Source' && file.url.startsWith(githubRepo + '/archive/refs/tags/') && /\/archive\/refs\/tags\/[^/?#]+\.zip$/.test(file.url))
+      ))) {
+      errors.push(`${label}: downloads must link to upstream GitHub release files or tagged source archives`);
+    }
+  }
   if (p.kind === 'Binary') {
     const asset = isValidHttpUrl(p.binaryUrl) && new URL(p.binaryUrl);
     const project = isValidHttpUrl(p.dlUrl) && new URL(p.dlUrl);
     const filename = asset && (asset.searchParams.get('file') || asset.pathname);
+    const packagedBinary = /\.zip$/i.test(filename) && Array.isArray(p.releaseAssets) &&
+      p.releaseAssets.some(file => file?.url === p.binaryUrl);
     if (!asset || !project || asset.origin !== project.origin ||
-        !/\.(exe|dll|so|dylib|msi|pkg|dmg|flatpak|deb|rpm|appimage)$/i.test(filename) ||
+        (!packagedBinary && !/\.(exe|dll|so|dylib|msi|pkg|dmg|flatpak|deb|rpm|appimage)$/i.test(filename)) ||
         (asset.hostname === 'github.com' && !asset.pathname.startsWith(project.pathname.split('/').slice(0, 3).join('/') + '/releases/download/'))) {
       errors.push(`${label}: Binary requires an upstream compiled asset URL`);
     }

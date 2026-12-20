@@ -131,8 +131,9 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guid
     const list = P.filter((p) => {
       if (d.types.size && !d.types.has(p.type)) return false;
       if (d.cats.size && !d.cats.has(p.cat)) return false;
-      if (d.ver === '3.0' && !p.v.includes('3.x')) return false;
-      if (['3.x', '3.2'].includes(d.ver) && !supportsGimp3(p)) return false;
+      if (d.ver === '3.0' && !p.v.includes('3.x') && !p.v.includes('3.0')) return false;
+      if (d.ver === '3.x' && !supportsGimp3(p)) return false;
+      if (d.ver === '3.2' && !p.v.some(v => ['3.x', '3.2', '3.2+'].includes(v))) return false;
       if (d.ver === '2.10' && !p.v.includes('2.10')) return false;
       if (d.ver === 'GEGL' && p.kind !== 'GEGL') return false;
       if (d.oss && !/GPL|MIT|Apache|CeCILL|BSD|CC/.test(p.lic)) return false;
