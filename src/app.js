@@ -30,23 +30,18 @@ import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, inst
   let CATS = [];
   let P = [];
   let catalogPromise = null;
-  async function fetchCatalogFile(url) {
-    const response = await fetch(url);
+  async function fetchCatalog() {
+    const response = await fetch($('meta[name="catalog"]').content);
     if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
-    const entries = await response.json();
-    if (!Array.isArray(entries)) throw new Error('Invalid catalog data');
-    return entries;
+    const { categories, plugins } = await response.json();
+    if (!Array.isArray(categories) || !Array.isArray(plugins)) throw new Error('Invalid catalog data');
+    CATS = categories;
+    P = plugins;
+    return true;
   }
   function loadCatalog() {
     if (!catalogPromise) {
-      catalogPromise = Promise.all([
-        fetchCatalogFile('/data/categories.json'),
-        fetchCatalogFile('/data/plugins.json')
-      ]).then(([c, p]) => {
-        CATS = c;
-        P = p;
-        return true;
-      }).catch(() => {
+      catalogPromise = fetchCatalog().catch(() => {
         catalogPromise = null;
         toast('Could not load the catalog. Try again in a moment.', true);
         return false;
@@ -418,11 +413,12 @@ import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, inst
   applyTheme();
   syncSavedUI();
   syncNavSearchObserver();
-  if ($('.browse-shell') || $('#installHelper') || $('[data-os-paths]')) {
+  if ($('[data-os-paths]')) updateInstallHelper();
+  if ($('.browse-shell') || $('#installHelper')) {
     loadCatalog().then((loaded) => {
       if (!loaded) return;
       if ($('.browse-shell')) hydrateDirectoryFromURL();
-      if ($('#installHelper') || $('[data-os-paths]')) updateInstallHelper();
+      if ($('#installHelper')) updateInstallHelper();
     });
   }
 })();

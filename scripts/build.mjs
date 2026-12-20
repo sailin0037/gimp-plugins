@@ -30,6 +30,8 @@ const readModule = name => fs.readFileSync(path.join(root, 'src', name), 'utf8')
   .replace('./shared.mjs', `./${sharedName}`);
 const submit = readModule('submit.js');
 const submitName = `submit.${assetHash(submit)}.js`;
+const catalog = JSON.stringify({ categories: cats, plugins });
+const catalogFile = `/assets/catalog.${assetHash(catalog)}.json`;
 const js = readModule('app.js').replace('./submit.js', `./${submitName}`);
 const cssFile = `/assets/styles.${assetHash(css)}.css`;
 const jsFile = `/assets/app.${assetHash(js)}.js`;
@@ -138,6 +140,8 @@ ${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eac
 <link rel="preload" href="${fontFile}" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="${jsFile}">
 <link rel="modulepreload" href="/assets/${sharedName}">
+<meta name="catalog" content="${catalogFile}">
+${body.includes('class="browse-shell"') || body.includes('id="installHelper"') ? `<link rel="preload" href="${catalogFile}" as="fetch" crossorigin>` : ''}
 <script>${themeScript}</script>
 ${canonicalPath === '/' ? `<style>${css}</style>` : `<link rel="stylesheet" href="${cssFile}">`}
 ${ldTag}
@@ -234,6 +238,7 @@ writeFile(`assets/${submitName}`, submit);
 writeFile(cssFile.slice(1), css);
 writeFile(jsFile.slice(1), js);
 writeFile(`assets/${sharedName}`, shared);
+writeFile(catalogFile.slice(1), catalog);
 writeFile('data/categories.json', JSON.stringify(cats, null, 2) + '\n');
 writeFile('data/plugins.json', JSON.stringify(plugins, null, 2) + '\n');
 const srcImgDir = path.join(root, 'images');
@@ -483,6 +488,10 @@ writeFile('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.x
 writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 
 // 9. Hosting headers & redirects (Cloudflare Pages / Netlify compatible)
+// Match only page routes so asset responses get a single Cache-Control policy.
+const pageHeaders = ['/', '/extensions/*', '/categories/*', '/plugins/*', '/guides/*', '/submit/']
+  .map(route => `${route}\n  Cache-Control: public, max-age=300, stale-while-revalidate=60`)
+  .join('\n\n');
 writeFile('_headers', `/*
   X-Content-Type-Options: nosniff
   Cross-Origin-Opener-Policy: same-origin-allow-popups
@@ -491,10 +500,15 @@ writeFile('_headers', `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-${themeHash}' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://github.com
 
+${pageHeaders}
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 /images/*
+  Cache-Control: public, max-age=604800
+
+/site.webmanifest
   Cache-Control: public, max-age=86400
 
 /data/*
