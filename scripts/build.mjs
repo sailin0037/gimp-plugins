@@ -27,7 +27,8 @@ const fontFile = `/assets/inter.${assetHash(font)}.woff2`;
 const css = fs.readFileSync(path.join(root, 'src/styles.css'), 'utf8').replace('../fonts/inter-latin.woff2', fontFile);
 const shared = fs.readFileSync(path.join(root, 'src/shared.mjs'), 'utf8');
 
-const sharedName = `shared.${assetHash(shared)}.mjs`;
+// Cloudflare caches .js files by default, including ES modules.
+const sharedName = `shared.${assetHash(shared)}.js`;
 const readModule = name => fs.readFileSync(path.join(root, 'src', name), 'utf8')
   .replace('./shared.mjs', `./${sharedName}`);
 const submit = readModule('submit.js');
@@ -42,8 +43,11 @@ const catalog = JSON.stringify({
     legacy: p.legacy, featured: p.featured, upd: p.upd, releaseAssets: p.releaseAssets
   }))
 });
-const catalogFile = `/assets/catalog.${assetHash(catalog)}.json`;
-const js = readModule('app.js').replace('./submit.js', `./${submitName}`);
+const catalogModule = `export default ${catalog};\n`;
+const catalogName = `catalog.${assetHash(catalogModule)}.js`;
+const js = readModule('app.js')
+  .replace('./submit.js', `./${submitName}`)
+  .replace('./catalog.js', `./${catalogName}`);
 const cssFile = `/assets/styles.${assetHash(css)}.css`;
 const jsFile = `/assets/app.${assetHash(js)}.js`;
 
@@ -153,7 +157,6 @@ ${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eac
 <link rel="preload" href="${fontFile}" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="${jsFile}">
 <link rel="modulepreload" href="/assets/${sharedName}">
-<meta name="catalog" content="${catalogFile}">
 ${ldTag}
 </head>
 <body${body.includes('id="heroSearch"') || body.includes('id="discSearchForm"') ? ' class="has-page-search"' : ''}>
@@ -249,7 +252,7 @@ writeFile(`assets/${submitName}`, submit);
 writeFile(cssFile.slice(1), css);
 writeFile(jsFile.slice(1), js);
 writeFile(`assets/${sharedName}`, shared);
-writeFile(catalogFile.slice(1), catalog);
+writeFile(`assets/${catalogName}`, catalogModule);
 writeFile('data/categories.json', JSON.stringify(cats, null, 2) + '\n');
 writeFile('data/plugins.json', JSON.stringify(plugins, null, 2) + '\n');
 const srcImgDir = path.join(root, 'images');
@@ -546,7 +549,9 @@ writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 // 9. Hosting headers & redirects (Cloudflare Pages / Netlify compatible)
 // Match only page routes so asset responses get a single Cache-Control policy.
 const pageHeaders = ['/', '/extensions/*', '/categories/*', '/plugins/*', '/guides/*', '/submit/']
-  .map(route => `${route}\n  Cache-Control: public, max-age=300, stale-while-revalidate=60`)
+  .map(route => `${route}
+  Cache-Control: public, max-age=300, stale-while-revalidate=60
+  Link: <${cssFile}>; rel=preload; as=style, <${fontFile}>; rel=preload; as=font; type="font/woff2"; crossorigin`)
   .join('\n\n');
 writeFile('_headers', `/*
   X-Content-Type-Options: nosniff

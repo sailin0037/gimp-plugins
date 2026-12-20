@@ -31,9 +31,7 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
   let P = [];
   let catalogPromise = null;
   async function fetchCatalog() {
-    const response = await fetch($('meta[name="catalog"]').content);
-    if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
-    const { categories, plugins } = await response.json();
+    const { default: { categories, plugins } } = await import('./catalog.js');
     if (!Array.isArray(categories) || !Array.isArray(plugins)) throw new Error('Invalid catalog data');
     CATS = categories;
     P = plugins;
