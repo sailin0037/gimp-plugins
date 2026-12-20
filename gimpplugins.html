@@ -10,10 +10,9 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="gimpplugins"><meta property="og:title" content="gimpplugins — community extensions for GIMP"><meta property="og:description" content="Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x."><meta property="og:url" content="https://gimpplugins.com/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233068d9%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%225%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%225%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2215%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2215%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2215%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2215%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2220%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2220%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2225%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2225%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2225%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:optional;src:url("fonts/inter-latin.woff2") format("woff2")}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* ============ tokens ============ */
 :root{
   --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -108,7 +107,7 @@ input,select,textarea{font:inherit;color:inherit}
 .nav-links a:hover,#navbar .icon-btn:hover{color:var(--text);background:var(--nav-hover)}
 .nav-links a.active{color:var(--text);font-weight:600}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-.nav-search{position:relative;transition:opacity .18s ease,visibility .18s ease,transform .18s ease}
+.nav-search{position:relative;transition:opacity .18s ease,transform .18s ease}
 body.has-page-search:not(.show-nav-search) .nav-search{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px)}
 body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .saved-nav-btn{position:relative}
@@ -304,6 +303,7 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .row-card .card-actions{justify-content:flex-end;gap:20px}
 .row-controls{grid-area:1/2;display:flex;align-items:center;justify-content:flex-end;gap:20px;color:var(--text-3);font-size:13px;line-height:20px}
 .row-controls button{color:var(--accent);font-weight:600}
+.row-save[aria-pressed="true"]{color:var(--green)}
 .row-controls button:hover{text-decoration:underline}
 @media(max-width:760px){
   .card.row-card{display:flex;align-items:stretch;gap:0}
@@ -417,7 +417,7 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .copy-btn .ic{width:14px;height:14px}
 .side-card{background:var(--raise);border:1px solid var(--soft);border-radius:var(--radius);padding:17px;margin-bottom:16px}
-.side-card h4{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px}
+.side-card h2{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px}
 .side-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;padding:5px 0}
 .side-row .l{color:var(--text-3)}
 .side-row .v{font-weight:600;display:flex;align-items:center;gap:6px}
@@ -532,7 +532,7 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;padding:44px 0 34px}
 .foot-brand p{font-size:13px;color:var(--text-3);max-width:34ch;margin-top:12px}
-.foot-col h5{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:13px}
+.foot-col h2{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:13px}
 .foot-col a{display:block;font-size:13.5px;color:var(--text-2);padding:4.5px 0}
 .foot-col a:hover{color:var(--text);text-decoration:underline}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--soft);padding:18px 0 22px;font-size:12px;color:var(--text-3);flex-wrap:wrap}
@@ -599,7 +599,7 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 .browse-shell .btn-primary:hover{background:#284e91}
 .home-nav{border-right:1px solid var(--soft);padding:0 18px 20px 0;align-self:start;position:sticky;top:calc(var(--nav-h) + 20px);max-height:calc(100vh - var(--nav-h) - 36px);overflow-y:auto}
 .home-nav-head{display:none;align-items:center;justify-content:space-between;margin-bottom:14px}
-.home-nav-head h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.home-nav-head strong{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
 .nav-caption{font-size:10px;letter-spacing:.09em;font-weight:700;color:var(--text-3);margin:24px 10px 8px}
 .nav-caption:first-of-type{margin-top:0}
 .home-nav a{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text-2);padding:8px 10px;border-radius:5px;transition:background .12s,color .12s}
@@ -730,7 +730,7 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
         <p>A community-maintained directory of free, open source extensions for GIMP. Every listing links directly to the author's official upstream source.</p>
       </div>
       <div class="foot-col">
-        <h5>Discover</h5>
+        <h2>Discover</h2>
         <a href="/extensions/?type=plugin">Plugins</a>
         <a href="/extensions/?type=script">Scripts</a>
         <a href="/extensions/?type=brush">Brush packs</a>
@@ -738,14 +738,14 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
         <a href="/extensions/?sort=updated">Recently updated</a>
       </div>
       <div class="foot-col">
-        <h5>Resources</h5>
+        <h2>Resources</h2>
         <a href="/guides/install/">Install guide</a>
         <a href="/guides/install/" data-action="docs-migration">GIMP 3.x migration</a>
         <a href="/submit/">Submit an extension</a>
         <a href="https://docs.gimp.org" target="_blank" rel="noopener noreferrer">GIMP documentation ↗</a>
       </div>
       <div class="foot-col">
-        <h5>Community</h5>
+        <h2>Community</h2>
         <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer">gimp.org ↗</a>
         <a href="https://discuss.pixls.us" target="_blank" rel="noopener noreferrer">pixls.us forum ↗</a>
         <a href="https://gitlab.gnome.org/GNOME/gimp" target="_blank" rel="noopener noreferrer">GIMP source ↗</a>
@@ -1945,7 +1945,7 @@ function listingCreditHTML(p) {
 function listingViews({ catName, saved = new Set(), dateLabel = rel }) {
   function saveButton(p, row) {
     const on = saved.has(p.id);
-    return `<button type="button" class="${row ? 'row-save' : 'heart'}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${row ? `<span class="save-lbl">${on ? 'Saved' : 'Save'}</span>` : I('heart')}</button>`;
+    return `<button type="button" class="${row ? 'row-save' : 'heart'}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" ${row ? '' : `aria-label="Bookmark ${esc(p.name)} locally"`} title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${row ? `<span class="save-lbl">${on ? 'Saved' : 'Save'}</span><span class="sr-only"> ${esc(p.name)}</span>` : I('heart')}</button>`;
   }
   function listingHTML(p, row) {
     const platforms = p.os.map(os => os === 'Win' ? 'Windows' : os);
@@ -2144,7 +2144,7 @@ function renderDiscover(){
   const active=(d.types.size?1:0)+(d.cats.size?1:0)+(d.ver!=='all'?1:0)+(d.oss?1:0)+(d.saved?1:0);
   const verPills=[['all','Any'],['3.x','3.x'],['2.10','2.10'],['GEGL','GEGL']];
   const sidebar='<aside class="home-nav" id="sidebar" aria-label="Browse and filter">'+
-    '<div class="home-nav-head"><h2>'+I('filter')+'Browse</h2><button type="button" class="icon-btn sb-close" data-action="filters-close" aria-label="Close menu">'+I('x')+'</button></div>'+
+    '<div class="home-nav-head"><strong>'+I('filter')+'Browse</strong><button type="button" class="icon-btn sb-close" data-action="filters-close" aria-label="Close menu">'+I('x')+'</button></div>'+
     '<div class="nav-caption">DISCOVER</div>'+
     '<a href="/">'+I('grid')+' Overview</a>'+
     '<a class="'+(!preset&&!singleCat&&!d.saved?'home-active':'')+'" href="/extensions/">'+I('search')+' All extensions <small>'+P.length+'</small></a>'+
@@ -2190,7 +2190,7 @@ function renderDiscover(){
       '<option value="'+o[0]+'" '+(d.sort===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'+
     '<div class="view-toggle" role="group" aria-label="View"><button type="button" data-action="view" data-view="grid" class="'+(d.view==='grid'?'on':'')+'" aria-label="Grid view">'+I('grid')+'</button>'+
     '<button type="button" data-action="view" data-view="list" class="'+(d.view==='list'?'on':'')+'" aria-label="List view">'+I('list')+'</button></div></div>'+
-    '<div id="results"></div>'+
+    '<h2 class="sr-only">Extension results</h2><div id="results"></div>'+
     '<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit an extension to the community directory with its official upstream link.</p></div>'+
     '<a class="btn btn-secondary" href="/submit/">Submit an extension</a></section>'+
     '</div></div>';
@@ -2253,21 +2253,21 @@ function renderDetail(p){
     (p.legacy?'<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>':'')+
     '<h2>Maintainer\u2019s note</h2><p>'+esc(p.note)+'</p>'+
     '</div>'+
-    '<aside><div class="side-card"><h4>Compatibility</h4>'+
+    '<aside><div class="side-card"><h2>Compatibility</h2>'+
     (p.v.length?p.v.map(v=>'<p>GIMP '+esc(v)+'</p>').join(''):'<p>Unverified / Check Repo</p>')+
     '<div class="side-row"><span class="l">Platforms</span><span class="v">'+esc((p.os||[]).join(', '))+'</span></div></div>'+
-    '<div class="side-card"><h4>Details</h4>'+
+    '<div class="side-card"><h2>Details</h2>'+
     '<div class="side-row"><span class="l">Type</span><span class="v">'+esc(KIND_LABEL[p.kind]||p.kind)+'</span></div>'+
     '<div class="side-row"><span class="l">License</span><span class="v">'+esc(p.lic)+'</span></div>'+
     '<div class="side-row"><span class="l">Updated</span><span class="v">'+esc(p.upd)+'</span></div>'+
     '<div class="side-row"><span class="l">Host</span><span class="v">'+esc(srcHost)+'</span></div></div>'+
-    '<div class="side-card"><h4>Links</h4>'+
+    '<div class="side-card"><h2>Links</h2>'+
     '<a class="side-link" href="'+esc(dlURL)+'" target="_blank" rel="noopener noreferrer">'+(p.kind==='Source'?'Source project':p.builtIn?'GIMP manual':I('download')+'Upstream downloads')+' '+I('external')+'</a>'+
     '<a class="side-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+I('globe')+'Official homepage '+I('external')+'</a>'+
     (isSrc?'<a class="side-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+I('code')+'Source repository '+I('external')+'</a>':'')+
     '<button type="button" class="side-link" data-action="report-open" data-id="'+p.id+'" style="width:100%;text-align:left">'+I('flag')+'Report Error / Request Removal</button></div>'+
-    (more?'<div class="side-card"><h4>More in '+esc(catName(p.cat))+'</h4>'+more+'</div>':'')+
-    '<div class="side-card"><h4>Tags</h4><div class="tags">'+cardTagsHTML(p,8,false)+'</div></div>'+
+    (more?'<div class="side-card"><h2>More in '+esc(catName(p.cat))+'</h2>'+more+'</div>':'')+
+    '<div class="side-card"><h2>Tags</h2><div class="tags">'+cardTagsHTML(p,8,false)+'</div></div>'+
     '</aside></div></div></div>';
 }
 function renderSubmit(){

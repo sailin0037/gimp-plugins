@@ -106,7 +106,7 @@ export function listingCreditHTML(p) {
 export function listingViews({ catName, saved = new Set(), dateLabel = formatDate }) {
   function saveButton(p, row) {
     const on = saved.has(p.id);
-    return `<button type="button" class="${row ? 'row-save' : 'heart'}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${row ? `<span class="save-lbl">${on ? 'Saved' : 'Save'}</span>` : I('heart')}</button>`;
+    return `<button type="button" class="${row ? 'row-save' : 'heart'}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" ${row ? '' : `aria-label="Bookmark ${esc(p.name)} locally"`} title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${row ? `<span class="save-lbl">${on ? 'Saved' : 'Save'}</span><span class="sr-only"> ${esc(p.name)}</span>` : I('heart')}</button>`;
   }
   function listingHTML(p, row) {
     const platforms = p.os.map(os => os === 'Win' ? 'Windows' : os);

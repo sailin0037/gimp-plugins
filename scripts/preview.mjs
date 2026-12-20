@@ -23,6 +23,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.gif': 'image/gif',
   '.avif': 'image/avif',
+  '.woff2': 'font/woff2',
   '.webp': 'image/webp'
 };
 
