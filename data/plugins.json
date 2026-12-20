@@ -2,7 +2,7 @@
   {
     "id": "gmic",
     "slug": "gmic",
-    "name": "G'MIC",
+    "name": "G'MIC-Qt",
     "author": "GREYC / David Tschumperlé",
     "type": "plugin",
     "kind": "Binary",
@@ -18,19 +18,18 @@
     ],
     "legacy": false,
     "featured": 1,
-    "upd": "2026-11-02",
+    "upd": "2026-12-04",
     "lic": "CeCILL v2.1",
-    "url": "https://gmic.eu",
-    "dlUrl": "https://gmic.eu/download.html",
-    "dlLabel": "Direct official file",
-    "img": "/images/plugins/gmic.webp",
+    "url": "https://github.com/GreycLab/gmic",
+    "dlUrl": "https://gmic.eu/download",
+    "dlLabel": "Official downloads",
     "tags": [
       "filters",
       "film",
       "inpaint",
       "denoise"
     ],
-    "desc": "600+ filters in one panel — film looks, inpainting, denoise, sharpening and more.",
+    "desc": "G'MIC-Qt adds filters for denoising, film looks, and sharpening. Choose the build for GIMP 3 or 2.10.",
     "about": "G'MIC (GREYC's Magic for Image Computing) is a full image-processing framework that plugs into GIMP as a single dockable dialog. It ships with over 600 filters, from subtle repair tools to complete film emulations, and refreshes its filter definitions on demand. Maintained by David Tschumperlé and the GREYC team since 2008.",
     "feat": [
       "600+ filters with live preview and zoomable before/after",
@@ -38,7 +37,18 @@
       "Inpainting, denoise, deblur and frequency tools",
       "Compatible with GIMP 2.10 and 3.x"
     ],
-    "note": "Install the package matching your OS and GIMP major version (2.10 vs 3.x)."
+    "note": "The download page lists separate GIMP 3 and 2.10 builds for Windows and Linux. For macOS, the project points to community packages through MacPorts and Homebrew.",
+    "sources": [
+      {
+        "label": "GIMP downloads and platform support",
+        "url": "https://gmic.eu/download",
+        "versions": [
+          "2.10",
+          "3.x"
+        ]
+      }
+    ],
+    "binaryUrl": "https://gmic.eu/get_file.php?file=windows%2Fgmic_4.1.1_gimp3.2_win64.exe"
   },
   {
     "id": "gegl-effects",
@@ -48,10 +58,7 @@
     "type": "plugin",
     "kind": "GEGL",
     "cat": "fx",
-    "v": [
-      "2.10",
-      "3.x"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux"
@@ -63,7 +70,6 @@
     "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects",
     "dlUrl": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/gegl-effects.webp",
     "tags": [
       "layer-effects",
       "text",
@@ -72,10 +78,9 @@
       "glow"
     ],
     "desc": "Photoshop-style layer effects powered by GEGL — strokes, bevels, shadows, glows and gradients.",
-    "about": "GEGL Effects brings non-destructive layer and text styling to GIMP using chained GEGL operations. In GIMP 3.x it integrates natively as a re-editable filter; in 2.10 it runs via the GEGL Operation dialog. Installed in your local gegl-0.4/plug-ins directory rather than the standard GIMP plug-ins folder.",
+    "about": "GEGL Effects brings non-destructive layer and text styling to GIMP using chained GEGL operations. Installed in your local gegl-0.4/plug-ins directory rather than the standard GIMP plug-ins folder.",
     "feat": [
       "Drop shadow, outer/inner glow, stroke and bevel",
-      "Non-destructive, re-editable in GIMP 3.x",
       "Compiled native GEGL operation (.dll / .so)",
       "Works on text layers and alpha shapes"
     ],
@@ -87,10 +92,9 @@
     "name": "Resynthesizer",
     "author": "Lloyd Konneker / Paul Harrison",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "retouch",
     "v": [
-      "2.10",
       "3.x"
     ],
     "os": [
@@ -103,10 +107,8 @@
     "upd": "2026-03-31",
     "lic": "GPL-3.0",
     "url": "https://github.com/bootchk/resynthesizer",
-    "dlUrl": "https://github.com/bootchk/resynthesizer/releases",
-    "dlLabel": "Official releases",
-    "img": "/images/plugins/resynthesizer.webp",
-    "imgIllustration": true,
+    "dlUrl": "https://github.com/bootchk/resynthesizer",
+    "dlLabel": "Upstream project",
     "tags": [
       "heal",
       "content-aware",
@@ -120,7 +122,20 @@
       "Uncrop: extend canvases with plausible content",
       "Scriptable wrappers for batch cleanup"
     ],
-    "note": "Choose Resynthesizer 3 for GIMP 3.x and an older release for GIMP 2.10. Upstream provides Linux and macOS instructions. Windows support for GIMP 3.x depends on community builds."
+    "note": "Release 3.0.1 supports GIMP 3.0 or later. See upstream for build instructions.",
+    "sources": [
+      {
+        "label": "Resynthesizer release for GIMP 3",
+        "url": "https://github.com/bootchk/resynthesizer/releases/tag/v3.0.1",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "Upstream installation notes",
+        "url": "https://github.com/bootchk/resynthesizer#installation"
+      }
+    ]
   },
   {
     "id": "bimp",
@@ -130,9 +145,7 @@
     "type": "plugin",
     "kind": "Binary",
     "cat": "batch",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -145,7 +158,6 @@
     "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
     "dlUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/bimp.webp",
     "tags": [
       "batch",
       "resize",
@@ -157,50 +169,20 @@
     "feat": [
       "Chain multiple operations in a single run",
       "Watermarks with position, opacity and scaling",
-      "Per-format quality settings on conversion",
-      "Supports GIMP 2.10"
+      "Per-format quality settings on conversion"
     ],
-    "note": "The original BIMP release is for GIMP 2.10. Check the release notes for macOS requirements."
-  },
-  {
-    "id": "darktable",
-    "slug": "darktable",
-    "name": "darktable",
-    "author": "darktable developers",
-    "type": "plugin",
-    "kind": "Binary",
-    "cat": "raw",
-    "v": [
-      "2.10",
-      "3.x"
+    "note": "Choose the installer for your platform and check the release requirements before installing.",
+    "sources": [
+      {
+        "label": "BIMP official release",
+        "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/tag/v2.6"
+      },
+      {
+        "label": "Upstream discussion of GIMP 3 compatibility",
+        "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/issues/433"
+      }
     ],
-    "os": [
-      "Win",
-      "Linux",
-      "macOS"
-    ],
-    "legacy": false,
-    "featured": 5,
-    "upd": "2026-12-08",
-    "lic": "GPL-3.0",
-    "url": "https://www.darktable.org",
-    "dlUrl": "https://www.darktable.org/install/",
-    "dlLabel": "Direct official file",
-    "img": "/images/plugins/darktable.webp",
-    "tags": [
-      "raw",
-      "color",
-      "non-destructive"
-    ],
-    "desc": "Open RAW files through darktable's full non-destructive pipeline before GIMP sees them.",
-    "about": "This integration routes RAW files through darktable's development engine — demosaicing, lens correction, exposure and color science — and hands GIMP a finished 16-bit image inside your session.",
-    "feat": [
-      "Full darktable develop pipeline on import",
-      "Non-destructive edits stored as sidecars",
-      "16-bit handoff preserves editing headroom",
-      "Keeps your darktable styles and presets"
-    ],
-    "note": "Keep both apps updated together; the handoff API occasionally shifts between minor releases."
+    "binaryUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_win32.exe"
   },
   {
     "id": "photogimp",
@@ -211,7 +193,6 @@
     "kind": "Theme",
     "cat": "ui",
     "v": [
-      "2.10",
       "3.x"
     ],
     "os": [
@@ -221,12 +202,11 @@
     ],
     "legacy": false,
     "featured": 6,
-    "upd": "2026-10-12",
+    "upd": "2026-07-11",
     "lic": "GPL-3.0",
     "url": "https://github.com/Diolinux/PhotoGIMP",
-    "dlUrl": "https://github.com/Diolinux/PhotoGIMP/releases/latest",
-    "dlLabel": "Direct release",
-    "img": "/images/plugins/photogimp.webp",
+    "dlUrl": "https://github.com/Diolinux/PhotoGIMP/releases",
+    "dlLabel": "Official releases",
     "tags": [
       "layout",
       "shortcuts",
@@ -238,10 +218,18 @@
     "feat": [
       "Photoshop-style tool grouping and panels",
       "Familiar keyboard shortcuts out of the box",
-      "Refreshed splash screen and icons",
-      "Variants for GIMP 2.10 and 3.x"
+      "Refreshed splash screen and icons"
     ],
-    "note": "Back up your existing GIMP config folder before applying the patch."
+    "note": "Choose a release built for your GIMP version and back up your profile. GIMP 3.0 and 3.2 use different profile folders, so confirm where your installation reads settings before applying the patch.",
+    "sources": [
+      {
+        "url": "https://github.com/Diolinux/PhotoGIMP",
+        "label": "PhotoGIMP for GIMP 3+",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ]
   },
   {
     "id": "openvino",
@@ -265,7 +253,6 @@
     "url": "https://github.com/intel/openvino-ai-plugins-gimp",
     "dlUrl": "https://github.com/intel/openvino-ai-plugins-gimp/releases/latest",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/openvino.webp",
     "tags": [
       "ai",
       "upscale",
@@ -280,7 +267,16 @@
       "One-click subject masks via segmentation",
       "Runs locally via OpenVINO on GPU or CPU"
     ],
-    "note": "Large model downloads; plan disk space and 16 GB+ RAM. GIMP 3.x only."
+    "note": "Check the hardware requirements and model download sizes before installing.",
+    "sources": [
+      {
+        "url": "https://github.com/intel/openvino-ai-plugins-gimp",
+        "label": "GIMP 3 and Python 3 requirements",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ]
   },
   {
     "id": "ofnuts",
@@ -290,10 +286,7 @@
     "type": "script",
     "kind": "Python",
     "cat": "script",
-    "v": [
-      "2.10",
-      "3.x"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -306,8 +299,6 @@
     "url": "https://sourceforge.net/projects/gimp-tools/",
     "dlUrl": "https://sourceforge.net/projects/gimp-tools/files/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/ofnuts.webp",
-    "imgIllustration": true,
     "tags": [
       "paths",
       "precision",
@@ -319,10 +310,9 @@
     "feat": [
       "Arrow and dimension annotation from paths",
       "Layer averaging for tripod-free noise reduction",
-      "Tiling, guides and measurement utilities",
-      "Actively ported to GIMP 3.x Python 3"
+      "Tiling, guides and measurement utilities"
     ],
-    "note": "Check each script's header for 3.x status — the collection is ported script by script."
+    "note": "Check the header of each script for version requirements."
   },
   {
     "id": "wavelet-decompose",
@@ -330,10 +320,11 @@
     "name": "Wavelet Decompose",
     "author": "Marco Rossini",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Built-in",
     "cat": "retouch",
     "v": [
-      "2.10"
+      "2.10",
+      "3.x"
     ],
     "os": [
       "Win",
@@ -342,65 +333,87 @@
     ],
     "legacy": false,
     "featured": 9,
-    "upd": "2020-01-30",
+    "upd": "2018-04-27",
     "lic": "GPL-3.0",
-    "url": "https://github.com/pixlsus/wavelet-decompose",
-    "dlUrl": "https://github.com/pixlsus/wavelet-decompose/releases",
-    "dlLabel": "Direct release",
-    "img": "/images/plugins/wavelet-decompose.webp",
-    "imgIllustration": true,
+    "url": "https://gitlab.gnome.org/GNOME/gimp",
+    "dlUrl": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html",
+    "dlLabel": "GIMP manual",
     "tags": [
       "frequency-separation",
       "skin",
       "detail"
     ],
-    "desc": "Splits an image into frequency scales for surgical skin retouching and detail control.",
-    "about": "Wavelet Decompose splits an image into separate frequency scales — fine detail on one layer, broad tone on another — so you can clean skin without blurring texture or enhance detail cleanly.",
+    "desc": "Wavelet Decompose ships with GIMP 2.10 and 3.2. It separates fine detail from broader tones.",
+    "about": "This built-in filter separates an image into layers at different scales of detail. Edit individual scales to adjust fine texture or broader features independently.",
     "feat": [
-      "Decompose to any number of wavelet scales",
-      "Recompose non-destructively at any time",
-      "Skin retouching without blur",
-      "Works on portraits, landscapes and products"
+      "Create separate detail layers at several scales",
+      "Optionally group the scales or add a mask to each one"
     ],
-    "note": "GIMP 2.10+ also includes a built-in Wavelet Decompose filter under Filters → Enhance."
+    "note": "Open Filters → Enhance → Wavelet Decompose in GIMP. It comes bundled with the editor.",
+    "builtIn": true,
+    "sources": [
+      {
+        "label": "GIMP 2.10 filter manual",
+        "url": "https://docs.gimp.org/2.10/en/plug-in-wavelet-decompose.html",
+        "versions": [
+          "2.10"
+        ]
+      },
+      {
+        "label": "GIMP 3.2 filter manual",
+        "url": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ]
   },
   {
     "id": "export-layers",
     "slug": "export-layers",
     "name": "Export Layers",
-    "author": "khalim19",
+    "author": "Kamil Burda",
     "type": "plugin",
     "kind": "Python",
     "cat": "export",
     "v": [
-      "2.10"
+      "2.10",
+      "2.8"
     ],
     "os": [
       "Win",
       "Linux",
       "macOS"
     ],
-    "legacy": false,
+    "legacy": true,
     "featured": 10,
-    "upd": "2025-02-14",
-    "lic": "GPL-3.0",
-    "url": "https://github.com/khalim19/gimp-plugin-export-layers",
-    "dlUrl": "https://github.com/khalim19/gimp-plugin-export-layers/releases/latest",
+    "upd": "2024-02-02",
+    "lic": "BSD-3-Clause",
+    "url": "https://github.com/kamilburda/gimp-export-layers",
+    "dlUrl": "https://github.com/kamilburda/gimp-export-layers/releases/tag/4.1",
     "dlLabel": "Direct release",
-    "img": "/images/plugins/export-layers.webp",
     "tags": [
       "export",
       "layers",
       "sprites"
     ],
-    "desc": "Export every layer or group to numbered files with naming rules and formats.",
-    "about": "Export Layers walks the layer stack and writes each layer or group to its own file, with naming rules, file formats and per-layer export options.",
+    "desc": "Export layers as separate image files in GIMP 2.10 or 2.8. The maintainer recommends Batcher for GIMP 3.",
+    "about": "Export Layers writes GIMP layers to separate image files and applies processing rules to selected layers. It is a legacy Python plug-in.",
     "feat": [
-      "Export every layer or group to files",
-      "Naming rules, formats and per-layer options",
-      "Sprite sheets and UI states in one dialog"
+      "Export layers as separate files",
+      "Apply procedures and constraints to layer selection"
     ],
-    "note": "The upstream repository tracks Python 3 / GIMP 3.x migration separately."
+    "note": "The maintainer recommends Batcher for GIMP 3. The older release requires GIMP’s Python 2 support.",
+    "sources": [
+      {
+        "label": "Upstream compatibility and successor",
+        "url": "https://github.com/kamilburda/gimp-export-layers",
+        "versions": [
+          "2.10",
+          "2.8"
+        ]
+      }
+    ]
   },
   {
     "id": "lensfun",
@@ -408,11 +421,9 @@
     "name": "GIMP Lensfun",
     "author": "Sebastian Kraft",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "correct",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -422,11 +433,9 @@
     "featured": 11,
     "upd": "2022-05-09",
     "lic": "GPL-3.0",
-    "url": "https://lensfun.github.io",
-    "dlUrl": "https://github.com/seebk/GIMP-Lensfun/releases",
-    "dlLabel": "Direct release",
-    "img": "/images/plugins/lensfun.webp",
-    "imgIllustration": true,
+    "url": "https://github.com/seebk/GIMP-Lensfun",
+    "dlUrl": "https://github.com/seebk/GIMP-Lensfun",
+    "dlLabel": "Upstream project",
     "tags": [
       "lens",
       "distortion",
@@ -439,7 +448,7 @@
       "Community-maintained lens database",
       "Works cleanly on JPEG and TIFF exports"
     ],
-    "note": "The lens database updates independently from the plugin binary."
+    "note": "Check the plug-in build instructions and lens database requirements."
   },
   {
     "id": "akkana",
@@ -449,10 +458,7 @@
     "type": "script",
     "kind": "Python",
     "cat": "script",
-    "v": [
-      "2.10",
-      "3.x"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -462,60 +468,22 @@
     "featured": 12,
     "upd": "2026-08-05",
     "lic": "GPL-2.0",
-    "url": "https://www.shallowsky.com/software/",
+    "url": "https://github.com/akkana/gimp-plugins",
     "dlUrl": "https://www.shallowsky.com/software/gimp/",
     "dlLabel": "Direct official file",
-    "img": "",
     "tags": [
       "scripts",
       "arrows",
       "automation"
     ],
     "desc": "Practical scripts for arrows, labels, layer tricks and workflow automation — actively maintained.",
-    "about": "Akkana Peck's scripts are practical, readable and actively maintained — arrows, labels, layer tricks and automation helpers, with several already updated for GIMP 3.x Python 3.",
+    "about": "Akkana Peck's scripts are practical, readable and actively maintained — arrows, labels, layer tricks and automation helpers.",
     "feat": [
       "Practical arrows, labels and layer tricks",
       "Readable code you can learn from",
       "Several scripts already on Python 3"
     ],
     "note": "Clean code and straightforward documentation for custom scripting."
-  },
-  {
-    "id": "gutenprint",
-    "slug": "gutenprint",
-    "name": "Gutenprint",
-    "author": "Gutenprint project",
-    "type": "plugin",
-    "kind": "Binary",
-    "cat": "export",
-    "v": [
-      "2.10"
-    ],
-    "os": [
-      "Linux",
-      "macOS"
-    ],
-    "legacy": false,
-    "featured": 13,
-    "upd": "2026-03-17",
-    "lic": "GPL-2.0",
-    "url": "https://gutenprint.sourceforge.io",
-    "dlUrl": "https://sourceforge.net/projects/gimp-print/files/",
-    "dlLabel": "Direct official file",
-    "img": "",
-    "tags": [
-      "print",
-      "profiles",
-      "photo"
-    ],
-    "desc": "Photo-grade printer drivers with fine control over ink, paper profiles and resolution.",
-    "about": "Gutenprint provides high-quality printer drivers for hundreds of models, with fine ink and paper control directly from GIMP.",
-    "feat": [
-      "Photo-grade drivers for hundreds of printers",
-      "Fine control over ink, paper and resolution",
-      "Profiles for consistent prints"
-    ],
-    "note": "Match the Gutenprint plugin version with your system CUPS driver package."
   },
   {
     "id": "fx-foundry",
@@ -525,9 +493,7 @@
     "type": "script",
     "kind": "Script-Fu",
     "cat": "script",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -540,7 +506,6 @@
     "url": "https://gimpfx-foundry.sourceforge.net",
     "dlUrl": "https://sourceforge.net/projects/gimpfx-foundry/files/",
     "dlLabel": "Direct official file",
-    "img": "",
     "tags": [
       "script-fu",
       "effects",
@@ -550,8 +515,7 @@
     "about": "FX Foundry collected over a hundred classic community Script-Fu scripts into one pack — borders, shadows, photo treatments and batch helpers.",
     "feat": [
       "100+ classic Script-Fu effects",
-      "Borders, shadows and photo treatments",
-      "Archive pack targeting GIMP 2.10"
+      "Borders, shadows and photo treatments"
     ],
     "note": "Unmaintained archive; some individual scripts need minor menu updates."
   },
@@ -561,11 +525,9 @@
     "name": "Liquid Rescale",
     "author": "Carlo Baldassi",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "transform",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -576,10 +538,8 @@
     "upd": "2018-03-22",
     "lic": "GPL-2.0",
     "url": "https://liquidrescale.wikidot.com",
-    "dlUrl": "https://liquidrescale.wikidot.com/en:download-page",
-    "dlLabel": "Direct official file",
-    "img": "/images/plugins/liquid-rescale.webp",
-    "imgIllustration": true,
+    "dlUrl": "https://liquidrescale.wikidot.com",
+    "dlLabel": "Upstream project",
     "tags": [
       "seam-carving",
       "resize"
@@ -591,7 +551,7 @@
       "Preservation masks protect faces and products",
       "Resize without squashing subjects"
     ],
-    "note": "2.10 only; on modern Linux distros check your package manager for gimp-plugin-lqr."
+    "note": "Check the project instructions for build dependencies and installation paths."
   },
   {
     "id": "save-for-web",
@@ -599,11 +559,9 @@
     "name": "Save for Web",
     "author": "Aurimas Juška",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "export",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -614,10 +572,8 @@
     "upd": "2016-10-02",
     "lic": "GPL-2.0",
     "url": "https://github.com/auris/gimp-save-for-web",
-    "dlUrl": "https://github.com/auris/gimp-save-for-web/releases",
-    "dlLabel": "Direct release",
-    "img": "/images/plugins/save-for-web.webp",
-    "imgIllustration": true,
+    "dlUrl": "https://github.com/auris/gimp-save-for-web",
+    "dlLabel": "Upstream project",
     "tags": [
       "jpeg",
       "compression",
@@ -630,7 +586,7 @@
       "File-size readout as you drag quality",
       "Fast way to hit a kilobyte budget"
     ],
-    "note": "Legacy build targeting GIMP 2.10."
+    "note": "Check the upstream project for build instructions and supported versions."
   },
   {
     "id": "paint-studio",
@@ -641,7 +597,7 @@
     "kind": "Brushes",
     "cat": "paint",
     "v": [
-      "2.10"
+      "2.8"
     ],
     "os": [
       "Win",
@@ -652,11 +608,9 @@
     "featured": 17,
     "upd": "2015-07-15",
     "lic": "GPL-2.0",
-    "url": "https://github.com/RamonMiranda/gimp-paint-studio",
-    "dlUrl": "https://github.com/RamonMiranda/gimp-paint-studio/releases",
-    "dlLabel": "Direct release",
-    "img": "/images/plugins/paint-studio.webp",
-    "imgIllustration": true,
+    "url": "https://www.ramonmiranda.com/pinceles-recursos/",
+    "dlUrl": "https://www.ramonmiranda.com/pinceles-recursos/",
+    "dlLabel": "Artist resources",
     "tags": [
       "brushes",
       "painting",
@@ -669,57 +623,77 @@
       "Natural-media brush shapes and textures",
       "Manual install into GIMP user folders"
     ],
-    "note": "Presets may require manual placement on GIMP 2.10; brushes load directly."
+    "note": "Check the pack instructions for brush and preset locations.",
+    "sources": [
+      {
+        "label": "Artist version requirements",
+        "url": "https://www.ramonmiranda.com/pinceles-recursos/",
+        "versions": [
+          "2.8"
+        ]
+      }
+    ]
   },
   {
-    "id": "deevad",
-    "slug": "deevad",
-    "name": "Deevad Brush Kit",
-    "author": "David Revoy",
-    "type": "brush",
-    "kind": "Brushes",
-    "cat": "paint",
+    "id": "batcher",
+    "slug": "batcher",
+    "name": "Batcher",
+    "author": "Kamil Burda",
+    "type": "plugin",
+    "kind": "Python",
+    "cat": "batch",
     "v": [
-      "2.10"
+      "3.x"
     ],
     "os": [
       "Win",
       "Linux",
       "macOS"
     ],
-    "legacy": true,
+    "legacy": false,
     "featured": 18,
-    "upd": "2014-06-10",
-    "lic": "CC-BY-4.0",
-    "url": "https://www.davidrevoy.com",
-    "dlUrl": "https://www.davidrevoy.com/article239/krita-brushes-2015-for-krita-2-9",
-    "dlLabel": "Direct official file",
-    "img": "",
+    "upd": "2026-07-26",
+    "lic": "BSD-3-Clause",
+    "url": "https://github.com/kamilburda/batcher",
+    "dlUrl": "https://github.com/kamilburda/batcher/releases/tag/1.2.10",
+    "dlLabel": "Official release",
     "tags": [
-      "brushes",
-      "sketch",
-      "painting"
+      "batch",
+      "convert",
+      "layers",
+      "export"
     ],
-    "desc": "David Revoy's painting brush set — pressure-tuned tips for sketch and paint.",
-    "about": "David Revoy's brush kit became a classic of the free-art community: pressure-tuned tips for sketching, inking and painting.",
+    "desc": "Batch-convert images, resize whole folders, or export layers as separate files in GIMP 3.",
+    "about": "Batcher applies a sequence of actions to files, open images, or layers. Use it to convert folders of images, add watermarks, or export layers with naming rules.",
     "feat": [
-      "Pressure-tuned tips for sketch and paint",
-      "CC-BY-4.0 licensed assets",
-      "From the artist behind Pepper & Carrot"
+      "Convert folders of images to formats available in GIMP",
+      "Resize, crop, rename or watermark multiple images",
+      "Export layers and filter which layers are included"
     ],
-    "note": "Archived GIMP edition; David now actively maintains brushes for Krita."
+    "note": "GIMP 3.2 requires Batcher 1.2.2 or later. Copy the entire batcher folder from the ZIP into the plug-ins folder for your GIMP version, then restart GIMP.",
+    "sources": [
+      {
+        "label": "Installation and version requirements",
+        "url": "https://kamilburda.github.io/batcher/docs/installation/",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "Source code and license",
+        "url": "https://github.com/kamilburda/batcher"
+      }
+    ]
   },
   {
     "id": "photoflow",
     "slug": "photoflow",
-    "name": "PhotoFlow",
+    "name": "PhFGimp",
     "author": "Andrea Ferrero",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "raw",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -730,23 +704,20 @@
     "upd": "2021-08-19",
     "lic": "GPL-3.0",
     "url": "https://github.com/aferrero2707/PhFGimp",
-    "dlUrl": "https://github.com/aferrero2707/PhFGimp/releases",
-    "dlLabel": "Direct release",
-    "img": "/images/plugins/photoflow.webp",
-    "imgIllustration": true,
+    "dlUrl": "https://github.com/aferrero2707/PhFGimp",
+    "dlLabel": "Upstream project",
     "tags": [
       "raw",
       "layers",
       "non-destructive"
     ],
-    "desc": "Layer-based non-destructive RAW editing piped into GIMP as a smart layer.",
-    "about": "PhotoFlow offers layer-based, non-destructive RAW editing with GIMP plugin integration backed by a node graph.",
+    "desc": "Open RAW files and edit GIMP layers using the PhotoFlow plug-ins.",
+    "about": "PhFGimp adds two plug-ins to GIMP. One opens RAW files through PhotoFlow and the other sends layer data to PhotoFlow for editing.",
     "feat": [
-      "Layer-based non-destructive RAW editing",
-      "GIMP integration as a rendered layer",
-      "Lightweight node graph workflow"
+      "RAW file import",
+      "Non-destructive layer editing"
     ],
-    "note": "Upstream development has slowed; darktable is more actively updated for RAW."
+    "note": "These plug-ins require a separate installation of the PhotoFlow editor."
   },
   {
     "id": "elsamuko",
@@ -756,9 +727,7 @@
     "type": "script",
     "kind": "Script-Fu",
     "cat": "fx",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux",
@@ -768,10 +737,9 @@
     "featured": 20,
     "upd": "2013-05-06",
     "lic": "GPL-3.0",
-    "url": "https://elsamuko.blogspot.com",
-    "dlUrl": "https://github.com/elsamuko/gimp-scripts",
+    "url": "https://github.com/elsamuko/gimp-elsamuko",
+    "dlUrl": "https://github.com/elsamuko/gimp-elsamuko",
     "dlLabel": "Direct release",
-    "img": "",
     "tags": [
       "film",
       "lomo",
@@ -782,83 +750,64 @@
     "about": "Elsamuko packaged one-click film moods — Lomo, cyanotype, vintage fade — plus a skin beautify script.",
     "feat": [
       "One-click Lomo, cyanotype and vintage looks",
-      "Skin beautify script",
-      "Script-Fu files targeting GIMP 2.10"
+      "Skin beautify script"
     ],
-    "note": "2.10 only; check individual script headers for compatibility."
+    "note": "Check individual script headers for compatibility."
   },
   {
     "id": "dds",
     "slug": "dds",
-    "name": "DDS Plugin",
-    "author": "Shawn Hargreaves",
+    "name": "DDS Support",
+    "author": "GIMP contributors / Shawn Kirst and Arne Reuter",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Built-in",
     "cat": "export",
     "v": [
-      "2.10"
+      "2.10",
+      "3.x"
     ],
     "os": [
       "Win",
-      "Linux"
+      "Linux",
+      "macOS"
     ],
-    "legacy": true,
+    "legacy": false,
     "featured": 21,
-    "upd": "2013-11-05",
+    "upd": "2019-04-07",
     "lic": "GPL-2.0",
-    "url": "https://code.google.com/archive/p/gimp-dds/",
-    "dlUrl": "https://code.google.com/archive/p/gimp-dds/downloads",
-    "dlLabel": "Direct official file",
-    "img": "",
+    "url": "https://gitlab.gnome.org/GNOME/gimp",
+    "dlUrl": "https://docs.gimp.org/3.2/en/file-dds-export.html",
+    "dlLabel": "GIMP manual",
     "tags": [
       "dds",
       "textures",
       "game-dev"
     ],
-    "desc": "Read and write DirectDraw Surface textures with DXT compression and mipmaps.",
-    "about": "The DDS plugin lets GIMP 2.10 read and write DirectDraw Surface textures with DXT compression and mipmap chains.",
+    "desc": "GIMP includes DDS import and export starting with 2.10.10. GIMP 3.2 adds BC7 export for textures and game assets.",
+    "about": "Open DDS textures directly in GIMP, then use Export As and a .dds filename to save a texture. Select compression and mipmap options supported by your target application.",
     "feat": [
-      "Read and write DDS textures",
-      "DXT compression and mipmap chains",
-      "Useful for legacy game-dev pipelines"
+      "Open and export DirectDraw Surface textures",
+      "Choose DDS compression and mipmap options",
+      "Export BC7 textures in GIMP 3.2"
     ],
-    "note": "GIMP 3.x includes built-in DDS support — this listing is for 2.10 users."
-  },
-  {
-    "id": "ufraw",
-    "slug": "ufraw",
-    "name": "UFRaw",
-    "author": "Udi Fuchs",
-    "type": "plugin",
-    "kind": "Binary",
-    "cat": "raw",
-    "v": [
-      "2.10"
-    ],
-    "os": [
-      "Win",
-      "Linux"
-    ],
-    "legacy": true,
-    "featured": 22,
-    "upd": "2015-09-24",
-    "lic": "GPL-2.0",
-    "url": "https://ufraw.sourceforge.net",
-    "dlUrl": "https://sourceforge.net/projects/ufraw/files/",
-    "dlLabel": "Direct official file",
-    "img": "/images/plugins/ufraw.webp",
-    "tags": [
-      "raw",
-      "demosaic"
-    ],
-    "desc": "The original RAW import pipeline: demosaic, white balance and curves before import.",
-    "about": "UFRaw was the first major RAW developer integrated with GIMP — superseded by darktable for modern workflows.",
-    "feat": [
-      "Demosaic and white balance before import",
-      "Exposure and curves on RAW data",
-      "Legacy GIMP 2.10 RAW plugin"
-    ],
-    "note": "Prefer darktable for new projects."
+    "note": "Use GIMP 2.10.10 or newer for built-in DDS support. For BC7 export, use GIMP 3.2.",
+    "builtIn": true,
+    "sources": [
+      {
+        "label": "GIMP 2.10.10 release notes",
+        "url": "https://www.gimp.org/news/2019/04/07/gimp-2-10-10-released/",
+        "versions": [
+          "2.10"
+        ]
+      },
+      {
+        "label": "GIMP 3.2 release announcement",
+        "url": "https://www.gimp.org/news/2026/03/14/gimp-3-2-released/",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ]
   },
   {
     "id": "dbp",
@@ -866,11 +815,9 @@
     "name": "David's Batch Processor",
     "author": "David Hodson",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "batch",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux"
@@ -881,8 +828,7 @@
     "lic": "GPL-2.0",
     "url": "http://members.ozemail.com.au/~hodsond/dbp.html",
     "dlUrl": "http://members.ozemail.com.au/~hodsond/dbp.html",
-    "dlLabel": "Direct official file",
-    "img": "",
+    "dlLabel": "Upstream project",
     "tags": [
       "batch",
       "convert"
@@ -894,7 +840,7 @@
       "Resize, rotate, rename, reformat",
       "Simple dialog for basic queues"
     ],
-    "note": "Legacy plugin; use BIMP for GIMP 3.x workflows."
+    "note": "Check the upstream project for build instructions and supported versions."
   },
   {
     "id": "gap",
@@ -902,11 +848,9 @@
     "name": "GIMP Animation Package",
     "author": "GNOME / GIMP team",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "anim",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux"
@@ -917,8 +861,7 @@
     "lic": "GPL-2.0",
     "url": "https://gitlab.gnome.org/GNOME/gimp-gap",
     "dlUrl": "https://gitlab.gnome.org/GNOME/gimp-gap",
-    "dlLabel": "Direct official source",
-    "img": "",
+    "dlLabel": "Upstream project",
     "tags": [
       "animation",
       "frames",
@@ -939,11 +882,9 @@
     "name": "MathMap",
     "author": "Mark Probst",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "fx",
-    "v": [
-      "2.8"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux"
@@ -954,8 +895,7 @@
     "lic": "GPL-2.0",
     "url": "https://www.complang.tuwien.ac.at/schani/mathmap/",
     "dlUrl": "https://www.complang.tuwien.ac.at/schani/mathmap/",
-    "dlLabel": "Direct official file",
-    "img": "",
+    "dlLabel": "Upstream project",
     "tags": [
       "generative",
       "expressions",
@@ -965,8 +905,7 @@
     "about": "MathMap compiles mathematical expressions into pixel filters for warping, swirling and procedural generation.",
     "feat": [
       "Compiler for pixel expressions",
-      "Warp, swirl and generate imagery with math",
-      "Legacy 2.6/2.8-era tool"
+      "Warp, swirl and generate imagery with math"
     ],
     "note": "Archived; requires a legacy GIMP environment."
   },
@@ -976,11 +915,9 @@
     "name": "Refocus-it",
     "author": "Refocus-it project",
     "type": "plugin",
-    "kind": "Binary",
+    "kind": "Source",
     "cat": "correct",
-    "v": [
-      "2.10"
-    ],
+    "v": [],
     "os": [
       "Win",
       "Linux"
@@ -990,9 +927,8 @@
     "upd": "2008-12-01",
     "lic": "GPL-2.0",
     "url": "https://sourceforge.net/projects/refocusit/",
-    "dlUrl": "https://sourceforge.net/projects/refocusit/files/",
-    "dlLabel": "Direct official file",
-    "img": "",
+    "dlUrl": "https://sourceforge.net/projects/refocusit/",
+    "dlLabel": "Upstream project",
     "tags": [
       "deblur",
       "sharpen",
@@ -1005,7 +941,7 @@
       "Targets motion blur and soft focus",
       "Deterministic offline sharpening"
     ],
-    "note": "Legacy plugin targeting GIMP 2.10."
+    "note": "Check the upstream project for build instructions and supported versions."
   },
   {
     "id": "pandora",
@@ -1013,36 +949,42 @@
     "name": "Pandora",
     "author": "Akkana Peck",
     "type": "script",
-    "kind": "Script-Fu",
+    "kind": "Python",
     "cat": "transform",
     "v": [
-      "2.10"
+      "3.x"
     ],
     "os": [
       "Win",
       "Linux",
       "macOS"
     ],
-    "legacy": true,
+    "legacy": false,
     "featured": 27,
     "upd": "2014-02-08",
     "lic": "GPL-2.0",
-    "url": "https://www.shallowsky.com/software/pandora/",
+    "url": "https://github.com/akkana/gimp-plugins/blob/master/gimp3/pandora.py",
     "dlUrl": "https://www.shallowsky.com/software/pandora/",
     "dlLabel": "Direct official file",
-    "img": "/images/plugins/pandora.webp",
-    "imgIllustration": true,
     "tags": [
       "panorama",
       "stitching"
     ],
-    "desc": "Stitches overlapping photos into panoramas with interactive control-point editing.",
-    "about": "Pandora stitches overlapping photos into panoramas with manual control-point placement inside GIMP.",
+    "desc": "Arrange overlapping photos as layers for manual panorama stitching.",
+    "about": "Pandora positions images on a larger canvas and adds layer masks to blend overlapping edges. Adjust each layer to align the photos.",
     "feat": [
-      "Panorama stitching with control points",
-      "Interactive and scriptable",
-      "Script-Fu for GIMP 2.10"
+      "Layer positioning",
+      "Overlap and layer masks"
     ],
-    "note": "For multi-row panoramas, Hugin is recommended."
+    "note": "Download pandora.py for GIMP 3. The author also provides an older Script-Fu edition.",
+    "sources": [
+      {
+        "url": "https://www.shallowsky.com/software/pandora/",
+        "label": "Pandora installation for GIMP 3",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ]
   }
 ]

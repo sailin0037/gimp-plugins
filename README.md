@@ -28,8 +28,9 @@ npm run preview    # Serve dist/ at http://127.0.0.1:4173/
 
 - `/` — Landing page
 - `/extensions/` — Full directory with search, `3.x` / `2.10` / `GEGL` filters, and sorting
+- `/extensions/gimp-3/` and `/extensions/gimp-2-10/` — Compatibility collections and release guidance
 - `/categories/<slug>/` — 12 category pages
-- `/plugins/<slug>/` — 27 individual plugin pages with unique `<title>`, `<meta description>`, canonical URL, Open Graph tags, and `SoftwareApplication` JSON-LD
+- `/plugins/<slug>/` — 27 extension pages with unique titles, descriptions, canonicals, social metadata, and structured breadcrumbs
 - `/guides/install/` — Cross-platform install guide
 - `/submit/` — Submission form with a local draft and a pre-filled GitHub issue
 - `/sitemap.xml`, `/robots.txt`, `/404.html`, `/_headers`, `/_redirects`, `/data/plugins.json`
@@ -41,7 +42,10 @@ The production site uses [Cloudflare Pages](https://gimpplugins.pages.dev/). Bui
 ```bash
 npm run build
 npx wrangler pages deploy dist --project-name gimpplugins --branch main
+npm run indexnow
 ```
+
+Production builds use `https://gimpplugins.com`. To build for a different public origin, set `GIMPPLUGINS_SITE_URL` before building. IndexNow reads the deployed origin from the sitemap.
 
 Deploy the `dist/` directory to any static host:
 
@@ -51,4 +55,6 @@ Deploy the `dist/` directory to any static host:
 ## Adding an extension
 
 Add an entry to `data/plugins.json` (or open an issue using `.github/ISSUE_TEMPLATE/submit-extension.yml`) and run `npm run build`.
-Set `imgIllustration` to `true` for artwork used in place of an upstream screenshot.
+Use text-only listings for GIMP extensions. Link directly to the extension project. For Binary, verify a compiled download and record its URL in `binaryUrl`. Use Source for projects requiring compilation and Python or Script-Fu for scripts. Leave `v` empty unless an upstream citation in `sources` lists the supported values in its `versions` array.
+
+Keep compatibility and installation claims tied to the linked upstream release. The sitemap lists canonical public content pages. Catalog release dates describe the entries and are separate from page modification dates.

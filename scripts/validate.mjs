@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { IC } from '../src/shared.mjs';
+import { IC, KIND_LABEL } from '../src/shared.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -26,10 +26,10 @@ const cats = readEntries('data/categories.json');
 const plugins = readEntries('data/plugins.json');
 
 const VALID_TYPES = new Set(['plugin', 'script', 'brush', 'theme']);
-const VALID_KINDS = new Set(['GEGL', 'Python', 'Binary', 'Script-Fu', 'Brushes', 'Theme']);
+const VALID_KINDS = new Set(Object.keys(KIND_LABEL));
 const VALID_VERSIONS = new Set(['3.x', '2.10', '2.8']);
 const VALID_OS = new Set(['Win', 'Linux', 'macOS']);
-const FORBIDDEN_FIELDS = ['inst', 'rate', 'downloads', 'rating', 'reviews'];
+const FORBIDDEN_FIELDS = ['img', 'imgIllustration', 'inst', 'rate', 'downloads', 'rating', 'reviews'];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const isText = (value, min = 1) => typeof value === 'string' && value.trim().length >= min;
@@ -89,29 +89,42 @@ for (const p of plugins) {
   if (!isDate(p.upd)) errors.push(`${label}: invalid upd date "${p.upd}"`);
   if (typeof p.legacy !== 'boolean') errors.push(`${label}: legacy must be a boolean`);
   if (p.dlLabel !== undefined && !isText(p.dlLabel)) errors.push(`${label}: invalid download label`);
-  if (p.imgIllustration !== undefined && (typeof p.imgIllustration !== 'boolean' || !p.img)) {
-    errors.push(`${label}: imgIllustration must be a boolean and requires an image`);
+  if (p.builtIn !== undefined && (typeof p.builtIn !== 'boolean' || p.type !== 'plugin')) {
+    errors.push(`${label}: builtIn must be a boolean on a plug-in listing`);
   }
+  if (p.sources !== undefined && (!Array.isArray(p.sources) || !p.sources.length ||
+    !p.sources.every((source) => isText(source?.label) && isValidHttpUrl(source?.url)))) {
+    errors.push(`${label}: sources must contain labels and valid URLs`);
+  }
+  if (p.kind === 'Binary') {
+    const asset = isValidHttpUrl(p.binaryUrl) && new URL(p.binaryUrl);
+    const project = isValidHttpUrl(p.dlUrl) && new URL(p.dlUrl);
+    const filename = asset && (asset.searchParams.get('file') || asset.pathname);
+    if (!asset || !project || asset.origin !== project.origin ||
+        !/\.(exe|dll|so|dylib|msi|pkg|dmg|flatpak|deb|rpm|appimage)$/i.test(filename) ||
+        (asset.hostname === 'github.com' && !asset.pathname.startsWith(project.pathname.split('/').slice(0, 3).join('/') + '/releases/download/'))) {
+      errors.push(`${label}: Binary requires an upstream compiled asset URL`);
+    }
+  } else if (p.binaryUrl) {
+    errors.push(`${label}: binaryUrl requires the Binary kind`);
+  }
+  if (Boolean(p.builtIn) !== (p.kind === 'Built-in')) errors.push(`${label}: inconsistent built-in status`);
   if (!Number.isInteger(p.featured) || p.featured < 1) errors.push(`${label}: invalid featured rank`);
   if (featuredRanks.has(p.featured)) warnings.push(`${label}: duplicate featured rank ${p.featured}`);
   featuredRanks.add(p.featured);
 
-  if (!isChoiceList(p.v, VALID_VERSIONS)) {
+  if (!Array.isArray(p.v) || (p.v.length && !isChoiceList(p.v, VALID_VERSIONS))) {
     errors.push(`${label}: invalid versions ${JSON.stringify(p.v)}`);
+  }
+  if (Array.isArray(p.v) && p.v.some(version => !Array.isArray(p.sources) ||
+      !p.sources.some(source => isTextList(source?.versions) && source.versions.includes(version)))) {
+    errors.push(`${label}: each version requires an explicit upstream citation`);
   }
   if (!isChoiceList(p.os, VALID_OS)) {
     errors.push(`${label}: invalid os list ${JSON.stringify(p.os)}`);
   }
   if (!isValidHttpUrl(p.url)) errors.push(`${label}: invalid url "${p.url}"`);
   if (!isValidHttpUrl(p.dlUrl)) errors.push(`${label}: invalid dlUrl "${p.dlUrl}"`);
-  if (p.img == null || p.img === '') {
-    warnings.push(`${label}: no preview image (using title cover)`);
-  } else if (typeof p.img === 'string' && /^\/images\/(?:[\w-]+\/)*[\w.-]+\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(p.img)) {
-    const imgFile = path.join(root, p.img.slice(1));
-    if (!fs.statSync(imgFile, { throwIfNoEntry: false })?.isFile()) errors.push(`${label}: local image missing at "${p.img}"`);
-  } else if (!isValidHttpUrl(p.img)) {
-    errors.push(`${label}: invalid img "${p.img}"`);
-  }
   if (typeof p.url === 'string' && /^http:\/\//i.test(p.url)) warnings.push(`${label}: url uses plain http:// (${p.url})`);
   if (typeof p.dlUrl === 'string' && /^http:\/\//i.test(p.dlUrl)) warnings.push(`${label}: dlUrl uses plain http:// (${p.dlUrl})`);
 
@@ -131,7 +144,7 @@ for (const p of plugins) {
     if (seenTags.has(k)) errors.push(`${label}: duplicate tag "${t}"`);
     seenTags.add(k);
     if (p.legacy && k === 'legacy') errors.push(`${label}: redundant "legacy" tag (already legacy:true)`);
-    if (Array.isArray(p.v) && p.v.includes('3.x') && (k === '3.0' || k === '3.x')) errors.push(`${label}: redundant version tag "${t}"`);
+    if (/^(gimp\s*)?[23]\.(x|\d+)$|^binary$/.test(k)) errors.push(`${label}: use structured metadata for ${t}`);
   }
 }
 

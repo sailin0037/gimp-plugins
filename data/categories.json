@@ -21,7 +21,7 @@
     "id": "raw",
     "name": "RAW & Color",
     "icon": "aperture",
-    "description": "Compare RAW development tools used alongside GIMP for tasks such as demosaicing, white balance, and color adjustment."
+    "description": "Find GIMP plug-ins for importing RAW images and editing color."
   },
   {
     "id": "transform",

@@ -5,7 +5,6 @@
   "type": "module",
   "description": "Community directory of free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP.",
   "scripts": {
-    "images": "node scripts/generate-images.mjs",
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/validate.mjs && node scripts/build.mjs",
     "preview": "node scripts/preview.mjs",

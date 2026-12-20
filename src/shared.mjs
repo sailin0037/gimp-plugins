@@ -4,7 +4,7 @@ export const ISSUE_URL = 'https://github.com/sailin0037/gimp-plugins/issues/new'
 export const SUBMIT_ISSUE_URL = `${ISSUE_URL}?template=submit-extension.yml`;
 
 export const TYPES = { plugin: 'Plugin', script: 'Script', brush: 'Brush pack', theme: 'Theme' };
-export const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python', Binary: 'Binary', 'Script-Fu': 'Script-Fu', Brushes: 'Brushes', Theme: 'Theme' };
+export const KIND_LABEL = { GEGL: 'GEGL', Python: 'Script (Python)', Binary: 'Binary', Source: 'Source', 'Built-in': 'Built-in', 'Script-Fu': 'Script (Script-Fu)', Brushes: 'Brushes', Theme: 'Theme' };
 
 export const PATHS = {
   windows: { label: 'Windows', v3: '%APPDATA%\\GIMP\\3.0\\plug-ins\\<plugin-folder>\\', v2: '%APPDATA%\\GIMP\\2.10\\plug-ins\\', gegl: '%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\', scripts3: '%APPDATA%\\GIMP\\3.0\\scripts\\', scripts2: '%APPDATA%\\GIMP\\2.10\\scripts\\', brushes3: '%APPDATA%\\GIMP\\3.0\\brushes\\', brushes2: '%APPDATA%\\GIMP\\2.10\\brushes\\', theme3: '%APPDATA%\\GIMP\\3.0\\', theme2: '%APPDATA%\\GIMP\\2.10\\' },
@@ -65,10 +65,10 @@ export const formatDate = (iso) => {
 export function cardTagsHTML(p, maxTags = 3, longVer = false) {
   const seen = new Set();
   const out = [];
-  if (p.v.includes('3.x')) {
-    seen.add('3.0'); seen.add('3.x'); seen.add('gimp 3.0'); seen.add('gimp 3.x');
-    out.push(`<span class="tag ver">${longVer ? 'GIMP 3.x' : '3.x'}</span>`);
+  for (const version of p.v) {
+    out.push(`<span class="tag ver">${longVer ? 'GIMP ' : ''}${esc(version)}</span>`);
   }
+  if (!p.v.length) out.push('<span class="tag">Unverified / Check Repo</span>');
   if (p.kind === 'GEGL') {
     seen.add('gegl');
     out.push('<span class="tag gegl">GEGL</span>');
@@ -91,21 +91,40 @@ export function cardTagsHTML(p, maxTags = 3, longVer = false) {
 export function cardFootHTML(p) {
   const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
   const osHTML = (p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('');
-  return `<div class="card-foot"><span class="meta-lic" title="License">${esc(p.lic)}</span><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div>`;
+  return `<div class="card-foot"><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div>`;
 }
 
-export function titleCoverHTML(p, categoryLabel, extraCls = '') {
-  const kindLabel = KIND_LABEL[p.kind] || p.kind;
-  const verLabel = (p.v || []).map((v) => `GIMP ${v}`).join(' / ');
-  const kicker = `${TYPES[p.type] || p.type} · ${categoryLabel}`;
-  const meta = [kindLabel, verLabel, p.lic].filter(Boolean).join(' · ');
-  return `<div class="thumb-title${extraCls ? ' ' + extraCls : ''}" aria-hidden="true"><span class="tt-kicker">${esc(kicker)}</span><div class="tt-name">${esc(p.name)}</div><span class="tt-meta">${esc(meta)}</span></div>`;
+export function listingCreditHTML(p) {
+  const report = new URL(ISSUE_URL);
+  report.searchParams.set('title', 'Correction or removal: ' + p.name);
+  report.searchParams.set('body', 'Listing: ' + SITE_URL + pluginHref(p) + '\nUpstream: ' + p.url + '\n\nRequested correction or removal:\n');
+  return `<div class="listing-credit">
+    <span>by <b>${esc(p.author)}</b> &middot; ${esc(p.lic)}</span>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(p.url))} ${I('external')}</a>
+    <a class="report-link" href="${esc(report.href)}" target="_blank" rel="noopener noreferrer">Report Error / Request Removal</a>
+  </div>`;
 }
 
-export function installInfoFor(p, osKey) {
+export function listingViews({ catName, catIcon, saved = new Set(), dateLabel = formatDate }) {
+  function heartBtn(p, cls = '') {
+    const on = saved.has(p.id);
+    return `<button type="button" class="heart ${cls}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${I('heart')}</button>`;
+  }
+  function cardHTML(p) {
+    return `<article class="card" data-action="open" data-href="${pluginHref(p)}"><div class="card-body">${heartBtn(p)}<span class="eyebrow">${TYPES[p.type]} · ${esc(catName(p.cat))}</span><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3>${listingCreditHTML(p)}<p class="card-desc">${esc(p.desc)}</p><div class="tags">${cardTagsHTML(p, 3, false)}</div>${cardFootHTML(p)}</div></article>`;
+  }
+  function rowHTML(p) {
+    const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
+    return `<article class="row-card" data-action="open" data-href="${pluginHref(p)}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3></div>${listingCreditHTML(p)}<p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${dateLabel(p.upd)}</span>${heartBtn(p, 'row-heart')}</div></article>`;
+  }
+  return { cardHTML, rowHTML };
+}
+
+function installInfoFor(p, osKey, version) {
   const set = PATHS[osKey] || PATHS.windows;
-  const isV3 = p.v.includes('3.x');
-  if (!isV3 && !p.v.includes('2.10')) return null;
+  const isV3 = version.startsWith('3.');
+  const profilePath = (folder) => folder.replace('3.0', version);
+  const profileLabel = `GIMP ${version}`;
   if (p.kind === 'GEGL') {
     const note = osKey === 'linux'
       ? 'GEGL plugins go into gegl-0.4/plug-ins (for Flatpak: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/). Restart GIMP after copying.'
@@ -114,30 +133,30 @@ export function installInfoFor(p, osKey) {
   }
   if (p.kind === 'Script-Fu') {
     return {
-      label: `${set.label} — Scripts folder${isV3 ? ' (GIMP 3.x)' : ' (GIMP 2.10)'}`,
-      path: isV3 ? set.scripts3 : set.scripts2,
+      label: `${set.label} — Scripts folder (${profileLabel})`,
+      path: isV3 ? profilePath(set.scripts3) : set.scripts2,
       note: 'Traditional Script-Fu scripts (.scm) go here. For a standalone Script-Fu plug-in, follow the upstream installation instructions.'
     };
   }
   if (p.type === 'brush' || p.kind === 'Brushes') {
     return {
-      label: `${set.label} — Brushes folder${isV3 ? ' (GIMP 3.x)' : ' (GIMP 2.10)'}`,
-      path: isV3 ? set.brushes3 : set.brushes2,
+      label: `${set.label} — Brushes folder (${profileLabel})`,
+      path: isV3 ? profilePath(set.brushes3) : set.brushes2,
       note: 'Copy the .gbr / .gih brush files here, then click Refresh in the Brushes dialog.'
     };
   }
   if (p.type === 'theme' || p.kind === 'Theme') {
     return {
-      label: `${set.label} — GIMP config profile${isV3 ? ' (3.x)' : ' (2.10)'}`,
-      path: isV3 ? set.theme3 : set.theme2,
+      label: `${set.label} — Configuration folder (${profileLabel})`,
+      path: isV3 ? profilePath(set.theme3) : set.theme2,
       note: 'Back up your existing profile folder first, then follow the upstream README instructions.'
     };
   }
   if (isV3) {
     return {
-      label: `${set.label} — GIMP 3.x plug-ins (matching subfolder required)`,
-      path: set.v3.split('<plugin-folder>')[0],
-      note: `Follow the project's install instructions. For a manual install, use a subfolder named after the plug-in file without its extension${osKey !== 'windows' ? ' and make the file executable.' : '.'}${osKey === 'linux' ? ' Flatpak: ~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/' : ''}`
+      label: `${set.label} — ${profileLabel} plug-ins`,
+      path: profilePath(set.v3.split('<plugin-folder>')[0]),
+      note: `For a manual install, use a subfolder named after the plug-in file without its extension${osKey !== 'windows' ? ' and make the file executable.' : '.'}`
     };
   }
   return {
@@ -145,4 +164,38 @@ export function installInfoFor(p, osKey) {
     path: set.v2,
     note: `Copy the plug-in files directly into your 2.10 plug-ins folder${osKey !== 'windows' ? ' and mark the executable with chmod +x' : ''}. Restart GIMP to load it.`
   };
+}
+
+export function installOptionsFor(p, osKey) {
+  if (p.builtIn || p.kind === 'Source') return [];
+  const versions = [];
+  if (p.v.includes('3.x')) versions.push('3.2', '3.0');
+  if (p.v.includes('2.10')) versions.push('2.10');
+  if (p.kind === 'GEGL') return versions.length ? [installInfoFor(p, osKey, versions[0])] : [];
+  return versions.map((version) => installInfoFor(p, osKey, version));
+}
+
+export function guidePathsFor(osKey) {
+  const set = PATHS[osKey] || PATHS.windows;
+  const plugins3 = set.v3.split('<plugin-folder>')[0];
+  return [
+    { label: 'GIMP 3.2 plug-ins', path: plugins3.replace('3.0', '3.2') },
+    { label: 'GIMP 3.0 plug-ins', path: plugins3 },
+    { label: 'GIMP 2.10 plug-ins', path: set.v2 },
+    { label: 'GEGL filters (.dll / .so / .dylib)', path: set.gegl },
+    { label: 'Traditional Script-Fu (.scm) for GIMP 3.2', path: set.scripts3.replace('3.0', '3.2') },
+    { label: 'Traditional Script-Fu (.scm) for GIMP 3.0', path: set.scripts3 },
+    { label: 'Traditional Script-Fu (.scm) for GIMP 2.10', path: set.scripts2 },
+    { label: 'Brushes for GIMP 3.2', path: set.brushes3.replace('3.0', '3.2') },
+    { label: 'Brushes for GIMP 3.0', path: set.brushes3 },
+    { label: 'Brushes for GIMP 2.10', path: set.brushes2 }
+  ];
+}
+
+export function installPathsHTML(rows) {
+  return rows.map(({ label, path, note }) => `<div class="path-block">
+    <div class="lbl">${esc(label)}</div>
+    <div class="code-row"><code>${esc(path)}</code><button type="button" class="copy-btn" data-action="copy" data-copy="${esc(path)}" aria-label="Copy ${esc(label)} path">${I('copy')}</button></div>
+    ${note ? `<p class="install-note">${esc(note)}</p>` : ''}
+  </div>`).join('');
 }

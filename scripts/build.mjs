@@ -3,13 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  SITE_URL, INDEXNOW_KEY, SUBMIT_ISSUE_URL, TYPES, KIND_LABEL, PATHS,
+  SITE_URL as DEFAULT_SITE_URL, INDEXNOW_KEY, SUBMIT_ISSUE_URL, TYPES, KIND_LABEL,
   esc, I, pluginHref, catHref, hostOf, formatDate,
-  cardTagsHTML, cardFootHTML, titleCoverHTML, installInfoFor
+  cardTagsHTML, listingViews, listingCreditHTML, guidePathsFor, installOptionsFor, installPathsHTML
 } from '../src/shared.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
+const origin = new URL(process.env.GIMPPLUGINS_SITE_URL || DEFAULT_SITE_URL);
+if (origin.protocol !== 'https:' || origin.href !== `${origin.origin}/`) {
+  throw new Error('GIMPPLUGINS_SITE_URL must be an HTTPS origin without a path, query, or credentials.');
+}
+const SITE_URL = origin.origin;
 const cats = JSON.parse(fs.readFileSync(path.join(root, 'data/categories.json'), 'utf8'));
 const plugins = JSON.parse(fs.readFileSync(path.join(root, 'data/plugins.json'), 'utf8'));
 const css = fs.readFileSync(path.join(root, 'src/styles.css'), 'utf8');
@@ -25,7 +30,6 @@ const jsFile = `/assets/app.${jsHash}.js`;
 
 const catName = (id) => (cats.find((c) => c.id === id) || {}).name || id;
 const catIcon = (id) => (cats.find((c) => c.id === id) || {}).icon || 'box';
-const isNew = (p) => (Date.now() - new Date(`${p.upd}T00:00:00Z`).getTime()) / 864e5 <= 60;
 const HOME = { name: 'Home', path: '/' };
 const DIRECTORY = { name: 'Extensions', path: '/extensions/' };
 const versionPath = (version) => version === '3.x' ? '/extensions/gimp-3/' : '/extensions/gimp-2-10/';
@@ -73,30 +77,36 @@ const writeFile = (relPath, content) => {
   fs.writeFileSync(full, content, 'utf8');
 };
 
-const BRAND_MARK = '<span class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="5" y="0" width="4" height="4"/><rect x="10" y="0" width="4" height="4"/><rect x="15" y="0" width="4" height="4"/><rect x="0" y="5" width="4" height="4"/><rect x="0" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="15" y="10" width="4" height="4"/><rect x="20" y="10" width="4" height="4"/><rect x="0" y="15" width="4" height="4"/><rect x="20" y="15" width="4" height="4"/><rect x="5" y="20" width="4" height="4"/><rect x="10" y="20" width="4" height="4"/><rect x="15" y="20" width="4" height="4"/></svg></span>';
+const BRAND_MARK = '<img class="brand-mark" src="/images/brand/mark.svg" width="28" height="28" alt="">';
+const SITE_LOGO = { url: `${SITE_URL}/images/brand/icon-512.png`, width: 512, height: 512 };
+const SITE_CARD = {
+  url: `${SITE_URL}/images/brand/social-card.png`,
+  width: 1200,
+  height: 630,
+  alt: 'gimpplugins, a directory of plug-ins, filters and scripts for GIMP'
+};
+const PUBLISHER_ID = `${SITE_URL}/#publisher`;
 
-function cardMediaHTML(p) {
-  const cover = titleCoverHTML(p, catName(p.cat));
-  if (p.img) {
-    return `<img class="shot" src="${esc(p.img)}" alt="${esc(p.name)} ${p.imgIllustration ? 'illustration' : 'screenshot'}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">${cover.replace('aria-hidden="true"', 'aria-hidden="true" style="display:none"')}`;
-  }
-  return cover;
-}
-function cardHTML(p) {
-  return `<article class="card" data-action="open" data-href="${pluginHref(p)}"><div class="card-media">${cardMediaHTML(p)}${isNew(p) ? '<span class="badge-new">NEW</span>' : ''}<button type="button" class="heart" data-action="save" data-save-id="${p.id}" aria-pressed="false" aria-label="Bookmark ${esc(p.name)} locally" title="Bookmark locally in this browser">${I('heart')}</button></div><div class="card-body"><span class="eyebrow">${TYPES[p.type]} · ${esc(catName(p.cat))}</span><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3><p class="card-desc">${esc(p.desc)}</p><div class="tags">${cardTagsHTML(p, 3, false)}</div><div class="card-author">by ${esc(p.author)}</div>${cardFootHTML(p)}</div></article>`;
-}
-function rowHTML(p) {
-  const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-  return `<article class="row-card" data-action="open" data-href="${pluginHref(p)}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3><span class="by">by ${esc(p.author)}</span></div><p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><span class="meta-lic">${esc(p.lic)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${formatDate(p.upd)}</span><button type="button" class="heart row-heart" data-action="save" data-save-id="${p.id}" aria-pressed="false" aria-label="Bookmark ${esc(p.name)} locally" title="Bookmark locally in this browser">${I('heart')}</button></div></article>`;
-}
+const { cardHTML, rowHTML } = listingViews({ catName, catIcon });
 
-function layout({ title, description, canonicalPath, nav = '', body, schema = null, trail = null, noindex = false, ogImage = null }) {
+function layout({ title, description, canonicalPath, nav = '', body, schema = null, trail = null, noindex = false, ogImage = SITE_CARD }) {
   const canonical = `${SITE_URL}${canonicalPath}`;
   const graph = [];
   if (schema) graph.push({ name: title, description, url: canonical, ...schema });
+  if (canonicalPath === '/') {
+    graph.push({
+      '@type': 'Organization',
+      '@id': PUBLISHER_ID,
+      name: 'gimpplugins',
+      url: canonical,
+      logo: { '@type': 'ImageObject', ...SITE_LOGO }
+    });
+  }
   if (trail) graph.push(breadcrumbsSchema(trail));
   const ldTag = graph.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003C')}</script>` : '';
-  const ogImgTag = ogImage ? `\n<meta property="og:image" content="${esc(ogImage.url)}">\n<meta property="og:image:alt" content="${esc(ogImage.alt)}">` : '';
+  const dimensions = ogImage.width && ogImage.height
+    ? `\n<meta property="og:image:width" content="${ogImage.width}">\n<meta property="og:image:height" content="${ogImage.height}">`
+    : '';
   return `<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -104,16 +114,19 @@ function layout({ title, description, canonicalPath, nav = '', body, schema = nu
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
+${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eace6e18" />\n' : ''}${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
 <meta name="theme-color" content="#1a1a1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="gimpplugins">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${esc(canonical)}">${ogImgTag}
-<meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(ogImage.url)}">
+<meta property="og:image:alt" content="${esc(ogImage.alt)}">${dimensions}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/brand/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,7 +203,7 @@ ${ldTag}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 gimpplugins — independent community index, not affiliated with GIMP or GNOME.</span>
+      <span>© 2026 — gimpplugins.com is an independent community directory and is not affiliated with GIMP or the listed plugin authors.</span>
       <span>All extensions remain the property of their authors.</span>
     </div>
   </div>
@@ -216,7 +229,9 @@ const srcImgDir = path.join(root, 'images');
 if (fs.existsSync(srcImgDir)) {
   fs.cpSync(srcImgDir, path.join(dist, 'images'), { recursive: true });
 }
-writeFile('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4d8dff"/><g fill="#fff"><rect x="9" y="4" width="4" height="4"/><rect x="14" y="4" width="4" height="4"/><rect x="19" y="4" width="4" height="4"/><rect x="4" y="9" width="4" height="4"/><rect x="4" y="14" width="4" height="4"/><rect x="14" y="14" width="4" height="4"/><rect x="19" y="14" width="4" height="4"/><rect x="24" y="14" width="4" height="4"/><rect x="4" y="19" width="4" height="4"/><rect x="24" y="19" width="4" height="4"/><rect x="9" y="24" width="4" height="4"/><rect x="14" y="24" width="4" height="4"/><rect x="19" y="24" width="4" height="4"/></g></svg>\n`);
+const brandDir = path.join(srcImgDir, 'brand');
+fs.copyFileSync(path.join(brandDir, 'mark.svg'), path.join(dist, 'favicon.svg'));
+fs.copyFileSync(path.join(brandDir, 'favicon.ico'), path.join(dist, 'favicon.ico'));
 writeFile('site.webmanifest', JSON.stringify({
   name: 'gimpplugins',
   short_name: 'gimpplugins',
@@ -225,7 +240,10 @@ writeFile('site.webmanifest', JSON.stringify({
   display: 'standalone',
   background_color: '#202022',
   theme_color: '#1a1a1c',
-  icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }]
+  icons: [
+    { src: '/images/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: '/images/brand/icon-512.png', sizes: '512x512', type: 'image/png' }
+  ]
 }, null, 2) + '\n');
 
 const sitemapUrls = [];
@@ -246,55 +264,109 @@ const v3n = plugins.filter((p) => p.v.includes('3.x')).length;
 const geglN = plugins.filter((p) => p.kind === 'GEGL').length;
 const byId = (id) => plugins.find((p) => p.id === id);
 
-const homeBody = `<section class="hero"><div class="wrap"><h1>GIMP Plugins</h1><p class="sub">Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP. Direct links to official upstream sources.</p><form class="hero-search" id="heroSearch" role="search">${I('search')}<input id="heroQ" type="text" placeholder="Search ${plugins.length} extensions…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/guides/install/">Install guide</a></div><div class="hero-stats"><div><b>${plugins.length}</b>extensions</div><div><b>${v3n}</b>for GIMP 3.x</div><div><b>${geglN}</b>GEGL filter${geglN === 1 ? '' : 's'}</div></div><div class="hero-pop"><span>Popular:</span>${['gmic', 'gegl-effects', 'resynthesizer', 'bimp', 'photogimp'].map((id) => `<a class="pop-chip" href="${pluginHref(byId(id))}">${esc(byId(id).name)}</a>`).join('')}</div></div></section><div class="wrap"><section class="section"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Curated community tools with direct upstream links.</p></div><a class="see-all" href="/extensions/?type=plugin">See all ${I('arrowR')}</a></div><div class="grid4">${feat.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub">Ready for GIMP 3.0, 3.2 and newer releases.</p></div><a class="see-all" href="/extensions/?ver=3.x">See all ${I('arrowR')}</a></div><div class="grid4">${v3.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div><a class="see-all" href="/extensions/?type=script">See all ${I('arrowR')}</a></div><div class="grid4">${scripts.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div><a class="see-all" href="/extensions/?sort=updated">See all ${I('arrowR')}</a></div><div class="rows">${recent.map(rowHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div><div class="cat-grid">${cats.map((c) => `<a class="cat-tile" href="${catHref(c.id)}">${I(c.icon)}<b>${esc(c.name)}</b><span>${counts[c.id] || 0}</span></a>`).join('')}</div></section><section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div><a class="btn btn-primary" href="/submit/">${I('upload')}Submit an extension</a></section></div>`;
+const homeBody = `<section class="hero"><div class="wrap"><h1>GIMP Plugins</h1><p class="sub">Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP. Direct links to official upstream sources.</p><form class="hero-search" id="heroSearch" role="search">${I('search')}<input id="heroQ" type="text" placeholder="Search ${plugins.length} extensions…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/guides/install/">Install guide</a></div><div class="hero-stats"><div><b>${plugins.length}</b>extensions</div><div><b>${v3n}</b>for GIMP 3.x</div><div><b>${geglN}</b>GEGL filter${geglN === 1 ? '' : 's'}</div></div><div class="hero-pop"><span>Popular:</span>${['gmic', 'gegl-effects', 'resynthesizer', 'bimp', 'photogimp'].map((id) => `<a class="pop-chip" href="${pluginHref(byId(id))}">${esc(byId(id).name)}</a>`).join('')}</div></div></section><div class="wrap"><section class="section"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Curated community tools with direct upstream links.</p></div><a class="see-all" href="/extensions/?type=plugin">See all ${I('arrowR')}</a></div><div class="grid4">${feat.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub">Browse listed GIMP 3.x extensions and check upstream for your exact release.</p></div><a class="see-all" href="${versionPath('3.x')}">See all ${I('arrowR')}</a></div><div class="grid4">${v3.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div><a class="see-all" href="/extensions/?type=script">See all ${I('arrowR')}</a></div><div class="grid4">${scripts.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div><a class="see-all" href="/extensions/?sort=updated">See all ${I('arrowR')}</a></div><div class="rows">${recent.map(rowHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div><div class="cat-grid">${cats.map((c) => `<a class="cat-tile" href="${catHref(c.id)}">${I(c.icon)}<b>${esc(c.name)}</b><span>${counts[c.id] || 0}</span></a>`).join('')}</div></section><section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div><a class="btn btn-primary" href="/submit/">${I('upload')}Submit an extension</a></section></div>`;
 writeFile('index.html', layout({
-  title: 'gimpplugins — community extensions for GIMP',
-  description: 'Free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x. Direct links to official upstream sources.',
+  title: 'GIMP Plugins, Scripts & Filters Directory | gimpplugins',
+  description: 'Find plugins, GEGL filters, scripts, brushes and themes for GIMP 3.x and 2.10. Compare compatibility, licenses and platforms, then visit the official project.',
   canonicalPath: '/',
   body: homeBody,
-  jsonLd: {
-    '@context': 'https://schema.org',
+  schema: {
     '@type': 'WebSite',
     name: 'gimpplugins',
-    url: `${SITE_URL}/`,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${SITE_URL}/extensions/?q={search_term_string}`,
-      'query-input': 'required name=search_term_string'
-    }
+    inLanguage: 'en',
+    publisher: { '@id': PUBLISHER_ID }
   }
 }));
-addUrl('/', latestDate, '1.0');
+addUrl('/');
 
 // Helper for directory pages (/extensions/ and /categories/<slug>/)
-function renderDirectoryBody({ catId = '', heading, sub, items }) {
+function renderDirectoryBody({ catId = '', heading, sub, items, trail = null }) {
   const sidebar = `<aside class="home-nav" id="sidebar" aria-label="Browse and filter"><div class="home-nav-head"><h2>${I('filter')}Browse</h2><button type="button" class="icon-btn sb-close" data-action="filters-close" aria-label="Close menu">${I('x')}</button></div><div class="nav-caption">DISCOVER</div><a href="/">${I('grid')} Overview</a><a class="${!catId ? 'home-active' : ''}" href="/extensions/">${I('search')} All extensions <small>${plugins.length}</small></a><a href="/extensions/?type=plugin">${I('layers')} Plugins <small>${tc.plugin || 0}</small></a><a href="/extensions/?type=script">${I('terminal')} Scripts <small>${tc.script || 0}</small></a><a href="/extensions/?type=brush">${I('brush')} Brushes <small>${tc.brush || 0}</small></a><a href="/extensions/?type=theme">${I('palette')} Themes <small>${tc.theme || 0}</small></a><div class="nav-caption">CATEGORIES</div>${cats.map((c) => `<a class="${catId === c.id ? 'home-active' : ''}" href="${catHref(c.id)}">${I(c.icon)} ${esc(c.name)} <small>${counts[c.id] || 0}</small></a>`).join('')}<div class="nav-caption">FILTERS</div><div class="browse-filters"><div class="seg" role="group" aria-label="GIMP version or engine"><button type="button" data-action="ver" data-ver="all" class="on">Any</button><button type="button" data-action="ver" data-ver="3.x">3.x</button><button type="button" data-action="ver" data-ver="2.10">2.10</button><button type="button" data-action="ver" data-ver="GEGL">GEGL</button></div><label class="sb-check"><input type="checkbox" data-filter-oss>Open source license</label><label class="sb-check" title="Bookmarks are saved locally in this browser"><input type="checkbox" data-filter-saved>Saved locally<span class="cnt">0</span></label><button type="button" class="sb-clear" data-action="clear-filters">Clear filters</button></div><div class="nav-caption">RESOURCES</div><a href="/guides/install/">${I('box')} Installation guide</a><a href="/submit/">${I('upload')} Submit an extension</a></aside>`;
-  const shown = items.slice(0, 12);
-  return `<div class="browse-shell"${catId ? ` data-cat="${esc(catId)}"` : ''}>${sidebar}<div class="home-main"><div class="home-intro"><div class="intro-copy"><div class="intro-kicker">THE COMMUNITY DIRECTORY</div><h1>${esc(heading)}</h1><p>${esc(sub)}</p><form class="home-search" id="discSearchForm" role="search">${I('search')}<input id="discSearch" type="text" autocomplete="off" aria-label="Search directory" placeholder="Search plugins, GEGL filters, scripts…"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="quick-links" id="quickLinks"><button type="button" data-action="quick-ver" data-ver="3.x">GIMP 3.x</button><button type="button" data-action="quick-ver" data-ver="2.10">GIMP 2.10</button><button type="button" data-action="quick-ver" data-ver="GEGL">GEGL</button><button type="button" data-action="quick-saved" title="Bookmarks are saved locally in this browser">Saved locally</button><a href="/guides/install/">Install guide \u2197</a></div></div><div class="intro-art" aria-hidden="true"><svg viewBox="0 0 260 200" fill="none"><rect x="36" y="26" width="188" height="148" rx="9" fill="#202b3c" stroke="#64748b"/><path d="M36 51h188" stroke="#64748b"/><circle cx="49" cy="39" r="3" fill="#94a3b8"/><circle cx="60" cy="39" r="3" fill="#94a3b8"/><rect x="49" y="63" width="25" height="98" rx="3" fill="#344258"/><rect x="85" y="63" width="125" height="98" rx="3" fill="#c4cddd"/><path d="M85 142l43-54 31 35 22-24 29 43v19H85z" fill="#6783ad"/><circle cx="181" cy="84" r="10" fill="#f1d6a0"/><path d="M101 73h93v77h-93z" stroke="white" stroke-dasharray="4 4"/><rect x="159" y="119" width="80" height="62" rx="7" fill="#182337" stroke="#8298ba"/><path d="M174 136h50m-50 14h50m-50 14h50" stroke="#8298ba" stroke-width="2"/><circle cx="190" cy="136" r="4" fill="#e0eaff"/><circle cx="211" cy="150" r="4" fill="#e0eaff"/><circle cx="184" cy="164" r="4" fill="#e0eaff"/></svg></div></div><div class="browse-bar"><button type="button" class="btn btn-secondary btn-sm" id="btnFilters" data-action="filters-open">${I('filter')}Filters</button><span class="disc-count" id="discCount">Showing ${shown.length} of ${items.length} extensions</span><div class="sel-wrap"><select id="sortSel" aria-label="Sort by"><option value="featured" selected>Featured</option><option value="updated">Recently updated</option><option value="v3">GIMP 3.x first</option><option value="az">Name (A\u2013Z)</option></select></div><div class="view-toggle" role="group" aria-label="View"><button type="button" data-action="view" data-view="grid" class="on" aria-label="Grid view">${I('grid')}</button><button type="button" data-action="view" data-view="list" aria-label="List view">${I('list')}</button></div></div><div id="results"><div class="home-cards">${shown.map(cardHTML).join('')}</div>${items.length > shown.length ? `<div class="load-row"><button type="button" class="btn btn-secondary" data-action="load-more">Load ${Math.min(12, items.length - shown.length)} more</button></div>` : ''}</div><section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit an extension to the community directory with its official upstream link.</p></div><a class="btn btn-secondary" href="/submit/">Submit an extension</a></section></div></div>`;
+  return `<div class="browse-shell" data-limit="${items.length}"${catId ? ` data-cat="${esc(catId)}"` : ''}>${sidebar}<div class="home-main">${trail ? breadcrumbsHTML(trail) : ''}<div class="home-intro"><div class="intro-copy"><div class="intro-kicker">THE COMMUNITY DIRECTORY</div><h1>${esc(heading)}</h1><p>${esc(sub)}</p><form class="home-search" id="discSearchForm" role="search">${I('search')}<input id="discSearch" type="text" autocomplete="off" aria-label="Search directory" placeholder="Search plugins, GEGL filters, scripts…"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="quick-links" id="quickLinks"><button type="button" data-action="quick-ver" data-ver="3.x">GIMP 3.x</button><button type="button" data-action="quick-ver" data-ver="2.10">GIMP 2.10</button><button type="button" data-action="quick-ver" data-ver="GEGL">GEGL</button><button type="button" data-action="quick-saved" title="Bookmarks are saved locally in this browser">Saved locally</button><a href="/guides/install/">Install guide \u2197</a></div></div><div class="intro-art" aria-hidden="true"><svg viewBox="0 0 260 200" fill="none"><rect x="36" y="26" width="188" height="148" rx="9" fill="#202b3c" stroke="#64748b"/><path d="M36 51h188" stroke="#64748b"/><circle cx="49" cy="39" r="3" fill="#94a3b8"/><circle cx="60" cy="39" r="3" fill="#94a3b8"/><rect x="49" y="63" width="25" height="98" rx="3" fill="#344258"/><rect x="85" y="63" width="125" height="98" rx="3" fill="#c4cddd"/><path d="M85 142l43-54 31 35 22-24 29 43v19H85z" fill="#6783ad"/><circle cx="181" cy="84" r="10" fill="#f1d6a0"/><path d="M101 73h93v77h-93z" stroke="white" stroke-dasharray="4 4"/><rect x="159" y="119" width="80" height="62" rx="7" fill="#182337" stroke="#8298ba"/><path d="M174 136h50m-50 14h50m-50 14h50" stroke="#8298ba" stroke-width="2"/><circle cx="190" cy="136" r="4" fill="#e0eaff"/><circle cx="211" cy="150" r="4" fill="#e0eaff"/><circle cx="184" cy="164" r="4" fill="#e0eaff"/></svg></div></div><div class="browse-bar"><button type="button" class="btn btn-secondary btn-sm" id="btnFilters" data-action="filters-open">${I('filter')}Filters</button><span class="disc-count" id="discCount">Showing ${items.length} of ${items.length} extensions</span><div class="sel-wrap"><select id="sortSel" aria-label="Sort by"><option value="featured" selected>Featured</option><option value="updated">Recently updated</option><option value="v3">GIMP 3.x first</option><option value="az">Name (A\u2013Z)</option></select></div><div class="view-toggle" role="group" aria-label="View"><button type="button" data-action="view" data-view="grid" class="on" aria-label="Grid view">${I('grid')}</button><button type="button" data-action="view" data-view="list" aria-label="List view">${I('list')}</button></div></div><div id="results"><div class="home-cards">${items.map(cardHTML).join('')}</div></div><section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit an extension to the community directory with its official upstream link.</p></div><a class="btn btn-secondary" href="/submit/">Submit an extension</a></section></div></div>`;
 }
 
 // 2. /extensions/
 const allSorted = plugins.slice().sort((a, b) => a.featured - b.featured);
 writeFile('extensions/index.html', layout({
-  title: 'All extensions — gimpplugins',
-  description: 'Browse and filter free, open source plugins, GEGL filters, scripts, brushes and themes for GIMP 2.10 and 3.x.',
+  title: 'Browse GIMP Extensions by Version and Category | gimpplugins',
+  description: 'Search the GIMP extension directory and filter plugins, scripts, brushes and themes by GIMP version, category or engine.',
   canonicalPath: '/extensions/',
   nav: 'plugins',
-  body: renderDirectoryBody({ heading: 'All extensions', sub: 'Browse and filter every extension in the community directory.', items: allSorted })
+  schema: collectionSchema(allSorted),
+  body: renderDirectoryBody({ heading: 'GIMP extension directory', sub: 'Search by name or filter by version, category, and extension type.', items: allSorted })
 }));
-addUrl('/extensions/', latestDate, '0.9');
+addUrl('/extensions/');
+
+const migrationHTML = `<section class="collection-intro docs" id="migration">
+  <h2>What to use when moving from GIMP 2.10 to GIMP 3</h2>
+  <ul>
+    <li>Use <a href="/plugins/batcher/">Batcher</a> to process folders of images or export layers. Its upstream instructions require version 1.2.2 or later for GIMP 3.2.</li>
+    <li>Use the <a href="/plugins/resynthesizer/">GIMP 3 release of Resynthesizer</a> for texture synthesis and Heal Selection. Check the release for a package or build instructions for your system.</li>
+    <li>Use GIMP’s built-in <a href="/plugins/dds/">DDS support</a> or <a href="/plugins/wavelet-decompose/">Wavelet Decompose filter</a>.</li>
+  </ul>
+</section>`;
+for (const collection of [
+  {
+    version: '3.x',
+    heading: 'GIMP 3.x plugins and extensions',
+    summary: 'Browse extensions listed for GIMP 3.x, including Python plugins and workspace themes.',
+    guidance: 'When upgrading from GIMP 2.10, look for a release built for GIMP 3 and your operating system. GIMP 3 changed its plug-in API, so older binaries and Python 2 plug-ins generally need a port. Follow the project’s installation instructions for your exact release.',
+    source: 'https://www.gimp.org/release-notes/gimp-3.0.html',
+    sourceName: 'GIMP 3.0 release notes',
+    other: '2.10'
+  },
+  {
+    version: '2.10',
+    heading: 'GIMP 2.10 plugins and extensions',
+    summary: 'Browse extensions listed for GIMP 2.10, including filters and image export tools.',
+    guidance: 'Choose the release made for GIMP 2.10. A project may put its GIMP 3 build at the top of its releases page, with a separate older version for GIMP 2.10. Some Python plug-ins also need Python 2 support in the GIMP package you installed.',
+    source: 'https://www.gimp.org/release-notes/gimp-3.0.html',
+    sourceName: 'GIMP plug-in migration notes',
+    other: '3.x'
+  }
+]) {
+  const { version, heading, summary, guidance, source, sourceName, other } = collection;
+  const path = versionPath(version);
+  const trail = [HOME, DIRECTORY, { path, name: `GIMP ${version}` }];
+  const items = allSorted.filter((p) => p.v.includes(version));
+  const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}
+    <header class="collection-intro">
+      <h1 class="page-h1">${esc(heading)}</h1>
+      <p class="page-lead">${esc(summary)}</p>
+      <p>${esc(guidance)}</p>
+      <p><a href="${source}">${esc(sourceName)}</a> · <a href="/guides/install/">Installation guide</a> · <a href="${versionPath(other)}">GIMP ${other} extensions</a></p>
+    </header>
+    ${version === '3.x' ? migrationHTML : ''}
+    <section class="section"><div class="sec-head"><h2>${items.length} extensions</h2><a class="see-all" href="/extensions/?ver=${version}">Search this list ${I('arrowR')}</a></div>
+      <div class="grid4">${items.map(cardHTML).join('')}</div>
+    </section>
+  </div></div>`;
+  writeFile(`${path.slice(1)}index.html`, layout({
+    title: `${heading} | gimpplugins`,
+    description: summary,
+    canonicalPath: path,
+    nav: 'plugins',
+    body,
+    schema: collectionSchema(items),
+    trail
+  }));
+  addUrl(path);
+}
 
 // 3. /categories/<slug>/
 for (const c of cats) {
   const items = plugins.filter((p) => p.cat === c.id).sort((a, b) => a.featured - b.featured);
+  const trail = categoryTrail(c.id);
   writeFile(`categories/${c.id}/index.html`, layout({
     title: `${c.name} — GIMP extensions | gimpplugins`,
-    description: `Free and open source ${c.name.toLowerCase()} extensions for GIMP 2.10 and 3.x.`,
+    description: c.description,
     canonicalPath: catHref(c.id),
     nav: 'plugins',
-    body: renderDirectoryBody({ catId: c.id, heading: c.name, sub: `Browse ${c.name.toLowerCase()} extensions for GIMP.`, items })
+    schema: collectionSchema(items),
+    trail,
+    body: renderDirectoryBody({ catId: c.id, heading: c.name, sub: c.description, items, trail })
   }));
-  addUrl(catHref(c.id), latestDate, '0.7');
+  addUrl(catHref(c.id));
 }
 
 // 4. /plugins/<slug>/
@@ -303,69 +375,86 @@ for (const p of plugins) {
   const dlURL = p.dlUrl || p.url;
   const dlHost = hostOf(dlURL);
   const srcHost = hostOf(p.url);
-  const isSrc = /github|gitlab|sourceforge/.test(p.url);
   const kindCls = p.kind === 'GEGL' ? 'chip ok' : 'chip type';
-  const info = installInfoFor(p, 'windows');
+  const paths = installOptionsFor(p, 'windows');
+  const sources = p.sources || [];
+  const migration = ['bimp', 'export-layers'].includes(p.id);
   const canon = pluginHref(p);
-  const body = `<div class="page"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/extensions/?type=${p.type}">${TYPES[p.type]}s</a><span>/</span><span>${esc(p.name)}</span></nav><div class="det-head"><div class="det-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="det-info"><h1>${esc(p.name)}</h1><div class="det-by">by <b>${esc(p.author)}</b></div><div class="det-chips"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><span class="chip">${esc(catName(p.cat))}</span>${p.v.map((v) => `<span class="chip ok">GIMP ${esc(v)}</span>`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}<span class="chip">${esc(p.lic)}</span></div></div><div class="det-actions"><a class="btn btn-primary btn-lg" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('download')}Download</a><span class="dl-trust">${esc(p.dlLabel || 'Direct official file')} · hosted on <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(KIND_LABEL[p.kind] || p.kind)}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc((p.os || []).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b>${formatDate(p.upd)}</b><span>last updated</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content">${p.imgIllustration ? '<p class="preview-label">Illustrative preview</p>' : ''}${p.img ? `<img class="det-shot" src="${esc(p.img)}" alt="${esc(p.name)} ${p.imgIllustration ? 'illustration' : 'screenshot'}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">${titleCoverHTML(p, catName(p.cat), 'det-shot-title').replace('aria-hidden="true"', 'aria-hidden="true" style="display:none"')}` : titleCoverHTML(p, catName(p.cat), 'det-shot-title')}<h2>About</h2><p>${esc(p.about)}</p>${info ? `<div class="det-install-card" id="installHelper" data-plugin-id="${esc(p.id)}"><h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to find the standard install folder for ${esc(p.name)}.</p><div class="os-tabs" role="tablist"><button type="button" role="tab" data-action="os" data-os="windows" class="on" aria-selected="true">Windows</button><button type="button" role="tab" data-action="os" data-os="linux" aria-selected="false">Linux</button><button type="button" role="tab" data-action="os" data-os="mac" aria-selected="false">macOS</button></div><div class="path-block"><div class="lbl">${esc(info.label)}</div><div class="code-row"><code>${esc(info.path)}</code><button type="button" class="copy-btn" data-action="copy" data-copy="${esc(info.path)}" aria-label="Copy install path" title="Copy path">${I('copy')}</button></div><p class="install-note">${esc(info.note)}</p></div></div>` : '<div class="callout"><b>Older GIMP release.</b> Check the upstream instructions for the install folder.</div>'}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}${!p.v.includes('3.x') && !p.legacy ? '<div class="callout info"><b>GIMP 3.x:</b> not marked compatible yet. Keep a 2.10 install for this extension or check upstream for updates.</div>' : ''}<h2>Maintainer\u2019s note</h2><p>${esc(p.note)}</p></div><aside><div class="side-card"><h4>Compatibility</h4>${['3.x', '2.10'].map((v) => `<div class="side-row"><span class="l">GIMP ${v}</span><span class="v ${p.v.includes(v) ? 'yes' : 'no'}">${p.v.includes(v) ? `${I('check')}Supported` : `${I('minus')}No`}</span></div>`).join('')}<div class="side-row"><span class="l">Platforms</span><span class="v">${esc((p.os || []).join(', '))}</span></div></div><div class="side-card"><h4>Details</h4><div class="side-row"><span class="l">Type</span><span class="v">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="side-row"><span class="l">License</span><span class="v">${esc(p.lic)}</span></div><div class="side-row"><span class="l">Updated</span><span class="v">${esc(p.upd)}</span></div><div class="side-row"><span class="l">Host</span><span class="v">${esc(srcHost)}</span></div></div><div class="side-card"><h4>Links</h4><a class="side-link" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('download')}Direct download ${I('external')}</a><a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('globe')}Official homepage ${I('external')}</a>${isSrc ? `<a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('code')}Source repository ${I('external')}</a>` : ''}<button type="button" class="side-link" data-action="report-open" data-name="${esc(p.name)}" style="width:100%;text-align:left">${I('flag')}Report a listing</button></div>${more.length ? `<div class="side-card"><h4>More in ${esc(catName(p.cat))}</h4>${more.map((q) => `<a class="side-link" href="${pluginHref(q)}">${esc(q.name)}</a>`).join('')}</div>` : ''}<div class="side-card"><h4>Tags</h4><div class="tags">${cardTagsHTML(p, 8, false)}</div></div></aside></div></div></div>`;
+  const trail = [...categoryTrail(p.cat), { name: p.name, path: canon }];
+  const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(v)}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}</div></div><div class="det-actions"><a class="btn btn-primary btn-lg" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : p.builtIn ? `${I('external')}Read GIMP manual` : `${I('download')}Get extension`}</a><span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(KIND_LABEL[p.kind] || p.kind)}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>${paths.length ? `<div class="det-install-card" id="installHelper" data-plugin-id="${esc(p.id)}"><h2>Install Path Helper</h2><p style="font-size:13px;color:var(--text-3);margin:0">Pick your OS to find the standard install folder for ${esc(p.name)}.</p><div class="os-tabs" role="tablist"><button type="button" role="tab" data-action="os" data-os="windows" class="on" aria-selected="true">Windows</button><button type="button" role="tab" data-action="os" data-os="linux" aria-selected="false">Linux</button><button type="button" role="tab" data-action="os" data-os="mac" aria-selected="false">macOS</button></div><div data-plugin-paths>${installPathsHTML(paths)}</div></div>` : p.builtIn ? '<div class="callout"><b>Included with GIMP.</b> Check the version and menu location below.</div>' : '<div class="callout">Check upstream for build and installation instructions.</div>'}${migration ? '<p><a class="link" href="/plugins/batcher/">Use Batcher for batch processing in GIMP 3</a>.</p>' : ''}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}<h2>Maintainer\u2019s note</h2><p>${esc(p.note)}</p></div><aside><div class="side-card"><h4>Compatibility</h4>${p.v.length ? '' : '<p>Unverified / Check Repo</p>'}${p.v.map((v) => `<div class="side-row"><span class="l">GIMP ${esc(v)}</span><span class="v yes">${I('check')}Listed</span></div>`).join('')}<div class="side-row"><span class="l">Platforms</span><span class="v">${esc((p.os || []).join(', '))}</span></div></div><div class="side-card"><h4>Details</h4><div class="side-row"><span class="l">Type</span><span class="v">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="side-row"><span class="l">License</span><span class="v">${esc(p.lic)}</span></div><div class="side-row"><span class="l">Updated</span><span class="v">${esc(p.upd)}</span></div><div class="side-row"><span class="l">Host</span><span class="v">${esc(srcHost)}</span></div></div><div class="side-card"><h4>Links</h4><a class="side-link" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? 'Source project' : p.builtIn ? 'GIMP manual' : `${I('download')}Upstream downloads`} ${I('external')}</a><a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('globe')}Official homepage ${I('external')}</a><button type="button" class="side-link" data-action="report-open" data-name="${esc(p.name)}" style="width:100%;text-align:left">${I('flag')}Report Error / Request Removal</button></div>${sources.length ? `<section class="side-card"><h4>Compatibility sources</h4>${sources.map(({ label, url }) => `<a class="side-link" href="${esc(url)}">${esc(label)} ${I('external')}</a>`).join('')}</section>` : ''}${more.length ? `<div class="side-card"><h4>More in ${esc(catName(p.cat))}</h4>${more.map((q) => `<a class="side-link" href="${pluginHref(q)}">${esc(q.name)}</a>`).join('')}</div>` : ''}<div class="side-card"><h4>Tags</h4><div class="tags">${cardTagsHTML(p, 8, false)}</div></div></aside></div></div></div>`;
 
-  const ogImage = p.img ? (p.img.startsWith('/') ? `${SITE_URL}${p.img}` : p.img) : '';
+  const software = p.type === 'plugin' || p.type === 'script';
   writeFile(`plugins/${p.slug}/index.html`, layout({
-    title: `${p.name} — GIMP ${p.v.join(' / ')} ${KIND_LABEL[p.kind]} | gimpplugins`,
-    description: `${p.desc} Licensed under ${p.lic}. Direct official upstream link and OS install paths for ${(p.os || []).join(', ')}.`,
+    title: `${p.name} for GIMP${p.v.length ? ' ' + p.v.join(' / ') : ''} | gimpplugins`,
+    description: p.desc,
     canonicalPath: canon,
     nav: p.type === 'script' ? 'scripts' : p.type === 'brush' ? 'brushes' : 'plugins',
     body,
-    ogImage,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: p.name,
-      description: p.desc,
-      applicationCategory: 'MultimediaApplication',
-      operatingSystem: (p.os || []).map((o) => (o === 'Win' ? 'Windows' : o)).join(', '),
-      softwareRequirements: `GIMP ${p.v.join(' / ')}`,
-      license: p.lic,
-      url: `${SITE_URL}${canon}`,
-      sameAs: p.url,
-      downloadUrl: dlURL,
-      ...(ogImage ? { image: ogImage } : {}),
-      dateModified: p.upd,
-      author: { '@type': 'Person', name: p.author },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
+    trail,
+    schema: {
+      '@type': 'WebPage',
+      ...(sources.length ? { citation: sources.map(({ url }) => url) } : {}),
+      mainEntity: {
+        '@type': software ? 'SoftwareApplication' : 'CreativeWork',
+        name: p.name,
+        description: p.desc,
+        creditText: p.author,
+        url: p.url,
+        ...(software ? {
+          applicationCategory: 'MultimediaApplication',
+          operatingSystem: osNames(p).join(', '),
+          ...(p.v.length ? { softwareRequirements: `GIMP ${p.v.join(' / ')}` } : {})
+        } : { genre: TYPES[p.type] }),
+      }
     }
   }));
-  addUrl(canon, p.upd, '0.8');
+  addUrl(canon);
 }
 
 // 5. /guides/install/
-const winSet = PATHS.windows;
-const docsBody = `<div class="page"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><span>Install guide</span></nav><div class="docs"><h1>Installing extensions in GIMP</h1><p class="lead">Find the right folder for your OS and extension type, copy the files in, and restart GIMP.</p><h2>1 · Know your GIMP version</h2><p>In GIMP, open <kbd>Help</kbd> \u2192 <kbd>About GIMP</kbd>. GIMP 3.x (3.0, 3.2 and newer) uses Python 3 and a new plug-in API — older Python 2 plug-ins won\u2019t load until ported. Every listing marks <b>3.x</b>, <b>2.10</b>, or <b>GEGL</b> explicitly.</p><h2>2 · Find your folders</h2><p>Exact paths are also listed in GIMP under <kbd>Edit</kbd> \u2192 <kbd>Preferences</kbd> \u2192 <kbd>Folders</kbd>:</p><div class="os-tabs" role="tablist"><button type="button" role="tab" data-action="os" data-os="windows" class="on" aria-selected="true">Windows</button><button type="button" role="tab" data-action="os" data-os="linux" aria-selected="false">Linux</button><button type="button" role="tab" data-action="os" data-os="mac" aria-selected="false">macOS</button></div><div data-os-paths="full">${[
-  ['GIMP 3.x plug-ins (matching subfolder required)', winSet.v3],
-  ['GIMP 2.10 plug-ins', winSet.v2],
-  ['GEGL plug-ins (.dll / .so)', winSet.gegl],
-  ['Traditional Script-Fu (.scm) — GIMP 3.x', winSet.scripts3],
-  ['Traditional Script-Fu (.scm) — GIMP 2.10', winSet.scripts2],
-  ['Brushes (.gbr / .gih) — GIMP 3.x', winSet.brushes3]
-].map((r) => `<div class="path-block"><div class="lbl">${r[0]}</div><div class="code-row"><code>${esc(r[1])}</code><button type="button" class="copy-btn" data-action="copy" data-copy="${esc(r[1])}" aria-label="Copy path">${I('copy')}</button></div></div>`).join('')}</div><div class="callout info"><b>Flatpak on Linux:</b> GIMP config lives under <span class="mono">~/.var/app/org.gimp.GIMP/config/GIMP/</span>, and GEGL plugins under <span class="mono">~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/</span>.</div><div class="callout"><b>GIMP 3.x subfolder rule:</b> each plug-in must sit inside its own subfolder named after the executable — e.g. <span class="mono">plug-ins/my-plugin/my-plugin</span>. On Linux/macOS also run <span class="mono">chmod +x</span>.</div><h2>3 · Install by type</h2><ul><li><b>GEGL plugins</b> — copy the <span class="mono">.dll</span> / <span class="mono">.so</span> into <span class="mono">gegl-0.4/plug-ins</span>, then restart GIMP.</li><li><b>Standard plug-ins</b> — copy into your GIMP plug-ins folder (matching subfolder required on 3.x), restart GIMP, and look under <kbd>Filters</kbd>.</li><li><b>Scripts</b> — copy <span class="mono">.scm</span> / <span class="mono">.py</span> into <span class="mono">scripts/</span>, then run <kbd>Filters</kbd> \u2192 <kbd>Script-Fu</kbd> \u2192 <kbd>Refresh Scripts</kbd>.</li><li><b>Brushes</b> — copy <span class="mono">.gbr</span> / <span class="mono">.gih</span> into <span class="mono">brushes/</span>, then refresh the Brushes dialog.</li><li><b>Themes &amp; patches</b> — back up your profile folder first and follow the upstream README.</li></ul><h2 id="migration">4 · GIMP 3.x migration</h2><p>Filter the directory by <b>3.x</b> or <b>GEGL</b> to see what works on current GIMP releases today. Keep a 2.10 install alongside 3.x if you still rely on legacy plugins.</p><h2>5 · Troubleshooting</h2><ul><li><b>Plug-in doesn\u2019t appear:</b> check the executable bit (Linux/macOS), the 3.x subfolder rule, and OS architecture match.</li><li><b>GEGL filter missing:</b> make sure it was placed in <span class="mono">gegl-0.4/plug-ins</span>, not GIMP\u2019s main plug-ins directory.</li><li><b>Still stuck:</b> ask on the <a class="link" href="https://discuss.pixls.us" target="_blank" rel="noopener noreferrer">pixls.us forum</a>.</li></ul></div></div></div>`;
+const guideTrail = [HOME, { name: 'Install guide', path: '/guides/install/' }];
+const docsBody = `<div class="page"><div class="wrap">${breadcrumbsHTML(guideTrail)}<article class="docs">
+  <h1>How to install GIMP plugins</h1>
+  <p class="lead">Choose the plug-in release for your GIMP version and operating system. Install it in the folder for its type, then restart GIMP or refresh the relevant dialog.</p>
+  <h2>Check your GIMP version</h2>
+  <p>Open <kbd>Help</kbd> → <kbd>About GIMP</kbd>. GIMP 3 introduced a new plug-in API. For an older plug-in, look for a GIMP 3 port or choose the release for GIMP 2.10. <a class="link" href="https://www.gimp.org/release-notes/gimp-3.0.html">GIMP 3.0 release notes</a></p>
+  <p>Browse <a class="link" href="${versionPath('3.x')}">GIMP 3.x extensions</a> or <a class="link" href="${versionPath('2.10')}">GIMP 2.10 extensions</a> to find a release.</p>
+  <h2>Find the installation folders</h2>
+  <p>Use the folders listed in GIMP under <kbd>Preferences</kbd> → <kbd>Folders</kbd> for plug-ins, scripts, and brushes. GIMP 3.2 and 3.0 use different profile folders. GEGL filters use a separate directory. <a class="link" href="https://docs.gimp.org/3.2/en/gimp-fire-up.html">GIMP 3.2 profile locations</a> · <a class="link" href="https://docs.gimp.org/3.0/en/gimp-fire-up.html">GIMP 3.0 profile locations</a></p>
+  <div class="os-tabs" role="tablist" aria-label="Operating system"><button type="button" role="tab" data-action="os" data-os="windows" class="on" aria-selected="true">Windows</button><button type="button" role="tab" data-action="os" data-os="linux" aria-selected="false">Linux</button><button type="button" role="tab" data-action="os" data-os="mac" aria-selected="false">macOS</button></div><div data-os-paths="full">${installPathsHTML(guidePathsFor('windows'))}</div>
+  <div class="callout info"><b>Flatpak on Linux.</b> The GIMP profile is usually under <code>~/.var/app/org.gimp.GIMP/config/GIMP/</code>. The GEGL filters folder is <code>~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/</code>.</div>
+  <h2>Install by extension type</h2>
+  <dl class="install-types">
+    <dt>Python and binary plug-ins</dt><dd>For GIMP 3, put each plug-in inside a subfolder with the same base name as its executable or script. For example, put <code>my-tool.py</code> in <code>plug-ins/my-tool/</code>. Make the file executable on Linux and macOS, then restart GIMP. <a class="link" href="https://developer.gimp.org/resource/writing-a-plug-in/tutorial-python/">GIMP plug-in guide</a></dd>
+    <dt>GEGL filters</dt><dd>Copy the library into <code>gegl-0.4/plug-ins/</code> and restart GIMP. The file is typically <code>.dll</code> on Windows, <code>.so</code> on Linux, or <code>.dylib</code> on macOS. <a class="link" href="https://developer.gimp.org/resource/writing-a-filter/architecture-install/">GEGL installation reference</a></dd>
+    <dt>Script-Fu</dt><dd>Traditional <code>.scm</code> scripts go in <code>scripts/</code>. Standalone Script-Fu plug-ins for GIMP 3 use a matching subfolder in <code>plug-ins/</code>. Follow the upstream instructions to identify the kind you downloaded. <a class="link" href="https://developer.gimp.org/resource/writing-a-plug-in/tutorial-script-fu/">GIMP Script-Fu guide</a></dd>
+    <dt>Brushes and themes</dt><dd>Copy brush files into the personal <code>brushes/</code> folder and refresh the Brushes dialog. For a theme or workspace patch, back up your GIMP profile and follow the project’s install instructions.</dd>
+  </dl>
+  <h2 id="migration">Moving from GIMP 2.10 to GIMP 3</h2>
+  <p>Look for an upstream release for GIMP 3. Use <a class="link" href="/plugins/batcher/">Batcher</a> for common BIMP or Export Layers workflows. See the <a class="link" href="/extensions/gimp-3/#migration">GIMP 3 migration options</a> for texture repair, DDS and wavelet decomposition.</p>
+  <h2>A plug-in or filter is missing</h2>
+  <p>Check the GIMP version, operating system, and CPU architecture supported by the download. For a GIMP 3 plug-in, check that the folder and file have the same base name. For a GEGL filter, check the GEGL directory above and restart GIMP.</p>
+</article></div></div>`;
 writeFile('guides/install/index.html', layout({
-  title: 'Install guide — GIMP 3.x, 2.10 & GEGL | gimpplugins',
+  title: 'How to Install GIMP Plugins, Scripts and GEGL Filters | gimpplugins',
   description: 'Copy-paste install paths for GIMP 3.x plugins, GIMP 2.10 plugins, GEGL filters, Script-Fu scripts and brush packs on Windows, Linux and macOS.',
   canonicalPath: '/guides/install/',
   nav: 'docs',
-  body: docsBody
+  body: docsBody,
+  trail: guideTrail,
+  schema: { '@type': 'WebPage', inLanguage: 'en' }
 }));
-addUrl('/guides/install/', latestDate, '0.7');
+addUrl('/guides/install/');
 
 // 6. /submit/
-const submitBody = `<div class="page"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><span>Submit</span></nav><div class="two-col"><div><h1 class="page-h1">Submit an extension</h1><p class="page-lead">Every listing links directly to the author\u2019s official upstream source. Submit a GIMP plugin, GEGL filter, Script-Fu pack, brush set, or theme below.</p><ul class="crit"><li>${I('check')}<span><b>Works today.</b> Runs on GIMP 2.10 or 3.x on at least one major OS.</span></li><li>${I('check')}<span><b>Direct official link.</b> A stable upstream repo, release page, or project site. No login walls or ad-wrapped mirrors.</span></li><li>${I('check')}<span><b>Clear license.</b> Open source preferred; redistribution terms clearly stated.</span></li><li>${I('check')}<span><b>Accurate metadata.</b> License, OS support, and plugin type (GEGL / Python / Binary / Script-Fu).</span></li></ul><div class="submit-alt"><span>Prefer GitHub?</span><a class="btn btn-secondary btn-sm" href="${SUBMIT_ISSUE_URL}" target="_blank" rel="noopener noreferrer">Submit via GitHub Issue ${I('external')}</a></div></div><div class="form-card" id="uploadCard"><form id="uploadForm" novalidate><div class="field" id="wName"><label for="fName">Extension name</label><input type="text" id="fName" maxlength="60" placeholder="e.g. GEGL Drop Shadow Pro" autocomplete="off"><span class="err">Name required — at least 2 characters.</span></div><div class="field-row"><div class="field" id="wType"><label for="fType">Type</label><select id="fType"><option value="">Select…</option>${Object.keys(TYPES).map((t) => `<option value="${t}">${TYPES[t]}</option>`).join('')}<option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fTypeCustom" maxlength="32" placeholder="e.g. LUT pack, Palette, Pattern…" autocomplete="off" aria-label="Custom extension type" hidden><span class="err" id="errType">Pick a type.</span></div><div class="field" id="wCat"><label for="fCat">Category</label><select id="fCat"><option value="">Select…</option>${cats.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}<option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fCatCustom" maxlength="32" placeholder="e.g. Color grading, Typography…" autocomplete="off" aria-label="Custom category" hidden><span class="err" id="errCat">Pick a category.</span></div></div><div class="field-row"><div class="field" id="wKind"><label for="fKind">Engine / Format</label><select id="fKind"><option value="Binary">Binary</option><option value="GEGL">GEGL</option><option value="Python">Python</option><option value="Script-Fu">Script-Fu</option><option value="Brushes">Brushes</option><option value="Theme">Theme</option><option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fKindCustom" maxlength="32" placeholder="e.g. Rust, Lua, Scheme, AppImage…" autocomplete="off" aria-label="Custom engine or format" hidden><span class="err" id="errKind">Enter an engine or format (min 2 chars).</span></div><div class="field" id="wLic"><label for="fLic">License</label><select id="fLic"><option value="">Select…</option>${['GPL-2.0', 'GPL-3.0', 'MIT', 'Apache-2.0', 'BSD-3-Clause', 'CeCILL v2.1', 'CC-BY-4.0', 'Other / see project'].map((l) => `<option>${l}</option>`).join('')}</select><input type="text" class="custom-input" id="fLicCustom" maxlength="40" placeholder="Optional: SPDX / license (e.g. LGPL-2.1)" autocomplete="off" aria-label="Custom license" hidden><span class="err">Pick a license.</span></div></div><div class="field" id="wVer"><label>GIMP versions</label><div class="checks"><label><input type="checkbox" id="v210">2.10</label><label><input type="checkbox" id="v3x">3.x</label></div><span class="err">Pick at least one version.</span></div><div class="field" id="wUrl"><label for="fUrl">Official upstream / release URL</label><input type="url" id="fUrl" placeholder="https://github.com/you/your-extension" autocomplete="off"><span class="err">A valid http(s) URL is required.</span></div><div class="field" id="wDesc"><label for="fDesc">Short description</label><textarea id="fDesc" maxlength="160" placeholder="One clear sentence describing what it does."></textarea><div class="count"><span id="descCount">0</span> / 160 — min 20</div><span class="err">At least 20 characters.</span></div><div class="field" id="wImg"><label for="fImg">Screenshot / preview image <span class="opt">(optional · 16:9 recommended)</span></label><div class="img-drop" id="imgDrop"><input type="file" id="fImg" accept="image/png,image/jpeg,image/webp" aria-label="Upload screenshot image"><div id="imgDropEmpty">${I('upload')}<div class="drop-title">Click or drag &amp; drop an image</div><div class="drop-sub">PNG, JPG, or WebP · max 5 MB</div></div><div id="imgDropPrev" hidden><div class="img-prev-wrap"><img id="imgPrevEl" alt="Screenshot preview"></div><div class="img-prev-bar"><span class="img-prev-meta" id="imgPrevMeta"></span><button type="button" class="img-prev-remove" id="imgPrevRemove">Remove</button></div></div></div><span class="err" id="imgErr">Please choose a PNG, JPG, or WebP image under 5 MB.</span></div><div class="field" id="wConfirm"><label class="checks" style="padding:0"><input type="checkbox" id="fConfirm"><span style="font-size:13px;font-weight:500">I confirm this links to an official source free of adware.</span></label><span class="err">Please confirm before submitting.</span></div><button type="submit" class="btn btn-primary btn-block btn-lg">Submit extension</button><p class="form-note">Drafts are saved locally in this browser, or open the pre-filled GitHub issue to submit publicly.</p></form></div></div></div></div>`;
+const submitBody = `<div class="page"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>/</span><span>Submit</span></nav><div class="two-col"><div><h1 class="page-h1">Submit an extension</h1><p class="page-lead">Every listing links directly to the author\u2019s official upstream source. Submit a GIMP plugin, GEGL filter, Script-Fu pack, brush set, or theme below.</p><ul class="crit"><li>${I('check')}<span><b>Works today.</b> Runs on GIMP 2.10 or 3.x on at least one major OS.</span></li><li>${I('check')}<span><b>Direct official link.</b> A stable upstream repo, release page, or project site. No login walls or ad-wrapped mirrors.</span></li><li>${I('check')}<span><b>Clear license.</b> Open source preferred; redistribution terms clearly stated.</span></li><li>${I('check')}<span><b>Accurate metadata.</b> License, OS support, and plugin type (GEGL / Python / Source / Binary / Script-Fu).</span></li></ul><div class="submit-alt"><span>Prefer GitHub?</span><a class="btn btn-secondary btn-sm" href="${SUBMIT_ISSUE_URL}" target="_blank" rel="noopener noreferrer">Submit via GitHub Issue ${I('external')}</a></div></div><div class="form-card" id="uploadCard"><form id="uploadForm" novalidate><div class="field" id="wName"><label for="fName">Extension name</label><input type="text" id="fName" maxlength="60" placeholder="e.g. GEGL Drop Shadow Pro" autocomplete="off"><span class="err">Name required — at least 2 characters.</span></div><div class="field-row"><div class="field" id="wType"><label for="fType">Type</label><select id="fType"><option value="">Select…</option>${Object.keys(TYPES).map((t) => `<option value="${t}">${TYPES[t]}</option>`).join('')}<option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fTypeCustom" maxlength="32" placeholder="e.g. LUT pack, Palette, Pattern…" autocomplete="off" aria-label="Custom extension type" hidden><span class="err" id="errType">Pick a type.</span></div><div class="field" id="wCat"><label for="fCat">Category</label><select id="fCat"><option value="">Select…</option>${cats.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}<option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fCatCustom" maxlength="32" placeholder="e.g. Color grading, Typography…" autocomplete="off" aria-label="Custom category" hidden><span class="err" id="errCat">Pick a category.</span></div></div><div class="field-row"><div class="field" id="wKind"><label for="fKind">Engine / Format</label><select id="fKind"><option value="Source">Source</option><option value="Binary">Binary (compiled download)</option><option value="GEGL">GEGL</option><option value="Python">Python</option><option value="Script-Fu">Script-Fu</option><option value="Brushes">Brushes</option><option value="Theme">Theme</option><option value="other">Other (custom…)</option></select><input type="text" class="custom-input" id="fKindCustom" maxlength="32" placeholder="e.g. Rust, Lua, Scheme, AppImage…" autocomplete="off" aria-label="Custom engine or format" hidden><span class="err" id="errKind">Enter an engine or format (min 2 chars).</span></div><div class="field" id="wLic"><label for="fLic">License</label><select id="fLic"><option value="">Select…</option>${['GPL-2.0', 'GPL-3.0', 'MIT', 'Apache-2.0', 'BSD-3-Clause', 'CeCILL v2.1', 'CC-BY-4.0', 'Other / see project'].map((l) => `<option>${l}</option>`).join('')}</select><input type="text" class="custom-input" id="fLicCustom" maxlength="40" placeholder="Optional: SPDX / license (e.g. LGPL-2.1)" autocomplete="off" aria-label="Custom license" hidden><span class="err">Pick a license.</span></div></div><div class="field" id="wVer"><label>GIMP versions (only if documented)</label><div class="checks"><label><input type="checkbox" id="v210">2.10</label><label><input type="checkbox" id="v3x">3.x</label></div></div><div class="field" id="wUrl"><label for="fUrl">Official upstream / release URL</label><input type="url" id="fUrl" placeholder="https://github.com/you/your-extension" autocomplete="off"><span class="err">A valid http(s) URL is required.</span></div><div class="field" id="wDesc"><label for="fDesc">Short description</label><textarea id="fDesc" maxlength="160" placeholder="One clear sentence describing what it does."></textarea><div class="count"><span id="descCount">0</span> / 160 — min 20</div><span class="err">At least 20 characters.</span></div><div class="field" id="wImg"><label for="fImg">Screenshot from the upstream README or release <span class="opt">(optional · 16:9 recommended)</span></label><div class="img-drop" id="imgDrop"><input type="file" id="fImg" accept="image/png,image/jpeg,image/webp" aria-label="Upload screenshot image"><div id="imgDropEmpty">${I('upload')}<div class="drop-title">Click or drag &amp; drop an image</div><div class="drop-sub">PNG, JPG, or WebP · max 5 MB</div></div><div id="imgDropPrev" hidden><div class="img-prev-wrap"><img id="imgPrevEl" alt="Screenshot preview"></div><div class="img-prev-bar"><span class="img-prev-meta" id="imgPrevMeta"></span><button type="button" class="img-prev-remove" id="imgPrevRemove">Remove</button></div></div></div><span class="err" id="imgErr">Please choose a PNG, JPG, or WebP image under 5 MB.</span></div><div class="field" id="wConfirm"><label class="checks" style="padding:0"><input type="checkbox" id="fConfirm"><span style="font-size:13px;font-weight:500">I confirm this links to an official source free of adware.</span></label><span class="err">Please confirm before submitting.</span></div><button type="submit" class="btn btn-primary btn-block btn-lg">Submit extension</button><p class="form-note">Drafts are saved locally in this browser, or open the pre-filled GitHub issue to submit publicly.</p></form></div></div></div></div>`;
 writeFile('submit/index.html', layout({
   title: 'Submit an extension — gimpplugins',
   description: 'Submit a free, open source GIMP plugin, GEGL filter, script, brush pack or theme with its official upstream link.',
   canonicalPath: '/submit/',
+  noindex: true,
   body: submitBody
 }));
-addUrl('/submit/', latestDate, '0.5');
 
 // 7. 404.html
 writeFile('404.html', layout({
@@ -377,7 +466,7 @@ writeFile('404.html', layout({
 }));
 
 // 8. sitemap.xml & robots.txt
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((url) => `  <url><loc>${esc(url)}</loc></url>`).join('\n')}\n</urlset>\n`;
 writeFile('sitemap.xml', sitemap);
 writeFile('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
@@ -400,7 +489,8 @@ writeFile('_headers', `/*
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
 `);
-writeFile('_redirects', `/plugins /extensions/?type=plugin 301
+writeFile('_redirects', `/plugins/deevad/ /categories/paint/ 301
+/plugins /extensions/?type=plugin 301
 /scripts /extensions/?type=script 301
 /brushes /extensions/?type=brush 301
 /themes /extensions/?type=theme 301

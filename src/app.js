@@ -1,4 +1,4 @@
-import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, installInfoFor } from './shared.mjs';
+import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, installOptionsFor, installPathsHTML } from './shared.mjs';
 
 (function () {
   'use strict';
@@ -20,7 +20,6 @@ import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, inst
     if (d < 365) { const m = Math.floor(d / 30); return `${m}${m === 1 ? ' month ago' : ' months ago'}`; }
     return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   };
-  const isNew = (p) => (Date.now() - new Date(`${p.upd}T00:00:00`).getTime()) / 864e5 <= 60;
   const detectOS = () => {
     const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     if (/mac|iphone|ipad/i.test(p)) return 'mac';
@@ -126,76 +125,16 @@ import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, inst
     if ($('#results') && S.disc.saved) renderResults();
   }
 
-  function cardTagsHTML(p, maxTags, longVer) {
-    const seen = new Set(), out = [];
-    if (p.v.includes('3.x')) {
-      seen.add('3.0'); seen.add('3.x'); seen.add('gimp 3.0'); seen.add('gimp 3.x');
-      out.push(`<span class="tag ver">${longVer ? 'GIMP 3.x' : '3.x'}</span>`);
-    }
-    if (p.kind === 'GEGL') { seen.add('gegl'); out.push('<span class="tag gegl">GEGL</span>'); }
-    if (p.legacy) { seen.add('legacy'); out.push('<span class="tag legacy">legacy</span>'); }
-    let added = 0;
-    for (const raw of p.tags || []) {
-      const k = String(raw).trim().toLowerCase();
-      if (!k || seen.has(k)) continue;
-      seen.add(k);
-      out.push(`<span class="tag">${esc(raw)}</span>`);
-      if (++added >= maxTags) break;
-    }
-    return out.join('');
-  }
-  function titleCoverHTML(p, extraCls = '') {
-    const kindLabel = KIND_LABEL[p.kind] || p.kind;
-    const verLabel = (p.v || []).map((v) => `GIMP ${v}`).join(' / ');
-    const kicker = `${TYPES[p.type] || p.type} · ${catName(p.cat)}`;
-    const meta = [kindLabel, verLabel, p.lic].filter(Boolean).join(' · ');
-    return `<div class="thumb-title${extraCls ? ' ' + extraCls : ''}" aria-hidden="true"><span class="tt-kicker">${esc(kicker)}</span><div class="tt-name">${esc(p.name)}</div><span class="tt-meta">${esc(meta)}</span></div>`;
-  }
-  function cardMediaHTML(p) {
-    const cover = titleCoverHTML(p);
-    if (p.img) {
-      return `<img class="shot" src="${esc(p.img)}" alt="${esc(p.name)} ${p.imgIllustration ? 'illustration' : 'screenshot'}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">${cover.replace('aria-hidden="true"', 'aria-hidden="true" style="display:none"')}`;
-    }
-    return cover;
-  }
-  function heartBtn(p, cls = '') {
-    const on = S.saved.has(p.id);
-    return `<button type="button" class="heart ${cls}${on ? ' on' : ''}" data-action="save" data-save-id="${p.id}" aria-pressed="${on}" aria-label="Bookmark ${esc(p.name)} locally" title="${on ? 'Bookmarked locally — click to remove' : 'Bookmark locally in this browser'}">${I('heart')}</button>`;
-  }
-  function cardHTML(p) {
-    const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-    const osHTML = (p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('');
-    return `<article class="card" data-action="open" data-href="${pluginHref(p)}"><div class="card-media">${cardMediaHTML(p)}${isNew(p) ? '<span class="badge-new">NEW</span>' : ''}${heartBtn(p)}</div><div class="card-body"><span class="eyebrow">${TYPES[p.type]} · ${esc(catName(p.cat))}</span><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3><p class="card-desc">${esc(p.desc)}</p><div class="tags">${cardTagsHTML(p, 3, false)}</div><div class="card-author">by ${esc(p.author)}</div><div class="card-foot"><span class="meta-lic" title="License">${esc(p.lic)}</span><div class="meta-badges">${osHTML}<span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div></div></div></article>`;
-  }
-  function rowHTML(p) {
-    const kindCls = p.kind === 'GEGL' ? 'mbadge kind kind-gegl' : 'mbadge kind';
-    return `<article class="row-card" data-action="open" data-href="${pluginHref(p)}"><div class="row-icon thumb-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div class="row-main"><div class="row-title"><h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3><span class="by">by ${esc(p.author)}</span></div><p class="row-desc">${esc(p.desc)}</p><div class="row-tags"><span class="tag">${TYPES[p.type]}</span><span class="tag">${esc(catName(p.cat))}</span>${cardTagsHTML(p, 2, true)}</div></div><div class="row-side"><div class="row-meta"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><span class="meta-lic">${esc(p.lic)}</span></div><div class="os-row">${(p.os || []).map((o) => `<span class="mbadge">${esc(o)}</span>`).join('')}</div><span class="upd">${I('clock')}${rel(p.upd)}</span>${heartBtn(p, 'row-heart')}</div></article>`;
-  }
+  const { cardHTML, rowHTML } = listingViews({ catName, catIcon, saved: S.saved, dateLabel: rel });
 
   function updateInstallHelper() {
     const ih = $('#installHelper');
     if (ih && ih.dataset.pluginId) {
       const p = byId(ih.dataset.pluginId);
-      if (p) {
-        const info = installInfoFor(p, S.os);
-        ih.querySelectorAll('.os-tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.os === S.os); b.setAttribute('aria-selected', b.dataset.os === S.os); });
-        const lbl = ih.querySelector('.lbl'); if (lbl) lbl.textContent = info.label;
-        const code = ih.querySelector('code'); if (code) code.textContent = info.path;
-        const copy = ih.querySelector('[data-copy]'); if (copy) copy.dataset.copy = info.path;
-        const note = ih.querySelector('.install-note'); if (note) note.textContent = info.note;
-      }
+      if (p) ih.querySelector('[data-plugin-paths]').innerHTML = installPathsHTML(installOptionsFor(p, S.os));
     }
     $$('[data-os-paths]').forEach((el) => {
-      const set = PATHS[S.os];
-      const rows = [
-        ['GIMP 3.x plug-ins (matching subfolder required)', set.v3],
-        ['GIMP 2.10 plug-ins', set.v2],
-        ['GEGL plug-ins (.dll / .so)', set.gegl],
-        ['Traditional Script-Fu (.scm) — GIMP 3.x', set.scripts3],
-        ['Traditional Script-Fu (.scm) — GIMP 2.10', set.scripts2],
-        ['Brushes (.gbr / .gih) — GIMP 3.x', set.brushes3]
-      ];
-      el.innerHTML = rows.map((r) => `<div class="path-block"><div class="lbl">${r[0]}</div><div class="code-row"><code>${esc(r[1])}</code><button type="button" class="copy-btn" data-action="copy" data-copy="${esc(r[1])}" aria-label="Copy path">${I('copy')}</button></div></div>`).join('');
+      el.innerHTML = installPathsHTML(guidePathsFor(S.os));
     });
     $$('.os-tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.os === S.os); b.setAttribute('aria-selected', b.dataset.os === S.os); });
   }
@@ -271,7 +210,7 @@ import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, inst
     d.saved = q.get('saved') === '1';
     d.oss = q.get('oss') === '1';
     d.sort = ['featured', 'updated', 'v3', 'az'].includes(q.get('sort')) ? q.get('sort') : 'featured';
-    d.limit = 12;
+    d.limit = q.size ? 12 : Number(shell.dataset.limit);
     const ds = $('#discSearch'); if (ds) ds.value = d.q;
     renderResults();
   }
@@ -333,7 +272,7 @@ import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, inst
   }
   function closeModal() { $('#modalRoot').innerHTML = ''; if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); lastFocus = null; } }
   function reportModal(name) {
-    openModal(`<h2 id="modalTitle">Report a listing</h2><p class="m-sub">${esc(name || 'This listing')} — let maintainers know if the upstream URL or compatibility badge is outdated.</p><form id="reportForm"><div class="field"><label for="rReason">Reason</label><select id="rReason"><option>Broken download link</option><option>Wrong compatibility info</option><option>Wrong license or OS tag</option><option>Other</option></select></div><div class="field"><label for="rText">Details <span class="opt">(optional)</span></label><textarea id="rText" maxlength="400" placeholder="What did you see?"></textarea></div><button type="submit" class="btn btn-primary btn-block">Open GitHub Issue</button></form>`);
+    openModal(`<h2 id="modalTitle">Report Error / Request Removal</h2><p class="m-sub">${esc(name || 'This listing')} — request a correction or removal.</p><form id="reportForm"><div class="field"><label for="rReason">Reason</label><select id="rReason"><option>Broken download link</option><option>Wrong compatibility info</option><option>Wrong license or OS tag</option><option>Request removal</option><option>Other</option></select></div><div class="field"><label for="rText">Details <span class="opt">(optional)</span></label><textarea id="rText" maxlength="400" placeholder="What did you see?"></textarea></div><button type="submit" class="btn btn-primary btn-block">Open GitHub Issue</button></form>`);
   }
 
   // Events
@@ -555,6 +494,7 @@ import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, inst
         url = $('#fUrl').value.trim(), desc = $('#fDesc').value.trim(),
         vers = [$('#v210').checked ? '2.10' : null, $('#v3x').checked ? '3.x' : null].filter(Boolean),
         confirm = $('#fConfirm').checked;
+      if (!vers.length) vers.push('Unverified / Check Repo');
       const typeOk = !!typeRaw && (typeRaw !== 'other' || typeCustom.length >= 2);
       const catOk = !!catRaw && (catRaw !== 'other' || catCustom.length >= 2);
       const kindOk = !!kindRaw && (kindRaw !== 'other' || kindCustom.length >= 2);
@@ -567,7 +507,7 @@ import { SITE_URL, ISSUE_URL, TYPES, KIND_LABEL, PATHS, esc, I, pluginHref, inst
       const kind = kindRaw === 'other' ? kindCustom : kindRaw;
       const lic = licRaw === 'Other / see project' && licCustom ? licCustom : licRaw;
       let firstBad = null;
-      const checks = [['wName', name.length >= 2], ['wType', typeOk], ['wCat', catOk], ['wKind', kindOk], ['wVer', vers.length > 0], ['wLic', !!licRaw],
+      const checks = [['wName', name.length >= 2], ['wType', typeOk], ['wCat', catOk], ['wKind', kindOk],  ['wLic', !!licRaw],
         ['wUrl', /^https?:\/\//i.test(url) && !$('#fUrl').validity.typeMismatch], ['wDesc', desc.length >= 20], ['wConfirm', confirm]];
       checks.forEach((c) => { $('#' + c[0]).classList.toggle('bad', !c[1]); if (!c[1] && !firstBad) firstBad = c[0]; });
       if (firstBad) {

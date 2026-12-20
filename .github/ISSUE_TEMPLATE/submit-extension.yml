@@ -27,7 +27,8 @@ body:
     attributes:
       label: Engine / Format
       options:
-        - Binary
+        - Source
+        - Binary (include compiled asset URL)
         - GEGL
         - Python
         - Script-Fu
@@ -40,6 +41,7 @@ body:
     id: versions
     attributes:
       label: Compatible GIMP versions
+      description: Select only versions explicitly documented upstream. Include the evidence link in your description.
       options:
         - label: "3.x (GIMP 3.0, 3.2+)"
         - label: "2.10"
@@ -83,7 +85,7 @@ body:
     id: screenshot
     attributes:
       label: 16:9 screenshot (optional)
-      description: Drag and drop a PNG/JPG/WebP screenshot here, or paste a direct image URL.
+      description: Link to a genuine screenshot in the upstream README or release notes.
       placeholder: https://raw.githubusercontent.com/.../preview.png
   - type: checkboxes
     id: confirm
