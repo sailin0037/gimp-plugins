@@ -551,6 +551,7 @@ writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 const pageHeaders = ['/', '/extensions/*', '/categories/*', '/plugins/*', '/guides/*', '/submit/']
   .map(route => `${route}
   Cache-Control: public, max-age=300, stale-while-revalidate=60
+  Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=300
   Link: <${cssFile}>; rel=preload; as=style, <${fontFile}>; rel=preload; as=font; type="font/woff2"; crossorigin`)
   .join('\n\n');
 writeFile('_headers', `/*
