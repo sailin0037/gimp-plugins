@@ -27,7 +27,7 @@
     "id": "transform",
     "name": "Transform",
     "icon": "crop",
-    "description": "Find tools for content-aware resizing and stitching overlapping photos into panoramas."
+    "description": "Reshape layers with pins or meshes, edit linked objects, resize images, and stitch panoramas."
   },
   {
     "id": "ai",

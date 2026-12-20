@@ -986,5 +986,215 @@
         ]
       }
     ]
+  },
+  {
+    "id": "smart-objects",
+    "name": "Smart Objects",
+    "author": "Hexsian",
+    "kind": "Python",
+    "cat": "transform",
+    "v": [
+      "3.2+"
+    ],
+    "os": [
+      "Win",
+      "Linux",
+      "macOS"
+    ],
+    "upd": "2026-12-07",
+    "lic": "GPL-3.0",
+    "tags": [
+      "smart-objects",
+      "linked-layers",
+      "xcf",
+      "non-destructive",
+      "embed"
+    ],
+    "desc": "Keep layers editable inside a Smart Object and update every linked copy when you save the original.",
+    "about": "Select one or more layers and choose Layer > Smart Object. Embed the contents in your XCF for a portable document, or link to an external XCF to reuse artwork. Edit Contents opens a separate tab. Saving there refreshes the parent image.",
+    "feat": [
+      "Scale and rotate a layer while keeping its source editable",
+      "Replace linked artwork without rebuilding the composition",
+      "Paint a shared mask for multiple filters with the optional GEGL components"
+    ],
+    "note": "Requires the LinkLayer API in GIMP 3.2 or newer. Install the smart-objects folder with smart-objects.py inside. The optional Filter Mask feature also needs the two GEGL operations described in the README.",
+    "slug": "smart-objects",
+    "type": "plugin",
+    "legacy": false,
+    "featured": 28,
+    "url": "https://github.com/hexsian/smart-objects-gimp3.2",
+    "dlUrl": "https://github.com/hexsian/smart-objects-gimp3.2/releases/tag/v2.0.0",
+    "dlLabel": "GIMP release v2.0.0",
+    "sources": [
+      {
+        "label": "GIMP requirements and installation",
+        "url": "https://github.com/hexsian/smart-objects-gimp3.2#readme",
+        "versions": [
+          "3.2+"
+        ]
+      },
+      {
+        "label": "GIMP release v2.0.0",
+        "url": "https://github.com/hexsian/smart-objects-gimp3.2/releases/tag/v2.0.0"
+      }
+    ]
+  },
+  {
+    "id": "puppet-warp",
+    "name": "Puppet Warp (ARAP)",
+    "author": "Hexsian",
+    "kind": "GEGL",
+    "pythonFolder": "puppet-warp",
+    "cat": "transform",
+    "v": [
+      "3.2"
+    ],
+    "os": [
+      "Win",
+      "Linux"
+    ],
+    "upd": "2026-12-13",
+    "lic": "GPL-3.0",
+    "tags": [
+      "puppet-warp",
+      "pins",
+      "arap",
+      "pose",
+      "deform"
+    ],
+    "desc": "Pin parts of a layer in place and drag other pins to change a pose or bend an object.",
+    "about": "Open Tools > Transform Tools > Puppet Warp (ARAP) on a layer. Place pins around the areas you want to anchor, then move or rotate a pin to reshape the surrounding pixels. The deformation stays editable as a layer filter.",
+    "feat": [
+      "Choose from five deformation modes for rigid or flexible shapes",
+      "Adjust pin depth to control which parts overlap",
+      "Reopen the filter to refine the pose"
+    ],
+    "note": "Use the Windows x64 or Linux x86_64 archive. Keep the Python files and GEGL library together in the puppet-warp folder. Run the filter once and restart GIMP to register the operation. The Linux release requires glibc 2.38 or newer.",
+    "slug": "puppet-warp",
+    "type": "plugin",
+    "legacy": false,
+    "featured": 29,
+    "url": "https://github.com/hexsian/puppet-warp-gimp",
+    "dlUrl": "https://github.com/hexsian/puppet-warp-gimp/releases/tag/v.1.4.1",
+    "dlLabel": "GIMP release v.1.4.1",
+    "sources": [
+      {
+        "label": "GIMP requirements and installation",
+        "url": "https://github.com/hexsian/puppet-warp-gimp#readme",
+        "versions": [
+          "3.2"
+        ]
+      },
+      {
+        "label": "GIMP release v.1.4.1",
+        "url": "https://github.com/hexsian/puppet-warp-gimp/releases/tag/v.1.4.1"
+      }
+    ]
+  },
+  {
+    "id": "mesh-warp",
+    "name": "Mesh Warp & Transform Presets",
+    "author": "Hexsian / bunnywaffle",
+    "kind": "GEGL",
+    "pythonFolder": "mesh-warp",
+    "cat": "transform",
+    "v": [
+      "3.2+"
+    ],
+    "os": [
+      "Win",
+      "Linux",
+      "macOS"
+    ],
+    "upd": "2026-12-13",
+    "lic": "GPL-3.0-or-later",
+    "tags": [
+      "mesh-warp",
+      "presets",
+      "grid",
+      "distort",
+      "transform"
+    ],
+    "desc": "Bend an image with a custom grid, add control lines where you need detail, or start with a transform preset.",
+    "about": "This GIMP 3.2 fork of bunnywaffle's Mesh Warp pairs a Python editor with a GEGL layer effect. With an image open, choose Filters > Deform > Mesh Warp. Move grid points and handles to fit artwork to a curved surface, then reopen the effect to adjust it.",
+    "feat": [
+      "Insert horizontal or vertical grid lines at precise locations",
+      "Add a partial line to refine one part of the mesh",
+      "Keep the transformation editable in the layer effects list"
+    ],
+    "note": "Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux the .so belongs in the GEGL plug-ins folder. The upstream macOS build is untested and requires compilation.",
+    "slug": "mesh-warp",
+    "type": "plugin",
+    "legacy": false,
+    "featured": 30,
+    "url": "https://github.com/hexsian/gimp-mesh-warp",
+    "dlUrl": "https://github.com/hexsian/gimp-mesh-warp/releases/tag/v2.2.0",
+    "dlLabel": "GIMP release v2.2.0",
+    "sources": [
+      {
+        "label": "GIMP requirements and installation",
+        "url": "https://github.com/hexsian/gimp-mesh-warp#readme",
+        "versions": [
+          "3.2+"
+        ]
+      },
+      {
+        "label": "GIMP release v2.2.0",
+        "url": "https://github.com/hexsian/gimp-mesh-warp/releases/tag/v2.2.0"
+      }
+    ]
+  },
+  {
+    "id": "openfill",
+    "name": "OpenFill",
+    "author": "Beckett Harriman",
+    "kind": "Python",
+    "cat": "ai",
+    "v": [
+      "3.2"
+    ],
+    "os": [
+      "Win",
+      "Linux",
+      "macOS"
+    ],
+    "upd": "2026-11-21",
+    "lic": "Apache-2.0",
+    "tags": [
+      "generative-fill",
+      "comfyui",
+      "inpainting",
+      "outpainting",
+      "remove-background",
+      "upscale"
+    ],
+    "desc": "Remove objects, fill selections, or extend an image beyond its edges using local ComfyUI models.",
+    "about": "OpenFill sends an image or selection to ComfyUI and places the result on a new GIMP layer. Open Filters > OpenFill > Generative Fill to connect to ComfyUI and choose models. The GIMP edition is currently a beta.",
+    "feat": [
+      "Replace selected areas with a prompt or remove distractions",
+      "Extend the canvas and generate matching surroundings",
+      "Remove backgrounds or upscale an image on a new layer"
+    ],
+    "note": "Choose openfill-2.0.0-beta.8.zip for GIMP. The project also distributes a separate PhotoCraft package. Install the gimp-openfill folder, restart GIMP, and configure ComfyUI. Check the hardware and model storage requirements before downloading weights.",
+    "slug": "openfill",
+    "type": "plugin",
+    "legacy": false,
+    "featured": 31,
+    "url": "https://github.com/beckettharriman/openfill",
+    "dlUrl": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.8",
+    "dlLabel": "GIMP release v2.0.0-beta.8",
+    "sources": [
+      {
+        "label": "GIMP requirements and installation",
+        "url": "https://github.com/beckettharriman/openfill#readme",
+        "versions": [
+          "3.2"
+        ]
+      },
+      {
+        "label": "GIMP release v2.0.0-beta.8",
+        "url": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.8"
+      }
+    ]
   }
 ]

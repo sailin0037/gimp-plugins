@@ -62,6 +62,10 @@ export const formatDate = (iso) => {
   }
 };
 
+export function supportsGimp3(p) {
+  return p.v.some(version => version.startsWith('3.'));
+}
+
 export function cardTagsHTML(p, maxTags = 3, longVer = false) {
   const seen = new Set();
   const out = [];
@@ -187,7 +191,15 @@ export function installOptionsFor(p, osKey) {
   if (p.builtIn || p.kind === 'Source') return [];
   const versions = [];
   if (p.v.includes('3.x')) versions.push('3.2', '3.0');
+  else if (supportsGimp3(p)) versions.push('3.2');
   if (p.v.includes('2.10')) versions.push('2.10');
+  if (p.pythonFolder && versions.length) {
+    const platform = { windows: 'Win', linux: 'Linux', mac: 'macOS' }[osKey];
+    if (!p.os.includes(platform)) return [];
+    const folder = installInfoFor({ kind: 'Python' }, osKey, versions[0]);
+    folder.note = `Place the ${p.pythonFolder} folder here. Follow the upstream instructions for the matching GEGL library.`;
+    return [folder];
+  }
   if (p.kind === 'GEGL') return versions.length ? [installInfoFor(p, osKey, versions[0])] : [];
   return versions.map((version) => installInfoFor(p, osKey, version));
 }
@@ -210,6 +222,7 @@ export function guidePathsFor(osKey) {
 }
 
 export function installPathsHTML(rows) {
+  if (!rows.length) return '<p class="install-note">Check upstream for platform availability.</p>';
   return rows.map(({ label, path, note }) => `<div class="path-block">
     <div class="lbl">${esc(label)}</div>
     <div class="code-row"><code>${esc(path)}</code><button type="button" class="copy-btn" data-action="copy" data-copy="${esc(path)}" aria-label="Copy ${esc(label)} path">${I('copy')}</button></div>

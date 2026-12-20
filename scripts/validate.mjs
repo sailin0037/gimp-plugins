@@ -27,7 +27,7 @@ const plugins = readEntries('data/plugins.json');
 
 const VALID_TYPES = new Set(['plugin', 'script', 'brush', 'theme']);
 const VALID_KINDS = new Set(Object.keys(KIND_LABEL));
-const VALID_VERSIONS = new Set(['3.x', '2.10', '2.8']);
+const VALID_VERSIONS = new Set(['3.x', '3.2', '3.2+', '2.10', '2.8']);
 const VALID_OS = new Set(['Win', 'Linux', 'macOS']);
 const FORBIDDEN_FIELDS = ['img', 'imgIllustration', 'inst', 'rate', 'downloads', 'rating', 'reviews'];
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -84,6 +84,9 @@ for (const p of plugins) {
   if (!isText(p.author)) errors.push(`${label}: missing author`);
   if (!VALID_TYPES.has(p.type)) errors.push(`${label}: invalid type "${p.type}"`);
   if (!VALID_KINDS.has(p.kind)) errors.push(`${label}: invalid kind "${p.kind}"`);
+  if (p.pythonFolder !== undefined && (p.kind !== 'GEGL' || !isSlug(p.pythonFolder))) {
+    errors.push(`${label}: invalid Python folder for GEGL plug-in`);
+  }
   if (!catIds.has(p.cat)) errors.push(`${label}: unknown category "${p.cat}"`);
   if (!isText(p.lic)) errors.push(`${label}: missing license`);
   if (!isDate(p.upd)) errors.push(`${label}: invalid upd date "${p.upd}"`);

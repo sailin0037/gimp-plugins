@@ -1,4 +1,4 @@
-import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, installOptionsFor, installPathsHTML } from './shared.mjs';
+import { supportsGimp3, listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, installOptionsFor, installPathsHTML } from './shared.mjs';
 
 (function () {
   'use strict';
@@ -137,7 +137,8 @@ import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, inst
     const list = P.filter((p) => {
       if (d.types.size && !d.types.has(p.type)) return false;
       if (d.cats.size && !d.cats.has(p.cat)) return false;
-      if (d.ver === '3.x' && !p.v.includes('3.x')) return false;
+      if (d.ver === '3.0' && !p.v.includes('3.x')) return false;
+      if (['3.x', '3.2'].includes(d.ver) && !supportsGimp3(p)) return false;
       if (d.ver === '2.10' && !p.v.includes('2.10')) return false;
       if (d.ver === 'GEGL' && p.kind !== 'GEGL') return false;
       if (d.oss && !/GPL|MIT|Apache|CeCILL|BSD|CC/.test(p.lic)) return false;
@@ -149,7 +150,7 @@ import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, inst
       return true;
     });
     if (d.sort === 'updated') list.sort((a, b) => (b.upd > a.upd ? 1 : b.upd < a.upd ? -1 : a.featured - b.featured));
-    else if (d.sort === 'v3') list.sort((a, b) => (b.v.includes('3.x') ? 1 : 0) - (a.v.includes('3.x') ? 1 : 0) || a.featured - b.featured);
+    else if (d.sort === 'v3') list.sort((a, b) => (supportsGimp3(b) ? 1 : 0) - (supportsGimp3(a) ? 1 : 0) || a.featured - b.featured);
     else if (d.sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
     else if (q) {
       list.sort((a, b) => {
@@ -198,7 +199,7 @@ import { listingViews, ISSUE_URL, TYPES, esc, I, pluginHref, guidePathsFor, inst
     d.types = new Set(Object.hasOwn(TYPES, q.get('type')) ? [q.get('type')] : []);
     d.cats = new Set(shell.dataset.cat ? [shell.dataset.cat] : (q.get('cat') ? [q.get('cat')] : []));
     const rawVer = q.get('ver') || q.get('kind') || '';
-    d.ver = rawVer === '3.0' ? '3.x' : (['3.x', '2.10', 'GEGL'].includes(rawVer) ? rawVer : 'all');
+    d.ver = ['3.x', '3.0', '3.2', '2.10', 'GEGL'].includes(rawVer) ? rawVer : 'all';
     d.q = q.get('q') || '';
     d.saved = q.get('saved') === '1';
     d.oss = q.get('oss') === '1';

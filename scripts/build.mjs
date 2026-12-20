@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   SITE_URL as DEFAULT_SITE_URL, INDEXNOW_KEY, SUBMIT_ISSUE_URL, TYPES, KIND_LABEL,
   esc, I, pluginHref, catHref, hostOf, formatDate,
-  cardTagsHTML, listingViews, listingCreditHTML, guidePathsFor, installOptionsFor, installPathsHTML
+  supportsGimp3, cardTagsHTML, listingViews, listingCreditHTML, guidePathsFor, installOptionsFor, installPathsHTML
 } from '../src/shared.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,7 +39,7 @@ const jsFile = `/assets/app.${assetHash(js)}.js`;
 const catName = (id) => (cats.find((c) => c.id === id) || {}).name || id;
 const HOME = { name: 'Home', path: '/' };
 const DIRECTORY = { name: 'Extensions', path: '/extensions/' };
-const versionPath = (version) => version === '3.x' ? '/extensions/gimp-3/' : '/extensions/gimp-2-10/';
+const versionPath = (version) => version.startsWith('3.') ? '/extensions/gimp-3/' : '/extensions/gimp-2-10/';
 const categoryTrail = (id) => [HOME, DIRECTORY, { name: catName(id), path: catHref(id) }];
 const osNames = (p) => p.os.map((o) => o === 'Win' ? 'Windows' : o);
 
@@ -274,9 +274,9 @@ const tc = {};
 plugins.forEach((p) => { tc[p.type] = (tc[p.type] || 0) + 1; });
 const feat = plugins.filter((p) => p.type === 'plugin').sort((a, b) => a.featured - b.featured).slice(0, 4);
 const scripts = plugins.filter((p) => p.type === 'script').sort((a, b) => a.featured - b.featured).slice(0, 4);
-const v3 = plugins.filter((p) => p.v.includes('3.x')).sort((a, b) => a.featured - b.featured).slice(0, 4);
+const v3 = plugins.filter((p) => supportsGimp3(p)).sort((a, b) => a.featured - b.featured).slice(0, 4);
 const recent = plugins.slice().sort((a, b) => (b.upd > a.upd ? 1 : -1)).slice(0, 5);
-const v3n = plugins.filter((p) => p.v.includes('3.x')).length;
+const v3n = plugins.filter((p) => supportsGimp3(p)).length;
 const geglN = plugins.filter((p) => p.kind === 'GEGL').length;
 const byId = (id) => plugins.find((p) => p.id === id);
 
@@ -344,7 +344,7 @@ for (const collection of [
   const { version, heading, summary, guidance, source, sourceName, other } = collection;
   const path = versionPath(version);
   const trail = [HOME, DIRECTORY, { path, name: `GIMP ${version}` }];
-  const items = allSorted.filter((p) => p.v.includes(version));
+  const items = allSorted.filter((p) => version === '3.x' ? supportsGimp3(p) : p.v.includes(version));
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}
     <header class="collection-intro">
       <h1 class="page-h1">${esc(heading)}</h1>
