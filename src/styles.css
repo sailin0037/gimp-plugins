@@ -401,6 +401,8 @@ body.show-nav-search .nav-search{opacity:1;visibility:visible;pointer-events:aut
 .det-content h2:first-child{margin-top:0}
 .det-content p{font-size:14.5px;color:var(--text-2);margin-bottom:12px}
 .feat-list{list-style:none;margin:4px 0 14px}
+.plugin-screenshot{margin:16px 0}
+.plugin-screenshot img{display:block;max-width:100%;height:auto}
 .feat-list li{display:flex;gap:10px;font-size:14px;color:var(--text-2);padding:5px 0}
 .feat-list .ic{width:16px;height:16px;color:var(--green);margin-top:3px}
 .callout{border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;padding:13px 16px;font-size:13.5px;color:var(--text-2);margin:16px 0}

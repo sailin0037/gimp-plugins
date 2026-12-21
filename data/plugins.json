@@ -1683,5 +1683,79 @@
         "url": "https://github.com/kritiksoman/GIMP-ML/releases/download/v1.3/GIMP-ML-v1.3-macOS.dmg"
       }
     ]
+  },
+  {
+    "id": "stroke-arrows",
+    "slug": "stroke-arrows",
+    "name": "Stroke Arrows",
+    "author": "Scallact",
+    "type": "plugin",
+    "kind": "Python",
+    "cat": "script",
+    "v": [
+      "3.x"
+    ],
+    "confirmedVersions": [
+      "3.0"
+    ],
+    "status3": "GIMP 3.0 documented. Check your installed version.",
+    "status210": "Requires GIMP 3",
+    "os": [
+      "Win",
+      "Linux",
+      "macOS"
+    ],
+    "legacy": false,
+    "featured": 36,
+    "upd": "2025-12-07",
+    "updated": "2026-12-21",
+    "lic": "GPL-3.0",
+    "pythonFolder": "pl_stroke_arrows",
+    "screenshot": {
+      "alt": "Straight, curved and spiral paths drawn as arrows with different tips and tails",
+      "width": 760,
+      "height": 550
+    },
+    "url": "https://github.com/Scallact/gimp-stroke-arrows",
+    "dlUrl": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "paths",
+      "arrows",
+      "annotation"
+    ],
+    "desc": "Turn one or more GIMP paths into arrows with configurable arrowheads, tails and stroke widths.",
+    "about": "Use Stroke Arrows to label a screenshot, point out a feature in a diagram, or mark directions along curved paths. The plug-in shortens the shaft so the tip lands near the final path point. It can draw the result on a new layer to keep annotations separate from the image.",
+    "feat": [
+      "Filled, outlined and simple arrowheads",
+      "Bar, bullet, feather and double-ended styles",
+      "Adjustable stroke width, colour and direction",
+      "Optional output on a new layer"
+    ],
+    "note": "Extract the v0.8 ZIP and copy the inner pl_stroke_arrows folder into the user plug-ins directory shown in Preferences → Folders → Plug-ins. Keep pl_stroke_arrows.py directly inside that folder. On Linux and macOS, mark the Python file executable before restarting. In GIMP, draw a path with at least two points, select it in the Paths dock, and choose Edit → Stroke arrows or right-click the path and choose Stroke arrows.",
+    "related": [
+      "ofnuts",
+      "akkana",
+      "fx-foundry"
+    ],
+    "sources": [
+      {
+        "label": "Scallact’s usage, install instructions and examples",
+        "url": "https://github.com/Scallact/gimp-stroke-arrows#readme",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "Version 0.8 release for GIMP 3",
+        "url": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download v0.8 ZIP",
+        "url": "https://github.com/Scallact/gimp-stroke-arrows/archive/refs/tags/v0.8.zip"
+      }
+    ]
   }
 ]

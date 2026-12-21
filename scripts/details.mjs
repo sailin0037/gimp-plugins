@@ -23,7 +23,10 @@ export function installationHTML(p) {
       ${installPathsHTML(installOptionsFor(p, key))}
     </details>`;
   }).join('');
-  return `<section class="det-install-card" id="installHelper">
+  const screenshot = p.screenshot
+    ? `<figure class="plugin-screenshot"><img src="/images/plugins/${p.slug}/screenshot.png" alt="${esc(p.screenshot.alt)}" width="${p.screenshot.width}" height="${p.screenshot.height}" loading="lazy"></figure>`
+    : '';
+  return `${screenshot}<section class="det-install-card" id="installHelper">
     <h2>How to install ${esc(p.name)}</h2>
     <p>${esc(p.note)}</p>
     ${p.kind === 'Source' ? '<p>Follow the upstream build steps first. Only use these folders for compiled plug-ins that support manual installation.</p>' : ''}
