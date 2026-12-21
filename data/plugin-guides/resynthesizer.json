@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "GIMP with the Heal Selection dialog open above a selected object",
+  "summary": "Resynthesizer fills a selection with texture sampled from the surrounding image. Its Heal Selection command is useful for deleting a small object on grass, a mark on worn paper, or a blemish on a brick surface. The companion commands make the synthesis engine easier to use from GIMP’s menus. Start on a duplicate layer, select slightly beyond the object’s edge and look closely at the fill after it completes, especially where it crosses the boundary.",
+  "platforms": {
+    "Windows": [
+      "Open <strong>Help → About</strong> and record the full GIMP version. The upstream <a href=\"https://github.com/bootchk/resynthesizer\">Resynthesizer repository</a> documents the 3.0.1 source release for GIMP 3, but the author lists Windows builds as untested and does not provide one in that repo. Use the author's installation notes to assess any community package. Its download page should explicitly list your GIMP series and CPU architecture.",
+      "If you have a matching package with distribution instructions, quit GIMP, then install both the engine and its companion commands. <strong>Edit → Preferences → Folders → Plug-ins</strong> shows where the app looks for executables. A package may place Scheme scripts separately. Keep the archive’s folder structure when its instructions say to do so, and follow the <a href=\"/install/windows/\">Windows GIMP installation guide</a> to identify the active profile.",
+      "Restart the editor and open a photo. Press <kbd>/</kbd> and search for <strong>Heal Selection</strong>. A menu entry for the engine alone does not confirm that Heal Selection is installed. If you do not have a compatible package, use GIMP’s Heal tool on a small mark or choose an alternative below for a larger area."
+    ],
+    "Linux": [
+      "For Flathub GIMP, check the <a href=\"https://github.com/bootchk/resynthesizer/wiki/Install-Resynthesizer\">upstream packaging notes</a> and install <code>org.gimp.GIMP.Plugin.Resynthesizer</code> for your installed branch when available. Use <code>flatpak list</code> to confirm which GIMP you launch. An extension attached to the Flatpak installation will not appear in a separate native copy launched from the application menu.",
+      "For native GIMP, check your distribution for a plug-in built against its GIMP 3 packages. If you need to build it yourself, start with <a href=\"https://github.com/bootchk/resynthesizer/wiki/Build-Resynthesizer-from-source\">the release build instructions</a>. Use a GIMP 3 build of the engine and install the companion commands from the same release. A plain download of the source ZIP contains files for building and does not provide an installed plug-in.",
+      "Compare the installed paths to <strong>Edit → Preferences → Folders → Plug-ins</strong> and the <a href=\"/install/linux/\">Linux paths for native, Flatpak and Snap GIMP</a>. Reopen GIMP, select a patch of the image with Free Select and try <strong>Filters → Enhance → Heal Selection</strong>. If the menu text differs in your language, try action search with the translated command name."
+    ],
+    "macOS": [
+      "Check whether you use the standard GIMP app or a package-manager build. Upstream points to a macOS port in its installation wiki. Inspect its GIMP dependency and choose a package for the same editor series and architecture as the copy you plan to open. A port that targets a different GIMP installation may install successfully and remain invisible in your usual app.",
+      "Follow the port’s instructions for the engine and companion commands. For packages with a manual step, open <strong>GIMP → Preferences → Folders → Plug-ins</strong> and compare the path with the installer output. Use the <a href=\"/install/mac/\">macOS install guide</a> to identify the user profile before moving anything into it. Leave permissions and security settings at their normal values and use a build from a distributor you trust.",
+      "Quit and reopen the same GIMP app. On a duplicate image layer, make a small selection and search for <strong>Heal Selection</strong>. If it opens but cannot call the engine, review the package’s components and their versions before trying another installer."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Illustration of a red mark covering a small area of a repeating brick pattern"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "Illustration with the red mark replaced by a continuation of the surrounding brick texture"
+    },
+    "prose": [
+      "The illustrated example uses brick because the repeated surface helps explain how nearby texture can fill a gap. On a real wall, use Free Select around the object and include its shadow. When possible, keep the selection inside one surface so the tool samples similar material. Run Heal Selection on a duplicate layer and compare the mortar lines from both sides of the selection.",
+      "Undo and retry with a smaller selection if the fill repeats a conspicuous feature or bends a mortar joint. The <a href=\"/remove-objects/\">guide to removing objects in GIMP</a> shows where to switch to Clone and Heal for manual cleanup. Clone along a hard edge first, then use Heal on textured areas where a visible seam remains."
+    ]
+  },
+  "limits": [
+    "Texture synthesis depends on nearby pixels. Large objects against unique backgrounds leave less source material for a convincing repair.",
+    "Straight structures and writing are difficult to reconstruct automatically. Use Clone or another manual tool where a precise edge has to continue through the masked area.",
+    "A legacy GIMP 2 package cannot be made compatible with GIMP 3 by changing its installation folder."
+  ],
+  "alternatives": [
+    [
+      "openfill",
+      "runs a local generative model when the missing material needs to be invented. Check its GIMP and ComfyUI requirements first."
+    ],
+    [
+      "wavelet-decompose",
+      "helps separate fine detail from broad tones for manual retouching when texture needs to stay intact."
+    ]
+  ]
+}
