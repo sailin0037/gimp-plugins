@@ -1,0 +1,39 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "G’MIC-Qt window with the image preview, filter list and selected filter controls",
+  "summary": "G’MIC-Qt adds a searchable collection of image filters to GIMP. Use it to reduce noise in an underexposed photo, apply a film-style colour grade, enlarge a small image, or create a drawn outline from a photograph. Choose a filter and adjust its settings against the live preview before committing it. For a quick portrait grade, send the active layer to G’MIC and return the processed result as a new layer so you can blend it with the original.",
+  "platforms": {
+    "Windows": [
+      "Open <strong>Help → About</strong> in GIMP and note the full version. On the <a href=\"https://gmic.eu/download.html\">official G’MIC download page</a>, choose the G’MIC-Qt plug-in for that GIMP series. There are separate downloads for 2.10 and 3. The G’MIC version number is independent of the GIMP version. A standalone Qt download opens its own app and cannot register a GIMP menu entry.",
+      "Quit every open GIMP window, then run the matching Windows installer. If you use the ZIP, extract it first. Keep the executable and bundled libraries together and use the package layout described in the <a href=\"/guides/install-gmic-windows/\">G’MIC Windows installation guide</a>. In GIMP, <strong>Edit → Preferences → Folders → Plug-ins</strong> lists the folders for your current profile. A portable build can use a different folder from a standard Windows installation.",
+      "Restart GIMP, open an RGB image and select a visible pixel layer in the Layers panel. Open <strong>Filters → G’MIC-Qt</strong> or press <kbd>/</kbd> and search for G’MIC. If it still fails to appear, check for an old copy under a different folder and confirm you installed for the exact GIMP series you launched."
+    ],
+    "Linux": [
+      "Identify how you installed GIMP before you choose a package. For Flatpak GIMP, use the matching G’MIC extension and install it with <code>flatpak install flathub org.gimp.GIMP.Plugin.GMic</code>. Select the extension branch for the installed GIMP build if Flatpak asks. A plug-in installed via your distribution’s ordinary package manager lives outside the Flatpak app’s runtime.",
+      "For native GIMP, look for a distribution package that includes the GIMP Qt plug-in or choose the author’s archive for your distribution release and GIMP series. Follow the package instructions and inspect <strong>Edit → Preferences → Folders → Plug-ins</strong> for manual installs. See <a href=\"/install/linux/\">Linux plug-in folders for native, Flatpak and Snap packages</a> if the folder names differ on your system.",
+      "Restart the same GIMP installation you configured. Check <strong>Filters → G’MIC-Qt</strong> on a small image. If a command-line binary launches successfully but the filter is missing, return to the package manager and check which G’MIC interface was installed. When a native binary cannot load, reinstalling the correct distribution build is safer than copying libraries from another version."
+    ],
+    "macOS": [
+      "Check the version of GIMP and whether your Mac uses Apple silicon or Intel. The G’MIC download page points to community packages for macOS. Follow the package’s specific host requirements. If it provides only the <code>gmic</code> command, it will run in Terminal and will leave GIMP’s filter menu unchanged.",
+      "Follow the maintainer’s instructions for the GIMP Qt plug-in. For a manual package, check <strong>GIMP → Preferences → Folders → Plug-ins</strong> and keep the supplied executable and companion files together. The <a href=\"/install/mac/\">macOS GIMP plug-in guide</a> explains how to find the active profile and diagnose the most common package mismatches.",
+      "Quit GIMP fully and reopen it with an RGB image loaded. Open <strong>Filters → G’MIC-Qt</strong>. If no build matches your host and architecture, use an alternative below or consider the standalone command-line package for processing exported files."
+    ]
+  },
+  "example": {
+    "before": { "file": "before.png", "alt": "Illustration of an ungraded landscape with a blue sky, neutral green hills and a pale sun" },
+    "after": { "file": "after.png", "alt": "Same illustrated landscape with a gold sky, warmer sun and darker reddish shadows to demonstrate a warm grade" },
+    "prose": [
+      "This illustration shows what to look for when adding a warm grade. On your own photo, duplicate the original layer, then open G’MIC-Qt and search its filter list for a film emulation or colour filter. Use a preset as a starting point. If it shifts skin toward orange or makes shadow detail hard to see, reduce the effect before you apply it.",
+      "Use the split preview toggle, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on supported G’MIC-Qt versions, to inspect the same part of the image on both sides. Choose a new-layer output when available. Once back in GIMP, toggle the layer visibility and adjust its opacity. Save an XCF with the original pixels and the graded layer if you expect to revisit the grade."
+    ]
+  },
+  "limits": [
+    "Some filters perform their full computation on the CPU. A setting that feels responsive on a thumbnail can take much longer on a large photo or a stack of layers.",
+    "A returned pixel layer gives you control over blending and opacity. It does not retain the original settings as an editable filter dialog inside the XCF.",
+    "A package for the wrong GIMP major version will not register even if you copy it into the expected plug-in folder."
+  ],
+  "alternatives": [
+    ["gegl-effects", "adds editable outlines and shadows when the effect needs to remain adjustable on a GIMP 3 layer."],
+    ["elsamuko", "provides a smaller library of Script-Fu photo looks for users keeping a GIMP 2.10 installation."]
+  ]
+}
