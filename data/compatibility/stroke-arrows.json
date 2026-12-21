@@ -1,0 +1,11 @@
+{
+  "slug": "stroke-arrows",
+  "upstream": "https://github.com/Scallact/gimp-stroke-arrows",
+  "catalog": {
+    "gimp": ["3.x"],
+    "os": ["windows", "linux", "mac"]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

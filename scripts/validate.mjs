@@ -84,10 +84,18 @@ for (const p of plugins) {
   if (!isText(p.author)) errors.push(`${label}: missing author`);
   if (!VALID_TYPES.has(p.type)) errors.push(`${label}: invalid type "${p.type}"`);
   if (!VALID_KINDS.has(p.kind)) errors.push(`${label}: invalid kind "${p.kind}"`);
-  if (p.pythonFolder !== undefined && (!['GEGL', 'Python'].includes(p.kind) || !isSlug(p.pythonFolder))) {
+  if (p.pythonFolder !== undefined && (!['GEGL', 'Python'].includes(p.kind) ||
+    typeof p.pythonFolder !== 'string' || !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(p.pythonFolder))) {
     errors.push(`${label}: invalid Python plug-in folder`);
   }
   if (!catIds.has(p.cat)) errors.push(`${label}: unknown category "${p.cat}"`);
+  if (p.screenshot !== undefined) {
+    const { alt, width, height } = p.screenshot || {};
+    if (!isText(alt) || !Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0 ||
+      !isSlug(p.slug) || !fs.existsSync(path.join(root, 'images', 'plugins', p.slug, 'screenshot.png'))) {
+      errors.push(`${label}: screenshot needs a PNG, alt text and positive dimensions`);
+    }
+  }
   if (!isText(p.lic)) errors.push(`${label}: missing license`);
   if (!isDate(p.upd)) errors.push(`${label}: invalid upd date "${p.upd}"`);
   if (typeof p.legacy !== 'boolean') errors.push(`${label}: legacy must be a boolean`);
@@ -105,7 +113,7 @@ for (const p of plugins) {
     if (!githubRepo || !Array.isArray(p.releaseAssets) || !p.releaseAssets.length || !p.releaseAssets.every(file =>
       isText(file?.label) && isValidHttpUrl(file.url) && (
         (file.url.startsWith(githubRepo + '/releases/download/') && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/[^/?#]+\/[^/?#]+$/.test(file.url)) ||
-        (p.kind === 'Source' && file.url.startsWith(githubRepo + '/archive/refs/tags/') && /\/archive\/refs\/tags\/[^/?#]+\.zip$/.test(file.url))
+        (['Source', 'Python'].includes(p.kind) && file.url.startsWith(githubRepo + '/archive/refs/tags/') && /\/archive\/refs\/tags\/[^/?#]+\.zip$/.test(file.url))
       ))) {
       errors.push(`${label}: downloads must link to upstream GitHub release files or tagged source archives`);
     }
