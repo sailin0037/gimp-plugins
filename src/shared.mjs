@@ -172,7 +172,7 @@ export function installOptionsFor(p, osKey) {
   const separator = windows ? '\\' : '/';
   const rows = [];
   if (p.kind === 'GEGL' || p.geglFilter) {
-    rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: set.gegl });
+    rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: p.geglPaths?.[osKey] || set.gegl });
     if (osKey === 'linux') {
       rows.push({ label: 'GEGL operation (Flatpak with isolated data)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
     }
@@ -180,12 +180,12 @@ export function installOptionsFor(p, osKey) {
   }
 
   const versions = [];
-  if (!p.v.length || p.v.includes('3.x')) versions.push('3.2', '3.0');
+  if (p.v.includes('3.x')) versions.push('3.2', '3.0');
   else {
     if (p.v.includes('3.2') || p.v.includes('3.2+')) versions.push('3.2');
     if (p.v.includes('3.0')) versions.push('3.0');
   }
-  if (!p.v.length || p.v.includes('2.10')) versions.push('2.10');
+  if (p.v.includes('2.10')) versions.push('2.10');
   if (p.v.includes('2.8')) versions.push('2.8');
   const classic = { windows: '%USERPROFILE%\\.gimp-2.8\\', linux: '~/.gimp-2.8/', mac: '~/Library/Application Support/GIMP/2.8/' };
   for (const version of versions) {

@@ -817,7 +817,7 @@ for (const plugin of plugins) {
   for (const os of plugin.os) {
     const platform = platforms[os];
     const section = html.split(`<details data-platform="${platform}">`)[1]?.split('</details>')[0] || '';
-    if ((plugin.kind === 'GEGL' || plugin.geglFilter) && !section.includes(PATHS[platform].gegl)) {
+    if ((plugin.kind === 'GEGL' || plugin.geglFilter) && !section.includes(plugin.geglPaths?.[platform] || PATHS[platform].gegl)) {
       throw new Error(`${plugin.slug}: missing ${os} GEGL directory`);
     }
     if (plugin.pythonFolder) {

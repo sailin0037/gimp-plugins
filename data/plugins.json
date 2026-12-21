@@ -22,9 +22,9 @@
     "legacy": false,
     "featured": 1,
     "upd": "2026-12-04",
-    "lic": "CeCILL v2.1",
-    "url": "https://github.com/GreycLab/gmic",
-    "dlUrl": "https://gmic.eu/download",
+    "lic": "GPL-3.0 (Qt plug-in) / CeCILL (core)",
+    "url": "https://github.com/GreycLab/gmic-qt",
+    "dlUrl": "https://gmic.eu/download.html",
     "dlLabel": "Official downloads",
     "tags": [
       "filters",
@@ -40,15 +40,19 @@
       "Inpainting, denoise, deblur and frequency tools",
       "Compatible with GIMP 2.10 and 3.x"
     ],
-    "note": "Choose the GIMP plug-in build that matches your GIMP version and platform. Use the supplied installer or extract the complete package as directed. Restart GIMP and look under Filters for G'MIC-Qt. For macOS, check the community packages linked upstream.",
+    "note": "Choose the G?MIC-Qt package for your GIMP series. Restart GIMP and open Filters ? G?MIC-Qt. For macOS, follow the community builds linked from the official downloads page.",
     "sources": [
       {
         "label": "GIMP downloads and platform support",
-        "url": "https://gmic.eu/download",
+        "url": "https://gmic.eu/download.html",
         "versions": [
           "2.10",
           "3.x"
         ]
+      },
+      {
+        "label": "G?MIC-Qt source and license",
+        "url": "https://github.com/GreycLab/gmic-qt"
       }
     ],
     "binaryUrl": "https://gmic.eu/get_file.php?file=windows%2Fgmic_4.1.1_gimp3.2_win64.exe",
@@ -95,7 +99,7 @@
       "Compiled native GEGL operation (.dll / .so)",
       "Works on text layers and alpha shapes"
     ],
-    "note": "Copy the release libraries (.dll on Windows or .so on Linux) for your system into the GEGL folder and restart GIMP. In GIMP 3, search for GEGL Effects Continual. In 2.10, first expand the layer to the image size and select the filter in GEGL Operation.",
+    "note": "Install the full set of matching GEGL libraries supplied by the author and restart GIMP. In GIMP 3, search for GEGL Effects Continual or check Filters ? Text Styling. In GIMP 2.10, use Layer to Image Size before selecting GEGL Effects Continual in GEGL Operation.",
     "related": [
       "gmic",
       "smart-objects",
@@ -152,7 +156,7 @@
       "Uncrop: extend canvases with plausible content",
       "Scriptable wrappers for batch cleanup"
     ],
-    "note": "Choose the GIMP 3 branch or release 3.0.1. Follow the upstream Flatpak or macOS steps where available. A manual build needs the synthesis engine and the companion plug-ins for commands such as Heal Selection.",
+    "note": "Use the GIMP 3 release from upstream. Install both the synthesis engine and the companion plug-ins for commands such as Heal Selection. The upstream wiki documents Linux Flatpak and macOS installation. The maintainer does not publish a tested Windows build in this repository.",
     "sources": [
       {
         "label": "Resynthesizer release for GIMP 3",
@@ -194,7 +198,7 @@
     "legacy": false,
     "featured": 4,
     "upd": "2021-08-03",
-    "lic": "GPL-3.0",
+    "lic": "GPL-2.0-or-later",
     "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
     "dlUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest",
     "dlLabel": "Direct release",
@@ -274,7 +278,7 @@
       "Familiar keyboard shortcuts out of the box",
       "Refreshed splash screen and icons"
     ],
-    "note": "Start GIMP once, close it, and back up your profile. Copy the contents of the package's 3.0 folder into the profile for the installed version, including 3.2 if applicable. This edition requires GIMP 3.",
+    "note": "Back up your GIMP profile and close GIMP. On Linux, use the PhotoGIMP Linux ZIP and follow the supplied install.sh instructions for native or Flatpak GIMP. On Windows and macOS, copy the contents of the archive?s 3.0 folder into the profile directory for the GIMP version you launch.",
     "sources": [
       {
         "url": "https://github.com/Diolinux/PhotoGIMP",
@@ -326,7 +330,7 @@
       "One-click subject masks via segmentation",
       "Runs locally via OpenVINO on GPU or CPU"
     ],
-    "note": "Use Intel's setup instructions for Windows or Linux to install the Python environment and download the models for the tools you need. The plug-in folder alone does not contain the runtime or model weights.",
+    "note": "Follow Intel?s installation instructions and download the models for your workflow. Release 3.3.0 requires Python 3.10 or newer and OpenVINO 2026.2 or newer. Intel tested the Linux setup on Ubuntu 24.04 and lists Flatpak as unsupported.",
     "sources": [
       {
         "url": "https://github.com/intel/openvino-ai-plugins-gimp",
@@ -334,6 +338,10 @@
         "versions": [
           "3.x"
         ]
+      },
+      {
+        "label": "Release 3.3.0 runtime requirements",
+        "url": "https://github.com/intel/openvino-ai-plugins-gimp/releases/tag/3.3.0"
       }
     ],
     "related": [
@@ -363,7 +371,7 @@
     "lic": "GPL-3.0",
     "url": "https://sourceforge.net/projects/gimp-tools/",
     "dlUrl": "https://sourceforge.net/projects/gimp-tools/files/",
-    "dlLabel": "Direct official file",
+    "dlLabel": "GIMP 2 tool collection",
     "tags": [
       "paths",
       "precision",
@@ -377,10 +385,20 @@
       "Layer averaging for tripod-free noise reduction",
       "Tiling, guides and measurement utilities"
     ],
-    "note": "Choose one tool from the files archive and read its bundled documentation. Match its Python API to the editor before copying files. A Python 2 script needs a compatible GIMP 2 installation with Python support. For a GIMP 3 port, use a folder that matches the Python filename without its .py extension.",
+    "note": "The linked SourceForge collection targets GIMP 2 and needs Python 2 support. For GIMP 3, choose a port from Ofnuts? separate Gimp3 Tools collection linked below. Follow the selected tool?s README for its requirements and menu location.",
     "related": [
       "akkana",
       "pandora"
+    ],
+    "sources": [
+      {
+        "label": "Separate GIMP 3 ports",
+        "url": "https://sourceforge.net/projects/gimp3-tools/files/"
+      },
+      {
+        "label": "Original GIMP 2 archive",
+        "url": "https://sourceforge.net/projects/gimp-tools/files/"
+      }
     ]
   },
   {
@@ -534,10 +552,16 @@
       "Community-maintained lens database",
       "Works cleanly on JPEG and TIFF exports"
     ],
-    "note": "Build the plug-in against compatible GIMP and Lensfun libraries. Install the Lensfun profile database separately and check that it contains your camera and lens.",
+    "note": "For the upstream source build, compile against compatible GIMP and Lensfun libraries, install the binary in the matching GIMP plug-ins folder, and restart. Use Filters ? Enhance ? GimpLensfun. The camera and lens profiles come from your Lensfun database.",
     "related": [
       "photoflow",
       "refocus-it"
+    ],
+    "sources": [
+      {
+        "label": "Author installation instructions",
+        "url": "https://seebk.github.io/GIMP-Lensfun/"
+      }
     ]
   },
   {
@@ -559,7 +583,7 @@
     "legacy": false,
     "featured": 12,
     "upd": "2026-08-05",
-    "lic": "GPL-2.0",
+    "lic": "GPL-2.0-or-later",
     "url": "https://github.com/akkana/gimp-plugins",
     "dlUrl": "https://www.shallowsky.com/software/gimp/",
     "dlLabel": "Direct official file",
@@ -701,7 +725,7 @@
       "File-size readout as you drag quality",
       "Fast way to hit a kilobyte budget"
     ],
-    "note": "Build the project with the GIMP 2 development libraries. For a compatible manual installation, copy the compiled webexport executable from the build output into the plug-ins folder and restart GIMP.",
+    "note": "Build with the GIMP 2 development libraries. Run the upstream build and install steps, or copy the compiled src/webexport executable into the matching GIMP 2 plug-ins folder and restart. Upstream documents the GIMP 2 API.",
     "related": [
       "export-layers",
       "bimp"
@@ -797,7 +821,7 @@
       "Resize, crop, rename or watermark multiple images",
       "Export layers and filter which layers are included"
     ],
-    "note": "GIMP 3.2 requires Batcher 1.2.2 or later. Copy the entire batcher folder from the ZIP into the plug-ins folder for your GIMP version, then restart GIMP.",
+    "note": "GIMP 3.2 or later requires Batcher 1.2.2 or newer. On Windows, use GIMP 3.0.0-1 or later and enable Python plug-in support when installing from gimp.org. Extract the ZIP, copy the complete batcher folder into the active plug-ins directory and restart. Open File ? Batch Convert.",
     "sources": [
       {
         "label": "Installation and version requirements",
@@ -839,10 +863,10 @@
       "Linux",
       "macOS"
     ],
-    "legacy": false,
+    "legacy": true,
     "featured": 19,
     "upd": "2021-08-19",
-    "lic": "GPL-3.0",
+    "lic": "AGPL-3.0",
     "url": "https://github.com/aferrero2707/PhFGimp",
     "dlUrl": "https://github.com/aferrero2707/PhFGimp",
     "dlLabel": "Upstream project",
@@ -857,10 +881,16 @@
       "RAW file import",
       "Non-destructive layer editing"
     ],
-    "note": "Install PhotoFlow separately. Build both plug-ins with the GIMP development files and use the project's CMake installation steps. If the editor is in a custom location, set PHOTOFLOW_PATH to its executable.",
+    "note": "Install PhotoFlow as well as the two PhFGimp plug-ins. Upstream documents the GIMP 2.9-era API and a CMake build. Check the upstream instructions for the PhotoFlow executable path. A GIMP 3 port is unverified.",
     "related": [
       "lensfun",
       "gmic"
+    ],
+    "sources": [
+      {
+        "label": "Build and license",
+        "url": "https://github.com/aferrero2707/PhFGimp"
+      }
     ]
   },
   {
@@ -933,7 +963,7 @@
     "legacy": false,
     "featured": 21,
     "upd": "2019-04-07",
-    "lic": "GPL-2.0",
+    "lic": "GPL-2.0-or-later",
     "url": "https://gitlab.gnome.org/GNOME/gimp",
     "dlUrl": "https://docs.gimp.org/3.2/en/file-dds-export.html",
     "dlLabel": "GIMP manual",
@@ -991,9 +1021,9 @@
     "featured": 23,
     "upd": "2009-06-30",
     "lic": "GPL-2.0",
-    "url": "http://members.ozemail.com.au/~hodsond/dbp.html",
-    "dlUrl": "http://members.ozemail.com.au/~hodsond/dbp.html",
-    "dlLabel": "Upstream project",
+    "url": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/",
+    "dlUrl": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/",
+    "dlLabel": "Archived source",
     "tags": [
       "batch",
       "convert"
@@ -1005,7 +1035,7 @@
       "Resize, rotate, rename, reformat",
       "Simple dialog for basic queues"
     ],
-    "note": "Check the DBP build instructions for the GIMP libraries required by this older C++ plug-in. Install the compiled executable for a matching editor and test the output settings on a small batch.",
+    "note": "Debian Sources preserves the source for this legacy GIMP plug-in. Check the archived build instructions for the required GIMP development libraries. Build for a matching GIMP release and test on a small batch.",
     "related": [
       "bimp",
       "batcher"
@@ -1029,8 +1059,8 @@
     "upd": "2010-08-14",
     "lic": "GPL-2.0",
     "url": "https://gitlab.gnome.org/GNOME/gimp-gap",
-    "dlUrl": "https://gitlab.gnome.org/GNOME/gimp-gap",
-    "dlLabel": "Upstream project",
+    "dlUrl": "https://download.gimp.org/gimp/plug-ins/v2.6/gap/",
+    "dlLabel": "GIMP 2.6 source archive",
     "tags": [
       "animation",
       "frames",
@@ -1043,7 +1073,7 @@
       "Video import and export",
       "Morphing and frame manipulation"
     ],
-    "note": "Use a build of GAP matched to your GIMP release. Follow the project's installation process so the frame tools, scripts and video components are installed together.",
+    "note": "The GIMP project archives GAP 2.6.0 as source. Use an installation that matches the package?s GIMP and GTK dependencies. Current GIMP 3 compatibility is unverified.",
     "related": [
       "export-layers",
       "batcher"
@@ -1067,8 +1097,8 @@
     "upd": "2010-04-19",
     "lic": "GPL-2.0",
     "url": "https://www.complang.tuwien.ac.at/schani/mathmap/",
-    "dlUrl": "https://www.complang.tuwien.ac.at/schani/mathmap/",
-    "dlLabel": "Upstream project",
+    "dlUrl": "https://github.com/schani/mathmap",
+    "dlLabel": "Upstream source",
     "tags": [
       "generative",
       "expressions",
@@ -1090,7 +1120,7 @@
     "id": "refocus-it",
     "slug": "refocus-it",
     "name": "Refocus-it",
-    "author": "Refocus-it project",
+    "author": "Lukas Kunc",
     "type": "plugin",
     "kind": "Source",
     "cat": "correct",
@@ -1103,9 +1133,9 @@
     "featured": 26,
     "upd": "2008-12-01",
     "lic": "GPL-2.0",
-    "url": "https://sourceforge.net/projects/refocusit/",
-    "dlUrl": "https://sourceforge.net/projects/refocusit/",
-    "dlLabel": "Upstream project",
+    "url": "https://refocus-it.sourceforge.net/",
+    "dlUrl": "https://sourceforge.net/projects/refocus-it/files/refocus-it/",
+    "dlLabel": "Upstream archive",
     "tags": [
       "deblur",
       "sharpen",
@@ -1118,10 +1148,16 @@
       "Targets motion blur and soft focus",
       "Deterministic offline sharpening"
     ],
-    "note": "Check the archive for a build matching your GIMP release. If compiling, install the required development libraries first and use the resulting plug-in executable in your editor.",
+    "note": "The upstream archive contains legacy releases. Refocus-it 2.0.0 was released for GIMP 2.0. Check the package requirements before installing. Current GIMP compatibility is unverified.",
     "related": [
       "wavelet-decompose",
       "gmic"
+    ],
+    "sources": [
+      {
+        "label": "Author documentation",
+        "url": "https://refocus-it.sourceforge.net/"
+      }
     ]
   },
   {
@@ -1143,7 +1179,7 @@
     "legacy": false,
     "featured": 27,
     "upd": "2014-02-08",
-    "lic": "GPL-2.0",
+    "lic": "GPL-2.0-or-later",
     "url": "https://github.com/akkana/gimp-plugins/blob/master/gimp3/pandora.py",
     "dlUrl": "https://www.shallowsky.com/software/pandora/",
     "dlLabel": "Direct official file",
@@ -1157,7 +1193,7 @@
       "Layer positioning",
       "Overlap and layer masks"
     ],
-    "note": "For GIMP 3, put pandora.py in a folder named pandora and make the file executable on Linux or macOS. The author's separate GIMP 2 edition uses pandora-combine-0.9.3.scm in the scripts folder.",
+    "note": "For GIMP 3, put pandora.py inside plug-ins/pandora/ and make the file executable on Linux or macOS. Restart GIMP, then choose Filters ? Combine ? Pandora panorama. The separate GIMP 2 edition uses pandora-combine-0.9.3.scm in the scripts folder.",
     "sources": [
       {
         "url": "https://www.shallowsky.com/software/pandora/",
@@ -1204,7 +1240,7 @@
       "Replace linked artwork without rebuilding the composition",
       "Paint a shared mask for multiple filters with the optional GEGL components"
     ],
-    "note": "Requires the LinkLayer API in GIMP 3.2 or newer. This is a hybrid Python + GEGL plug-in: install the smart-objects folder with smart-objects.py inside plug-ins/, and place the optional Filter Mask GEGL operations described in the README into gegl-0.4/plug-ins/.",
+    "note": "Requires GIMP 3.2 or newer for the LinkLayer API. Use install.bat on Windows or install.sh on Linux and macOS. For manual setup, put smart-objects/smart-objects.py in the active plug-ins folder. The optional Filter Mask feature uses matching smart-fx-begin and smart-fx-end GEGL libraries. Its optional smart-filter-mask-guard Python plug-in belongs in its own same-named folder. Restart GIMP and choose Layer ? Smart Object.",
     "slug": "smart-objects",
     "type": "plugin",
     "legacy": false,
@@ -1273,7 +1309,7 @@
       "Adjust pin depth to control which parts overlap",
       "Reopen the filter to refine the pose"
     ],
-    "note": "Install the puppet-warp folder with puppet-warp.py and the matching GEGL library from the same release. On Windows x64 and Linux x86_64, run Filters > Deform > Puppet Warp (ARAP) once, then restart GIMP. If automatic registration fails, check for puppet-warp.dll or puppet-warp.so in the GEGL folder below. The Linux release requires glibc 2.38 or newer. The author also reports success on the GIMP 3.3 development build.",
+    "note": "For release v1.4.1, extract the Windows x64 or Linux x86_64 ZIP and run its install.bat or install.sh. Linux requires glibc 2.38 or newer. The manual setup uses the puppet-warp Python folder and matching GEGL library. Open Filters ? Deform ? Puppet Warp (ARAP), then restart if prompted to register GEGL. The author reports success on a GIMP 3.3 development build.",
     "slug": "puppet-warp",
     "type": "plugin",
     "legacy": false,
@@ -1340,7 +1376,7 @@
       "Add a partial line to refine one part of the mesh",
       "Keep the transformation editable in the layer effects list"
     ],
-    "note": "Hybrid GEGL + Python plug-in. Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux put the .so in gegl-0.4/plug-ins/. Windows also accepts the DLL beside the Python file. The upstream macOS build is untested and requires compilation.",
+    "note": "Install mesh-warp.py and the matching GEGL library from the same release, then open Filters ? Deform ? Mesh Warp. Upstream supplies Windows and Linux builds. On macOS the author documents an untested source build and a separate GEGL folder listed below.",
     "slug": "mesh-warp",
     "type": "plugin",
     "legacy": false,
@@ -1376,7 +1412,10 @@
         "label": "Download Linux ZIP",
         "url": "https://github.com/hexsian/gimp-mesh-warp/releases/download/v2.2.0/mesh-warp-linux.zip"
       }
-    ]
+    ],
+    "geglPaths": {
+      "mac": "~/Library/Application Support/GEGL/0.4/plug-ins/"
+    }
   },
   {
     "id": "openfill",
@@ -1479,7 +1518,7 @@
       "Local Vulkan inference",
       "Separate packages for GIMP 2.10 and 3.0"
     ],
-    "note": "Extract the ZIP matching your GIMP version into the plug-ins folder. Keep the resrgan files and models together with the Python entry point, then restart GIMP and open Filters > Enhance > AI Upscale. Use the upstream instructions for runtime setup.",
+    "note": "Use gimp2_upscale.zip for GIMP 2.10 or gimp3_upscale.zip for GIMP 3.0. Copy the matching inner folder into your active plug-ins directory. On Linux, mark the Python entry point executable. The plug-in requires a Vulkan-compatible GPU. Keep the bundled runtime and models in their original folders, restart GIMP, then use Filters ? Enhance ? AI Upscale.",
     "related": [
       "openvino",
       "openfill"
@@ -1609,7 +1648,7 @@
       "GBM tilemap and GBR tileset support",
       "GBDK C export"
     ],
-    "note": "For Linux, extract the file-tilemap binary from the ZIP into your GIMP 2 plug-ins folder and make it executable. For Windows, use the build linked in the upstream README for GIMP 2.10.12 or newer.",
+    "note": "For Linux, extract the file-tilemap binary from the ZIP into the GIMP 2 plug-ins folder and make it executable. For Windows, use the separate upstream build linked in the README for GIMP 2.10.12 or newer. The png2gbtiles downloads are standalone tools.",
     "related": [
       "dds",
       "pixel-art-scalers"
@@ -1668,7 +1707,7 @@
       "OpenRouter and Google provider support",
       "Native GIMP 3 dialogs"
     ],
-    "note": "On macOS 13 or newer, use the upstream disk image and follow its installation instructions for the GIMP 3 profile. Set up a provider account and key before running a command. Upstream notes that API use may incur charges.",
+    "note": "On macOS 13 or later, install Python 3.10 or newer with venv and pip, then quit GIMP and run the upstream disk-image installer. Reopen GIMP and use Filters ? GIMP-ML ? Settings to select a provider and save your API key. The workflow requires internet access and a funded provider account.",
     "related": [
       "openfill",
       "openvino"
