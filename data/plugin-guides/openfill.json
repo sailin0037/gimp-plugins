@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "OpenFill dialog in GIMP with the model manager and Generative Fill controls",
+  "summary": "OpenFill adds Generative Fill, Remove Object, Generative Expand, Text to Image and Upscale to GIMP 3.2. Draw a selection to choose where a fill may change the image, then compare generated variations on layers. The GIMP beta.9 release also offers Remove Background with BiRefNet, either as a separate cutout or as an editable mask. This guide uses local ComfyUI, so your image is processed on the computer that runs the backend.",
+  "platforms": {
+    "Windows": [
+      "Open <strong>Help → About</strong> and confirm that you are running GIMP 3.2. In the <a href=\"https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.9\">OpenFill beta.9 release</a>, choose the GIMP ZIP. The project releases separate builds for different editors. Extract the archive before launching its supplied <code>Install OpenFill.cmd</code>. Quit GIMP during installation so you can check a clean start.",
+      "If you install manually, place the entire <code>gimp-openfill</code> folder in the active GIMP plug-ins directory. Find it in <strong>Edit → Preferences → Folders → Plug-ins</strong>. The <a href=\"/install/windows/\">Windows folder guide</a> explains the difference between GIMP 3.0 and 3.2 profiles. Keep the Python entry file alongside its bundled files.",
+      "In GIMP, select an image layer and open <strong>Filters → OpenFill → Generative Fill</strong>. Choose your existing local ComfyUI installation, or use OpenFill’s Windows download option if you need one. Open the Models tab and install a model appropriate for the tool you want to use. Download sizes and graphics memory requirements vary, so start with one workflow."
+    ],
+    "Linux": [
+      "Choose the GIMP release archive and extract it to a folder you can access in Terminal. Read the project's <a href=\"https://github.com/beckettharriman/openfill/blob/main/docs/install.md\">OpenFill installation instructions</a>, then quit GIMP and run <code>sh install.sh</code> from the extracted folder. For manual installation, use <strong>Edit → Preferences → Folders → Plug-ins</strong> to confirm your folder and keep the plug-in’s directory structure intact.",
+      "OpenFill requires a reachable ComfyUI backend. Set up ComfyUI on the computer with the graphics hardware you want to use. If your editor is sandboxed, confirm that it can reach the backend and any chosen directory. Check the <a href=\"/install/linux/\">native and sandboxed GIMP profile paths</a> if the same machine has more than one installation.",
+      "Reopen GIMP and use <strong>Filters → OpenFill → Generative Fill</strong> to select ComfyUI and get the model files. For background removal in beta.9, use ComfyUI 0.39 or later and install BiRefNet in the manager. If you updated from beta.8 while ComfyUI was running, restart the backend so large object removals can use the updated node."
+    ],
+    "macOS": [
+      "Check GIMP’s version and whether your local ComfyUI build runs on your Mac. Use the GIMP beta.9 ZIP and follow the upstream macOS instructions. Quit GIMP, unzip the download, and run <code>sh install.sh</code> from that directory. If you install manually instead, use <strong>GIMP → Preferences → Folders → Plug-ins</strong> to confirm the intended destination.",
+      "Launch the same GIMP 3.2 app and choose <strong>Filters → OpenFill → Generative Fill</strong>. Select your existing local ComfyUI setup and try a model your computer can load. Project instructions list the hardware and model constraints, and the beta.9 release notes describe a Linux test. Treat a Mac setup as its own test case.",
+      "Open a small RGB image, make a selection and run a single variation first. Wait for backend startup and confirm that the returned layer appears. If nothing comes back, check whether ComfyUI starts on its own, then check the OpenFill installation paths against the <a href=\"/install/mac/\">macOS GIMP install guide</a>."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Illustration of a teal potted plant against a tan rectangular background"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "The same illustrated plant isolated with a checkerboard background representing transparency"
+    },
+    "prose": [
+      "The illustration shows the difference between a flattened source and a cutout. Open the photo in GIMP 3.2 and choose <strong>Filters → OpenFill → Remove Background</strong>. Select a new layer to keep the result separate, or choose a layer mask when you plan to restore small areas with a brush. Test on hair, branches or glass before relying on an automatic cutout.",
+      "Put a solid layer behind the result and switch the fill between a light and a dark colour to expose haloes. If you choose a mask, use its thumbnail to inspect and correct the edge without erasing the original layer. See the <a href=\"/remove-background/\">background removal guide</a> for workflows that do not require this model."
+    ]
+  },
+  "limits": [
+    "Local generation requires a compatible ComfyUI environment and model files. A GIMP installation by itself cannot run the selected workflow.",
+    "Model files consume real disk space and graphics memory. Several variations can take longer or fail on lower-memory hardware.",
+    "Generated repairs can invent detail or change nearby visual texture. Inspect the result at full size and keep the original layer."
+  ],
+  "alternatives": [
+    [
+      "resynthesizer",
+      "uses nearby texture for object removal when the result should preserve a repeating surface."
+    ],
+    [
+      "openvino",
+      "offers a different AI toolkit. Check its published device and installer requirements for your computer."
+    ]
+  ]
+}
