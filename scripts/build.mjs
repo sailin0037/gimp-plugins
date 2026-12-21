@@ -16,6 +16,11 @@ if (origin.protocol !== 'https:' || origin.href !== `${origin.origin}/`) {
   throw new Error('GIMPPLUGINS_SITE_URL must be an HTTPS origin without a path, query, or credentials.');
 }
 const SITE_URL = origin.origin;
+const analyticsScript = SITE_URL === DEFAULT_SITE_URL
+  ? `<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"c7584e80eddd4e3f96601bad16ad8b07"}'></script>
+<!-- End Cloudflare Web Analytics -->`
+  : '';
 const cats = JSON.parse(fs.readFileSync(path.join(root, 'data/categories.json'), 'utf8'));
 const plugins = JSON.parse(fs.readFileSync(path.join(root, 'data/plugins.json'), 'utf8'));
 const guides = JSON.parse(fs.readFileSync(path.join(root, 'data/guides.json'), 'utf8'));
@@ -238,6 +243,7 @@ ${ldTag}
 <div id="modalRoot"></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <script type="module" src="${jsFile}"></script>
+${analyticsScript}
 </body>
 </html>`;
 }
