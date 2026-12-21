@@ -296,6 +296,13 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
   }, { passive: true });
 
   document.addEventListener('click', async (e) => {
+    // Count clicks by path in Cloudflare without delaying the original link.
+    const eventPath = e.target.closest('a[data-event]')?.dataset.event;
+    if (eventPath && e.isTrusted && !e.defaultPrevented && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+      fetch(`/events/${eventPath}.txt`, {
+        keepalive: true, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
+      }).catch(() => {});
+    }
     if (!e.target.closest('.nav-search')) closeSuggest();
     const t = e.target.closest('[data-action]');
     if (!t) return;

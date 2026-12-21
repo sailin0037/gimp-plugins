@@ -116,5 +116,348 @@
       ]
     ],
     "description": "Enlarge photos and pixel art in GIMP. Compare built-in interpolation, Real-ESRGAN and pixel art scalers by version and operating system."
+  },
+  {
+    "slug": "best-gimp-3-plugins",
+    "label": "GIMP 3 picks",
+    "title": "Best GIMP 3 plugins for everyday editing in 2026",
+    "description": "Choose a GIMP 3 plugin for resizing, retouching, filters or layer transforms. Compare setup requirements before installing.",
+    "answer": "Start with the job you repeat most. Our picks favor tools that solve a specific editing problem, have documented GIMP 3 support and let you check the result on a small sample.",
+    "steps": [
+      "For a product gallery, try Batcher with one square image and one portrait. Export both into an empty folder and verify the filenames and dimensions before adding the whole collection.",
+      "For a distracting mark on textured ground, duplicate the layer, select the mark with a small border and try Resynthesizer’s Heal Selection. Inspect the seams at full size.",
+      "For a consistent look across a series, preview a G’MIC filter on a duplicate layer. Record its settings and test a second photo with different lighting.",
+      "If you need to bend a design around a curved surface, check your GIMP minor version before trying Mesh Warp. Its GIMP 3.2 requirement matters even if other GIMP 3 tools already work."
+    ],
+    "question": "Which download fits the job?",
+    "choices": [
+      [
+        "batcher",
+        "Process folders and export layers. Check the minimum Batcher release for GIMP 3.2."
+      ],
+      [
+        "resynthesizer",
+        "Repair texture using nearby pixels. Check that your package includes the companion commands."
+      ],
+      [
+        "gmic",
+        "Preview many effects in a single filter browser."
+      ],
+      [
+        "mesh-warp",
+        "For GIMP 3.2 and later, move points on a mesh to reshape a layer."
+      ]
+    ],
+    "sources": [
+      [
+        "GIMP 3 release notes",
+        "https://www.gimp.org/release-notes/gimp-3.0.html"
+      ],
+      [
+        "Official G’MIC downloads",
+        "https://gmic.eu/download.html"
+      ],
+      [
+        "Batcher installation",
+        "https://kamilburda.github.io/batcher/docs/installation/"
+      ]
+    ]
+  },
+  {
+    "slug": "free-gimp-brushes",
+    "label": "Free brushes",
+    "title": "Best free GIMP brushes for sketching, shading and texture",
+    "description": "Try built-in and free brush options, install individual GBR and GIH files and compare the marks they make on a test canvas.",
+    "answer": "Start with a hard round tip for clean lines, a soft round tip for shading and a textured tip for foliage. A small test sheet makes it easier to choose between the brushes already in GIMP and a downloaded set.",
+    "steps": [
+      "Create a 1200 × 800 image with a white background. On a new layer, use the Paintbrush at 40 pixels and full opacity. Draw a straight stroke, a curve and a dot with each tip.",
+      "For shading, pick a soft brush and reduce opacity to 20%. Overlap several strokes and look for unwanted bands. For leaves or gravel, try a GIH brush that cycles through several shapes.",
+      "To add a pack, extract it and copy individual .gbr or .gih files into the writable folder under Preferences → Folders → Brushes. Use Refresh Brushes in the Brushes dialog.",
+      "For a pencil or ink feel, switch to the MyPaint Brush tool and try its presets on a separate layer. Save your comparison as an XCF so the samples stay editable."
+    ],
+    "question": "Where can I find more textures?",
+    "choices": [
+      [
+        "paint-studio",
+        "Ramon Miranda’s collection targets GIMP 2.8. Try individual brush files in newer versions before changing any presets."
+      ]
+    ],
+    "sources": [
+      [
+        "GIMP brush formats and installation",
+        "https://docs.gimp.org/3.0/en/gimp-concepts-brushes.html"
+      ],
+      [
+        "Using the MyPaint Brush tool",
+        "https://docs.gimp.org/3.0/en/gimp-tool-mypaint-brush.html"
+      ]
+    ]
+  },
+  {
+    "slug": "remove-background",
+    "label": "Remove a background",
+    "title": "How to remove a background in GIMP and export a transparent PNG",
+    "description": "Select a subject on a plain or detailed background, refine edges with a layer mask and keep transparency in the exported PNG.",
+    "answer": "For a solid backdrop, select the background by color and invert the selection. For hair or complicated edges, use Foreground Select. Both methods can leave the original pixels intact under a layer mask.",
+    "steps": [
+      "Open the photo, duplicate the layer and hide the original. For a plain backdrop, use Select by Color on the background and adjust Threshold. Check for matching colors inside the subject, then choose Select → Invert.",
+      "For a busy backdrop, start with Select → None instead. Use Foreground Select to outline the subject loosely, press Enter, then draw across representative foreground colors. Preview the mask and click Select when the subject is isolated.",
+      "With the subject selected, choose Layer → Mask → Add Layer Mask and initialize it from Selection. Clear the selection. Click the mask thumbnail and paint black to hide leftover background or white to restore missing detail.",
+      "Temporarily place a contrasting solid layer underneath to spot halos. Hide the test layer, save an XCF and export a PNG. Reopen the PNG to confirm that the corners show transparency."
+    ],
+    "question": "When would a plugin help?",
+    "choices": [
+      [
+        "openvino",
+        "For repeated subject isolation on Windows or Linux, try a segmentation model and refine the output by hand."
+      ]
+    ],
+    "sources": [
+      [
+        "Foreground Select",
+        "https://docs.gimp.org/3.0/en/gimp-tool-foreground-select.html"
+      ],
+      [
+        "Select by Color",
+        "https://docs.gimp.org/3.0/en/gimp-tool-by-color-select.html"
+      ],
+      [
+        "Adding a layer mask",
+        "https://docs.gimp.org/3.0/en/gimp-layer-mask-add.html"
+      ]
+    ]
+  },
+  {
+    "slug": "photography-plugins",
+    "label": "Photo editing",
+    "title": "GIMP plugins for photographers from RAW import to export",
+    "description": "Build a photo workflow with RAW development, texture repair, color effects and batch exports for the web.",
+    "answer": "For a portrait series, develop one RAW exposure, repair distracting details on separate layers and test the export settings before processing the full shoot.",
+    "steps": [
+      "Open a sample RAW using a registered importer such as darktable. Adjust exposure and white balance before retouching. Check bright fabric and shadow detail at full size.",
+      "Save an XCF and duplicate the image layer. For small dust spots, use Heal. For broader tone adjustments, run Filters → Enhance → Wavelet Decompose and toggle individual scales to identify where the detail lives.",
+      "Try a G’MIC color treatment on a duplicate. Toggle the layer at 100% zoom to check skin and fine hair, then lower opacity if the effect overwhelms natural color.",
+      "Export a proof at the delivery size. For example, a 6000 × 4000 image scaled to 1800 pixels wide should be 1200 pixels high. Check a portrait separately before reusing settings."
+    ],
+    "question": "Which tools belong in a photo workflow?",
+    "choices": [
+      [
+        "wavelet-decompose",
+        "Built into GIMP 2.10 and 3, this separates detail at different scales."
+      ],
+      [
+        "gmic",
+        "Preview color and enhancement filters against the original exposure."
+      ],
+      [
+        "batcher",
+        "Resize and export finished images into a separate delivery folder in GIMP 3."
+      ]
+    ],
+    "sources": [
+      [
+        "Selecting a RAW importer",
+        "https://docs.gimp.org/3.0/en/gimp-prefs-import-export.html"
+      ],
+      [
+        "Wavelet Decompose",
+        "https://docs.gimp.org/3.0/en/plug-in-wavelet-decompose.html"
+      ],
+      [
+        "Official G’MIC downloads",
+        "https://gmic.eu/download.html"
+      ]
+    ]
+  },
+  {
+    "slug": "install-gmic-windows",
+    "label": "G’MIC on Windows",
+    "title": "How to install G’MIC-Qt for GIMP on Windows",
+    "description": "Choose the Windows G’MIC-Qt installer for your GIMP release, test the Filters menu and diagnose a missing entry.",
+    "answer": "The G’MIC download page offers several applications. Choose the G’MIC-Qt plug-in for GIMP and match its Windows installer to the GIMP version you actually launch.",
+    "steps": [
+      "Open Help → About GIMP and write down the full version. If you have both 2.10 and 3 installed, note which shortcut opened the application. Close GIMP.",
+      "Open the official download page below. In the GIMP plug-in section, look for the matching version heading and choose the stable Windows .exe installer. Check any minimum release mentioned there.",
+      "Run the installer and follow its prompts. If you choose the ZIP package instead, follow the upstream folder instructions and keep the accompanying libraries together.",
+      "Launch the same GIMP version, open an RGB photo and look under Filters for G’MIC-Qt. Open a filter preview and cancel to finish the test without changing the image.",
+      "If the command is missing, check Preferences → Folders → Plug-ins in that copy of GIMP. Compare the listed directories with the install location and check for a second, older copy before reinstalling."
+    ],
+    "question": "Where do I check compatibility?",
+    "choices": [
+      [
+        "gmic",
+        "Compare supported platforms and open the upstream Windows download options."
+      ]
+    ],
+    "sources": [
+      [
+        "Official G’MIC downloads",
+        "https://gmic.eu/download.html"
+      ],
+      [
+        "GIMP 3 release notes",
+        "https://www.gimp.org/release-notes/gimp-3.0.html"
+      ]
+    ]
+  },
+  {
+    "slug": "missing-plugins",
+    "label": "Missing plugins",
+    "title": "How to fix a missing GIMP plugin after installation",
+    "description": "Check the active profile, folder nesting, executable permissions and version requirements when a GIMP command is missing.",
+    "answer": "First open a test image and press / to search for the command by name. A disabled command usually needs a different image or layer state. If the command is absent, check how GIMP loads the file.",
+    "steps": [
+      "Check Help → About GIMP and the upstream version requirements. An old Python 2 script needs a compatible port for GIMP 3. Renaming the file cannot update the API.",
+      "In Preferences → Folders, check the writable directory for the extension type. An extra ZIP wrapper can leave a Python entry point one level too deep. A typical GIMP 3 layout ends in plug-ins/my-tool/my-tool.py.",
+      "On Linux or macOS, check the executable permission on the entry file. Keep supporting libraries alongside the plug-in as the author specifies. For a GEGL library, check the GEGL folder in the installation guide.",
+      "Restart GIMP, open an RGB image and search again. If just one extension fails, start GIMP from a terminal and look for a startup message mentioning its filename or a missing dependency."
+    ],
+    "question": "What should I check for these tools?",
+    "choices": [
+      [
+        "openvino",
+        "The plug-in files require a configured runtime and model downloads."
+      ],
+      [
+        "gegl-effects",
+        "GEGL libraries use a separate search path."
+      ],
+      [
+        "gmic",
+        "The plug-in package and the standalone program serve different purposes."
+      ]
+    ],
+    "sources": [
+      [
+        "GIMP Python plug-in layout",
+        "https://developer.gimp.org/resource/writing-a-plug-in/tutorial-python/"
+      ],
+      [
+        "GIMP 3 release notes",
+        "https://www.gimp.org/release-notes/gimp-3.0.html"
+      ],
+      [
+        "GEGL filter locations",
+        "https://developer.gimp.org/resource/writing-a-filter/architecture-install/"
+      ]
+    ]
+  },
+  {
+    "slug": "digital-painting",
+    "label": "Digital painting",
+    "title": "GIMP tools and plugins for digital painting",
+    "description": "Set up a sketch, paint with textured strokes, adjust the silhouette and export variations without losing editable layers.",
+    "answer": "For a character study, separate the line art, local color and texture. GIMP’s brush tools cover the painting stage. A warp plug-in helps when a pose or silhouette needs a late adjustment.",
+    "steps": [
+      "Make a 1600 × 1600 canvas. Keep a pale background, a color layer and a transparent sketch layer above it. Use a hard tip for the silhouette and a second layer for exploratory lines.",
+      "Block in the main colors beneath the sketch. Try a MyPaint preset for texture on a separate layer. Paint a short sample at the final viewing size before filling the canvas.",
+      "For a small pose change, duplicate the layer and try Puppet Warp in GIMP 3.2. Anchor the shoulder and elbow before moving the wrist. Check overlapping edges at full resolution.",
+      "For an alternate colorway, duplicate the color layer and hide the first version. Save both in the XCF and export one PNG per visible combination."
+    ],
+    "question": "Which extras are worth installing?",
+    "choices": [
+      [
+        "paint-studio",
+        "Try individual legacy brush tips for dry or textured marks."
+      ],
+      [
+        "puppet-warp",
+        "Adjust a pose with pins on GIMP 3.2."
+      ],
+      [
+        "mesh-warp",
+        "Use a grid for broader shape changes on GIMP 3.2 or later."
+      ]
+    ],
+    "sources": [
+      [
+        "Using the MyPaint Brush tool",
+        "https://docs.gimp.org/3.0/en/gimp-tool-mypaint-brush.html"
+      ],
+      [
+        "GIMP brush formats and installation",
+        "https://docs.gimp.org/3.0/en/gimp-concepts-brushes.html"
+      ]
+    ]
+  },
+  {
+    "slug": "gimp-3-vs-2-10",
+    "label": "Version compatibility",
+    "title": "GIMP 3 vs 2.10 plugin compatibility and replacements",
+    "description": "Decide which GIMP 2.10 extensions need a new build, a replacement or a built-in command before migrating to GIMP 3.",
+    "answer": "Make a list of the commands you actually use. For each one, check the GIMP 3 build, the minimum minor version and the operating system before moving your workflow.",
+    "steps": [
+      "Record a sample task for each extension. For example, export three named layers from a copy of an XCF and keep the results for comparison.",
+      "Check whether the operation already ships with GIMP. Wavelet Decompose is built in, and DDS support has been included since 2.10.10. Test the built-in command before adding another copy.",
+      "For compiled extensions, select the build for your GIMP release and platform. For Python plug-ins, look for a GIMP 3 port. Check scripts individually even if they came from the same collection.",
+      "Repeat the sample task in GIMP 3. For a layer export, compare filenames, transparency and dimensions. Keep the old profile until your replacement workflow passes those checks."
+    ],
+    "question": "What can replace an older workflow?",
+    "choices": [
+      [
+        "export-layers",
+        "For the original GIMP 2.10 setup, check that Python 2 support is present."
+      ],
+      [
+        "batcher",
+        "For GIMP 3, test layer export and batch operations with Batcher."
+      ],
+      [
+        "dds",
+        "Check the built-in DDS importer and exporter before installing a legacy package."
+      ]
+    ],
+    "sources": [
+      [
+        "GIMP 3 release notes",
+        "https://www.gimp.org/release-notes/gimp-3.0.html"
+      ],
+      [
+        "GIMP Python plug-in layout",
+        "https://developer.gimp.org/resource/writing-a-plug-in/tutorial-python/"
+      ],
+      [
+        "Batcher installation requirements",
+        "https://kamilburda.github.io/batcher/docs/installation/"
+      ]
+    ]
+  },
+  {
+    "slug": "open-raw-images",
+    "label": "Open RAW files",
+    "title": "How to open RAW files in GIMP with darktable or RawTherapee",
+    "description": "Set up RAW import in GIMP and move from an older UFRaw workflow to darktable or RawTherapee.",
+    "answer": "GIMP can hand RAW development to an installed importer. If you followed an old UFRaw link, check which developers your current GIMP installation detects before looking for a legacy build.",
+    "steps": [
+      "Install darktable or RawTherapee from its project site. Open one camera file directly in the developer to confirm that your camera format is supported.",
+      "Restart GIMP and open Preferences → Image Import and Export. Find the RAW image importer setting and choose a detected application. A placeholder means GIMP has no registered importer.",
+      "Open a copy of the RAW file in GIMP. Adjust white balance and exposure in the developer, then return the developed image to GIMP for layer edits.",
+      "If the importer is missing, export a 16-bit TIFF from the developer and open it in GIMP. Save the layered edit as an XCF and keep the original RAW for another development pass."
+    ],
+    "question": "What comes after RAW development?",
+    "choices": [
+      [
+        "wavelet-decompose",
+        "Separate texture from broader tones for local retouching."
+      ],
+      [
+        "gmic",
+        "Preview effects on the developed image."
+      ]
+    ],
+    "sources": [
+      [
+        "Selecting a RAW importer",
+        "https://docs.gimp.org/3.0/en/gimp-prefs-import-export.html"
+      ],
+      [
+        "darktable downloads",
+        "https://www.darktable.org/install/"
+      ],
+      [
+        "RawTherapee downloads",
+        "https://rawtherapee.com/downloads/"
+      ]
+    ]
   }
 ]

@@ -109,7 +109,7 @@ export function listingCreditHTML(p) {
 
 export function downloadButtonsHTML(p) {
   return (p.releaseAssets || []).map(({ label, url }) =>
-    `<a class="btn btn-primary" href="${esc(url)}">${I('download')}${esc(label)}</a>`).join('');
+    `<a class="btn btn-primary" data-event="download/${p.slug}" href="${esc(url)}">${I('download')}${esc(label)}</a>`).join('');
 }
 
 export function listingViews({ catName, saved = new Set(), dateLabel = formatDate }) {
@@ -135,7 +135,7 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
       <div class="card-foot">
         ${esc([...platforms, KIND_LABEL[p.kind]].join(' \u00b7 '))}
         <div class="card-actions">
-          ${p.releaseAssets?.length === 1 ? `<a href="${esc(p.releaseAssets[0].url)}" aria-label="${esc(p.releaseAssets[0].label)} for ${esc(p.name)}">${p.kind === 'Source' ? 'Download source' : 'Download'}</a>` : ''}
+          ${p.releaseAssets?.length === 1 ? `<a data-event="download/${p.slug}" href="${esc(p.releaseAssets[0].url)}" aria-label="${esc(p.releaseAssets[0].label)} for ${esc(p.name)}">${p.kind === 'Source' ? 'Download source' : 'Download'}</a>` : ''}
           ${p.releaseAssets?.length > 1 ? `<a href="${pluginHref(p)}#downloads">Downloads</a>` : ''}
           <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View project${row ? '' : ' <span aria-hidden="true">&nearr;</span>'}</a>
           <a class="report-link" href="${esc(reportURL(p))}" title="Report Error / Request Removal" aria-label="Report issue or request removal of ${esc(p.name)}" target="_blank" rel="noopener noreferrer">Report issue</a>

@@ -214,7 +214,8 @@ ${ldTag}
       <div class="foot-col">
         <h2>Resources</h2>
         <a href="/guides/install/">Install guide</a>
-        ${guides.map(g => `<a href="/guides/${g.slug}/">${esc(g.label)}</a>`).join('\n        ')}
+        <a href="/guides/">All GIMP tutorials</a>
+        ${guides.slice(0, 3).map(g => `<a href="/guides/${g.slug}/">${esc(g.label)}</a>`).join('\n        ')}
         <a href="/guides/install/#migration">GIMP 3.x migration</a>
         <a href="/submit/">Submit an extension</a>
         <a href="https://docs.gimp.org" target="_blank" rel="noopener noreferrer">GIMP documentation ↗</a>
@@ -262,6 +263,7 @@ if (fs.existsSync(srcImgDir)) {
 const brandDir = path.join(srcImgDir, 'brand');
 fs.copyFileSync(path.join(brandDir, 'mark.svg'), path.join(dist, 'favicon.svg'));
 fs.copyFileSync(path.join(brandDir, 'favicon.ico'), path.join(dist, 'favicon.ico'));
+fs.copyFileSync(path.join(brandDir, 'favicon.png'), path.join(dist, 'favicon.png'));
 writeFile('site.webmanifest', JSON.stringify({
   name: 'gimpplugins',
   short_name: 'gimpplugins',
@@ -294,7 +296,8 @@ const v3n = plugins.filter((p) => supportsGimp3(p)).length;
 const geglN = plugins.filter((p) => p.kind === 'GEGL').length;
 const byId = (id) => plugins.find((p) => p.id === id);
 const guideHref = guide => `/guides/${guide.slug}/`;
-const guideLinks = guides.map(g => `<a class="pop-chip" href="${guideHref(g)}">${esc(g.label)}</a>`).join('');
+const guideLinks = guides.slice(0, 3).map(g => `<a class="pop-chip" href="${guideHref(g)}">${esc(g.label)}</a>`).join('')
+  + '<a class="pop-chip" href="/guides/">All tutorials</a>';
 const homeVersionHelp = `<section class="section collection-intro">
   <h2>Find extensions for your GIMP version</h2>
   <p>Open <strong>Help → About GIMP</strong> to check which version you have. Start with the <a href="${versionPath('3.x')}">GIMP 3.x directory</a> or the <a href="${versionPath('2.10')}">GIMP 2.10 directory</a>, then check the listing for builds for your operating system. The <a href="/guides/install/">installation guide</a> shows where to put plug-ins, scripts, filters, and brushes.</p>
@@ -315,13 +318,29 @@ writeFile('index.html', layout({
 }));
 addUrl('/');
 
+const guideIndex = { name: 'Tutorials', path: '/guides/' };
+const guideTrailRoot = [HOME, guideIndex];
+writeFile('guides/index.html', layout({
+  title: 'GIMP tutorials for editing, plugins and brushes | GIMP Plugins',
+  description: 'Learn how to install and troubleshoot GIMP extensions, edit photos, paint, remove backgrounds and export images with step-by-step tutorials.',
+  canonicalPath: guideIndex.path, nav: 'docs', trail: guideTrailRoot,
+  body: `<div class="page"><div class="wrap">${breadcrumbsHTML(guideTrailRoot)}
+    <h1 class="page-h1">GIMP tutorials</h1>
+    <p class="page-lead">Setting up a new extension? <a class="link" href="/guides/install/">Find your installation folder</a>.</p>
+    <section class="related-plugins"><h2>Choose a task</h2><div>
+      ${guides.map(g => `<a href="${guideHref(g)}"><strong>${esc(g.title)}</strong><span>${esc(g.description)}</span></a>`).join('')}
+    </div></section></div></div>`
+}));
+addUrl(guideIndex.path);
+
 for (const guide of guides) {
   const path = guideHref(guide);
-  const trail = [HOME, { name: guide.label, path }];
+  const trail = [...guideTrailRoot, { name: guide.label, path }];
+  writeFile(`events/guide/${guide.slug}.txt`, 'ok');
   const options = guide.choices.map(([id, reason]) => {
     const plugin = byId(id);
     if (!plugin) throw new Error(`Unknown plugin ${id} in ${path}`);
-    return `<a href="${pluginHref(plugin)}"><strong>${esc(plugin.name)}</strong><span>${esc(reason)}</span></a>`;
+    return `<a href="${pluginHref(plugin)}" data-event="guide/${guide.slug}"><strong>${esc(plugin.name)}</strong><span>${esc(reason)}</span></a>`;
   });
   const body = `<div class="page"><div class="wrap">
     ${breadcrumbsHTML(trail)}
@@ -344,7 +363,7 @@ for (const guide of guides) {
       headline: guide.title,
       inLanguage: 'en',
       citation: guide.sources.map(([, url]) => url),
-      mentions: guide.choices.map(([id]) => ({ name: byId(id).name, url: SITE_URL + pluginHref(byId(id)), '@type': 'SoftwareApplication' }))
+      mentions: guide.choices.map(([id]) => ({ name: byId(id).name, url: SITE_URL + pluginHref(byId(id)), '@type': byId(id).type === 'brush' ? 'CreativeWork' : 'SoftwareApplication' }))
     }
   }));
   addUrl(path);
@@ -467,6 +486,7 @@ for (const c of cats) {
 
 // 4. /plugins/<slug>/
 for (const p of plugins) {
+  if (p.releaseAssets?.length) writeFile(`events/download/${p.slug}.txt`, 'ok');
   const dlURL = p.dlUrl || p.url;
   const taskLinks = guides.filter(g => g.choices.some(([id]) => id === p.id))
     .map(g => `<p><a class="link" href="${guideHref(g)}">${esc(g.title)}</a></p>`).join('');
@@ -598,6 +618,10 @@ writeFile('_headers', `/*
 
 ${pageHeaders}
 
+/events/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -618,6 +642,8 @@ ${pageHeaders}
   Access-Control-Allow-Origin: *
 `);
 writeFile('_redirects', `/plugins/deevad/ /categories/paint/ 301
+/plugins/ufraw/ /guides/open-raw-images/ 301
+/plugins/darktable/ /guides/open-raw-images/ 301
 /plugins /extensions/?type=plugin 301
 /scripts /extensions/?type=script 301
 /brushes /extensions/?type=brush 301
