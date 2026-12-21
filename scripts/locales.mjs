@@ -81,7 +81,11 @@ export function renderLocale(page, locale, byId) {
     ai: tier ? [4, 7, 5, 1] : [4, 5, 1],
     batch: [3], photoshop: [2, 0, 6, 3]
   }[topic] || [];
-  const listings = cardIndexes.map(index => [...cards[index], locale.cards[index] || tier.extraCards[index - 6]]);
+  const listings = cardIndexes.map(index => {
+    const description = locale.cards[index] || tier?.extraCards[index - 6];
+    if (!description?.trim()) throw new Error(`Missing ${page.lang} description for ${cards[index][0]}`);
+    return [...cards[index], description];
+  });
   if (topic === 'home' && tier) {
     for (const [id, description] of Object.entries(tier.hubPlugins)) {
       const plugin = byId(id);
