@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "Liquid Rescale dialog showing target dimensions and a feature preservation mask",
+  "summary": "Liquid Rescale changes the aspect ratio of an image using seam carving. It preferentially removes or inserts paths through less prominent image areas instead of stretching every pixel by the same amount. It can help narrow a landscape banner when the sky and open background give the algorithm room to work. Use a preservation mask around the subject and preview modest size changes first. This is a legacy plug-in whose installability depends on your GIMP build.",
+  "platforms": {
+    "Windows": [
+      "Open <strong>Help → About</strong> and record your GIMP version. The <a href=\"https://liquidrescale.wikidot.com/en:download-page\">Liquid Rescale download page</a> covers legacy installers. Verify the supported GIMP API, system version and architecture before running an executable. The fact that an old download is still listed does not establish that it runs with a current GIMP 2.10 or 3.x build.",
+      "When the author provides a compatible package, close GIMP and follow the supplied instructions for its binary and any dependencies. In GIMP, <strong>Edit → Preferences → Folders → Plug-ins</strong> identifies the profile that will load a manual install. The <a href=\"/install/windows/\">Windows plugin install guide</a> explains how to check where files belong. Keep backups when adding old components to an existing editor.",
+      "Reopen the targeted GIMP app, load a disposable image and look for <strong>Layer → Liquid Rescale</strong>. If the entry is missing after a complete restart, check package compatibility before copying libraries between versions. Keep your main GIMP profile separate if the legacy package requires an older copy."
+    ],
+    "Linux": [
+      "Check whether your distribution offers Liquid Rescale for the exact GIMP build you use. The upstream <a href=\"https://liquidrescale.wikidot.com/en:download-page-sources\">source build notes</a> refer to the older GIMP development headers and <code>liblqr</code>. Having the Liquid Rescale library installed does not by itself add a GIMP plug-in.",
+      "For a native build, use the upstream instructions and check which GIMP executable and headers the build system detects. Quit GIMP before copying the resulting plug-in. Compare the install location to <strong>Edit → Preferences → Folders → Plug-ins</strong>, and check the <a href=\"/install/linux/\">native and sandboxed paths guide</a> if GIMP comes from another packaging system.",
+      "Restart GIMP and open <strong>Layer → Liquid Rescale</strong> with a normal pixel layer selected. A matching Flatpak extension can be an option for an older installed GIMP branch when available. A native build or extension that targets another branch is not interchangeable with your current copy."
+    ],
+    "macOS": [
+      "Check the publisher’s download notes for a release that names your GIMP version and architecture. The older macOS packages can predate current GIMP and Apple silicon. Confirm the exact distribution requirements instead of treating a historic Mac listing as evidence for your current host.",
+      "If you have a compatible package, quit GIMP and install using its documented method. Open <strong>GIMP → Preferences → Folders → Plug-ins</strong> to identify the active user directory for a manual installation. Use the <a href=\"/install/mac/\">macOS GIMP plug-ins guide</a> to identify the correct profile and keep legacy dependencies separate from other GIMP versions.",
+      "Reopen the matching GIMP app, select a raster layer and look under <strong>Layer → Liquid Rescale</strong>. If you cannot identify a compatible build and only need a banner crop, use the Crop tool with a fixed aspect ratio, then reposition the crop around the subject. If the crop removes areas you need, extend the canvas or use an alternative workflow below."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Wide landscape illustration with open sky and a dark tree near the centre"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "A narrower illustrated landscape with less open space and the same size and shape of tree"
+    },
+    "prose": [
+      "The illustration shows the intended trade-off. To try the workflow, duplicate a wide landscape image and set a slightly narrower target. Create a mask around the tree or person you want to preserve before running the resize. Check the output at a modest reduction first so you can spot distortions around edges and transitions between sky and foreground.",
+      "Compare the result to an ordinary crop at the same aspect ratio. If seam carving bends a horizon, distorts a building, or creates duplicate details, reduce the amount of resizing. A small crop combined with a small content-aware resize can be easier to correct than an extreme change in a single operation. Keep the original XCF or imported layer for comparison."
+    ]
+  },
+  "limits": [
+    "A preservation mask steers the operation but cannot guarantee an undistorted subject when the target is much narrower than the source.",
+    "Seam carving is a poor fit for repeating geometry, straight architectural lines and text if seams must pass through them.",
+    "The older upstream build instructions do not establish support for current GIMP versions. Use a known-compatible package for your actual app."
+  ],
+  "alternatives": [
+    [
+      "mesh-warp",
+      "moves a controllable grid across a layer when the required deformation is local and intentional."
+    ],
+    [
+      "openfill",
+      "can generate an extension outside the original image on a supported GIMP 3.2 and ComfyUI setup."
+    ]
+  ]
+}
