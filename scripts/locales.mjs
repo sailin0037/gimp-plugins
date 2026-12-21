@@ -1,4 +1,4 @@
-import { PATHS, esc, guidePathsFor } from '../src/shared.mjs';
+import { PATHS, esc, guidePathsFor, pluginHref } from '../src/shared.mjs';
 import { packagePluginPaths } from './landing-pages.mjs';
 
 const englishPaths = {
@@ -52,7 +52,7 @@ export function localizedRoutes(locales, tier1) {
   return { pages, groups, redirects };
 }
 
-export function renderLocale(page, locale) {
+export function renderLocale(page, locale, byId) {
   const { topic, heading, intro } = page;
   const tier = locale.tier;
   const [directory, install, ai, , , , , officialLabel, englishLabel] = locale.ui;
@@ -78,13 +78,19 @@ export function renderLocale(page, locale) {
     ai: tier ? [4, 7, 5, 1] : [4, 5, 1],
     batch: [3], photoshop: [2, 0, 6, 3]
   }[topic] || [];
+  const listings = cardIndexes.map(index => [...cards[index], locale.cards[index] || tier.extraCards[index - 6]]);
+  if (topic === 'home' && tier) {
+    for (const [id, description] of Object.entries(tier.hubPlugins)) {
+      const plugin = byId(id);
+      if (!plugin) throw new Error(`Unknown localized plugin: ${id}`);
+      listings.push([plugin.name, pluginHref(plugin), description]);
+    }
+  }
   const selection = `<section class="localized-cards" aria-label="${esc(locale.navLabels[topic] || directory)}">
-    ${cardIndexes.map(index => {
-      const [name, href] = cards[index];
-      return `<article class="card"><h2>${esc(name)}</h2><p class="card-desc">${esc(locale.cards[index] || tier.extraCards[index - 6])}</p>
+    ${listings.map(([name, href, description]) =>
+      `<article class="card"><h2>${esc(name)}</h2><p class="card-desc">${esc(description)}</p>
         <a class="link" href="${esc(href)}"${href.startsWith('/') ? ' hreflang="en"' : ''}>${esc(href.startsWith('/') ? englishLabel : 'GitHub')}<span class="sr-only"> (${esc(name)})</span></a>
-      </article>`;
-    }).join('')}
+      </article>`).join('')}
   </section>`;
   return `<div class="page"><div class="wrap"><article class="docs task-guide">
     <h1>${esc(heading)}</h1><p class="lead">${esc(intro)}</p>

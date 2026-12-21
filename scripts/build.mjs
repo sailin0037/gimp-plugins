@@ -647,7 +647,7 @@ for (const page of translatedPages) {
   const locale = locales[page.lang];
   writeFile(`${page.path.slice(1)}index.html`, layout({
     title: page.title, description: page.intro, canonicalPath: page.path, lang: page.lang,
-    schema: { '@type': 'WebPage' }, body: renderLocale(page, locale)
+    schema: { '@type': 'WebPage' }, body: renderLocale(page, locale, byId)
   }));
   addUrl(page.path);
 }

@@ -72,8 +72,14 @@
     ],
     "extraCards": [
       "Nutze Schatten, Konturen und weitere Ebeneneffekte aus GEGL.",
-      "F?lle Bildbereiche, erweitere die Leinwand oder erstelle eine Ebenenmaske mit ComfyUI."
-    ]
+      "Fülle Bildbereiche, erweitere die Leinwand oder erstelle eine Ebenenmaske mit ComfyUI."
+    ],
+    "hubPlugins": {
+      "openfill": "Entferne Objekte, erweitere die Leinwand oder stelle Motive als Ebenenmaske frei. Die Betaversion benötigt GIMP 3.2 und ComfyUI.",
+      "gimp-upscale": "Vergrößere Fotos oder Illustrationen lokal mit Real-ESRGAN. Für Windows und Linux gibt es getrennte Ausgaben für GIMP 3.0 und 2.10.",
+      "mesh-warp": "Verforme eine Ebene mit einem anpassbaren Gitternetz. Für GIMP 3.2 oder neuer.",
+      "pandora": "Ordne überlappende Fotos auf einzelnen Ebenen an, um ein Panorama in GIMP 3 manuell zusammenzusetzen."
+    }
   },
   "fr": {
     "routes": [
@@ -148,8 +154,14 @@
     ],
     "extraCards": [
       "Appliquez des ombres, des contours et d?autres effets de calque GEGL.",
-      "Reconstituez une zone, agrandissez la toile ou cr?ez un masque de calque avec ComfyUI."
-    ]
+      "Reconstituez une zone, agrandissez la toile ou créez un masque de calque avec ComfyUI."
+    ],
+    "hubPlugins": {
+      "openfill": "Effacez un objet, agrandissez la toile ou détourez un sujet avec un masque de calque. Cette version bêta nécessite GIMP 3.2 et ComfyUI.",
+      "gimp-upscale": "Agrandissez vos photos ou illustrations en local avec Real-ESRGAN. Des versions pour GIMP 3.0 et 2.10 sont disponibles sous Windows et Linux.",
+      "mesh-warp": "Déformez un calque à l’aide d’une grille de contrôle personnalisable. Pour GIMP 3.2 ou une version ultérieure.",
+      "pandora": "Disposez des photos qui se chevauchent sur des calques pour assembler un panorama manuellement dans GIMP 3."
+    }
   },
   "es": {
     "routes": [
@@ -224,7 +236,13 @@
     ],
     "extraCards": [
       "Aplica sombras, contornos y otros efectos GEGL a las capas.",
-      "Rellena zonas, ampl?a el lienzo o genera una m?scara de capa con ComfyUI."
-    ]
+      "Rellena zonas, amplía el lienzo o genera una máscara de capa con ComfyUI."
+    ],
+    "hubPlugins": {
+      "openfill": "Elimina objetos, amplía el lienzo o recorta el sujeto con una máscara de capa. La versión beta requiere GIMP 3.2 y ComfyUI.",
+      "gimp-upscale": "Amplía fotos o ilustraciones en local con Real-ESRGAN. Hay versiones para GIMP 3.0 y 2.10 en Windows y Linux.",
+      "mesh-warp": "Deforma una capa con una cuadrícula de control personalizable. Para GIMP 3.2 o posterior.",
+      "pandora": "Coloca fotos solapadas en distintas capas para montar un panorama a mano en GIMP 3."
+    }
   }
 }
