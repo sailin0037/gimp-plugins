@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "GEGL Effects Continual dialog with controls for the outline and shadow of a text layer",
+  "summary": "GEGL Effects Continual adds layer styling controls for text and other artwork with transparency. Add an outline so lettering stays legible over a busy photo, or use a shadow and bevel to give a flat logo more separation from its background. GIMP 3 can keep the effect on the layer so you can change the style later. The GIMP 2.10 workflow applies the operation through the GEGL tool and requires preparation of the layer bounds.",
+  "platforms": {
+    "Windows": [
+      "Check <strong>Help → About</strong> for your GIMP version and read the <a href=\"https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects\">GEGL Effects release instructions</a>. Choose the compiled Windows package for your architecture. If the author lists helper operations with the package, keep those libraries with the main effect. Downloading the GitHub source ZIP will leave you with files for compiling and no loadable DLL.",
+      "Quit GIMP and open <code>%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\</code> in File Explorer. Create the missing folders if necessary and copy the release libraries as the author directs. Put the DLLs in the GEGL location. <strong>Edit → Preferences → Folders → Plug-ins</strong> shows the separate directory used by GIMP executive plug-ins. The two folder types serve different purposes.",
+      "Open GIMP 3, add a Text layer, press <kbd>Esc</kbd> to finish typing and use <strong>Filters → Text Styling</strong> or press <kbd>/</kbd> and search for <strong>GEGL Effects Continual</strong>. In GIMP 2.10, select <strong>Layer → Layer to Image Size</strong>, then find the effect in <strong>Tools → GEGL Operation</strong>."
+    ],
+    "Linux": [
+      "Check whether GIMP comes from a distribution package or Flatpak. For a native installation, follow the upstream release instructions for the compiled Linux libraries that match the host and GEGL version. Close GIMP and place the effect and its required companion operations under <code>~/.local/share/gegl-0.4/plug-ins/</code> according to the archive instructions.",
+      "For a sandboxed GIMP, confirm the author supports your packaging method and that GEGL can access the library path from inside that app. Start with the <a href=\"/install/linux/\">Linux plug-in folder guide</a>. Copying a host binary into an app-specific directory does not fix a library dependency mismatch. Prefer a build intended for the same package environment as your GIMP.",
+      "Restart GIMP. Select some text on a transparent layer and search for <strong>GEGL Effects Continual</strong> with <kbd>/</kbd> in GIMP 3. In GIMP 2.10, first use <strong>Layer → Layer to Image Size</strong>, then select the operation under <strong>Tools → GEGL Operation</strong>. If the operation is absent, confirm that the library was extracted and that its architecture matches the platform."
+    ],
+    "macOS": [
+      "The catalog lists Windows and Linux release packages. Check the author’s current releases for a build that explicitly names your macOS version and processor. A Windows DLL or Linux shared object cannot be loaded by the Mac build. The project’s source can serve as a starting point for a local build only when its dependencies and GIMP’s GEGL runtime are available.",
+      "If you have a documented Mac package, quit GIMP and follow its GEGL installation instructions. The <a href=\"/install/mac/\">GIMP plug-ins on macOS guide</a> explains how to tell apart the main GIMP profile and the GEGL library location. Keep the architecture and dependencies consistent with your installed GIMP as you follow the package steps.",
+      "Reopen GIMP and search for <strong>GEGL Effects Continual</strong> with <kbd>/</kbd>. If there is no documented Mac build for your setup, try GIMP’s built-in <strong>Filters → Light and Shadow → Drop Shadow</strong> on a transparent text layer. This gives the basic separation effect with no third-party library."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Plain blue lettering on a light background"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "The same lettering with a contrasting outline and offset dark shadow"
+    },
+    "prose": [
+      "The illustration shows the edge separation to aim for. Put a short title over your background, select the text layer and start with a narrow, dark outline. Use a small shadow offset and check the title at the actual export size. The details that look sharp at 200 percent zoom can blur together once the design becomes a thumbnail.",
+      "Make two exports to compare an outline-only version with an outline and shadow. If the shadow is chopped at the text layer edge, check the layer bounds and the filter settings. Save the editable XCF as well as the final PNG. Try changing a word in the XCF to see whether your GIMP version preserves the style on edited text."
+    ]
+  },
+  "limits": [
+    "The effect works on artwork and its alpha. It cannot recover a separate editable text layer from a flattened JPEG.",
+    "GIMP 2.10 uses a different workflow and cannot provide the same live editing as a GIMP 3 layer filter.",
+    "Projects that rely on a custom GEGL operation can behave differently when opened on a machine without the same installed libraries."
+  ],
+  "alternatives": [
+    [
+      "gmic",
+      "adds a wider selection of pixel filters and graphical effects for exported artwork."
+    ],
+    [
+      "smart-objects",
+      "helps when you need to reuse linked artwork across GIMP 3.2 compositions."
+    ]
+  ]
+}
