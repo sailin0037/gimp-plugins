@@ -40,6 +40,10 @@
       [
         "Bilder verkleinern und fürs Web speichern",
         "Füge eine Skalierung hinzu und behalte das Seitenverhältnis bei. Bei 1600 Pixeln Breite wird aus 4000 × 3000 ein Bild mit 1600 × 1200 Pixeln. Exportiere in einen leeren Ordner. JPEG eignet sich für Fotos, WebP und PNG für Dateien mit Transparenz. Prüfe Größe und Bildqualität vor dem gesamten Stapel."
+      ],
+      [
+        "Produktbilder mit festen Abmessungen",
+        "Wenn der Shop quadratische Bilder verlangt, skaliere das Motiv proportional und passe erst danach die Leinwand an. So bleiben die Proportionen erhalten. Prüfe, ob die Produktkanten beim Zuschneiden abgeschnitten werden und ob der Rand bei hellen und dunklen Motiven gleichmäßig aussieht."
       ]
     ],
     "aiSections": [
@@ -122,6 +126,10 @@
       [
         "Redimensionner et exporter pour le Web",
         "Ajoutez une action de mise à l’échelle en conservant les proportions. Une photo de 4000 × 3000 ramenée à 1600 pixels de large doit mesurer 1600 × 1200 pixels. Exportez vers un dossier vide, en JPEG pour les photos ou en PNG ou WebP pour préserver la transparence. Contrôlez les fichiers avant de lancer tout le lot."
+      ],
+      [
+        "Préparer une galerie avec des photos verticales et horizontales",
+        "Si la galerie limite le bord le plus long à 1600 pixels, comparez une photo de 4000 × 3000 et un portrait de 3000 × 4000. Les sorties doivent mesurer 1600 × 1200 et 1200 × 1600 pixels. Vérifiez également que les noms des fichiers permettent de retrouver les originaux."
       ]
     ],
     "aiSections": [
@@ -204,6 +212,10 @@
       [
         "Redimensionar y guardar para web",
         "Añade una acción de escalado y conserva la proporción. Si una foto de 4000 × 3000 pasa a 1600 píxeles de ancho, debe medir 1600 × 1200 píxeles. Elige una carpeta de salida vacía, JPEG para fotos o WebP y PNG si necesitas transparencia. Comprueba los archivos de prueba antes de procesar el lote completo."
+      ],
+      [
+        "Comprobar gráficos con transparencia",
+        "Para exportar iconos en lote, prueba primero un gráfico con bordes semitransparentes. Abre el resultado sobre un fondo claro y otro oscuro. Si aparece un rectángulo opaco, revisa el canal alfa de la imagen y vuelve a exportar en PNG o WebP con transparencia."
       ]
     ],
     "aiSections": [

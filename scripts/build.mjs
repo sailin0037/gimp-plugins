@@ -10,6 +10,7 @@ import {
 import { compatibilityHTML, installationHTML, relatedHTML } from './details.mjs';
 import { disabledPluginHelp, englishLandingPages, installAnswer, installFAQ, installLinks, taskExtras } from './landing-pages.mjs';
 import { localizedRoutes, renderLocale } from './locales.mjs';
+import { renderSitemap } from './sitemap.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -501,6 +502,31 @@ for (const collection of [
 
 // 3. /categories/<slug>/
 const categoryHelp = {
+  raw: `<section class="collection-intro docs">
+    <h2>Develop a RAW file before retouching it</h2>
+    <p>For GIMP 3, start with <a href="/guides/open-raw-images/">darktable or RawTherapee</a>. These RAW developers let you set white balance, recover highlights and correct exposure before GIMP opens the developed image for layer editing. If GIMP cannot see the importer, you can develop the file separately and bring a 16-bit TIFF into GIMP.</p>
+    <p>Use <a href="/plugins/photoflow/">PhotoFlow</a> to research an older non-destructive workflow. Its GIMP compatibility is unverified. If you only need to improve an existing JPEG, look in <a href="/categories/correct/">Correction</a> for options that work directly on the developed image.</p>
+  </section>`,
+  anim: `<section class="collection-intro docs">
+    <h2>Preview an animated GIF using GIMP’s built-in tools</h2>
+    <p>Start with a small image and three layers. Order the layers from first frame at the bottom to last frame at the top. Add a timing suffix such as <code>(150ms)</code> to each layer name, then check the sequence with <a href="https://docs.gimp.org/3.0/en/plug-in-animationplay.html">Filters → Animation → Playback</a>. In the GIF export dialog, select the animation option before saving.</p>
+    <p><a href="/plugins/gap/">GIMP Animation Package (GAP)</a> is a historical tool for frame-by-frame work. Check the edition before trying it. For sprite artwork, <a href="/plugins/tilemap-gb/">Tilemap GB</a> targets older GIMP releases and a different output format.</p>
+  </section>`,
+  ui: `<section class="collection-intro docs">
+    <h2>Change GIMP’s layout without losing your settings</h2>
+    <p>If you only want larger icons, different colors or a less crowded workspace, use the built-in theme and icon theme preferences and move the docks you use most. For a fuller change to Photoshop-style shortcuts and panel placement, see the <a href="/photoshop-to-gimp/">PhotoGIMP setup guide</a>.</p>
+    <p>Before applying a workspace patch, launch and close your current GIMP release, back up its profile, and follow the patch’s version-specific instructions. Keep the backup until you have checked the shortcuts you normally use. PhotoGIMP changes the workspace rather than adding Photoshop’s filters. Find image effects in the <a href="/filters/">filters guide</a>.</p>
+  </section>`,
+  paint: `<section class="collection-intro docs">
+    <h2>Try a brush before installing an entire preset pack</h2>
+    <p>For clean outlines use a small hard brush. For shading compare a soft tip at low opacity, and for repeated texture try a GIH brush. Draw the same stroke on a separate layer with each tip so the test is easy to compare. The <a href="/guides/free-gimp-brushes/">free brushes guide</a> explains how to make that test sheet.</p>
+    <p><a href="/plugins/paint-studio/">GIMP Paint Studio</a> was published for GIMP 2.8. If you use a newer release, try individual compatible brush files in your personal brush folder and refresh the Brushes dialog. Keep older tool presets and workspace files separate until you know they suit your setup.</p>
+  </section>`,
+  correct: `<section class="collection-intro docs">
+    <h2>Choose between lens correction and sharpening</h2>
+    <p>If straight lines bow near the edges of a photo, fix the geometry before cropping. For RAW files, check the camera and lens profile in your <a href="/guides/open-raw-images/">RAW developer</a>. For a JPEG, try the built-in <a href="https://docs.gimp.org/3.0/en/gimp-filter-lens-distortion.html">Lens Distortion filter</a> on a copy and check straight edges against a guide.</p>
+    <p>If the problem is softness rather than distortion, compare a small area at full size before sharpening. <a href="/plugins/lensfun/">GIMP Lensfun</a> and <a href="/plugins/refocus-it/">Refocus-it</a> are older plug-ins. Use their listing details to check compatibility before installing.</p>
+  </section>`,
   retouch: `<section class="collection-intro docs">
     <h2>Remove an object or retouch texture</h2>
     <p>Use <a href="/plugins/resynthesizer/">Resynthesizer</a> to fill a selection with nearby texture. The <a href="/remove-objects/">object removal guide</a> explains when to use Heal Selection and when to switch to GIMP’s built-in Clone or Heal tool.</p>
@@ -672,8 +698,6 @@ writeFile('404.html', layout({
 }));
 
 // 8. sitemap.xml & robots.txt
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((url) => `  <url><loc>${esc(url)}</loc></url>`).join('\n')}\n</urlset>\n`;
-writeFile('sitemap.xml', sitemap);
 writeFile('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 
@@ -698,6 +722,10 @@ writeFile('_headers', `/*
   Content-Security-Policy: default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'sha256-${themeHash}' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://github.com
 
 ${pageHeaders}
+
+/sitemap.xml
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
 
 /events/*
   Cache-Control: no-store
@@ -742,4 +770,6 @@ ${localizedRedirects.map(([from, to]) => `${from} ${to} 301`).join('\n')}
 /upload /submit/ 301
 `);
 
+const lastModified = JSON.parse(fs.readFileSync(path.join(root, 'data/sitemap-lastmod.json'), 'utf8'));
+writeFile('sitemap.xml', renderSitemap({ dist, origin: SITE_URL, urls: sitemapUrls, lastModified }));
 console.log(`Built ${sitemapUrls.length} static pages into dist/ (assets: ${cssFile}, ${jsFile})`);

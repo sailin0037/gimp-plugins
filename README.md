@@ -71,6 +71,8 @@ npx wrangler pages deploy dist --project-name gimpplugins --branch main
 
 Once the [live sitemap](https://gimpplugins.com/sitemap.xml) matches the build, run `npm run indexnow`. The script verifies the deployed sitemap and key before submitting URLs.
 
+Update `data/sitemap-lastmod.json` with the publication date when a canonical page gets a meaningful content, compatibility, or download change. Leave out a date when the last substantive edit is unknown. Builds check that each sitemap URL has distinct main content, allows indexing, declares its own canonical URL and is reachable from the homepage within three links.
+
 For a fork, set `GIMPPLUGINS_SITE_URL` to your HTTPS origin before building. Update the GitHub issue destination in [src/shared.mjs](src/shared.mjs) and use your own hosting project.
 
 ## Credits

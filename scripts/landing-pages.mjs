@@ -17,6 +17,17 @@ const installNotes = {
   mac: 'In Finder, use Go → Go to Folder and paste the path. Check whether the build supports Apple silicon or Intel. For a trusted script, mark its entry file executable before restarting.',
   linux: 'On Ubuntu or another Linux distribution, first identify whether you installed GIMP through APT, Flatpak or Snap. For a trusted native Python plug-in, run <code>chmod +x my-tool.py</code> from the plug-in’s own folder.'
 };
+const osExamples = {
+  windows: `<h2>Find the install used by your Windows shortcut</h2>
+    <p>If GIMP 3.0 and 3.2 are both installed, start the one you normally use and check Help → About GIMP before running an installer. In File Explorer, enable file name extensions before copying an extracted package. This makes it easier to spot an unpacked <code>.exe</code> or <code>.py</code> and a folder accidentally nested one level too deep.</p>
+    <p>To test a real example, follow the <a href="/guides/install-gmic-windows/">G’MIC-Qt Windows walkthrough</a> and open a preview from the Filters menu after restarting.</p>`,
+  mac: `<h2>Check macOS architecture and the active GIMP profile</h2>
+    <p>Use About This Mac to identify Apple silicon or Intel before choosing a binary. A download built for a different architecture or a different GIMP API may appear in the profile folder without adding a menu command. Check the plug-in author's macOS instructions for dependencies and packaging.</p>
+    <p>For a workspace patch such as <a href="/plugins/photogimp/">PhotoGIMP</a>, follow the project’s profile instructions. A workspace patch installs into the profile itself, with a backup first, while a regular plug-in belongs in the plug-ins folder.</p>`,
+  linux: `<h2>Choose a package that fits your GIMP installation</h2>
+    <p>A distro plug-in package is built for that distro’s GIMP and libraries. Compare the GIMP version in your package manager with Help → About GIMP if you have more than one installation. For example, check the <a href="/plugins/resynthesizer/">Resynthesizer listing</a> for the GIMP 3 build and companion scripts before installing a distro package or a Flatpak extension.</p>
+    <p>A host Python package may be invisible to a Flatpak plug-in. Use the upstream setup for your GIMP package when adding a Python dependency.</p>`
+};
 
 export const installLinks = `<ul>${Object.entries(PATHS).map(([os, { label }]) =>
   `<li><a href="/install/${os}/">Install GIMP plugins on ${label}</a></li>`).join('')}</ul>`;
@@ -40,6 +51,7 @@ export const installPages = Object.entries(PATHS).map(([os, { label }]) => {
     description: `Find the ${label} plug-in folders for GIMP 3.0, 3.2 and 2.10. Install downloads and troubleshoot missing commands.`,
     schema: installFAQ(answer),
     content: `<div class="det-install-card">${installPathsHTML(rows.slice(0, 4))}</div>
+      ${osExamples[os]}
       <h2>Install and find a plug-in</h2>
       <ol>
         <li>Check Help → About GIMP. Download the release for that version and system from the author, then extract the archive.</li>
@@ -104,6 +116,8 @@ sudo snap connect gimp:gimp-plugins openvino-ai-plugins-gimp:gimp-plugins</code>
       description: 'Find out what happened to the old GIMP Plugin Registry, what Debian packages and where to find maintained extensions.',
       content: `<h2>What happened to the official registry?</h2><p>GIMP retired the old registry.gimp.org site. The <a href="https://www.gimp.org/registry/">GIMP registry notice</a> explains the shutdown and points to the archived material. This independent directory lists current author links and identifies legacy tools.</p>
         <h2>Debian’s gimp-plugin-registry package</h2><p>Debian Bookworm lists <code>gimp-plugin-registry</code> as a package for the GIMP 2 generation. Debian tracks its <a href="https://bugs.debian.org/1088056">GIMP 3 incompatibility</a>. Run <code>apt policy gimp gimp-plugin-registry</code> to see what your Debian release offers. For GIMP 3, verify each tool’s current upstream package or port.</p>
+        <h2>Find a replacement for an archived plug-in</h2>
+        <p>Identify the command you used in the old registry entry, then compare supported GIMP versions and packaging. For example, <a href="/plugins/batcher/">Batcher</a> handles batch jobs in GIMP 3, and <a href="/plugins/dds/">DDS import and export</a> already ships with current GIMP releases. For archived scripts, look for an explicit GIMP 3 port before copying them into your profile.</p>
         <p><a href="https://packages.debian.org/bookworm/gimp-plugin-registry">Debian Bookworm package details</a> · <a href="/extensions/">Browse the maintained directory</a> · <a href="/starter-pack/">GIMP 3 starter pack</a></p>`
     },
     {

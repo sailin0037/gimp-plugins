@@ -150,6 +150,10 @@
     ]
   },
   "pt": {
+    "hubSections": [
+      ["Escolher o primeiro plug-in", "Para corrigir ruído ou testar um efeito, abra uma foto no G’MIC-Qt e compare o resultado com a camada original. Se precisa exportar dezenas de imagens com o mesmo tamanho, comece pelo Batcher e faça um teste com dois arquivos de proporções diferentes."],
+      ["Confira a versão antes de instalar", "Veja em Ajuda → Sobre o GIMP se você usa 3.0, 3.2 ou 2.10. Uma extensão feita para a série 2.10 precisa de uma versão adaptada ao GIMP 3. Para testar o PhotoGIMP, guarde uma cópia das configurações atuais antes de substituir as preferências e os atalhos."]
+    ],
     "name": "Português",
     "og": "pt_BR",
     "ui": [
@@ -193,6 +197,10 @@
     ]
   },
   "it": {
+    "hubSections": [
+      ["Dalla foto al file da consegnare", "Per riparare un piccolo difetto su una superficie con una trama ripetuta, prova Resynthesizer su una copia del livello. Se devi consegnare decine di immagini, usa Batcher per esportare due file di prova e controlla dimensioni, nome e formato prima di elaborare l’intera cartella."],
+      ["Scegli la versione corretta", "Controlla la versione in Aiuto → Informazioni su GIMP e verifica i requisiti del singolo progetto. Per cambiare soltanto aspetto o scorciatoie con PhotoGIMP, salva prima una copia del profilo. Per aggiungere effetti fotografici, usa invece G’MIC e prova il filtro su un livello duplicato."]
+    ],
     "name": "Italiano",
     "og": "it_IT",
     "ui": [

@@ -65,7 +65,7 @@ export function renderLocale(page, locale, byId) {
   }).join('') + ['flatpak', 'snap'].map(pkg =>
     folder(pkg === 'flatpak' ? 'Flatpak (Linux)' : 'Snap (Linux)', packagePluginPaths[pkg])).join('')
     + folder('GEGL', ['windows', 'linux', 'mac'].map(os => PATHS[os].gegl));
-  const sections = (tier?.[`${topic}Sections`] || []).map(([title, text]) =>
+  const sections = (tier?.[`${topic}Sections`] || (topic === 'home' ? locale.hubSections : null) || []).map(([title, text]) =>
     `<section><h2>${esc(title)}</h2><p>${esc(text)}</p></section>`).join('');
   const installHTML = `<section id="${esc(locale.install[0].replace(/^#/, ''))}">
     ${topic === 'home' ? `<h2>${esc(locale.install[2])}</h2><p>${esc(locale.install[3])}</p>` : ''}
