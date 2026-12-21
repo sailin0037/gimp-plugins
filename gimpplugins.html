@@ -799,6 +799,9 @@ const KIND_LABEL = { GEGL: 'GEGL', Python: 'Script (Python)', Binary: 'Binary', 
 const P=[
   {
     "id": "gmic",
+    "confirmedVersions": [
+      "3.2"
+    ],
     "slug": "gmic",
     "name": "G'MIC-Qt",
     "author": "GREYC / David Tschumperlé",
@@ -828,7 +831,7 @@ const P=[
       "denoise"
     ],
     "desc": "Reduce noise, sharpen details and give photos a film look with G’MIC filters.",
-    "about": "G'MIC-Qt opens a searchable collection of filters inside GIMP. Preview a denoising or sharpening filter on part of the image, then adjust the settings before applying it to the full layer.",
+    "about": "G'MIC-Qt (often searched as G'MIC or g++ mic) opens a searchable collection of filters inside GIMP. Preview a denoising or sharpening filter on part of the image, then adjust the settings before applying it to the full layer.",
     "feat": [
       "600+ filters with live preview and zoomable before/after",
       "Film emulation packs measured from real stocks",
@@ -909,6 +912,10 @@ const P=[
   },
   {
     "id": "resynthesizer",
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
     "slug": "resynthesizer",
     "name": "Resynthesizer",
     "author": "Lloyd Konneker / Paul Harrison",
@@ -1139,7 +1146,7 @@ const P=[
     "slug": "ofnuts",
     "name": "Ofnuts Tools",
     "author": "Ofnuts",
-    "type": "script",
+    "type": "plugin",
     "kind": "Python",
     "cat": "script",
     "v": [],
@@ -1336,7 +1343,7 @@ const P=[
     "slug": "akkana",
     "name": "Akkana's Scripts",
     "author": "Akkana Peck",
-    "type": "script",
+    "type": "plugin",
     "kind": "Python",
     "cat": "script",
     "v": [
@@ -1526,14 +1533,14 @@ const P=[
       "painting",
       "presets"
     ],
-    "desc": "Brushes, presets and tool configs that turn GIMP into a natural-media painting rig.",
+    "desc": "Ramon Miranda’s GIMP 2.8 painting pack bundles brushes and tool presets. Learn how to try individual brushes in newer GIMP releases.",
     "about": "GIMP Paint Studio bundles brushes and presets for digital illustration. Try a textured brush for a pencil sketch, then switch presets to build up color with a different stroke.",
     "feat": [
       "Brushes, presets and configs for painters",
       "Natural-media brush shapes and textures",
       "Manual install into GIMP user folders"
     ],
-    "note": "The artist identifies this pack as a GIMP 2.8 resource. For newer editors, try individual compatible .gbr or .gih files in Brushes and refresh the brush list. Keep tool presets and configuration files separate. For a 2.8 profile, confirm the brush directory under Preferences before copying files.",
+    "note": "The artist identifies this pack as a GIMP 2.8 resource. To try individual brushes in GIMP 2.10 or 3, unpack the archive and copy the .gbr or .gih files to the writable folder in Preferences → Folders → Brushes. Open Windows → Dockable Dialogs → Brushes and select Refresh Brushes. Keep the archive’s tool presets and configuration files separate from your current profile. For a GIMP 2.8 profile, confirm its brush directory under Preferences before copying files.",
     "sources": [
       {
         "label": "Artist version requirements",
@@ -1550,6 +1557,10 @@ const P=[
   },
   {
     "id": "batcher",
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
     "slug": "batcher",
     "name": "Batcher",
     "author": "Kamil Burda",
@@ -1736,7 +1747,7 @@ const P=[
       "Choose DDS compression and mipmap options",
       "Export BC7 textures in GIMP 3.2"
     ],
-    "note": "Use GIMP 2.10.10 or newer for built-in DDS support. For BC7 export, use GIMP 3.2.",
+    "note": "Use GIMP 2.10.10 or newer for built-in DDS support on Linux, Windows and macOS. The separate gimp-dds plug-in was for older releases such as GIMP 2.8. For BC7 export, use GIMP 3.2.",
     "builtIn": true,
     "sources": [
       {
@@ -1916,7 +1927,7 @@ const P=[
     "slug": "pandora",
     "name": "Pandora",
     "author": "Akkana Peck",
-    "type": "script",
+    "type": "plugin",
     "kind": "Python",
     "cat": "transform",
     "v": [
@@ -1991,7 +2002,7 @@ const P=[
       "Replace linked artwork without rebuilding the composition",
       "Paint a shared mask for multiple filters with the optional GEGL components"
     ],
-    "note": "Requires the LinkLayer API in GIMP 3.2 or newer. Install the smart-objects folder with smart-objects.py inside. The optional Filter Mask feature also needs the two GEGL operations described in the README.",
+    "note": "Requires the LinkLayer API in GIMP 3.2 or newer. This is a hybrid Python + GEGL plug-in: install the smart-objects folder with smart-objects.py inside plug-ins/, and place the optional Filter Mask GEGL operations described in the README into gegl-0.4/plug-ins/.",
     "slug": "smart-objects",
     "type": "plugin",
     "legacy": false,
@@ -2027,7 +2038,8 @@ const P=[
         "label": "Download Linux ZIP",
         "url": "https://github.com/hexsian/smart-objects-gimp3.2/releases/download/v2.0.0/smart-objects-linux.zip"
       }
-    ]
+    ],
+    "geglFilter": true
   },
   {
     "id": "puppet-warp",
@@ -2037,7 +2049,7 @@ const P=[
     "pythonFolder": "puppet-warp",
     "cat": "transform",
     "v": [
-      "3.2"
+      "3.2+"
     ],
     "os": [
       "Win",
@@ -2059,7 +2071,7 @@ const P=[
       "Adjust pin depth to control which parts overlap",
       "Reopen the filter to refine the pose"
     ],
-    "note": "Use the Windows x64 or Linux x86_64 archive. Keep the Python files and bundled library together in the puppet-warp folder. The first launch handles GEGL registration. Run the filter once and restart GIMP to register the operation. The Linux release requires glibc 2.38 or newer.",
+    "note": "Hybrid GEGL + Python plug-in (similar setup to Mesh Warp). Keep the Python files and matching GEGL library from the same release together inside plug-ins/puppet-warp/. Windows x64 and Linux x86_64 packages include compiled libraries; run the filter once and restart GIMP so GEGL registers the operation under gegl-0.4/plug-ins/. The Linux release requires glibc 2.38 or newer. Author reports testing on GIMP 3.3 (dev).",
     "slug": "puppet-warp",
     "type": "plugin",
     "legacy": false,
@@ -2072,7 +2084,7 @@ const P=[
         "label": "GIMP requirements and installation",
         "url": "https://github.com/hexsian/puppet-warp-gimp#readme",
         "versions": [
-          "3.2"
+          "3.2+"
         ]
       },
       {
@@ -2126,7 +2138,7 @@ const P=[
       "Add a partial line to refine one part of the mesh",
       "Keep the transformation editable in the layer effects list"
     ],
-    "note": "Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux put the .so in the GEGL folder. Windows also accepts the DLL beside the Python file. The upstream macOS build is untested and requires compilation.",
+    "note": "Hybrid GEGL + Python plug-in. Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux put the .so in gegl-0.4/plug-ins/. Windows also accepts the DLL beside the Python file. The upstream macOS build is untested and requires compilation.",
     "slug": "mesh-warp",
     "type": "plugin",
     "legacy": false,
@@ -2178,7 +2190,7 @@ const P=[
       "Linux",
       "macOS"
     ],
-    "upd": "2026-11-21",
+    "upd": "2026-12-21",
     "lic": "Apache-2.0",
     "tags": [
       "generative-fill",
@@ -2188,21 +2200,23 @@ const P=[
       "remove-background",
       "upscale"
     ],
-    "desc": "Remove objects, fill selections, or extend an image beyond its edges using local ComfyUI models.",
-    "about": "OpenFill sends an image or selection to ComfyUI and places the result on a new GIMP layer. Open Filters > OpenFill > Generative Fill to connect to ComfyUI and choose models. The GIMP edition is currently a beta.",
+    "desc": "Generative Fill, object removal, background masks, canvas expansion and upscaling for GIMP 3.2 with local ComfyUI.",
+    "about": "OpenFill is a free GIMP 3.2 beta under Filters → OpenFill. In local mode, ComfyUI processes images on your computer without an account. Use an existing ComfyUI installation or let OpenFill download it on Windows. Check the project’s hardware notes for NVIDIA and AMD support on Windows and Linux and for Apple silicon on macOS. The author tested beta.9’s updated Remove Object on Linux.",
     "feat": [
-      "Replace selected areas with a prompt or remove distractions",
-      "Extend the canvas and generate matching surroundings",
-      "Remove backgrounds or upscale an image on a new layer"
+      "Generative Fill uses the selection as a mask and produces up to eight prompt-based variations",
+      "Remove Object fills a selection without a prompt. Beta.9 restores more surrounding grain and detail on large selections",
+      "Generative Expand extends a chosen side or fits a selected aspect ratio",
+      "Text to Image generates onto a new layer. Upscale creates a separate 2× or 4× image",
+      "Remove Background by Hex Pencilgon (hexsian) uses BiRefNet to create a cutout layer or an editable layer mask"
     ],
-    "note": "Choose openfill-2.0.0-beta.8.zip for GIMP. The project also distributes a separate PhotoCraft package. Install the gimp-openfill folder, restart GIMP, and configure ComfyUI. Check the hardware and model storage requirements before downloading weights.",
+    "note": "Choose openfill-2.0.0-beta.9.zip for GIMP 3.2. Extract it and run Install OpenFill.cmd on Windows or sh install.sh on Linux or macOS, or follow the upstream manual steps for the gimp-openfill folder. Restart GIMP and choose your ComfyUI setup under Filters → OpenFill. Remove Background requires ComfyUI 0.39 or newer and the BiRefNet model from OpenFill’s model manager. Restart an already-running ComfyUI to load the updated node for large-object removal.",
     "slug": "openfill",
     "type": "plugin",
     "legacy": false,
     "featured": 31,
     "url": "https://github.com/beckettharriman/openfill",
-    "dlUrl": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.8",
-    "dlLabel": "GIMP release v2.0.0-beta.8",
+    "dlUrl": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.9",
+    "dlLabel": "GIMP release v2.0.0-beta.9",
     "sources": [
       {
         "label": "GIMP requirements and installation",
@@ -2212,8 +2226,8 @@ const P=[
         ]
       },
       {
-        "label": "GIMP release v2.0.0-beta.8",
-        "url": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.8"
+        "label": "GIMP beta.9 release notes and requirements",
+        "url": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.9"
       }
     ],
     "related": [
@@ -2224,8 +2238,8 @@ const P=[
     "pythonFolder": "gimp-openfill",
     "releaseAssets": [
       {
-        "label": "Download GIMP 3.2 beta ZIP",
-        "url": "https://github.com/beckettharriman/openfill/releases/download/v2.0.0-beta.8/openfill-2.0.0-beta.8.zip"
+        "label": "Download OpenFill beta.9 for GIMP 3.2 (ZIP)",
+        "url": "https://github.com/beckettharriman/openfill/releases/download/v2.0.0-beta.9/openfill-2.0.0-beta.9.zip"
       }
     ]
   },
@@ -2476,6 +2490,80 @@ const P=[
         "url": "https://github.com/kritiksoman/GIMP-ML/releases/download/v1.3/GIMP-ML-v1.3-macOS.dmg"
       }
     ]
+  },
+  {
+    "id": "stroke-arrows",
+    "slug": "stroke-arrows",
+    "name": "Stroke Arrows",
+    "author": "Scallact",
+    "type": "plugin",
+    "kind": "Python",
+    "cat": "script",
+    "v": [
+      "3.x"
+    ],
+    "confirmedVersions": [
+      "3.0"
+    ],
+    "status3": "GIMP 3.0 documented. Check your installed version.",
+    "status210": "Requires GIMP 3",
+    "os": [
+      "Win",
+      "Linux",
+      "macOS"
+    ],
+    "legacy": false,
+    "featured": 36,
+    "upd": "2025-12-07",
+    "updated": "2026-12-21",
+    "lic": "GPL-3.0",
+    "pythonFolder": "pl_stroke_arrows",
+    "screenshot": {
+      "alt": "Straight, curved and spiral paths drawn as arrows with different tips and tails",
+      "width": 760,
+      "height": 550
+    },
+    "url": "https://github.com/Scallact/gimp-stroke-arrows",
+    "dlUrl": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "paths",
+      "arrows",
+      "annotation"
+    ],
+    "desc": "Turn one or more GIMP paths into arrows with configurable arrowheads, tails and stroke widths.",
+    "about": "Use Stroke Arrows to label a screenshot, point out a feature in a diagram, or mark directions along curved paths. The plug-in shortens the shaft so the tip lands near the final path point. It can draw the result on a new layer to keep annotations separate from the image.",
+    "feat": [
+      "Filled, outlined and simple arrowheads",
+      "Bar, bullet, feather and double-ended styles",
+      "Adjustable stroke width, colour and direction",
+      "Optional output on a new layer"
+    ],
+    "note": "Extract the v0.8 ZIP and copy the inner pl_stroke_arrows folder into the user plug-ins directory shown in Preferences → Folders → Plug-ins. Keep pl_stroke_arrows.py directly inside that folder. On Linux and macOS, mark the Python file executable before restarting. In GIMP, draw a path with at least two points, select it in the Paths dock, and choose Edit → Stroke arrows or right-click the path and choose Stroke arrows.",
+    "related": [
+      "ofnuts",
+      "akkana",
+      "fx-foundry"
+    ],
+    "sources": [
+      {
+        "label": "Scallact’s usage, install instructions and examples",
+        "url": "https://github.com/Scallact/gimp-stroke-arrows#readme",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "Version 0.8 release for GIMP 3",
+        "url": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download v0.8 ZIP",
+        "url": "https://github.com/Scallact/gimp-stroke-arrows/archive/refs/tags/v0.8.zip"
+      }
+    ]
   }
 ];
 
@@ -2701,10 +2789,10 @@ function installOptionsFor(p, osKey) {
   const windows = osKey === 'windows';
   const separator = windows ? '\\' : '/';
   const rows = [];
-  if (p.kind === 'GEGL') {
-    rows.push({ label: 'GEGL operation', path: set.gegl });
+  if (p.kind === 'GEGL' || p.geglFilter) {
+    rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: set.gegl });
     if (osKey === 'linux') {
-      rows.push({ label: 'GEGL operation (Flatpak)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
+      rows.push({ label: 'GEGL operation (Flatpak fallback)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
     }
     if (!p.pythonFolder) return rows;
   }
@@ -3062,7 +3150,7 @@ function renderDocs(){
     '<h2>1 · Know your GIMP version</h2><p>In GIMP, open <kbd>Help</kbd> \u2192 <kbd>About GIMP</kbd>. GIMP 3.x (3.0, 3.2 and newer) uses Python 3 and a new plug-in API — older Python 2 plug-ins won\u2019t load until ported. Check the upstream project when compatibility is unverified.</p>'+
     '<h2>2 · Find your folders</h2><p>Exact paths are also listed in GIMP under <kbd>Edit</kbd> \u2192 <kbd>Preferences</kbd> \u2192 <kbd>Folders</kbd>:</p>'+
     osTabsHTML()+'<div data-os-paths="full">'+osPathsHTML('full')+'</div>'+
-    '<div class="callout info"><b>Flatpak on Linux:</b> GIMP config lives under <span class="mono">~/.var/app/org.gimp.GIMP/config/GIMP/</span>, and GEGL plugins under <span class="mono">~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/</span>.</div>'+
+    '<div class="callout info"><b>Flatpak on Linux:</b> Official Flathub GIMP 3.x uses the standard profile folder <span class="mono">~/.config/GIMP/3.2/</span> (or <span class="mono">3.0/</span>). Since GIMP 3.2, Preferences → Folders reports the exact active path directly. For GEGL filters, use <span class="mono">~/.local/share/gegl-0.4/plug-ins/</span> (or <span class="mono">~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/</span> if your package isolates XDG data).</div>'+
     '<div class="callout"><b>GIMP 3.x subfolder rule:</b> each plug-in must sit inside its own subfolder named after the executable — e.g. <span class="mono">plug-ins/my-plugin/my-plugin</span>. On Linux/macOS also run <span class="mono">chmod +x</span>.</div>'+
     '<h2>3 · Install by type</h2><ul>'+
     '<li><b>GEGL plugins</b> — copy the <span class="mono">.dll</span> / <span class="mono">.so</span> into <span class="mono">gegl-0.4/plug-ins</span>, then restart GIMP.</li>'+

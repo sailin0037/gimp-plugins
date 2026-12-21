@@ -88,6 +88,9 @@ for (const p of plugins) {
     typeof p.pythonFolder !== 'string' || !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(p.pythonFolder))) {
     errors.push(`${label}: invalid Python plug-in folder`);
   }
+  if (p.geglFilter !== undefined && (typeof p.geglFilter !== 'boolean' || p.kind !== 'Python')) {
+    errors.push(`${label}: geglFilter must be a boolean on a hybrid Python plug-in`);
+  }
   if (!catIds.has(p.cat)) errors.push(`${label}: unknown category "${p.cat}"`);
   if (p.screenshot !== undefined) {
     const { alt, width, height } = p.screenshot || {};

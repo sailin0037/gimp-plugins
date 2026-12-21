@@ -1,7 +1,9 @@
 [
   {
     "id": "gmic",
-    "confirmedVersions": ["3.2"],
+    "confirmedVersions": [
+      "3.2"
+    ],
     "slug": "gmic",
     "name": "G'MIC-Qt",
     "author": "GREYC / David Tschumperlé",
@@ -112,7 +114,10 @@
   },
   {
     "id": "resynthesizer",
-    "confirmedVersions": ["3.0", "3.2"],
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
     "slug": "resynthesizer",
     "name": "Resynthesizer",
     "author": "Lloyd Konneker / Paul Harrison",
@@ -343,7 +348,7 @@
     "slug": "ofnuts",
     "name": "Ofnuts Tools",
     "author": "Ofnuts",
-    "type": "script",
+    "type": "plugin",
     "kind": "Python",
     "cat": "script",
     "v": [],
@@ -540,7 +545,7 @@
     "slug": "akkana",
     "name": "Akkana's Scripts",
     "author": "Akkana Peck",
-    "type": "script",
+    "type": "plugin",
     "kind": "Python",
     "cat": "script",
     "v": [
@@ -754,7 +759,10 @@
   },
   {
     "id": "batcher",
-    "confirmedVersions": ["3.0", "3.2"],
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
     "slug": "batcher",
     "name": "Batcher",
     "author": "Kamil Burda",
@@ -1121,7 +1129,7 @@
     "slug": "pandora",
     "name": "Pandora",
     "author": "Akkana Peck",
-    "type": "script",
+    "type": "plugin",
     "kind": "Python",
     "cat": "transform",
     "v": [
@@ -1196,7 +1204,7 @@
       "Replace linked artwork without rebuilding the composition",
       "Paint a shared mask for multiple filters with the optional GEGL components"
     ],
-    "note": "Requires the LinkLayer API in GIMP 3.2 or newer. Install the smart-objects folder with smart-objects.py inside. The optional Filter Mask feature also needs the two GEGL operations described in the README.",
+    "note": "Requires the LinkLayer API in GIMP 3.2 or newer. This is a hybrid Python + GEGL plug-in: install the smart-objects folder with smart-objects.py inside plug-ins/, and place the optional Filter Mask GEGL operations described in the README into gegl-0.4/plug-ins/.",
     "slug": "smart-objects",
     "type": "plugin",
     "legacy": false,
@@ -1232,7 +1240,8 @@
         "label": "Download Linux ZIP",
         "url": "https://github.com/hexsian/smart-objects-gimp3.2/releases/download/v2.0.0/smart-objects-linux.zip"
       }
-    ]
+    ],
+    "geglFilter": true
   },
   {
     "id": "puppet-warp",
@@ -1242,7 +1251,7 @@
     "pythonFolder": "puppet-warp",
     "cat": "transform",
     "v": [
-      "3.2"
+      "3.2+"
     ],
     "os": [
       "Win",
@@ -1264,7 +1273,7 @@
       "Adjust pin depth to control which parts overlap",
       "Reopen the filter to refine the pose"
     ],
-    "note": "Use the Windows x64 or Linux x86_64 archive. Keep the Python files and bundled library together in the puppet-warp folder. The first launch handles GEGL registration. Run the filter once and restart GIMP to register the operation. The Linux release requires glibc 2.38 or newer.",
+    "note": "Hybrid GEGL + Python plug-in (similar setup to Mesh Warp). Keep the Python files and matching GEGL library from the same release together inside plug-ins/puppet-warp/. Windows x64 and Linux x86_64 packages include compiled libraries; run the filter once and restart GIMP so GEGL registers the operation under gegl-0.4/plug-ins/. The Linux release requires glibc 2.38 or newer. Author reports testing on GIMP 3.3 (dev).",
     "slug": "puppet-warp",
     "type": "plugin",
     "legacy": false,
@@ -1277,7 +1286,7 @@
         "label": "GIMP requirements and installation",
         "url": "https://github.com/hexsian/puppet-warp-gimp#readme",
         "versions": [
-          "3.2"
+          "3.2+"
         ]
       },
       {
@@ -1331,7 +1340,7 @@
       "Add a partial line to refine one part of the mesh",
       "Keep the transformation editable in the layer effects list"
     ],
-    "note": "Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux put the .so in the GEGL folder. Windows also accepts the DLL beside the Python file. The upstream macOS build is untested and requires compilation.",
+    "note": "Hybrid GEGL + Python plug-in. Install mesh-warp.py and the matching GEGL library from the same release. Windows and Linux packages include compiled libraries. On Linux put the .so in gegl-0.4/plug-ins/. Windows also accepts the DLL beside the Python file. The upstream macOS build is untested and requires compilation.",
     "slug": "mesh-warp",
     "type": "plugin",
     "legacy": false,

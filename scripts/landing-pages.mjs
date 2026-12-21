@@ -6,7 +6,7 @@ const openvino = 'https://github.com/intel/openvino-ai-plugins-gimp';
 const windowsBuild = 'https://github.com/ravik453/resynthesizer-windows-build/releases/tag/v3.0.1-gimp3-windows';
 const profileHelp = 'https://docs.gimp.org/3.0/en/gimp-fire-up.html';
 export const packagePluginPaths = {
-  flatpak: ['3.2', '3.0'].map(version => `~/.var/app/org.gimp.GIMP/config/GIMP/${version}/plug-ins/`),
+  flatpak: ['3.2', '3.0'].map(version => `~/.config/GIMP/${version}/plug-ins/`),
   snap: ['3.2', '3.0'].map(version => `~/snap/gimp/current/.config/GIMP/${version}/plug-ins/`)
 };
 export const disabledPluginHelp = `<h2 id="greyed-out">Why is my GIMP plugin greyed out?</h2>
@@ -61,7 +61,7 @@ export const installPages = Object.entries(PATHS).map(([os, { label }]) => {
       </ol>
       <p>Traditional <code>.scm</code> scripts go in <code>scripts/</code>. Standalone Script-Fu plug-ins use the GIMP 3 named subfolder layout. Install compiled GEGL filters in the separate GEGL path above.</p>
       ${os === 'linux' ? `<h2>Flatpak and Snap on Ubuntu and Linux</h2>
-      <p>Flatpak and Snap paths depend on the package and release. Check Preferences → Folders → Plug-ins before copying. For packaged extensions, prefer a compatible Flatpak extension when available.</p>
+      <p>Official Flathub GIMP 3.x uses the standard <code>~/.config/GIMP/</code> profile folder (reported directly in Preferences → Folders since GIMP 3.2). Snap uses its own sandbox path. Always confirm your active path in Preferences → Folders → Plug-ins before copying, and prefer a compatible Flatpak extension when available.</p>
       ${installPathsHTML(Object.entries(packagePluginPaths).flatMap(([pkg, paths]) =>
         paths.map((path, index) => ({ label: `${pkg === 'flatpak' ? 'Flatpak' : 'Snap'} example for GIMP ${index === 0 ? '3.2' : '3.0'}`, path }))
       ))}` : ''}

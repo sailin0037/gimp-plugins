@@ -165,10 +165,10 @@ export function installOptionsFor(p, osKey) {
   const windows = osKey === 'windows';
   const separator = windows ? '\\' : '/';
   const rows = [];
-  if (p.kind === 'GEGL') {
-    rows.push({ label: 'GEGL operation', path: set.gegl });
+  if (p.kind === 'GEGL' || p.geglFilter) {
+    rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: set.gegl });
     if (osKey === 'linux') {
-      rows.push({ label: 'GEGL operation (Flatpak)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
+      rows.push({ label: 'GEGL operation (Flatpak fallback)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
     }
     if (!p.pythonFolder) return rows;
   }
