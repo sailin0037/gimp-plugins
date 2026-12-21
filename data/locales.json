@@ -151,8 +151,14 @@
   },
   "pt": {
     "hubSections": [
-      ["Escolher o primeiro plug-in", "Para corrigir ruído ou testar um efeito, abra uma foto no G’MIC-Qt e compare o resultado com a camada original. Se precisa exportar dezenas de imagens com o mesmo tamanho, comece pelo Batcher e faça um teste com dois arquivos de proporções diferentes."],
-      ["Confira a versão antes de instalar", "Veja em Ajuda → Sobre o GIMP se você usa 3.0, 3.2 ou 2.10. Uma extensão feita para a série 2.10 precisa de uma versão adaptada ao GIMP 3. Para testar o PhotoGIMP, guarde uma cópia das configurações atuais antes de substituir as preferências e os atalhos."]
+      [
+        "Escolher o primeiro plug-in",
+        "Para corrigir ruído ou testar um efeito, abra uma foto no G’MIC-Qt e compare o resultado com a camada original. Se precisa exportar dezenas de imagens com o mesmo tamanho, comece pelo Batcher e faça um teste com dois arquivos de proporções diferentes."
+      ],
+      [
+        "Confira a versão antes de instalar",
+        "Veja em Ajuda → Sobre o GIMP se você usa 3.0, 3.2 ou 2.10. Uma extensão feita para a série 2.10 precisa de uma versão adaptada ao GIMP 3. Para testar o PhotoGIMP, guarde uma cópia das configurações atuais antes de substituir as preferências e os atalhos."
+      ]
     ],
     "name": "Português",
     "og": "pt_BR",
@@ -198,8 +204,14 @@
   },
   "it": {
     "hubSections": [
-      ["Dalla foto al file da consegnare", "Per riparare un piccolo difetto su una superficie con una trama ripetuta, prova Resynthesizer su una copia del livello. Se devi consegnare decine di immagini, usa Batcher per esportare due file di prova e controlla dimensioni, nome e formato prima di elaborare l’intera cartella."],
-      ["Scegli la versione corretta", "Controlla la versione in Aiuto → Informazioni su GIMP e verifica i requisiti del singolo progetto. Per cambiare soltanto aspetto o scorciatoie con PhotoGIMP, salva prima una copia del profilo. Per aggiungere effetti fotografici, usa invece G’MIC e prova il filtro su un livello duplicato."]
+      [
+        "Dalla foto al file da consegnare",
+        "Per riparare un piccolo difetto su una superficie con una trama ripetuta, prova Resynthesizer su una copia del livello. Se devi consegnare decine di immagini, usa Batcher per esportare due file di prova e controlla dimensioni, nome e formato prima di elaborare l’intera cartella."
+      ],
+      [
+        "Scegli la versione corretta",
+        "Controlla la versione in Aiuto → Informazioni su GIMP e verifica i requisiti del singolo progetto. Per cambiare soltanto aspetto o scorciatoie con PhotoGIMP, salva prima una copia del profilo. Per aggiungere effetti fotografici, usa invece G’MIC e prova il filtro su un livello duplicato."
+      ]
     ],
     "name": "Italiano",
     "og": "it_IT",
@@ -264,9 +276,9 @@
     ],
     "install": [
       "#installatie",
-      "",
-      "Plug-ins installeren",
-      "Open Voorkeuren → Mappen → Plug-ins om de actieve map te vinden. Flatpak en Snap kunnen andere mappen gebruiken."
+      "GIMP-plug-ins installeren op Windows, Linux en macOS",
+      "GIMP-plug-ins installeren",
+      "Vind de actieve map voor Python, Script-Fu of GEGL en controleer het type pakket voordat je bestanden kopieert."
     ],
     "steps": [
       "Download bij de maker de versie voor jouw GIMP en pak het archief uit.",
@@ -284,6 +296,12 @@
       "Mappen voor plug-ins",
       "Voorbeeldpaden voor GIMP 3.0. Gebruik de map 3.2 of 2.10 als je voorkeuren die versie aangeven.",
       "Installeren in drie stappen"
+    ],
+    "ai": [
+      "ai-plug-ins",
+      "AI-plug-ins voor GIMP en achtergrond verwijderen",
+      "AI-plug-ins voor GIMP",
+      "Kies een hulpmiddel voor achtergrondmaskers, het vullen van selecties of vergroten. Controleer of je hardware en GIMP-versie bij het model passen."
     ]
   },
   "pl": {
@@ -307,9 +325,9 @@
     ],
     "install": [
       "#instalacja",
-      "",
-      "Jak zainstalować wtyczki",
-      "Otwórz Preferencje → Katalogi → Wtyczki, aby sprawdzić aktywną ścieżkę. Pakiety Flatpak i Snap mogą korzystać z innych katalogów."
+      "Jak instalowa? wtyczki do GIMP-a na Windows, Linuksie i macOS",
+      "Jak zainstalowa? wtyczki do GIMP-a",
+      "Odszukaj aktywny katalog dla Pythona, Script-Fu albo GEGL i sprawd? typ pakietu przed skopiowaniem plik?w."
     ],
     "steps": [
       "Pobierz zgodną wersję ze strony projektu i rozpakuj archiwum.",
@@ -327,6 +345,12 @@
       "Katalogi wtyczek",
       "Przykładowe ścieżki dla GIMP-a 3.0. Użyj katalogu 3.2 lub 2.10, jeśli taka wersja widnieje w preferencjach.",
       "Instalacja krok po kroku"
+    ],
+    "ai": [
+      "wtyczki-ai",
+      "Wtyczki AI do GIMP-a i usuwanie t?a",
+      "Wtyczki AI do GIMP-a",
+      "Wybierz narz?dzie do maskowania t?a, wype?niania zaznacze? lub powi?kszania. Sprawd? wersj? GIMP-a i wymagania dotycz?ce modelu."
     ]
   }
 }

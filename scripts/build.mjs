@@ -15,6 +15,7 @@ import { gimp32HTML } from './compatibility.mjs';
 import { readCompatibility } from './compatibility-data.mjs';
 import { compatibilityHTML, trackerHTML } from './compatibility-results.mjs';
 import { loadPluginGuide } from './plugin-guides.mjs';
+import { troubleshootingPath, troubleshootHTML, troubleshootList, validateTroubleshooting } from './troubleshooting.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -32,6 +33,9 @@ const cats = JSON.parse(fs.readFileSync(path.join(root, 'data/categories.json'),
 const plugins = JSON.parse(fs.readFileSync(path.join(root, 'data/plugins.json'), 'utf8'));
 const compatibility = readCompatibility(root, plugins);
 const guides = JSON.parse(fs.readFileSync(path.join(root, 'data/guides.json'), 'utf8'));
+const troubleshooting = JSON.parse(fs.readFileSync(path.join(root, 'data/troubleshooting.json'), 'utf8'));
+for (const entry of troubleshooting) entry.path ??= troubleshootingPath(entry.slug);
+const troubleshootingByPath = new Map(troubleshooting.map(entry => [entry.path, entry]));
 const locales = JSON.parse(fs.readFileSync(path.join(root, 'data/locales.json'), 'utf8'));
 const tier1 = JSON.parse(fs.readFileSync(path.join(root, 'data/tier1.json'), 'utf8'));
 const { pages: translatedPages, groups: languageGroups, redirects: localizedRedirects } = localizedRoutes(locales, tier1);
@@ -351,6 +355,7 @@ const recent = plugins.slice().sort((a, b) => (b.upd > a.upd ? 1 : -1)).slice(0,
 const v3n = plugins.filter((p) => supportsGimp3(p)).length;
 const geglN = plugins.filter((p) => p.kind === 'GEGL').length;
 const byId = (id) => plugins.find((p) => p.id === id);
+validateTroubleshooting(troubleshooting, byId);
 const guideHref = guide => Object.hasOwn(taskExtras, guide.slug) ? `/${guide.slug}/` : `/guides/${guide.slug}/`;
 const guideLinks = guides.slice(0, 3).map(g => `<a class="pop-chip" href="${guideHref(g)}">${esc(g.label)}</a>`).join('')
   + '<a class="pop-chip" href="/guides/">All tutorials</a>';
@@ -408,12 +413,13 @@ writeFile('guides/index.html', layout({
     <p class="page-lead">Setting up a new extension? <a class="link" href="/install/">Find your installation folder</a>.</p>
     <section class="related-plugins"><h2>Choose a task</h2><div>
       ${guides.map(g => `<a href="${guideHref(g)}"><strong>${esc(g.title)}</strong><span>${esc(g.description)}</span></a>`).join('')}
-    </div></section></div></div>`
+    </div></section>${troubleshootList(troubleshooting)}</div></div>`
 }));
 addUrl(guideIndex.path, 'data/guides.json');
 
 for (const guide of guides) {
   const path = guideHref(guide);
+  const troubleshootingEntry = troubleshootingByPath.get(path);
   const extras = (taskExtras[guide.slug] || '') + (guide.slug === 'missing-plugins' ? disabledPluginHelp : '');
   const guidePlugins = [...new Set([
     ...guide.choices.map(([id]) => id),
@@ -446,11 +452,12 @@ for (const guide of guides) {
       <p class="lead">${inline(guide.answer)}</p>
       <ol>${guide.steps.map(step => `<li>${inline(step)}</li>`).join('')}</ol>
       ${extras}
+      ${troubleshootingEntry ? troubleshootHTML(troubleshootingEntry, byId) : ''}
       <p>${esc(guide.question)} Browse ${guidePlugins.map(id => {
         const plugin = byId(id);
         return `<a href="${pluginHref(plugin)}">${esc(plugin.name)}</a>`;
       }).join(', ')}.</p>
-      <section class="related-plugins"><h2>Tools mentioned</h2><div>${options.join('')}</div></section>
+      <section class="related-plugins"><h2>${troubleshootingEntry ? 'More tools to check' : 'Tools mentioned'}</h2><div>${options.join('')}</div></section>
       <p><a class="link" href="/install/">Find the installation folder for your operating system</a></p>
       ${guide.slug === 'missing-plugins' ? '<p><a href="/install/linux/">Check Linux, Flatpak and Snap plugin folders</a></p>' : ''}
       <h2>Documentation</h2>
@@ -469,7 +476,19 @@ for (const guide of guides) {
       mentions: guidePlugins.map(id => ({ name: byId(id).name, url: SITE_URL + pluginHref(byId(id)), '@type': byId(id).type === 'brush' ? 'CreativeWork' : 'SoftwareApplication' }))
     }
   }));
-  addUrl(path, 'data/guides.json', guide.updated);
+  addUrl(path, troubleshootingEntry ? 'data/troubleshooting.json' : 'data/guides.json', troubleshootingEntry?.updated || guide.updated);
+}
+
+for (const entry of troubleshooting.filter(item => item.path === troubleshootingPath(item.slug))) {
+  const trail = [...guideTrailRoot, { name: entry.title, path: entry.path }];
+  writeFile(`${entry.path.slice(1)}index.html`, layout({
+    title: `${entry.title} | GIMP Plugins`, description: entry.description,
+    canonicalPath: entry.path, nav: 'docs', trail,
+    schema: { '@type': 'TechArticle', headline: entry.title },
+    body: `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}
+      <article class="docs task-guide"><h1>${esc(entry.title)}</h1>${troubleshootHTML(entry, byId)}</article></div></div>`
+  }));
+  addUrl(entry.path, 'data/troubleshooting.json', entry.updated);
 }
 
 // Helper for directory pages (/extensions/ and /categories/<slug>/)
@@ -704,6 +723,7 @@ const docsBody = `<div class="page"><div class="wrap">${breadcrumbsHTML(guideTra
   <h2>A plug-in or filter is missing</h2>
   <p>Check the GIMP version, operating system, and CPU architecture supported by the download. For a GIMP 3 plug-in, check that the folder and file have the same base name. For a GEGL filter, check the GEGL directory above and restart GIMP.</p>
   ${disabledPluginHelp}
+  ${troubleshootList(troubleshooting)}
 </article></div></div>`;
 writeFile('install/index.html', layout({
   title: 'How to Install GIMP Plugins, Scripts and GEGL Filters | gimpplugins',
@@ -718,15 +738,17 @@ addUrl('/install/');
 
 const landingCards = ids => `<div class="grid4 landing-cards">${ids.map(id => cardHTML(byId(id))).join('')}</div>`;
 for (const { path, title, description, content, schema } of englishLandingPages(landingCards)) {
+  const troubleshootingEntry = troubleshootingByPath.get(path);
   const trail = [HOME, ...(path.startsWith('/install/') ? [{ name: 'Install guide', path: '/install/' }] : []), { name: title, path }];
   writeFile(`${path.slice(1)}index.html`, layout({
     title: `${title} | GIMP Plugins`, description, canonicalPath: path, trail, nav: 'docs',
     schema: schema || { '@type': 'WebPage' },
     body: `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}
       <article class="docs task-guide"><h1>${esc(title)}</h1><p class="lead">${esc(description)}</p>
-      ${content}</article></div></div>`
+      ${content}
+      ${troubleshootingEntry ? troubleshootHTML(troubleshootingEntry, byId) : ''}</article></div></div>`
   }));
-  addUrl(path, 'scripts/landing-pages.mjs');
+  addUrl(path, troubleshootingEntry ? 'data/troubleshooting.json' : 'scripts/landing-pages.mjs', troubleshootingEntry?.updated);
 }
 
 for (const page of translatedPages) {
@@ -821,6 +843,8 @@ writeFile('_redirects', `/plugins/deevad/ /categories/paint/ 301
 /plugins/webp/ /photoshop-to-gimp/#built-in 301
 /plugins/avif/ /photoshop-to-gimp/#built-in 301
 ${localizedRedirects.map(([from, to]) => `${from} ${to} 301`).join('\n')}
+${troubleshooting.filter(entry => entry.path !== troubleshootingPath(entry.slug))
+  .map(entry => `${troubleshootingPath(entry.slug)} ${entry.path} 301`).join('\n')}
 /plugins/ufraw/ /guides/open-raw-images/ 301
 /plugins/darktable/ /guides/open-raw-images/ 301
 /plugins /extensions/?type=plugin 301

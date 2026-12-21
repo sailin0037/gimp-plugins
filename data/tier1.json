@@ -256,5 +256,179 @@
       "mesh-warp": "Deforma una capa con una cuadrícula de control personalizable. Para GIMP 3.2 o posterior.",
       "pandora": "Coloca fotos solapadas en distintas capas para montar un panorama a mano en GIMP 3."
     }
+  },
+  "nl": {
+    "routes": [
+      "plug-ins-installeren",
+      "ai-plug-ins",
+      "batchverwerking",
+      "photoshop-cmyk-raw"
+    ],
+    "nav": [
+      "Batchverwerking",
+      "Photoshop en GIMP"
+    ],
+    "batch": [
+      "Afbeeldingen in batches verwerken met GIMP",
+      "Gebruik Batcher om een map met productfoto?s in GIMP 3 te verkleinen, opnieuw te benoemen of te exporteren. Test twee bestanden voordat je een hele map verwerkt."
+    ],
+    "photoshop": [
+      "Van Photoshop naar GIMP: lagen, CMYK en RAW",
+      "Verken wat er gebeurt met PSD-lagen, sneltoetsen en kleurprofielen. Houd het originele bestand bij de hand en controleer de uitvoer voordat je een nieuw formaat kiest."
+    ],
+    "installSections": [
+      [
+        "Kies de map per type",
+        "Een Python-plug-in in GIMP 3 gebruikt meestal een submap met dezelfde naam als het uitvoerbare bestand. Een traditioneel Script-Fu-bestand kan in de scriptsmap horen. Voor een GEGL-bibliotheek gebruik je de map uit de documentatie van de maker."
+      ],
+      [
+        "Controleer welke GIMP-installatie actief is",
+        "Open Help ? Over GIMP voor het versienummer. Gebruik Bewerken ? Voorkeuren ? Mappen voor de paden in die installatie. Op Linux kunnen een systeempakket en Flatpak naast elkaar bestaan. Kopieer bestanden alleen naar het profiel van de GIMP die je gebruikt."
+      ],
+      [
+        "Controleer ??n proefbestand",
+        "Herstart GIMP, open een RGB-afbeelding en zoek de opdracht met /. Staat de opdracht in het menu maar is ze uitgeschakeld, selecteer dan een gewone laag of maak een selectie als het filter dat vereist."
+      ]
+    ],
+    "batchSections": [
+      [
+        "Begin met twee verschillende foto?s",
+        "Open Bestand ? Batch Convert met Batcher. Voeg ??n brede foto en ??n staande foto toe. Kies een schaalbewerking, behoud de verhoudingen en controleer welke pixelmaat je publicatie nodig heeft."
+      ],
+      [
+        "Schrijf naar een aparte uitvoermap",
+        "Laat de originele bestanden staan. Kies JPEG voor foto?s zonder transparantie of PNG voor afbeeldingen met een alfakanaal. Controleer de namen v??r de verwerking zodat twee bestanden elkaar niet overschrijven."
+      ],
+      [
+        "Controleer versie en export",
+        "Voor GIMP 3.2 documenteert de maker Batcher 1.2.2 of nieuwer. Open beide uitvoerbestanden en vergelijk de afmetingen en ori?ntatie. Voor een oud BIMP-proces kun je in Batcher eerst ??n bewerking reproduceren en daarna de rest toevoegen."
+      ]
+    ],
+    "aiSections": [
+      [
+        "Welke achtergrondverwijdering past bij je foto?",
+        "Voor een vrijstaande persoon of plant kan OpenFill met BiRefNet een masker maken. Controleer het resultaat bij haar, dunne takken en doorschijnende randen. Is de achtergrond eenvoudig van kleur, probeer eerst de ingebouwde selectiegereedschappen."
+      ],
+      [
+        "Kies de toepassing v??r het model",
+        "Een klein object tegen een herhalende achtergrond kun je met Resynthesizer vullen. Voor verzonnen beeldinhoud gebruikt OpenFill een model via ComfyUI. Controleer de GIMP-versie, je grafische hardware en de modelvereisten afzonderlijk."
+      ]
+    ],
+    "photoshopSections": [
+      [
+        "PSD-bestanden en lagen",
+        "Open een kopie van het PSD-bestand en vergelijk laagmaskers, tekst en mengmodi met het origineel. Sla de bewerkbare versie in XCF op. Gebruik PhotoGIMP voor herkenbare sneltoetsen en maak eerst een reservekopie van je GIMP-profiel."
+      ],
+      [
+        "CMYK voor drukwerk",
+        "Vraag de drukker om het kleurprofiel en de aanleverspecificaties. Controleer een proefbestand na conversie. Een schermvoorbeeld met een profiel is iets anders dan een gecontroleerd CMYK-bestand dat geschikt is voor de gekozen drukmethode."
+      ],
+      [
+        "RAW en panorama",
+        "Ontwikkel een RAW-bestand eerst in darktable of RawTherapee en exporteer bijvoorbeeld een TIFF voor verdere bewerking. Voor een reeks overlappende panoramafoto?s kun je Hugin gebruiken om de beelden uit te lijnen en daarna in GIMP bijsnijden."
+      ]
+    ],
+    "labels": [
+      "Linux",
+      "Dit zijn voorbeeldpaden. Controleer de actieve map in Voorkeuren."
+    ],
+    "extraCards": [
+      "Maak tekstomtrekken en slagschaduwen die als laageffect bewerkbaar blijven in GIMP 3.",
+      "Gebruik generatief vullen en achtergrondverwijdering via een lokale ComfyUI-installatie."
+    ],
+    "hubPlugins": {
+      "openfill": "Maak een bewerkbaar achtergrondmasker of vul een selectie in met een lokaal model.",
+      "gimp-upscale": "Vergroot een kleine afbeelding en controleer beeldranden op ware grootte.",
+      "mesh-warp": "Buig een etiket of vorm een vlak met verstelbare rasterpunten.",
+      "pandora": "Zet overlappende lagen klaar voor een handmatig panorama."
+    },
+    "updated": "2026-12-21"
+  },
+  "pl": {
+    "routes": [
+      "instalowanie-wtyczek",
+      "wtyczki-ai",
+      "obrobka-wsadowa",
+      "photoshop-cmyk-raw"
+    ],
+    "nav": [
+      "Obr?bka wsadowa",
+      "Photoshop i GIMP"
+    ],
+    "batch": [
+      "Obr?bka wsadowa zdj?? w GIMP-ie",
+      "U?yj programu Batcher w GIMP-ie 3, aby zmieni? rozmiar, nazwy lub format plik?w w ca?ym katalogu. Przed przetworzeniem kolekcji sprawd? dwa przyk?adowe zdj?cia."
+    ],
+    "photoshop": [
+      "Przej?cie z Photoshopa na GIMP: warstwy, CMYK i RAW",
+      "Sprawd? warstwy PSD, skr?ty oraz profile kolor?w po otwarciu kopii dokumentu. Zachowaj orygina? do por?wnania i sprawd? eksport w formacie potrzebnym odbiorcy."
+    ],
+    "installSections": [
+      [
+        "Dobierz katalog do typu rozszerzenia",
+        "Wtyczka Pythona dla GIMP-a 3 zwykle wymaga podkatalogu o nazwie zgodnej z plikiem uruchamianym przez edytor. Tradycyjny Script-Fu mo?e trafia? do katalogu skrypt?w, a biblioteka GEGL do folderu wskazanego przez autora."
+      ],
+      [
+        "Sprawd? aktywny profil",
+        "Otw?rz Pomoc ? O programie GIMP i zanotuj numer wersji. W menu Edycja ? Preferencje ? Katalogi zobaczysz ?cie?ki u?ywane przez t? instalacj?. Systemowy GIMP i aplikacja z Flatpaka mog? na Linuksie korzysta? z innych profili."
+      ],
+      [
+        "Uruchom pr?b? na kopii zdj?cia",
+        "Po ponownym uruchomieniu otw?rz obraz RGB i naci?nij /, aby odnale?? polecenie. Je?eli polecenie jest wyszarzone, sprawd?, czy masz zaznaczon? warstw? pikselow? albo zaznaczenie wymagane przez filtr."
+      ]
+    ],
+    "batchSections": [
+      [
+        "Przygotuj pr?bk? w dw?ch orientacjach",
+        "Otw?rz Plik ? Batch Convert. Dodaj zdj?cie poziome i pionowe, ustaw skalowanie z zachowaniem proporcji i por?wnaj warto?ci z ograniczeniami serwisu, w kt?rym opublikujesz zdj?cia."
+      ],
+      [
+        "Utw?rz osobny katalog wyj?ciowy",
+        "Zachowaj pliki wej?ciowe bez zmian. Wybierz JPEG dla zdj??, a PNG, je?li grafika wymaga przezroczysto?ci. Przed uruchomieniem sprawd? proponowane nazwy, aby dwa pliki nie dosta?y tej samej ?cie?ki."
+      ],
+      [
+        "Sprawd? zgodno?? i pliki po eksporcie",
+        "Autor wymaga Batcher 1.2.2 lub nowszego dla GIMP-a 3.2. Otw?rz oba wyniki i sprawd? wymiary oraz orientacj?. Je?eli przenosisz proces z BIMP, odtw?rz najpierw jedn? operacj?, a kolejne dodaj po udanej pr?bie."
+      ]
+    ],
+    "aiSections": [
+      [
+        "Sprawd? mask? na jasnym i ciemnym tle",
+        "OpenFill z modelem BiRefNet mo?e utworzy? mask? t?a w zgodnej wersji GIMP-a. Przy w?osach, cienkich ga??ziach i przezroczystych elementach skontroluj kraw?dzie po umieszczeniu jasnej i ciemnej warstwy pod wyci?tym obiektem."
+      ],
+      [
+        "Dobierz narz?dzie do rodzaju t?a",
+        "Resynthesizer wype?nia obszar na podstawie s?siednich pikseli, co pomaga na piasku lub trawie. OpenFill mo?e generowa? brakuj?ce szczeg??y. Sprawd? wersj? ComfyUI oraz wymagania wybranego modelu i karty graficznej."
+      ]
+    ],
+    "photoshopSections": [
+      [
+        "Warstwy i skr?ty klawiszowe",
+        "Otw?rz kopi? pliku PSD i por?wnaj tekst, maski oraz tryby mieszania z orygina?em. Zapisz wersj? robocz? w XCF. PhotoGIMP u?atwia zmian? skr?t?w i uk?adu paneli, ale przed instalacj? zr?b kopi? profilu."
+      ],
+      [
+        "CMYK i przygotowanie do druku",
+        "Zapytaj drukarni? o profil kolor?w, wymagany format i spos?b przygotowania pliku. Po konwersji obejrzyj pr?bk? i sprawd? ustawienia programu, w kt?rym j? otwierasz. Podgl?d kolor?w na monitorze nie potwierdza zgodno?ci pliku z wymaganiami drukarni."
+      ],
+      [
+        "Wywo?ywanie RAW i panoramy",
+        "Wywo?aj RAW w darktable albo RawTherapee, a nast?pnie wyeksportuj plik do dalszej pracy w GIMP-ie, na przyk?ad jako TIFF. Do ??czenia serii zachodz?cych na siebie zdj?? u?yj Hugin i sprawd? horyzont przed ko?cowym kadrowaniem."
+      ]
+    ],
+    "labels": [
+      "Linux",
+      "To przyk?adowe ?cie?ki. Sprawd? aktywny katalog w preferencjach."
+    ],
+    "extraCards": [
+      "Dodawaj obrysy i cienie, kt?re w GIMP-ie 3 mo?na zachowa? jako efekty warstwy.",
+      "Wype?niaj zaznaczenia i usuwaj t?o z u?yciem lokalnego ComfyUI."
+    ],
+    "hubPlugins": {
+      "openfill": "U?yj lokalnego modelu do wype?niania zaznacze? albo utworzenia maski t?a.",
+      "gimp-upscale": "Powi?ksz ma?y obraz i sprawd? kraw?dzie w pe?nej rozdzielczo?ci.",
+      "mesh-warp": "Dopasuj p?ask? grafik? do krzywizny przy u?yciu siatki i uchwyt?w.",
+      "pandora": "Przygotuj zachodz?ce na siebie warstwy do r?cznego z?o?enia panoramy."
+    },
+    "updated": "2026-12-21"
   }
 }
