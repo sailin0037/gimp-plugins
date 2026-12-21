@@ -1,0 +1,14 @@
+{
+  "slug": "refocus-it",
+  "upstream": "https://sourceforge.net/projects/refocusit/",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

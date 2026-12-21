@@ -1,0 +1,17 @@
+{
+  "slug": "paint-studio",
+  "upstream": "https://www.ramonmiranda.com/pinceles-recursos/",
+  "catalog": {
+    "gimp": [
+      "2.8"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

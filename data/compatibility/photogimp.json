@@ -1,0 +1,17 @@
+{
+  "slug": "photogimp",
+  "upstream": "https://github.com/Diolinux/PhotoGIMP",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "tilemap-gb",
+  "upstream": "https://github.com/bbbbbr/gimp-tilemap-gb",
+  "catalog": {
+    "gimp": [
+      "2.10",
+      "2.8"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

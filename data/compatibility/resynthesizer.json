@@ -1,0 +1,17 @@
+{
+  "slug": "resynthesizer",
+  "upstream": "https://github.com/bootchk/resynthesizer",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

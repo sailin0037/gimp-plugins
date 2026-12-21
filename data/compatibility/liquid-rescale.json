@@ -1,0 +1,15 @@
+{
+  "slug": "liquid-rescale",
+  "upstream": "https://liquidrescale.wikidot.com",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

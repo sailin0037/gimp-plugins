@@ -1,0 +1,17 @@
+{
+  "slug": "mesh-warp",
+  "upstream": "https://github.com/hexsian/gimp-mesh-warp",
+  "catalog": {
+    "gimp": [
+      "3.2+"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

@@ -1,0 +1,48 @@
+name: Report a GIMP compatibility result
+description: Record a GIMP plugin test with the exact GIMP version, OS and steps.
+title: "Compatibility result: "
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: Plugin slug
+      placeholder: openfill
+    validations:
+      required: true
+  - type: input
+    id: gimp
+    attributes:
+      label: Exact GIMP version
+      placeholder: "3.2.8"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Test date
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Result
+      options:
+        - works
+        - partial
+        - broken
+        - unverified
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Plugin version, install method, test steps and observed behavior
+    validations:
+      required: true

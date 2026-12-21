@@ -1,0 +1,15 @@
+{
+  "slug": "photoflow",
+  "upstream": "https://github.com/aferrero2707/PhFGimp",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

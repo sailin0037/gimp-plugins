@@ -1,0 +1,17 @@
+{
+  "slug": "batcher",
+  "upstream": "https://github.com/kamilburda/batcher",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

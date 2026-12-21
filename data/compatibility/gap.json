@@ -1,0 +1,14 @@
+{
+  "slug": "gap",
+  "upstream": "https://gitlab.gnome.org/GNOME/gimp-gap",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}
