@@ -10,7 +10,7 @@ GIMP Plugins is an independent community directory of free and open source GIMP 
 
 - [Compare plugin compatibility](https://gimpplugins.com/compatibility/) across GIMP 2.10, 3.0 and 3.2, or browse [GIMP 3.2 downloads](https://gimpplugins.com/extensions/gimp-3-2/).
 - Browse the [GIMP 3.x](https://gimpplugins.com/extensions/gimp-3/) and [GIMP 2.10](https://gimpplugins.com/extensions/gimp-2-10/) collections or search by name, author, or task.
-- Check the listing for supported platforms, release notes, and installation paths for Windows, macOS, and Linux. **Compatibility unverified** means the directory lacks an explicit upstream version statement.
+- Check the listing for upstream requirements, release notes, and installation paths for Windows, macOS, and Linux. **Unverified** means the tracker lacks a dated test result for that GIMP version and operating system.
 - Save extensions in your browser. Bookmarks stay on that device and require no account.
 
 ## Contribute
@@ -26,7 +26,8 @@ The [upstream release monitor](https://github.com/sailin0037/gimp-plugins/action
 1. Add or update the entry in [data/plugins.json](data/plugins.json). Use a category ID from [data/categories.json](data/categories.json). Keep existing slugs stable so bookmarked links continue to work.
 2. Link to the GIMP extension itself. For a standalone application with a GIMP integration, list the dedicated plug-in. Keep cards text-only.
 3. Choose the format and record evidence for compatibility. Use [G’MIC-Qt](https://gimpplugins.com/plugins/gmic/) as an example of a listing with both a compiled download and version sources.
-4. Run `npm run build`, preview the listing and its category, then open a pull request. GitHub Actions validates the catalog and builds the site.
+4. Keep `data/compatibility/<slug>.json` in sync with the catalog's upstream URL and version and OS tags. Add a test only after running it and recording the exact GIMP version, operating system, date, status and observed result. Set `lastVerified` to the most recent confirmed test date.
+5. Run `npm run check`, preview the listing and its category, then open a pull request. GitHub Actions checks the build, metadata, links and structured data.
 
 | Field | What to record |
 | --- | --- |
@@ -47,7 +48,7 @@ npm run build
 npm run preview
 ```
 
-Open [localhost:4173](http://127.0.0.1:4173/). Run `npm run build` again after edits and refresh the page. For a quick catalog check, run `npm run validate`.
+Open [localhost:4173](http://127.0.0.1:4173/). Run `npm run build` again after edits and refresh the page. Use `npm run check -- --offline` to check the generated site without outbound HTTP requests. `npm run check` also verifies outbound links and reports the reviewed exceptions listed in `data/known-dead-links.json`.
 
 ### Where to make changes
 
@@ -74,7 +75,7 @@ npx wrangler pages deploy dist --project-name gimpplugins --branch main
 
 Once the [live sitemap](https://gimpplugins.com/sitemap.xml) matches the build, run `npm run indexnow`. The script verifies the deployed sitemap and key before submitting URLs.
 
-Update `data/sitemap-lastmod.json` with the publication date when a canonical page gets a meaningful content, compatibility, or download change. Leave out a date when the last substantive edit is unknown. Builds check that each sitemap URL has distinct main content, allows indexing, declares its own canonical URL and is reachable from the homepage within three links.
+Set a page's `updated` date after a meaningful content, compatibility, or download change. Older pages can use the dates in `data/sitemap-lastmod.json`. When neither is available, the build uses the modification date of the route's source file. The sitemap index points to separate files for pages and plugins. The build checks that those URLs allow indexing, declare their own canonicals and are reachable from the homepage within three links.
 
 For a fork, set `GIMPPLUGINS_SITE_URL` to your HTTPS origin before building. Update the GitHub issue destination in [src/shared.mjs](src/shared.mjs) and use your own hosting project.
 
