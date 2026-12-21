@@ -56,7 +56,7 @@
       ],
       [
         "openfill",
-        "Use it when the missing area needs new content. The GIMP 3.2 beta needs ComfyUI and local models. Choose the GIMP package from the releases."
+        "Use Filters → OpenFill → Remove Object for a prompt-free fill. Beta.9 restores more texture in large selections after you restart ComfyUI to load the updated node."
       ]
     ],
     "sources": [
@@ -210,6 +210,10 @@
       [
         "openvino",
         "For repeated subject isolation on Windows or Linux, try a segmentation model and refine the output by hand."
+      ],
+      [
+        "openfill",
+        "For GIMP 3.2, OpenFill beta.9 can extract the subject as a new layer or add an editable mask to the selected layer. Install BiRefNet through its model manager and use ComfyUI 0.39 or newer."
       ]
     ],
     "sources": [

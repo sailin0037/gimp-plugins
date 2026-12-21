@@ -80,7 +80,7 @@ export function englishLandingPages(cards) {
         <pre class="code-row"><code>sudo snap install openvino-ai-plugins-gimp
 sudo snap connect gimp:gimp-plugins openvino-ai-plugins-gimp:gimp-plugins</code></pre>
         <p><a href="${openvino}/blob/main/Docs/linux_install_guide.md">Intel’s Linux and Snap setup</a></p>
-        <h2>Remove a background</h2><p><a href="${rembg}">Rembg for GIMP 3</a> segments the foreground locally. Follow the <a href="/remove-background/">background removal walkthrough</a> to install the appropriate port and refine the mask.</p>
+        <h2>Remove a background</h2><p><a href="${rembg}">Rembg for GIMP 3</a> segments the foreground locally. In GIMP 3.2, <a href="/plugins/openfill/">OpenFill beta.9</a> can also turn the cutout into an editable mask using BiRefNet and ComfyUI 0.39 or newer. Follow the <a href="/remove-background/">background removal walkthrough</a> to compare the tools and refine the mask.</p>
         ${cards(['openvino', 'gimp-upscale', 'openfill'])}`
     },
     {
