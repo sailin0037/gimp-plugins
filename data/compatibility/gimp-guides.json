@@ -1,0 +1,17 @@
+{
+  "slug": "gimp-guides",
+  "upstream": "https://github.com/rajasegar/gimp-guides-plugin",
+  "catalog": {
+    "gimp": [
+      "3.0"
+    ],
+    "os": [
+      "linux",
+      "windows",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

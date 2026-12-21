@@ -1,0 +1,16 @@
+{
+  "slug": "gimp-layer-workflow",
+  "upstream": "https://github.com/yousei3/gimp-photoshop-layer-workflow",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

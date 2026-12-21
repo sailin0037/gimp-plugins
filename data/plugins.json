@@ -1805,5 +1805,329 @@
         "url": "https://github.com/Scallact/gimp-stroke-arrows/archive/refs/tags/v0.8.zip"
       }
     ]
+  },
+  {
+    "id": "gimp-quick-selection",
+    "slug": "gimp-quick-selection",
+    "name": "GIMP Quick Selection Brush",
+    "author": "bunnywaffle",
+    "type": "plugin",
+    "kind": "Python",
+    "cat": "retouch",
+    "v": [
+      "3.x"
+    ],
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
+    "status3": "Upstream documents GIMP 3.0 and 3.2 setup.",
+    "status210": "Requires GIMP 3",
+    "os": [
+      "Win",
+      "Linux",
+      "macOS"
+    ],
+    "legacy": false,
+    "featured": 37,
+    "upd": "2026-11-25",
+    "updated": "2026-12-21",
+    "lic": "GPL-3.0",
+    "url": "https://github.com/bunnywaffle/GIMP-Quick-Selection",
+    "dlUrl": "https://github.com/bunnywaffle/GIMP-Quick-Selection#option-2-manual-download",
+    "dlLabel": "Upstream install instructions",
+    "tags": [
+      "selection",
+      "masking",
+      "edge-aware"
+    ],
+    "desc": "Paint an edge-aware selection over a subject and refine it before applying it to your image.",
+    "about": "Brush over a product, person, or object to build a selection using the image edges. Add and subtract strokes while checking the preview overlay. When you apply the result, it becomes a regular GIMP selection that you can use for a mask, a cutout, or a local adjustment.",
+    "feat": [
+      "Add, subtract, replace, and undo selection strokes",
+      "Adjustable overlay color and opacity",
+      "Modes for sharp contours, soft gradients, and small details"
+    ],
+    "note": "Extract the upstream source ZIP and rename the extracted directory to GIMP-Quick-Selection. Copy it into the plug-ins directory listed in GIMP Preferences → Folders → Plug-ins, with GIMP-Quick-Selection.py directly inside. Mark the Python entry file executable on Linux or macOS. Restart GIMP, open an image with an active layer, and use Select → Quick Selection Brush (Edge-Aware).",
+    "related": [
+      "resynthesizer",
+      "openfill",
+      "gmic"
+    ],
+    "sources": [
+      {
+        "label": "Upstream usage and installation",
+        "url": "https://github.com/bunnywaffle/GIMP-Quick-Selection#readme",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gimp-layer-workflow",
+    "slug": "gimp-layer-workflow",
+    "name": "GIMP Photoshop-Style Layer Workflow",
+    "author": "yousei3",
+    "type": "plugin",
+    "kind": "Python",
+    "cat": "ui",
+    "v": [
+      "3.x"
+    ],
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
+    "status3": "Maintainer reports GIMP 3.0 and 3.2 support on Windows and Linux.",
+    "status210": "Requires GIMP 3",
+    "os": [
+      "Win",
+      "Linux"
+    ],
+    "legacy": false,
+    "featured": 38,
+    "upd": "2026-03-15",
+    "updated": "2026-12-21",
+    "lic": "GPL-3.0",
+    "url": "https://github.com/yousei3/gimp-photoshop-layer-workflow",
+    "dlUrl": "https://github.com/yousei3/gimp-photoshop-layer-workflow/releases/tag/Ver1.0",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "layers",
+      "groups",
+      "workflow"
+    ],
+    "desc": "Group, ungroup, and merge selected layers with dedicated commands in GIMP’s Layer menu.",
+    "about": "Use these three commands to organize a layered mockup or bring a multi-layer illustration into a simpler structure. You can put selected layers in a new group, move a group’s contents out, or merge selected layers directly. Save a copy before merging when you still need to edit individual layers later.",
+    "feat": [
+      "Group selected layers",
+      "Ungroup layers while keeping their contents",
+      "Merge selected layers from the Layer menu or Layers dock"
+    ],
+    "note": "Extract the Ver1.0 release ZIP and place its group_layers, multi_merge, and ungroup_layers folders directly inside the user plug-ins directory. Keep each same-named .py file inside its folder and make it executable on Linux. Restart GIMP and check the Layer menu or right-click in the Layers dock.",
+    "related": [
+      "smart-objects",
+      "export-layers",
+      "photogimp"
+    ],
+    "sources": [
+      {
+        "label": "Upstream usage and installation",
+        "url": "https://github.com/yousei3/gimp-photoshop-layer-workflow#readme",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "Upstream release and platform downloads",
+        "url": "https://github.com/yousei3/gimp-photoshop-layer-workflow/releases/tag/Ver1.0",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download Ver1.0 ZIP",
+        "url": "https://github.com/yousei3/gimp-photoshop-layer-workflow/releases/download/Ver1.0/GIMP_PhotoshopStyleLayerWorkflow.zip"
+      }
+    ]
+  },
+  {
+    "id": "gimp-fusion",
+    "slug": "gimp-fusion",
+    "name": "GIMP Fusion",
+    "author": "sandbranch",
+    "type": "plugin",
+    "kind": "Source",
+    "cat": "raw",
+    "v": [
+      "3.x"
+    ],
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
+    "status3": "Requires GIMP 3.0 or newer. The maintainer tested 3.2.8.",
+    "status210": "Requires GIMP 3",
+    "os": [
+      "Linux"
+    ],
+    "legacy": false,
+    "featured": 39,
+    "upd": "2026-12-07",
+    "updated": "2026-12-21",
+    "lic": "GPL-3.0-or-later",
+    "url": "https://github.com/sandbranch/gimp-fusion",
+    "dlUrl": "https://github.com/sandbranch/gimp-fusion#building-and-installing",
+    "dlLabel": "Upstream install instructions",
+    "tags": [
+      "focus-stacking",
+      "exposure-fusion",
+      "layer-alignment"
+    ],
+    "desc": "Stack photos taken at different focus distances, blend bracketed exposures, or align layers by image content.",
+    "about": "Load the source photos as layers. For macro or microscopy work, use Focus Stack to combine sharp areas across the series. For an exposure bracket, use Merge Exposures to blend the useful detail from each shot. The result appears on a new layer above the inputs, and the plug-in works with 8-bit, 16-bit, and floating-point images.",
+    "feat": [
+      "Focus stacking with an optional depth map",
+      "Exposure fusion for bracketed photographs",
+      "Content-based layer alignment with translation, scaling, and rotation"
+    ],
+    "note": "Build the plug-in for native GIMP on Linux. On Debian or Ubuntu the upstream instructions list GIMP 3 development headers, Meson, Ninja, and a C compiler. From the source directory, run meson setup build with -Dplugindir set to the user plug-ins directory shown in GIMP Preferences. Run ninja -C build install and restart. Try Image → Focus Stack, Merge Exposures, or Align Layers by Content.",
+    "related": [
+      "gmic",
+      "photoflow",
+      "pandora"
+    ],
+    "sources": [
+      {
+        "label": "Upstream usage and installation",
+        "url": "https://github.com/sandbranch/gimp-fusion#readme",
+        "versions": [
+          "3.x"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gimp-fourier",
+    "slug": "gimp-fourier",
+    "name": "GIMP Fourier",
+    "author": "rpeyron and contributors",
+    "type": "plugin",
+    "kind": "Binary",
+    "cat": "correct",
+    "v": [
+      "3.0",
+      "2.10"
+    ],
+    "status3": "The Windows release includes GIMP 3.0.0 builds. Check your exact version before installing.",
+    "status210": "Windows releases target GIMP 2.10.38.",
+    "os": [
+      "Win",
+      "Linux"
+    ],
+    "legacy": false,
+    "featured": 40,
+    "upd": "2025-03-22",
+    "updated": "2026-12-21",
+    "lic": "GPL-3.0-or-later",
+    "url": "https://github.com/rpeyron/plugin-gimp-fourier",
+    "dlUrl": "https://github.com/rpeyron/plugin-gimp-fourier/releases/tag/v0.4.5%2Bgimp3rc1",
+    "dlLabel": "Upstream release",
+    "tags": [
+      "moire-removal",
+      "fourier-transform",
+      "scan-restoration"
+    ],
+    "desc": "Edit repeating patterns in the frequency domain to reduce moiré in scanned and photographed prints.",
+    "about": "Printed halftone dots and other regular patterns can create a repeating texture across a scan. FFT Forward converts that texture into peaks you can inspect and edit. Apply FFT Inverse to see the image again. Practice on a duplicate and remove peaks gradually to avoid losing image detail.",
+    "feat": [
+      "Forward and inverse 2D Fourier transforms",
+      "Frequency-domain editing for repetitive patterns",
+      "Upstream moiré-removal walkthrough"
+    ],
+    "note": "On Windows, choose the ZIP for your GIMP version and architecture. Copy the extracted fourier folder containing fourier.exe and libfftw3-3.dll into the user plug-ins directory. On Linux, follow the upstream build steps for your GIMP version with FFTW and GIMP development libraries. Restart GIMP and open Filters → Generic → FFT Forward or FFT Inverse.",
+    "related": [
+      "gmic",
+      "lensfun",
+      "refocus-it"
+    ],
+    "sources": [
+      {
+        "label": "Upstream usage and installation",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier#readme",
+        "versions": [
+          "3.0",
+          "2.10"
+        ]
+      },
+      {
+        "label": "Upstream release and platform downloads",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/tag/v0.4.5%2Bgimp3rc1",
+        "versions": [
+          "3.0",
+          "2.10"
+        ]
+      },
+      {
+        "label": "Moiré restoration walkthrough",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier/blob/main/README.Moire"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download Windows x64 ZIP for GIMP 3.0.0",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x64_gimp3.0.0-2.zip"
+      },
+      {
+        "label": "Download Windows x32 ZIP for GIMP 3.0.0",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x32_gimp3.0.0-2.zip"
+      },
+      {
+        "label": "Download Windows x64 ZIP for GIMP 2.10.38",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_gimp2.10.38-1_x64.zip"
+      },
+      {
+        "label": "Download source tarball for Linux",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/gimp-plugin-fourier-0.4.5.tar.gz"
+      }
+    ],
+    "binaryUrl": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x64_gimp3.0.0-2.zip"
+  },
+  {
+    "id": "gimp-guides",
+    "slug": "gimp-guides",
+    "name": "GIMP Guides",
+    "author": "rajasegar",
+    "type": "plugin",
+    "kind": "Script-Fu",
+    "cat": "transform",
+    "v": [
+      "3.0"
+    ],
+    "status3": "The maintainer reports testing on GIMP 3.0.4 for Linux.",
+    "status210": "Requires GIMP 3",
+    "os": [
+      "Linux",
+      "Win",
+      "macOS"
+    ],
+    "legacy": false,
+    "featured": 41,
+    "upd": "2026-11-04",
+    "updated": "2026-12-21",
+    "lic": "MIT",
+    "url": "https://github.com/rajasegar/gimp-guides-plugin",
+    "dlUrl": "https://github.com/rajasegar/gimp-guides-plugin#installation",
+    "dlLabel": "Upstream install instructions",
+    "tags": [
+      "layout",
+      "guides",
+      "grid"
+    ],
+    "desc": "Place reusable guide grids for layouts, image divisions, and social graphics in GIMP.",
+    "about": "Add a guide layout before placing text or aligning artwork. Choose a two-by-two or three-by-three grid for composition, a column layout for designs that need consistent alignment, or the Instagram layout for social artwork. Each preset is a separate standalone Script-Fu plug-in, so you can install only the ones you use.",
+    "feat": [
+      "Two-by-two and three-by-three grids",
+      "Configurable columns and a twelve-column preset",
+      "Instagram guide layout"
+    ],
+    "note": "Copy the desired guides-2x2, guides-3x3, guides-columns, guides-12col, or guides-instagram folder into the user plug-ins directory. Keep the matching .scm file inside each folder. Restart GIMP and look under Image → Guides. The project includes Windows and macOS installation instructions. Its published test result is for Linux.",
+    "related": [
+      "stroke-arrows",
+      "ofnuts",
+      "mesh-warp"
+    ],
+    "sources": [
+      {
+        "label": "Upstream usage and installation",
+        "url": "https://github.com/rajasegar/gimp-guides-plugin#readme",
+        "versions": [
+          "3.0"
+        ]
+      }
+    ]
   }
 ]

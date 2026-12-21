@@ -798,6 +798,9 @@ ${localizedRedirects.map(([from, to]) => `${from} ${to} 301`).join('\n')}
 `);
 
 const lastModified = JSON.parse(fs.readFileSync(path.join(root, 'data/sitemap-lastmod.json'), 'utf8'));
+for (const plugin of plugins) {
+  if (plugin.updated) lastModified[pluginHref(plugin)] = plugin.updated;
+}
 const readPage = route => fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
 for (const route of ['install', 'install/linux']) {
   const html = readPage(route);
@@ -810,6 +813,7 @@ for (const plugin of plugins) {
   if ((plugin.kind === 'Python' && !html.includes('>Python plug-in')) || html.includes('Script (Python)')) {
     throw new Error(`${plugin.slug}: Python plug-in label missing`);
   }
+  const standaloneScriptFu = plugin.kind === 'Script-Fu' && plugin.type === 'plugin';
   if (['puppet-warp', 'mesh-warp'].includes(plugin.slug) &&
       (!plugin.v.includes('3.2+') || !plugin.pythonFolder || plugin.kind !== 'GEGL')) {
     throw new Error(`${plugin.slug}: verify the GIMP 3.2+ requirement and both installation components`);
@@ -817,11 +821,14 @@ for (const plugin of plugins) {
   for (const os of plugin.os) {
     const platform = platforms[os];
     const section = html.split(`<details data-platform="${platform}">`)[1]?.split('</details>')[0] || '';
+    const separator = platform === 'windows' ? '\\' : '/';
+    if (standaloneScriptFu && (!section.includes(`plug-ins${separator}</code>`) || section.includes(`${separator}scripts${separator}</code>`))) {
+      throw new Error(`${plugin.slug}: standalone Script-Fu belongs in the ${os} plug-ins directory`);
+    }
     if ((plugin.kind === 'GEGL' || plugin.geglFilter) && !section.includes(plugin.geglPaths?.[platform] || PATHS[platform].gegl)) {
       throw new Error(`${plugin.slug}: missing ${os} GEGL directory`);
     }
     if (plugin.pythonFolder) {
-      const separator = platform === 'windows' ? '\\' : '/';
       if (!section.includes(['plug-ins', plugin.pythonFolder, ''].join(separator))) {
         throw new Error(`${plugin.slug}: missing ${os} Python directory`);
       }

@@ -7,6 +7,7 @@ export const TYPES = { plugin: 'Plugin', script: 'Script', brush: 'Brush pack', 
 export const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python plug-in', Binary: 'Binary', Source: 'Source', 'Built-in': 'Built-in', 'Script-Fu': 'Script (Script-Fu)', Brushes: 'Brushes', Theme: 'Theme' };
 
 export function kindLabel(p) {
+  if (p.kind === 'Script-Fu' && p.type === 'plugin') return 'Script-Fu plug-in';
   if (p.kind === 'GEGL' && p.pythonFolder) return 'Python + GEGL plug-in';
   if (p.geglFilter) return 'Python plug-in + optional GEGL';
   return KIND_LABEL[p.kind] || p.kind;
@@ -193,7 +194,7 @@ export function installOptionsFor(p, osKey) {
     const label = 'GIMP ' + version;
     if (p.kind === 'Theme') {
       rows.push({ label: label + ' profile', path: profile });
-    } else if (p.kind === 'Script-Fu') {
+    } else if (p.kind === 'Script-Fu' && p.type !== 'plugin') {
       rows.push({ label: label + ' scripts (.scm)', path: profile + 'scripts' + separator });
     } else if (p.kind === 'Brushes') {
       rows.push({ label: label + ' brushes', path: profile + 'brushes' + separator });

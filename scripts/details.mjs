@@ -32,6 +32,7 @@ export function installationHTML(p) {
     ${p.kind === 'Source' ? '<p>Follow the upstream build steps first. Only use these folders for compiled plug-ins that support manual installation.</p>' : ''}
     ${!p.v.length ? '<p>Check the upstream instructions for your GIMP version and installation folder.</p>' : ''}
     ${p.kind === 'Python' || p.pythonFolder ? '<p>On Unix systems, mark the Python entry file as executable for manual installs.</p>' : ''}
+    ${p.kind === 'Script-Fu' && p.type === 'plugin' ? '<p>Keep each .scm file in its matching plug-in folder. On Unix systems, make the .scm file executable.</p>' : ''}
     ${folders}
     <p class="install-note">Check Preferences &rarr; Folders in GIMP for custom paths. <a class="link" href="/install/">Installation guide</a></p>
   </section>`;

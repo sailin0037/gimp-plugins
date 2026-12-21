@@ -1,0 +1,15 @@
+{
+  "slug": "gimp-fusion",
+  "upstream": "https://github.com/sandbranch/gimp-fusion",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

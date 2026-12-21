@@ -1,0 +1,17 @@
+{
+  "slug": "gimp-fourier",
+  "upstream": "https://github.com/rpeyron/plugin-gimp-fourier",
+  "catalog": {
+    "gimp": [
+      "3.0",
+      "2.10"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}
