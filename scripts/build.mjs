@@ -8,7 +8,7 @@ import {
   supportsGimp3, downloadButtonsHTML, cardTagsHTML, listingViews, listingCreditHTML, guidePathsFor, installPathsHTML
 } from '../src/shared.mjs';
 import { compatibilityHTML, installationHTML, relatedHTML } from './details.mjs';
-import { englishLandingPages, installAnswer, installFAQ, installLinks, taskExtras } from './landing-pages.mjs';
+import { disabledPluginHelp, englishLandingPages, installAnswer, installFAQ, installLinks, taskExtras } from './landing-pages.mjs';
 import { localizedRoutes, renderLocale } from './locales.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,7 +27,8 @@ const cats = JSON.parse(fs.readFileSync(path.join(root, 'data/categories.json'),
 const plugins = JSON.parse(fs.readFileSync(path.join(root, 'data/plugins.json'), 'utf8'));
 const guides = JSON.parse(fs.readFileSync(path.join(root, 'data/guides.json'), 'utf8'));
 const locales = JSON.parse(fs.readFileSync(path.join(root, 'data/locales.json'), 'utf8'));
-const { pages: translatedPages, groups: languageGroups } = localizedRoutes(locales);
+const tier1 = JSON.parse(fs.readFileSync(path.join(root, 'data/tier1.json'), 'utf8'));
+const { pages: translatedPages, groups: languageGroups, redirects: localizedRedirects } = localizedRoutes(locales, tier1);
 const alternateGroups = new Map(Object.values(languageGroups).flatMap(group =>
   Object.values(group).map(page => [page, group])));
 const themeScript = "try{var t=localStorage.getItem('gp_theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}";
@@ -186,11 +187,11 @@ ${ldTag}
 </head>
 <body${body.includes('id="heroSearch"') || body.includes('id="discSearchForm"') ? ' class="has-page-search"' : ''}>
 <a class="skip" href="#app">${esc(locale?.ui[4] || 'Skip to content')}</a>
-${locale ? `<header id="navbar"><div class="nav-in localized-nav">
+${locale ? `<header id="navbar" class="localized-header"><div class="nav-in localized-nav">
   <a class="brand" href="${locale.routes.home}">${BRAND_MARK}gimpplugins</a>
   <nav class="local-links" aria-label="${esc(locale.ui[5])}">
     ${Object.entries(locale.routes).map(([topic, href]) =>
-      `<a href="${href}"${href === canonicalPath ? ' aria-current="page"' : ''}>${esc(locale.ui[['home', 'install', 'ai'].indexOf(topic)])}</a>`).join('')}
+      `<a href="${href}"${href === canonicalPath ? ' aria-current="page"' : ''}>${esc(locale.navLabels[topic])}</a>`).join('')}
   </nav>
 </div></header>` : `
 <header id="navbar">
@@ -345,6 +346,7 @@ const guideLinks = guides.slice(0, 3).map(g => `<a class="pop-chip" href="${guid
 const homeVersionHelp = `<section class="section collection-intro">
   <h2>Find extensions for your GIMP version</h2>
   <p>Open <strong>Help → About GIMP</strong> to check which version you have. Start with the <a href="${versionPath('3.x')}">GIMP 3.x directory</a> or the <a href="${versionPath('2.10')}">GIMP 2.10 directory</a>, then check the listing for builds for your operating system. The <a href="/install/">installation guide</a> shows where to put plug-ins, scripts, filters, and brushes.</p>
+  <p>Start with the <a href="/starter-pack/">essential free plugins for beginners</a>, then find tools for <a href="/guides/photography-plugins/">photography</a>, <a href="/filters/">graphic design</a> and <a href="/guides/digital-painting/">digital painting</a>.</p>
 </section>`;
 
 const homeBody = `<section class="hero"><div class="wrap"><h1>GIMP Plugins</h1><p class="sub">Find a plugin for GIMP 3 or 2.10, check your operating system and download from the author.</p><form class="hero-search" id="heroSearch" role="search">${I('search')}<input id="heroQ" type="text" placeholder="Search by plugin or task…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/install/">Install guide</a></div><div class="hero-stats"><div><b>${plugins.length}</b>extensions</div><div><b>${v3n}</b>for GIMP 3.x</div><div><b>${geglN}</b>GEGL filter${geglN === 1 ? '' : 's'}</div></div><div class="hero-pop"><span>How to</span>${guideLinks}</div></div></section><div class="home-sections"><section class="section" id="featured"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Explore community tools for GIMP and visit their project pages.</p></div><a class="see-all" href="/extensions/?type=plugin">See all ${I('arrowR')}</a></div><div class="grid4">${feat.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub">Browse listed GIMP 3.x extensions and check upstream for your exact release.</p></div><a class="see-all" href="${versionPath('3.x')}">See all ${I('arrowR')}</a></div><div class="grid4">${v3.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div><a class="see-all" href="/extensions/?type=script">See all ${I('arrowR')}</a></div><div class="grid4">${scripts.map(cardHTML).join('')}</div></section><section class="section" id="recent"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div><a class="see-all" href="/extensions/?sort=updated">See all</a></div><div class="rows">${recent.map(rowHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div><div class="cat-grid">${cats.map((c) => `<a class="cat-tile" href="${catHref(c.id)}">${I(c.icon)}<b>${esc(c.name)}</b><span>${counts[c.id] || 0}</span></a>`).join('')}</div></section>${homeVersionHelp}<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div><a class="btn btn-primary" href="/submit/">${I('upload')}Submit an extension</a></section></div>`;
@@ -393,6 +395,7 @@ for (const guide of guides) {
       <p class="lead">${esc(guide.answer)}</p>
       <ol>${guide.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
       ${taskExtras[guide.slug] || ''}
+      ${guide.slug === 'missing-plugins' ? disabledPluginHelp : ''}
       <section class="related-plugins"><h2>${esc(guide.question)}</h2><div>${options.join('')}</div></section>
       <p><a class="link" href="/install/">Find the installation folder for your operating system</a></p>
       <h2>Documentation</h2>
@@ -539,14 +542,16 @@ for (const p of plugins) {
   const srcHost = hostOf(p.url);
   const kindCls = p.kind === 'GEGL' ? 'chip ok' : 'chip type';
   const sources = p.sources || [];
-  const migration = ['bimp', 'export-layers'].includes(p.id);
+  const migration = p.id === 'bimp'
+    ? '<p class="callout info">Using GIMP 3? <a class="link" href="/plugins/batcher/">Install Batcher for batch processing</a>. BIMP was built for the GIMP 2 plug-in API.</p>'
+    : p.id === 'export-layers' ? '<p><a class="link" href="/plugins/batcher/">Use Batcher for batch processing in GIMP 3</a>.</p>' : '';
   const canon = pluginHref(p);
   const trail = [...categoryTrail(p.cat), { name: p.name, path: canon }];
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(v)}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}</div></div><div class="det-actions" id="downloads">${downloadButtonsHTML(p)}<a class="btn ${p.releaseAssets?.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : p.builtIn ? `${I('external')}Read GIMP manual` : `${I('external')}${p.releaseAssets?.length ? 'Release notes' : 'Get extension'}`}</a><span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(KIND_LABEL[p.kind] || p.kind)}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
     ${installationHTML(p)}
-    ${migration ? '<p><a class="link" href="/plugins/batcher/">Use Batcher for batch processing in GIMP 3</a>.</p>' : ''}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
+    ${migration}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}
     <div class="side-card"><h2>Details</h2><div class="side-row"><span class="l">Type</span><span class="v">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="side-row"><span class="l">License</span><span class="v">${esc(p.lic)}</span></div><div class="side-row"><span class="l">Updated</span><span class="v">${esc(p.upd)}</span></div><div class="side-row"><span class="l">Host</span><span class="v">${esc(srcHost)}</span></div></div><div class="side-card"><h2>Links</h2><a class="side-link" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? 'Source project' : p.builtIn ? 'GIMP manual' : `${I('download')}Upstream downloads`} ${I('external')}</a><a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('globe')}Official homepage ${I('external')}</a><button type="button" class="side-link" data-action="report-open" data-name="${esc(p.name)}" style="width:100%;text-align:left">${I('flag')}Report Error / Request Removal</button></div>${sources.length ? `<section class="side-card"><h2>Compatibility sources</h2>${sources.map(({ label, url }) => `<a class="side-link" href="${esc(url)}">${esc(label)} ${I('external')}</a>`).join('')}</section>` : ''}<div class="side-card"><h2>Tags</h2><div class="tags">${cardTagsHTML(p, 8, false)}</div></div></aside></div>
     ${relatedHTML(p, byId, plugins)}
@@ -612,6 +617,7 @@ const docsBody = `<div class="page"><div class="wrap">${breadcrumbsHTML(guideTra
   <p>Look for an upstream release for GIMP 3. Use <a class="link" href="/plugins/batcher/">Batcher</a> for common BIMP or Export Layers workflows. See the <a class="link" href="/extensions/gimp-3/#migration">GIMP 3 migration options</a> for texture repair, DDS and wavelet decomposition.</p>
   <h2>A plug-in or filter is missing</h2>
   <p>Check the GIMP version, operating system, and CPU architecture supported by the download. For a GIMP 3 plug-in, check that the folder and file have the same base name. For a GEGL filter, check the GEGL directory above and restart GIMP.</p>
+  ${disabledPluginHelp}
 </article></div></div>`;
 writeFile('install/index.html', layout({
   title: 'How to Install GIMP Plugins, Scripts and GEGL Filters | gimpplugins',
@@ -720,6 +726,12 @@ writeFile('_redirects', `/plugins/deevad/ /categories/paint/ 301
 /guides/install/ /install/ 301
 /guides/remove-background/ /remove-background/ 301
 /guides/remove-objects/ /remove-objects/ 301
+/plugins/pspi/ /photoshop-to-gimp/#pspi 301
+/plugins/separate-plus/ /photoshop-to-gimp/#cmyk 301
+/plugins/normal-map/ /photoshop-to-gimp/#built-in 301
+/plugins/webp/ /photoshop-to-gimp/#built-in 301
+/plugins/avif/ /photoshop-to-gimp/#built-in 301
+${localizedRedirects.map(([from, to]) => `${from} ${to} 301`).join('\n')}
 /plugins/ufraw/ /guides/open-raw-images/ 301
 /plugins/darktable/ /guides/open-raw-images/ 301
 /plugins /extensions/?type=plugin 301

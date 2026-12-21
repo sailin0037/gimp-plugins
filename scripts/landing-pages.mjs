@@ -5,10 +5,15 @@ const rembgDesktop = 'https://github.com/bunnywaffle/gimp_rembg';
 const openvino = 'https://github.com/intel/openvino-ai-plugins-gimp';
 const windowsBuild = 'https://github.com/ravik453/resynthesizer-windows-build/releases/tag/v3.0.1-gimp3-windows';
 const profileHelp = 'https://docs.gimp.org/3.0/en/gimp-fire-up.html';
-export const flatpakPath = '~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/';
+export const packagePluginPaths = {
+  flatpak: ['3.2', '3.0'].map(version => `~/.var/app/org.gimp.GIMP/config/GIMP/${version}/plug-ins/`),
+  snap: ['3.2', '3.0'].map(version => `~/snap/gimp/current/.config/GIMP/${version}/plug-ins/`)
+};
+export const disabledPluginHelp = `<h2 id="greyed-out">Why is my GIMP plugin greyed out?</h2>
+  <p>Open an image and select a layer the command can edit. If the filter requires RGB, use <strong>Image → Mode → RGB</strong> to convert an indexed image. Add an alpha channel under <strong>Layer → Transparency</strong> when the operation needs transparency. Make a selection for tools that require a mask. A missing menu entry points to a separate installation issue.</p>`;
 
 const installNotes = {
-  windows: 'Paste the path into File Explorer. If the author supplies a Windows installer, follow its instructions and check that it detected your copy of GIMP. Use a build for your CPU architecture.',
+  windows: 'On Windows 10 or 11, paste the path into File Explorer. If the author supplies a Windows installer, check that it detected your copy of GIMP. On portable installs, use the active profile shown in GIMP. Match the build to your CPU architecture.',
   mac: 'In Finder, use Go → Go to Folder and paste the path. Check whether the build supports Apple silicon or Intel. For a trusted script, mark its entry file executable before restarting.',
   linux: 'On Ubuntu or another Linux distribution, first identify whether you installed GIMP through APT, Flatpak or Snap. For a trusted native Python plug-in, run <code>chmod +x my-tool.py</code> from the plug-in’s own folder.'
 };
@@ -34,7 +39,7 @@ export const installPages = Object.entries(PATHS).map(([os, { label }]) => {
     title: `How to install GIMP plugins on ${label}`,
     description: `Find the ${label} plug-in folders for GIMP 3.0, 3.2 and 2.10. Install downloads and troubleshoot missing commands.`,
     schema: installFAQ(answer),
-    content: `<div class="det-install-card">${installPathsHTML(rows.slice(0, 3))}</div>
+    content: `<div class="det-install-card">${installPathsHTML(rows.slice(0, 4))}</div>
       <h2>Install and find a plug-in</h2>
       <ol>
         <li>Check Help → About GIMP. Download the release for that version and system from the author, then extract the archive.</li>
@@ -42,10 +47,14 @@ export const installPages = Object.entries(PATHS).map(([os, { label }]) => {
         <li>${installNotes[os]}</li>
         <li>Restart GIMP and press <kbd>/</kbd> to search for the author’s command. If it is missing, <a href="/guides/missing-plugins/">check the package and folder layout</a>.</li>
       </ol>
+      <p>Traditional <code>.scm</code> scripts go in <code>scripts/</code>. Standalone Script-Fu plug-ins use the GIMP 3 named subfolder layout. Install compiled GEGL filters in the separate GEGL path above.</p>
       ${os === 'linux' ? `<h2>Flatpak and Snap on Ubuntu and Linux</h2>
-      <p>A common Flatpak profile path is shown below. Confirm it in GIMP, since permissions and package versions can change the active folder. For packaged extensions, prefer the matching Flatpak extension when available.</p>
-      ${installPathsHTML([{ label: 'Flatpak example for GIMP 3.0', path: flatpakPath }])}
-      <p>Snap profiles may use <code>~/snap/gimp/current/.config/GIMP/3.0/plug-ins/</code> or the regular user configuration directory, depending on the snap revision. Check Preferences → Folders → Plug-ins before copying.</p>` : ''}
+      <p>Flatpak and Snap paths depend on the package and release. Check Preferences → Folders → Plug-ins before copying. For packaged extensions, prefer a compatible Flatpak extension when available.</p>
+      ${installPathsHTML(Object.entries(packagePluginPaths).flatMap(([pkg, paths]) =>
+        paths.map((path, index) => ({ label: `${pkg === 'flatpak' ? 'Flatpak' : 'Snap'} example for GIMP ${index === 0 ? '3.2' : '3.0'}`, path }))
+      ))}` : ''}
+      ${disabledPluginHelp}
+      <h2>Uninstall a plugin</h2><p>Close GIMP, move the individual plug-in’s folder out of the active profile, then restart. For an extension from a package manager, uninstall its package through that manager.</p>
       <h2>Where is the GIMP plugins folder?</h2>
       <p>${esc(answer)}</p>
       <p><a href="${profileHelp}">GIMP profile documentation</a> · <a href="/install/">Installation hub and other platforms</a></p>`
@@ -109,7 +118,16 @@ sudo snap connect gimp:gimp-plugins openvino-ai-plugins-gimp:gimp-plugins</code>
         <tr><th scope="row">Content-Aware Fill</th><td><a href="/plugins/resynthesizer/">Resynthesizer</a> with Heal Selection</td></tr>
         <tr><th scope="row">Camera Raw</th><td><a href="/guides/open-raw-images/">darktable or RawTherapee</a></td></tr>
         <tr><th scope="row">High Pass</th><td><a href="/filters/#high-pass">Built-in GEGL High Pass</a> or <a href="/plugins/gmic/">G’MIC-Qt</a></td></tr>
-        </tbody></table>${cards(['photogimp'])}`
+        <tr><th scope="row">Batch actions</th><td><a href="/guides/batch-resize-images/">Batcher</a> for batch processing in GIMP 3. BIMP targets GIMP 2.</td></tr>
+        <tr><th scope="row">Layer styles</th><td><a href="/plugins/gegl-effects/">GEGL Effects</a> for strokes, shadows and other layer effects</td></tr>
+        </tbody></table>
+        <h2 id="pspi">Photoshop plug-ins and legacy PSPI</h2>
+        <p>PSPI was a bridge for some 32-bit Windows <code>.8bf</code> filters in older GIMP 2 versions. For a GIMP 3 workflow, use PhotoGIMP for shortcuts and <a href="/plugins/gmic/">G’MIC-Qt</a> or GEGL Effects for equivalent filters. Nik Collection and Topaz workflows may use the applications’ standalone export and import options.</p>
+        <h2 id="cmyk">CMYK export and Separate+</h2>
+        <p>Ask your print provider for its ICC profile, set up soft proofing and choose <a href="https://docs.gimp.org/3.0/en/file-tiff-export.html">Export as CMYK in the GIMP 3 TIFF dialog</a>. Separate+ belongs to older GIMP workflows. <a href="https://github.com/rodlie/cyan">Cyan</a> can convert between ICC profiles as a standalone tool.</p>
+        <h2 id="built-in">Built-in filters and export formats</h2>
+        <p>GIMP 3 includes <a href="/plugins/wavelet-decompose/">Wavelet Decompose</a> for frequency-based retouching, a <a href="https://docs.gimp.org/3.0/en/gimp-filter-normal-map.html">Normal Map filter</a> under Filters → Generic, and built-in WebP, AVIF and <a href="/plugins/dds/">DDS</a> import and export. For a compressed web image, try WebP and compare quality and size on a small export.</p>
+        ${cards(['photogimp', 'batcher', 'gegl-effects'])}`
     },
     {
       path: '/filters/', title: 'GIMP filters and GEGL plug-ins',

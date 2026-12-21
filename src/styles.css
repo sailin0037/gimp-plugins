@@ -678,6 +678,8 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 .local-links a:hover,.local-links a[aria-current="page"]{text-decoration:underline}
 .localized-nav{justify-content:space-between}
 .localized-nav .local-links{justify-content:flex-end}
+.localized-header#navbar{position:sticky;height:auto;min-height:var(--nav-h)}
+.localized-header+#app .page{padding-top:30px}
 .localized-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px;margin:24px 0}
 .localized-cards h2{margin:0 0 8px}
 .landing-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-block:20px}
@@ -685,5 +687,6 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 .workflow-table th,.workflow-table td{padding:10px;border-bottom:1px solid var(--border)}
 .task-guide pre.code-row code{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:500px){
-  .localized-nav .local-links{gap:4px 10px;padding-block:4px;font-size:12px}
+  .localized-nav{flex-wrap:wrap;gap:4px;padding-block:8px}
+  .localized-nav .local-links{justify-content:flex-start;gap:4px 10px;padding-block:4px;font-size:12px}
 }

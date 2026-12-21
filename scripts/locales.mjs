@@ -1,67 +1,101 @@
 import { PATHS, esc, guidePathsFor } from '../src/shared.mjs';
-import { flatpakPath } from './landing-pages.mjs';
+import { packagePluginPaths } from './landing-pages.mjs';
 
-const englishPaths = { home: '/', install: '/install/', ai: '/ai-plugins/' };
+const englishPaths = {
+  home: '/', install: '/install/', ai: '/ai-plugins/',
+  batch: '/guides/batch-resize-images/', photoshop: '/photoshop-to-gimp/'
+};
 const cards = [
   ["G’MIC-Qt", '/plugins/gmic/'],
   ['Resynthesizer', '/plugins/resynthesizer/'],
   ['PhotoGIMP', '/plugins/photogimp/'],
   ['Batcher', '/plugins/batcher/'],
   ['OpenVINO', '/plugins/openvino/'],
-  ['Rembg', 'https://github.com/ismdevteam/gimp3-rembg-plugin']
+  ['Rembg', 'https://github.com/ismdevteam/gimp3-rembg-plugin'],
+  ['GEGL Effects', '/plugins/gegl-effects/'],
+  ['OpenFill', '/plugins/openfill/']
 ];
 
-export function localizedRoutes(locales) {
+export function localizedRoutes(locales, tier1) {
   const groups = Object.fromEntries(Object.entries(englishPaths).map(([topic, path]) => [topic, { en: path }]));
   const pages = [];
+  const redirects = [];
   for (const [lang, locale] of Object.entries(locales)) {
     const { home, install, ai } = locale;
-    const [installSlug, installTitle, installHeading, installIntro] = install;
+    const [oldInstall, installTitle, installHeading, installIntro] = install;
+    const tier = tier1[lang];
+    const [installSlug, aiSlug, batchSlug, photoshopSlug] = tier?.routes || [oldInstall, ai?.[0]];
+    locale.navLabels = { home: locale.ui[0], install: locale.ui[1], ai: locale.ui[2] };
+    locale.tier = tier;
     const routes = { home: `/${lang}/`, install: installSlug.startsWith('#') ? `/${lang}/${installSlug}` : `/${lang}/${installSlug}/` };
     pages.push({ lang, topic: 'home', path: routes.home, title: home[0], heading: home[1], intro: home[2] });
     if (installTitle) {
       pages.push({ lang, topic: 'install', path: routes.install, title: installTitle, heading: installHeading, intro: installIntro });
     }
     if (ai) {
-      routes.ai = `/${lang}/${ai[0]}/`;
+      routes.ai = `/${lang}/${aiSlug}/`;
       pages.push({ lang, topic: 'ai', path: routes.ai, title: ai[1], heading: ai[2], intro: ai[3] });
+    }
+    if (tier) {
+      if (oldInstall !== installSlug) redirects.push([`/${lang}/${oldInstall}/`, routes.install]);
+      if (ai[0] !== aiSlug) redirects.push([`/${lang}/${ai[0]}/`, routes.ai]);
+      for (const [topic, slug, label] of [['batch', batchSlug, tier.nav[0]], ['photoshop', photoshopSlug, tier.nav[1]]]) {
+        const [heading, intro] = tier[topic];
+        routes[topic] = `/${lang}/${slug}/`;
+        locale.navLabels[topic] = label;
+        pages.push({ lang, topic, path: routes[topic], title: heading, heading, intro });
+      }
     }
     locale.routes = routes;
   }
   for (const { lang, topic, path } of pages) groups[topic][lang] = path;
-  return { pages, groups };
+  return { pages, groups, redirects };
 }
 
 export function renderLocale(page, locale) {
-  const { lang, topic, heading, intro } = page;
+  const { topic, heading, intro } = page;
+  const tier = locale.tier;
   const [directory, install, ai, , , , , officialLabel, englishLabel] = locale.ui;
   const [folderHeading, folderIntro, stepsHeading] = locale.paths;
-  const folderHTML = Object.entries(PATHS).map(([key, { label }]) =>
-    `<div class="path-block"><div class="lbl">${esc(label)}</div><div class="code-row"><code>${esc(guidePathsFor(key)[1].path)}</code></div></div>`).join('');
+  const folder = (label, paths) => `<div class="path-block"><div class="lbl">${esc(label)}</div>
+    ${paths.map(path => `<div class="code-row"><code>${esc(path)}</code></div>`).join('')}</div>`;
+  const folderHTML = Object.entries(PATHS).map(([key, { label }]) => {
+    const paths = guidePathsFor(key);
+    return folder(key === 'linux' ? tier?.labels[0] || label : label, paths.slice(0, 3).map(row => row.path));
+  }).join('') + ['flatpak', 'snap'].map(pkg =>
+    folder(pkg === 'flatpak' ? 'Flatpak (Linux)' : 'Snap (Linux)', packagePluginPaths[pkg])).join('')
+    + folder('GEGL', ['windows', 'linux', 'mac'].map(os => PATHS[os].gegl));
+  const sections = (tier?.[`${topic}Sections`] || []).map(([title, text]) =>
+    `<section><h2>${esc(title)}</h2><p>${esc(text)}</p></section>`).join('');
   const installHTML = `<section id="${esc(locale.install[0].replace(/^#/, ''))}">
     ${topic === 'home' ? `<h2>${esc(locale.install[2])}</h2><p>${esc(locale.install[3])}</p>` : ''}
-    <h2>${esc(folderHeading)}</h2><p>${esc(folderIntro)}</p>
-    <div class="det-install-card">${folderHTML}
-      <div class="path-block"><div class="lbl">Flatpak (Linux)</div><div class="code-row"><code>${esc(flatpakPath)}</code></div></div>
-    </div>
+    <h2>${esc(folderHeading)}</h2><p>${esc(tier?.labels[1] || folderIntro)}</p>
+    <div class="det-install-card">${folderHTML}</div>
     <h2>${esc(stepsHeading)}</h2><ol>${locale.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
   </section>`;
-  const cardIndexes = topic === 'ai' ? [4, 5, 1] : [0, 1, 2, 3, 4];
-  const selection = `<section class="localized-cards" aria-label="${esc(topic === 'ai' ? ai : directory)}">
+  const cardIndexes = {
+    home: tier ? [0, 1, 3, 2, 6] : [0, 1, 2, 3, 4],
+    ai: tier ? [4, 7, 5, 1] : [4, 5, 1],
+    batch: [3], photoshop: [2, 0, 6, 3]
+  }[topic] || [];
+  const selection = `<section class="localized-cards" aria-label="${esc(locale.navLabels[topic] || directory)}">
     ${cardIndexes.map(index => {
       const [name, href] = cards[index];
-      return `<article class="card"><h2>${esc(name)}</h2><p class="card-desc">${esc(locale.cards[index])}</p>
+      return `<article class="card"><h2>${esc(name)}</h2><p class="card-desc">${esc(locale.cards[index] || tier.extraCards[index - 6])}</p>
         <a class="link" href="${esc(href)}"${href.startsWith('/') ? ' hreflang="en"' : ''}>${esc(href.startsWith('/') ? englishLabel : 'GitHub')}<span class="sr-only"> (${esc(name)})</span></a>
       </article>`;
     }).join('')}
   </section>`;
   return `<div class="page"><div class="wrap"><article class="docs task-guide">
     <h1>${esc(heading)}</h1><p class="lead">${esc(intro)}</p>
-    ${topic === 'install' ? installHTML : selection}
+    ${topic === 'install' ? installHTML : ''}
+    ${sections}
+    ${topic !== 'install' ? selection : ''}
     ${topic === 'home' && locale.install[0].startsWith('#') ? installHTML : ''}
     <nav class="local-links" aria-label="${esc(locale.ui[5])}">
       ${topic !== 'install' ? `<a href="${locale.routes.install}">${esc(install)}</a>` : ''}
       ${topic !== 'ai' && locale.routes.ai ? `<a href="${locale.routes.ai}">${esc(ai)}</a>` : ''}
+      ${topic === 'photoshop' ? '<a href="https://github.com/rodlie/cyan">Cyan</a><a href="https://www.darktable.org/">darktable</a><a href="https://rawtherapee.com/">RawTherapee</a><a href="https://hugin.sourceforge.io/">Hugin</a>' : ''}
       <a href="https://www.gimp.org/downloads/" hreflang="en">${esc(officialLabel)}</a>
     </nav>
   </article></div></div>`;

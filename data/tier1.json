@@ -1,0 +1,230 @@
+{
+  "de": {
+    "routes": [
+      "plugins-installieren",
+      "ki-plugins",
+      "stapelverarbeitung",
+      "photoshop-cmyk-faq"
+    ],
+    "nav": [
+      "Stapelverarbeitung",
+      "Photoshop und CMYK"
+    ],
+    "batch": [
+      "Stapelverarbeitung in GIMP 3 mit Batcher",
+      "BIMP war für GIMP 2 gedacht. Batcher skaliert, benennt und exportiert viele Dateien in GIMP 3."
+    ],
+    "photoshop": [
+      "Von Photoshop zu GIMP wechseln: CMYK, RAW und Filter",
+      "PhotoGIMP passt Oberfläche und Tastenkürzel an. Für Retusche, Druck und RAW-Entwicklung stehen eigene Werkzeuge bereit."
+    ],
+    "installSections": [
+      [
+        "Python, Script-Fu und GEGL",
+        "Unter GIMP 3 braucht ein Python-Plugin einen gleichnamigen Unterordner, etwa plug-ins/my_plugin/my_plugin.py. Klassische .scm-Skripte gehören in scripts/. Eigenständige Script-Fu-Plugins für GIMP 3 verwenden einen Unterordner in plug-ins/. GEGL-Filter gehören in den separaten Ordner gegl-0.4/plug-ins."
+      ],
+      [
+        "Plugin fehlt oder ist ausgegraut",
+        "Fehlt der Befehl, prüfe GIMP-Version, Ausführungsrechte und den aktiven Ordner. Stelle bei einem ausgegrauten Befehl das Bild bei Bedarf unter Bild → Modus auf RGB. Wähle eine bearbeitbare Ebene, füge unter Ebene → Transparenz einen Alphakanal hinzu oder erstelle eine Auswahl, wenn der Befehl dies verlangt."
+      ],
+      [
+        "Sprache ändern oder ein Plugin deinstallieren",
+        "Wähle unter Einstellungen → Oberfläche die gewünschte Sprache und starte GIMP neu. Zum Deinstallieren schließe GIMP und verschiebe nur den Ordner des Plugins aus dem persönlichen Plugin-Verzeichnis."
+      ]
+    ],
+    "batchSections": [
+      [
+        "Von BIMP zu Batcher wechseln",
+        "Installiere für GIMP 3.2 Batcher ab Version 1.2.2. Öffne Datei → Batch Convert und füge zwei Testbilder im Hoch- und Querformat hinzu."
+      ],
+      [
+        "Bilder verkleinern und fürs Web speichern",
+        "Füge eine Skalierung hinzu und behalte das Seitenverhältnis bei. Bei 1600 Pixeln Breite wird aus 4000 × 3000 ein Bild mit 1600 × 1200 Pixeln. Exportiere in einen leeren Ordner. JPEG eignet sich für Fotos, WebP und PNG für Dateien mit Transparenz. Prüfe Größe und Bildqualität vor dem gesamten Stapel."
+      ]
+    ],
+    "aiSections": [
+      [
+        "Hintergrund entfernen und freistellen",
+        "OpenFill beta.9 für GIMP 3.2 erzeugt mit BiRefNet eine neue Ebene oder eine Ebenenmaske. Dafür sind ComfyUI ab 0.39 und das Modell aus der Modellverwaltung nötig. Rembg ist eine weitere Option. Prüfe vor einer Anleitung für GIMP 2.10 die unterstützte Hauptversion."
+      ],
+      [
+        "Objekte entfernen, generativ füllen und hochskalieren",
+        "Resynthesizer ergänzt Texturen mit „Heal Selection“. Wenn der Hintergrund neu erzeugt werden soll, probiere OpenFill oder OpenVINO. OpenVINO bietet Super Resolution und Stable Diffusion je nach Modell und Hardware. Kontrolliere Kanten und feine Schrift bei 100 %."
+      ]
+    ],
+    "photoshopSections": [
+      [
+        "PhotoGIMP und alte Photoshop-Filter",
+        "Sichere das GIMP-Profil vor der Installation. PSPI lud unter älteren GIMP-2-Versionen bestimmte 32-Bit-.8bf-Filter. Für GIMP 3 eignen sich PhotoGIMP für die Oberfläche, G’MIC für Filter und GEGL Effects für Ebeneneffekte."
+      ],
+      [
+        "CMYK für den Druck",
+        "Nutze das ICC-Profil der Druckerei für den Softproof und wähle beim TIFF-Export „Als CMYK exportieren“. Separate+ war für ältere Versionen gedacht. Cyan kann Dateien eigenständig zwischen Farbräumen umwandeln."
+      ],
+      [
+        "RAW, Frequenztrennung und WebP",
+        "Entwickle RAW-Dateien mit darktable oder RawTherapee. Die eingebaute Wavelet-Zerlegung trennt Details nach Größe. Normal Map, WebP, AVIF und DDS sind in GIMP 3 integriert. Für den Export mehrerer Bilder kannst du Batcher verwenden."
+      ]
+    ],
+    "labels": [
+      "Linux mit Systempaket",
+      "Dies sind Beispielpfade. Prüfe bei Flatpak und Snap den aktiven Ordner in GIMP."
+    ],
+    "extraCards": [
+      "Nutze Schatten, Konturen und weitere Ebeneneffekte aus GEGL.",
+      "F?lle Bildbereiche, erweitere die Leinwand oder erstelle eine Ebenenmaske mit ComfyUI."
+    ]
+  },
+  "fr": {
+    "routes": [
+      "installer-plugin-gimp",
+      "plugins-ia-detourage",
+      "traitement-par-lot",
+      "photoshop-cmjn-raw"
+    ],
+    "nav": [
+      "Traitement par lot",
+      "Photoshop et CMJN"
+    ],
+    "batch": [
+      "Traitement par lot dans GIMP 3 avec Batcher",
+      "Redimensionnez, renommez et exportez plusieurs images. BIMP est destiné à GIMP 2. Batcher prend en charge GIMP 3."
+    ],
+    "photoshop": [
+      "Passer de Photoshop à GIMP : CMJN, RAW et filtres",
+      "Retrouvez des raccourcis familiers avec PhotoGIMP et choisissez un outil pour la retouche, l’impression ou le développement RAW."
+    ],
+    "installSections": [
+      [
+        "Greffons Python, scripts .scm et filtres GEGL",
+        "Dans GIMP 3, placez le greffon Python dans un sous-dossier du même nom que son fichier, par exemple plug-ins/my_plugin/my_plugin.py. Les scripts .scm traditionnels vont dans scripts/. Un greffon Script-Fu autonome utilise un sous-dossier de plug-ins/. Les filtres GEGL vont dans le dossier distinct gegl-0.4/plug-ins."
+      ],
+      [
+        "Greffon introuvable ou commande grisée",
+        "Si le greffon est introuvable, vérifiez sa version, les droits d’exécution et le dossier actif. Si la commande est grisée, passez au besoin à Image → Mode → RVB. Choisissez un calque modifiable, ajoutez un canal alpha via Calque → Transparence ou créez une sélection si le filtre l’exige."
+      ],
+      [
+        "Désinstaller un greffon",
+        "Fermez GIMP, déplacez le sous-dossier du greffon hors du dossier personnel, puis relancez GIMP. Conservez les modèles et les réglages que vous utiliserez de nouveau."
+      ]
+    ],
+    "batchSections": [
+      [
+        "Remplacer BIMP par Batcher",
+        "Pour GIMP 3.2, prenez Batcher 1.2.2 ou une version plus récente. Ouvrez Fichier → Batch Convert et ajoutez deux fichiers d’essai, dont un portrait."
+      ],
+      [
+        "Redimensionner et exporter pour le Web",
+        "Ajoutez une action de mise à l’échelle en conservant les proportions. Une photo de 4000 × 3000 ramenée à 1600 pixels de large doit mesurer 1600 × 1200 pixels. Exportez vers un dossier vide, en JPEG pour les photos ou en PNG ou WebP pour préserver la transparence. Contrôlez les fichiers avant de lancer tout le lot."
+      ]
+    ],
+    "aiSections": [
+      [
+        "Détourer le sujet et supprimer le fond",
+        "OpenFill beta.9 pour GIMP 3.2 crée un calque détouré ou un masque modifiable avec BiRefNet. Installez ce modèle depuis le gestionnaire d’OpenFill et utilisez ComfyUI 0.39 ou une version plus récente. Rembg fournit une autre méthode de détourage pour GIMP 3. Vérifiez la version avant de suivre un tutoriel pour GIMP 2.10."
+      ],
+      [
+        "Effacer un objet, reconstruire ou agrandir",
+        "Resynthesizer réutilise les textures voisines. Pour un décor à recréer, testez le remplissage d’OpenFill ou d’OpenVINO, puis inspectez les raccords. OpenVINO propose aussi des modèles de super-résolution et Stable Diffusion selon le matériel."
+      ]
+    ],
+    "photoshopSections": [
+      [
+        "PhotoGIMP et les anciens filtres Photoshop",
+        "Sauvegardez votre profil avant d’appliquer PhotoGIMP. PSPI chargeait certains filtres .8bf 32 bits dans d’anciennes éditions de GIMP 2. Dans GIMP 3, utilisez G’MIC pour les filtres, GEGL Effects pour les effets de calque et PhotoGIMP pour retrouver vos repères."
+      ],
+      [
+        "Du RVB au CMJN pour l’impression",
+        "Demandez le profil ICC à l’imprimeur, puis utilisez l’épreuvage écran. L’export TIFF propose « Exporter en CMJN ». Separate+ appartient aux anciens flux de travail. Cyan peut convertir les fichiers séparément."
+      ],
+      [
+        "RAW et formats intégrés",
+        "Développez le fichier avec darktable ou RawTherapee, puis retouchez les calques dans GIMP. La décomposition en ondelettes et les cartes normales sont intégrées. GIMP 3 prend aussi en charge WebP, AVIF et DDS."
+      ]
+    ],
+    "labels": [
+      "Linux avec paquet système",
+      "Ces chemins sont des exemples. Pour Flatpak et Snap, utilisez le dossier indiqué dans GIMP."
+    ],
+    "extraCards": [
+      "Appliquez des ombres, des contours et d?autres effets de calque GEGL.",
+      "Reconstituez une zone, agrandissez la toile ou cr?ez un masque de calque avec ComfyUI."
+    ]
+  },
+  "es": {
+    "routes": [
+      "instalar-plugins-gimp",
+      "plugins-ia-quitar-fondo",
+      "procesamiento-por-lotes",
+      "photoshop-cmyk-raw-3d"
+    ],
+    "nav": [
+      "Procesamiento por lotes",
+      "Photoshop, CMYK y RAW"
+    ],
+    "batch": [
+      "Procesamiento por lotes en GIMP 3 con Batcher",
+      "Usa Batcher para redimensionar, renombrar y exportar imágenes. BIMP pertenece a la generación de GIMP 2."
+    ],
+    "photoshop": [
+      "De Photoshop a GIMP: PhotoGIMP, CMYK, RAW y mapas normales",
+      "Conserva atajos familiares con PhotoGIMP y elige herramientas para impresión, revelado RAW, texturas 3D y panoramas."
+    ],
+    "installSections": [
+      [
+        "Complementos de Python, archivos .scm y filtros GEGL",
+        "GIMP 3 busca cada complemento de Python en una subcarpeta con su mismo nombre, como plug-ins/my_plugin/my_plugin.py. Los archivos .scm tradicionales van en scripts/. Los complementos autónomos de Script-Fu usan una subcarpeta en plug-ins/. Los filtros GEGL tienen su propia carpeta gegl-0.4/plug-ins."
+      ],
+      [
+        "El complemento no aparece o está en gris",
+        "Si falta el comando, comprueba la versión, los permisos de ejecución y la carpeta activa. Si está en gris, verifica Imagen → Modo → RGB y elige una capa editable. Añade un canal alfa en Capa → Transparencia o crea una selección si el filtro lo requiere."
+      ],
+      [
+        "Cómo desinstalar un complemento",
+        "Cierra GIMP, mueve la subcarpeta del complemento fuera de la carpeta personal y vuelve a iniciar el programa. Guarda los modelos o ajustes que quieras reutilizar."
+      ]
+    ],
+    "batchSections": [
+      [
+        "Sustituir BIMP en GIMP 3",
+        "Para GIMP 3.2, instala Batcher 1.2.2 o posterior. Abre Archivo → Batch Convert y añade una imagen horizontal y otra vertical."
+      ],
+      [
+        "Redimensionar y guardar para web",
+        "Añade una acción de escalado y conserva la proporción. Si una foto de 4000 × 3000 pasa a 1600 píxeles de ancho, debe medir 1600 × 1200 píxeles. Elige una carpeta de salida vacía, JPEG para fotos o WebP y PNG si necesitas transparencia. Comprueba los archivos de prueba antes de procesar el lote completo."
+      ]
+    ],
+    "aiSections": [
+      [
+        "Quitar el fondo con una máscara editable",
+        "OpenFill beta.9 para GIMP 3.2 crea un recorte en una capa nueva o añade una máscara con BiRefNet. Requiere ComfyUI 0.39 o posterior y el modelo del gestor de OpenFill. Rembg es otra opción para GIMP 3. Comprueba la versión antes de seguir una guía para GIMP 2.10."
+      ],
+      [
+        "Eliminar objetos, rellenar y ampliar",
+        "Resynthesizer reconstruye texturas cercanas. Selecciona el objeto con un pequeño margen. Si necesitas contenido nuevo, prueba OpenFill u OpenVINO y revisa los bordes. OpenVINO ofrece superresolución y Stable Diffusion en equipos compatibles."
+      ]
+    ],
+    "photoshopSections": [
+      [
+        "PhotoGIMP y filtros .8bf",
+        "Haz una copia del perfil antes de instalar PhotoGIMP. PSPI cargaba ciertos filtros de 32 bits en versiones antiguas de GIMP 2. En GIMP 3 puedes usar PhotoGIMP para los atajos, G’MIC para filtros y GEGL Effects para efectos de capa."
+      ],
+      [
+        "Convertir de RGB a CMYK para imprimir",
+        "Carga el perfil ICC de la imprenta para simular el color en pantalla. Al exportar a TIFF, GIMP 3 permite «Exportar como CMYK». Separate+ queda para flujos antiguos. Cyan permite convertir archivos por separado."
+      ],
+      [
+        "RAW, mapas normales y panoramas",
+        "Revela el RAW con darktable o RawTherapee y vuelve a GIMP para editar capas. Usa Filtros → Genéricos → Mapa normal para texturas 3D. Para unir fotos panorámicas, usa Hugin. GIMP 3 incluye descomposición en ondículas, WebP, AVIF y DDS."
+      ]
+    ],
+    "labels": [
+      "Linux con paquete del sistema",
+      "Las rutas son ejemplos. En Flatpak o Snap, comprueba la carpeta que indica tu instalación de GIMP."
+    ],
+    "extraCards": [
+      "Aplica sombras, contornos y otros efectos GEGL a las capas.",
+      "Rellena zonas, ampl?a el lienzo o genera una m?scara de capa con ComfyUI."
+    ]
+  }
+}
