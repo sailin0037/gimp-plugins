@@ -1,4 +1,4 @@
-import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, pluginHref, guidePathsFor, installPathsHTML } from './shared.mjs';
+import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, pluginHref } from './shared.mjs';
 
 (function () {
   'use strict';
@@ -116,13 +116,6 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
   }
 
   const { cardHTML, rowHTML } = listingViews({ catName, saved: S.saved, dateLabel: rel });
-
-  function updateInstallHelper() {
-    $$('[data-os-paths]').forEach((el) => {
-      el.innerHTML = installPathsHTML(guidePathsFor(S.os));
-    });
-    $$('.os-tabs button').forEach((b) => { b.classList.toggle('on', b.dataset.os === S.os); b.setAttribute('aria-selected', b.dataset.os === S.os); });
-  }
 
   function normalizeSearch(value) {
     return value.toLowerCase().replace(/['\u2019]/g, '').replace(/[-_]/g, ' ').trim();
@@ -327,10 +320,6 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
     }
     else if (a === 'filters-open') { openFilters(); }
     else if (a === 'filters-close') { closeFilters(); }
-    else if (a === 'os') {
-      S.os = t.dataset.os;
-      updateInstallHelper();
-    }
     else if (a === 'report-open') { reportModal(t.dataset.name); }
     else if (a === 'modal-close') { closeModal(); }
     else if (a === 'modal-scrim' && e.target === t) { closeModal(); }
@@ -434,7 +423,6 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
   applyTheme();
   syncSavedUI();
   syncNavSearchObserver();
-  if ($('[data-os-paths]')) updateInstallHelper();
   const folders = $$('#installHelper details');
   const preferred = folders.find(el => el.dataset.platform === S.os);
   if (preferred) preferred.open = true;

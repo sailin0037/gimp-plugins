@@ -728,14 +728,14 @@
       "painting",
       "presets"
     ],
-    "desc": "Brushes, presets and tool configs that turn GIMP into a natural-media painting rig.",
+    "desc": "Ramon Miranda’s GIMP 2.8 painting pack bundles brushes and tool presets. Learn how to try individual brushes in newer GIMP releases.",
     "about": "GIMP Paint Studio bundles brushes and presets for digital illustration. Try a textured brush for a pencil sketch, then switch presets to build up color with a different stroke.",
     "feat": [
       "Brushes, presets and configs for painters",
       "Natural-media brush shapes and textures",
       "Manual install into GIMP user folders"
     ],
-    "note": "The artist identifies this pack as a GIMP 2.8 resource. For newer editors, try individual compatible .gbr or .gih files in Brushes and refresh the brush list. Keep tool presets and configuration files separate. For a 2.8 profile, confirm the brush directory under Preferences before copying files.",
+    "note": "The artist identifies this pack as a GIMP 2.8 resource. To try individual brushes in GIMP 2.10 or 3, unpack the archive and copy the .gbr or .gih files to the writable folder in Preferences → Folders → Brushes. Open Windows → Dockable Dialogs → Brushes and select Refresh Brushes. Keep the archive’s tool presets and configuration files separate from your current profile. For a GIMP 2.8 profile, confirm its brush directory under Preferences before copying files.",
     "sources": [
       {
         "label": "Artist version requirements",
