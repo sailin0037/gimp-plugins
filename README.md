@@ -8,6 +8,7 @@ GIMP Plugins is an independent community directory of free and open source GIMP 
 
 ## Find an extension
 
+- [Compare plugin compatibility](https://gimpplugins.com/compatibility/) across GIMP 2.10, 3.0 and 3.2, or browse [GIMP 3.2 downloads](https://gimpplugins.com/extensions/gimp-3-2/).
 - Browse the [GIMP 3.x](https://gimpplugins.com/extensions/gimp-3/) and [GIMP 2.10](https://gimpplugins.com/extensions/gimp-2-10/) collections or search by name, author, or task.
 - Check the listing for supported platforms, release notes, and installation paths for Windows, macOS, and Linux. **Compatibility unverified** means the directory lacks an explicit upstream version statement.
 - Save extensions in your browser. Bookmarks stay on that device and require no account.
@@ -19,6 +20,8 @@ GIMP Plugins is an independent community directory of free and open source GIMP 
 **Correct or remove a listing.** Select **Report issue** on a card to open a GitHub issue with the listing and upstream links filled in. Describe the correction or request removal. For a metadata change, include a link to the relevant README, release, or manual.
 
 ### Edit the catalog
+
+The [upstream release monitor](https://github.com/sailin0037/gimp-plugins/actions/workflows/releases.yml) checks GitHub release feeds daily at 06:17 UTC. Open the run summary to review candidate releases, or run `python scripts/check-releases.py` locally with Python 3 and curl. Confirm the GIMP package, version requirements and asset URLs before updating a listing. Maintainers can link to their listing from a project README with `[GIMP compatibility and installation](https://gimpplugins.com/plugins/YOUR-SLUG/)`.
 
 1. Add or update the entry in [data/plugins.json](data/plugins.json). Use a category ID from [data/categories.json](data/categories.json). Keep existing slugs stable so bookmarked links continue to work.
 2. Link to the GIMP extension itself. For a standalone application with a GIMP integration, list the dedicated plug-in. Keep cards text-only.

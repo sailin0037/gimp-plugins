@@ -132,6 +132,10 @@ for (const p of plugins) {
   if (!Array.isArray(p.v) || (p.v.length && !isChoiceList(p.v, VALID_VERSIONS))) {
     errors.push(`${label}: invalid versions ${JSON.stringify(p.v)}`);
   }
+  if (p.confirmedVersions !== undefined && (!p.v?.includes('3.x') ||
+      !isChoiceList(p.confirmedVersions, new Set(['3.0', '3.2'])))) {
+    errors.push(`${label}: confirmed versions require a GIMP 3.x listing and specific minor versions`);
+  }
   if (Array.isArray(p.v) && p.v.some(version => !Array.isArray(p.sources) ||
       !p.sources.some(source => isTextList(source?.versions) && source.versions.includes(version)))) {
     errors.push(`${label}: each version requires an explicit upstream citation`);

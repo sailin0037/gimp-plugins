@@ -11,6 +11,7 @@ import { compatibilityHTML, installationHTML, relatedHTML } from './details.mjs'
 import { disabledPluginHelp, englishLandingPages, installAnswer, installFAQ, installLinks, taskExtras } from './landing-pages.mjs';
 import { localizedRoutes, renderLocale } from './locales.mjs';
 import { renderSitemap } from './sitemap.mjs';
+import { trackerHTML, gimp32HTML } from './compatibility.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -51,9 +52,9 @@ const catalog = JSON.stringify({
   categories: cats.map(({ id, name, icon }) => ({ id, name, icon })),
   plugins: plugins.map(p => ({
     id: p.id, slug: p.slug, name: p.name, author: p.author, url: p.url,
-    type: p.type, kind: p.kind, cat: p.cat, lic: p.lic, os: p.os, v: p.v,
+    type: p.type, kind: p.kind, cat: p.cat, lic: p.lic, os: p.os, v: p.v, confirmedVersions: p.confirmedVersions,
     desc: p.desc, about: p.about, tags: p.tags, feat: p.feat,
-    legacy: p.legacy, featured: p.featured, upd: p.upd, releaseAssets: p.releaseAssets
+    legacy: p.legacy, builtIn: p.builtIn, featured: p.featured, upd: p.upd, releaseAssets: p.releaseAssets
   }))
 });
 const catalogModule = `export default ${catalog};\n`;
@@ -242,6 +243,8 @@ ${locale ? `<footer><div class="wrap">
       </div>
       <div class="foot-col">
         <h2>Discover</h2>
+        <a href="/compatibility/">Plugin compatibility</a>
+        <a href="/extensions/gimp-3-2/">GIMP 3.2 plugins</a>
         <a href="${versionPath('3.x')}">GIMP 3.x extensions</a>
         <a href="${versionPath('2.10')}">GIMP 2.10 extensions</a>
         <a href="/extensions/?type=plugin">Plugins</a>
@@ -350,10 +353,10 @@ const homeVersionHelp = `<section class="section collection-intro">
   <p>Start with the <a href="/starter-pack/">essential free plugins for beginners</a>, then find tools for <a href="/guides/photography-plugins/">photography</a>, <a href="/filters/">graphic design</a> and <a href="/guides/digital-painting/">digital painting</a>.</p>
 </section>`;
 
-const homeBody = `<section class="hero"><div class="wrap"><h1>GIMP Plugins</h1><p class="sub">Find a plugin for GIMP 3 or 2.10, check your operating system and download from the author.</p><form class="hero-search" id="heroSearch" role="search">${I('search')}<input id="heroQ" type="text" placeholder="Search by plugin or task…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/install/">Install guide</a></div><div class="hero-stats"><div><b>${plugins.length}</b>extensions</div><div><b>${v3n}</b>for GIMP 3.x</div><div><b>${geglN}</b>GEGL filter${geglN === 1 ? '' : 's'}</div></div><div class="hero-pop"><span>How to</span>${guideLinks}</div></div></section><div class="home-sections"><section class="section" id="featured"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Explore community tools for GIMP and visit their project pages.</p></div><a class="see-all" href="/extensions/?type=plugin">See all ${I('arrowR')}</a></div><div class="grid4">${feat.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub">Browse listed GIMP 3.x extensions and check upstream for your exact release.</p></div><a class="see-all" href="${versionPath('3.x')}">See all ${I('arrowR')}</a></div><div class="grid4">${v3.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div><a class="see-all" href="/extensions/?type=script">See all ${I('arrowR')}</a></div><div class="grid4">${scripts.map(cardHTML).join('')}</div></section><section class="section" id="recent"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div><a class="see-all" href="/extensions/?sort=updated">See all</a></div><div class="rows">${recent.map(rowHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div><div class="cat-grid">${cats.map((c) => `<a class="cat-tile" href="${catHref(c.id)}">${I(c.icon)}<b>${esc(c.name)}</b><span>${counts[c.id] || 0}</span></a>`).join('')}</div></section>${homeVersionHelp}<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div><a class="btn btn-primary" href="/submit/">${I('upload')}Submit an extension</a></section></div>`;
+const homeBody = `<section class="hero"><div class="wrap"><h1>GIMP Plugins</h1><p class="sub">Find a plugin for GIMP 3 or 2.10, check your operating system and download from the author.</p><form class="hero-search" id="heroSearch" role="search">${I('search')}<input id="heroQ" type="text" placeholder="Search by plugin or task…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/compatibility/">Check compatibility</a><a class="btn btn-secondary btn-lg" href="/install/">Install guide</a></div><div class="hero-stats"><div><b>${plugins.length}</b>extensions</div><div><b>${v3n}</b>for GIMP 3.x</div><div><b>${geglN}</b>GEGL filter${geglN === 1 ? '' : 's'}</div></div><div class="hero-pop"><span>How to</span>${guideLinks}</div></div></section><div class="home-sections"><section class="section" id="featured"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">Explore community tools for GIMP and visit their project pages.</p></div><a class="see-all" href="/extensions/?type=plugin">See all ${I('arrowR')}</a></div><div class="grid4">${feat.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub"><a class="link" href="/extensions/gimp-3-2/">See GIMP 3.2 plugins and upgrade notes</a></p></div><a class="see-all" href="${versionPath('3.x')}">See all ${I('arrowR')}</a></div><div class="grid4">${v3.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div><a class="see-all" href="/extensions/?type=script">See all ${I('arrowR')}</a></div><div class="grid4">${scripts.map(cardHTML).join('')}</div></section><section class="section" id="recent"><div class="sec-head"><div><h2>What&#8217;s new in GIMP plugins</h2><p class="sub">Recent releases in the directory. <a class="link" href="/extensions/gimp-3-2/">Explore GIMP 3.2 changes</a></p></div><a class="see-all" href="/extensions/?sort=updated">See all</a></div><div class="rows">${recent.map(rowHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div><div class="cat-grid">${cats.map((c) => `<a class="cat-tile" href="${catHref(c.id)}">${I(c.icon)}<b>${esc(c.name)}</b><span>${counts[c.id] || 0}</span></a>`).join('')}</div></section>${homeVersionHelp}<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div><a class="btn btn-primary" href="/submit/">${I('upload')}Submit an extension</a></section></div>`;
 writeFile('index.html', layout({
-  title: 'GIMP Plugins, Scripts & Filters Directory | gimpplugins',
-  description: 'Find plugins, GEGL filters, scripts, brushes and themes for GIMP 3.x and 2.10. Compare compatibility, licenses and platforms, then visit the official project.',
+  title: 'GIMP Plugins Directory | Downloads for GIMP 3.2, 3.0 & 2.10',
+  description: 'Compare GIMP plugin compatibility across 3.2, 3.0 and 2.10. Find filters, scripts and brushes, download from the authors and check installation paths.',
   canonicalPath: '/',
   body: homeBody,
   schema: {
@@ -364,6 +367,28 @@ writeFile('index.html', layout({
   }
 }));
 addUrl('/');
+
+for (const page of [
+  {
+    path: '/compatibility/', title: 'GIMP plugin compatibility tracker',
+    description: 'Compare GIMP 2.10, 3.0 and 3.2 plugin support by platform, check developer sources and find replacements for older tools.',
+    content: trackerHTML(plugins)
+  },
+  {
+    path: '/extensions/gimp-3-2/', title: 'GIMP 3.2 plugins and downloads',
+    description: 'Find GIMP 3.2 plugins for linked layers, generative fill, editable warps and batch processing, with author downloads and upgrade notes.',
+    content: gimp32HTML(plugins, cardHTML)
+  }
+]) {
+  const trail = [HOME, DIRECTORY, { name: page.title, path: page.path }];
+  writeFile(`${page.path.slice(1)}index.html`, layout({
+    title: `${page.title} | gimpplugins`, description: page.description, canonicalPath: page.path,
+    nav: 'plugins', trail, schema: { '@type': 'CollectionPage' },
+    body: `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}
+      <h1 class="page-h1">${page.title}</h1>${page.content}</div></div>`
+  }));
+  addUrl(page.path);
+}
 
 const guideIndex = { name: 'Tutorials', path: '/guides/' };
 const guideTrailRoot = [HOME, guideIndex];
@@ -437,6 +462,7 @@ writeFile('extensions/index.html', layout({
 addUrl('/extensions/');
 
 const migrationHTML = `<section class="collection-intro docs" id="migration">
+  <p><a href="/extensions/gimp-3-2/">What’s new for GIMP 3.2</a> · <a href="/compatibility/">Compare 2.10, 3.0 and 3.2 compatibility</a></p>
   <h2>What to use when moving from GIMP 2.10 to GIMP 3</h2>
   <ul>
     <li>Use <a href="/plugins/batcher/">Batcher</a> to process folders of images or export layers. Its upstream instructions require version 1.2.2 or later for GIMP 3.2.</li>
@@ -705,7 +731,7 @@ writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 // Match only page routes so asset responses get a single Cache-Control policy.
 // The site uses a manual analytics beacon. Prevent Cloudflare from injecting another one.
 const htmlNoTransform = analyticsScript ? ', no-transform' : '';
-const pageHeaders = ['/', '/extensions/*', '/categories/*', '/plugins/*', '/guides/*', '/submit/',
+const pageHeaders = ['/', '/compatibility/', '/extensions/*', '/categories/*', '/plugins/*', '/guides/*', '/submit/',
   '/install/*', '/ai-plugins/', '/remove-background/', '/remove-objects/', '/starter-pack/',
   '/registry/', '/photoshop-to-gimp/', '/filters/', ...Object.keys(locales).map(lang => `/${lang}/*`)]
   .map(route => `${route}

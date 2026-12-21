@@ -10,6 +10,7 @@ export function compatibilityHTML(p) {
     ${row('GIMP 2.10', p.status210 || classic)}
     ${p.v.includes('2.8') ? row('GIMP 2.8', 'Supported') : ''}
     ${row('Platforms', p.os.map(os => PATHS[platforms[os]].label).join(', '))}
+    <a class="side-link" href="/compatibility/">Compare plugin compatibility</a>
     ${!p.v.length ? '<a class="side-link" href="' + esc(p.url) + '">Check upstream requirements</a>' : ''}
   </section>`;
 }

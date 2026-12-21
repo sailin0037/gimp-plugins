@@ -1,6 +1,7 @@
 [
   {
     "id": "gmic",
+    "confirmedVersions": ["3.2"],
     "slug": "gmic",
     "name": "G'MIC-Qt",
     "author": "GREYC / David Tschumperlé",
@@ -111,6 +112,7 @@
   },
   {
     "id": "resynthesizer",
+    "confirmedVersions": ["3.0", "3.2"],
     "slug": "resynthesizer",
     "name": "Resynthesizer",
     "author": "Lloyd Konneker / Paul Harrison",
@@ -752,6 +754,7 @@
   },
   {
     "id": "batcher",
+    "confirmedVersions": ["3.0", "3.2"],
     "slug": "batcher",
     "name": "Batcher",
     "author": "Kamil Burda",

@@ -1,4 +1,4 @@
-import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, pluginHref } from './shared.mjs';
+import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, pluginHref } from './shared.mjs';
 
 (function () {
   'use strict';
@@ -140,8 +140,8 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
 
   function matchesVersion(p, version) {
     if (version === '3.x') return supportsGimp3(p);
-    if (version === '3.0') return p.v.includes('3.x') || p.v.includes('3.0');
-    if (version === '3.2') return p.v.some(v => ['3.x', '3.2', '3.2+'].includes(v));
+    if (version === '3.0') return supportsGimp30(p);
+    if (version === '3.2') return supportsGimp32(p);
     return p.v.includes(version);
   }
 
@@ -425,6 +425,34 @@ import { supportsGimp3, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, plug
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
+
+  const tracker = $('#tracker');
+  if (tracker) {
+    const controls = tracker.querySelector('.tracker-controls');
+    const search = controls.querySelector('input');
+    const version = controls.querySelector('[name="version"]');
+    const platform = controls.querySelector('[name="platform"]');
+    const rows = Array.from(tracker.querySelectorAll('tbody tr'));
+    function filterTracker() {
+      const query = normalizeSearch(search.value);
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !normalizeSearch(row.textContent).includes(query) ||
+          (version.value !== '' && !row.dataset.versions.split(' ').includes(version.value)) ||
+          (platform.value !== '' && !row.dataset.platforms.split(' ').includes(platform.value));
+        if (!row.hidden) count++;
+      }
+      $('#trackerCount').textContent = count ? `Showing ${count} of ${rows.length} listings` : 'No matches. Try another name or reset filters.';
+    }
+    controls.hidden = false;
+    controls.addEventListener('input', filterTracker);
+    $('#resetTracker').addEventListener('click', () => {
+      search.value = version.value = platform.value = '';
+      filterTracker();
+      search.focus();
+    });
+    filterTracker();
+  }
 
   // Init
   applyTheme();

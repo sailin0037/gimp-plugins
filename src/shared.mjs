@@ -66,6 +66,15 @@ export function supportsGimp3(p) {
   return p.v.some(version => version.startsWith('3.'));
 }
 
+export function supportsGimp32(p) {
+  return p.v.includes('3.2') || p.v.includes('3.2+') || p.confirmedVersions?.includes('3.2') ||
+    (p.builtIn && supportsGimp3(p));
+}
+
+export function supportsGimp30(p) {
+  return p.v.includes('3.0') || p.confirmedVersions?.includes('3.0') || (p.builtIn && supportsGimp3(p));
+}
+
 export function cardTagsHTML(p, maxTags = 3, longVer = false) {
   const seen = new Set();
   const out = [];
