@@ -34,12 +34,14 @@ export function installationHTML(p) {
   </section>`;
 }
 
-export function relatedHTML(p, byId, plugins) {
-  const related = p.related || plugins.filter(other => other.cat === p.cat && other.id !== p.id).slice(0, 3).map(other => other.id);
-  if (!related.length) return '';
-  const items = related.map(id => {
-    const other = byId(id);
+export function relatedHTML(p, byId, plugins, guides) {
+  const candidates = [...new Set([...(p.related || []).map(byId), ...plugins])].filter(other => other.id !== p.id);
+  const siblings = candidates.filter(other => other.cat === p.cat);
+  const alternatives = candidates.filter(other => other.cat !== p.cat && ((p.related || []).includes(other.id) || other.kind === p.kind));
+  const related = [...siblings, ...alternatives, ...candidates.filter(other => !siblings.includes(other) && !alternatives.includes(other))].slice(0, 3);
+  const items = related.map(other => {
     return `<a href="${pluginHref(other)}"><strong>${esc(other.name)}</strong><span>${esc(other.desc)}</span></a>`;
   });
-  return `<section class="related-plugins"><h2>Similar plugins</h2><div>${items.join('')}</div></section>`;
+  const guideLinks = guides.map(([href, title]) => `<a href="${href}"><strong>${esc(title)}</strong></a>`);
+  return `<section class="related-plugins"><h2>Related</h2><div>${[...items, ...guideLinks].join('')}</div></section>`;
 }

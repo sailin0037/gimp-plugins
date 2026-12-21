@@ -6,6 +6,7 @@
   "description": "Community directory of free and open source plugins, GEGL filters, scripts, brushes and themes for GIMP.",
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "check": "npm run build && node scripts/check.mjs",
     "build": "node scripts/validate.mjs && node scripts/build.mjs",
     "preview": "node scripts/preview.mjs",
     "indexnow": "node scripts/indexnow.mjs"

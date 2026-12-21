@@ -167,7 +167,8 @@ function layout({ title, description, canonicalPath, nav = '', body, schema = nu
 <link rel="stylesheet" href="${cssFile}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eace6e18" />\n' : ''}${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
+${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eace6e18" />\n' : ''}<link rel="canonical" href="${esc(canonical)}">
+${noindex ? '<meta name="robots" content="noindex,follow">' : ''}
 ${alternateTags}
 <meta name="theme-color" content="#1a1a1c">
 <meta property="og:type" content="website">
@@ -327,9 +328,9 @@ writeFile('site.webmanifest', JSON.stringify({
   ]
 }, null, 2) + '\n');
 
-const sitemapUrls = [];
-const addUrl = (p) => {
-  sitemapUrls.push(`${SITE_URL}${p}`);
+const sitemapPages = [];
+const addUrl = (route, source = 'scripts/build.mjs', updated) => {
+  sitemapPages.push({ route, source, updated });
 };
 
 // 1. Home page
@@ -366,7 +367,7 @@ writeFile('index.html', layout({
     publisher: { '@id': PUBLISHER_ID }
   }
 }));
-addUrl('/');
+addUrl('/', 'gimpplugins.html');
 
 for (const page of [
   {
@@ -387,7 +388,7 @@ for (const page of [
     body: `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}
       <h1 class="page-h1">${page.title}</h1>${page.content}</div></div>`
   }));
-  addUrl(page.path);
+  addUrl(page.path, 'scripts/compatibility.mjs');
 }
 
 const guideIndex = { name: 'Tutorials', path: '/guides/' };
@@ -403,27 +404,49 @@ writeFile('guides/index.html', layout({
       ${guides.map(g => `<a href="${guideHref(g)}"><strong>${esc(g.title)}</strong><span>${esc(g.description)}</span></a>`).join('')}
     </div></section></div></div>`
 }));
-addUrl(guideIndex.path);
+addUrl(guideIndex.path, 'data/guides.json');
 
 for (const guide of guides) {
   const path = guideHref(guide);
+  const extras = (taskExtras[guide.slug] || '') + (guide.slug === 'missing-plugins' ? disabledPluginHelp : '');
+  const guidePlugins = [...new Set([
+    ...guide.choices.map(([id]) => id),
+    ...plugins.filter(p => extras.includes(`href="${pluginHref(p)}"`)).map(p => p.id)
+  ])];
+  const names = guidePlugins.map(byId).flatMap(p => [[p.name, p], ...(p.slug === 'gmic' ? [['G’MIC', p]] : [])]);
+  const linked = new Set();
+  const inline = value => {
+    const pattern = names.map(([name]) => name).sort((a, b) => b.length - a.length)
+      .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    return esc(value).replace(new RegExp(`(?<![\\p{L}\\p{N}])(?:${pattern})(?![\\p{L}\\p{N}])`, 'gu'), name => {
+      const plugin = names.find(([candidate]) => candidate === name)[1];
+      if (linked.has(plugin.id)) return name;
+      linked.add(plugin.id);
+      return `<a href="${pluginHref(plugin)}">${name}</a>`;
+    });
+  };
   const trail = [...guideTrailRoot, { name: guide.label, path }];
   writeFile(`events/guide/${guide.slug}.txt`, 'ok');
-  const options = guide.choices.map(([id, reason]) => {
+  const options = guidePlugins.map(id => {
     const plugin = byId(id);
     if (!plugin) throw new Error(`Unknown plugin ${id} in ${path}`);
+    const reason = guide.choices.find(([choice]) => choice === id)?.[1] || plugin.desc;
     return `<a href="${pluginHref(plugin)}" data-event="guide/${guide.slug}"><strong>${esc(plugin.name)}</strong><span>${esc(reason)}</span></a>`;
   });
   const body = `<div class="page"><div class="wrap">
     ${breadcrumbsHTML(trail)}
     <article class="docs task-guide">
       <h1>${esc(guide.title)}</h1>
-      <p class="lead">${esc(guide.answer)}</p>
-      <ol>${guide.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
-      ${taskExtras[guide.slug] || ''}
-      ${guide.slug === 'missing-plugins' ? disabledPluginHelp : ''}
-      <section class="related-plugins"><h2>${esc(guide.question)}</h2><div>${options.join('')}</div></section>
+      <p class="lead">${inline(guide.answer)}</p>
+      <ol>${guide.steps.map(step => `<li>${inline(step)}</li>`).join('')}</ol>
+      ${extras}
+      <p>${esc(guide.question)} Browse ${guidePlugins.map(id => {
+        const plugin = byId(id);
+        return `<a href="${pluginHref(plugin)}">${esc(plugin.name)}</a>`;
+      }).join(', ')}.</p>
+      <section class="related-plugins"><h2>Tools mentioned</h2><div>${options.join('')}</div></section>
       <p><a class="link" href="/install/">Find the installation folder for your operating system</a></p>
+      ${guide.slug === 'missing-plugins' ? '<p><a href="/install/linux/">Check Linux, Flatpak and Snap plugin folders</a></p>' : ''}
       <h2>Documentation</h2>
       <ul>${guide.sources.map(([name, url]) => `<li><a class="link" href="${esc(url)}">${esc(name)}</a></li>`).join('')}</ul>
     </article>
@@ -437,10 +460,10 @@ for (const guide of guides) {
       headline: guide.title,
       inLanguage: 'en',
       citation: guide.sources.map(([, url]) => url),
-      mentions: guide.choices.map(([id]) => ({ name: byId(id).name, url: SITE_URL + pluginHref(byId(id)), '@type': byId(id).type === 'brush' ? 'CreativeWork' : 'SoftwareApplication' }))
+      mentions: guidePlugins.map(id => ({ name: byId(id).name, url: SITE_URL + pluginHref(byId(id)), '@type': byId(id).type === 'brush' ? 'CreativeWork' : 'SoftwareApplication' }))
     }
   }));
-  addUrl(path);
+  addUrl(path, 'data/guides.json', guide.updated);
 }
 
 // Helper for directory pages (/extensions/ and /categories/<slug>/)
@@ -579,17 +602,21 @@ for (const c of cats) {
     nav: 'plugins',
     schema: collectionSchema(items),
     trail,
-    body: renderDirectoryBody({ catId: c.id, heading: c.name, sub: c.description, items, trail, help: categoryHelp[c.id] })
+    body: renderDirectoryBody({ catId: c.id, heading: c.name, sub: c.description, items, trail, help: `${categoryHelp[c.id] || ''}<p><a class="link" href="/compatibility/">Compare GIMP versions and platforms</a></p>` })
   }));
-  addUrl(catHref(c.id));
+  addUrl(catHref(c.id), 'data/categories.json', c.updated);
 }
 
 // 4. /plugins/<slug>/
 for (const p of plugins) {
   if (p.releaseAssets?.length) writeFile(`events/download/${p.slug}.txt`, 'ok');
   const dlURL = p.dlUrl || p.url;
-  const taskLinks = guides.filter(g => g.choices.some(([id]) => id === p.id))
-    .map(g => `<p><a class="link" href="${guideHref(g)}">${esc(g.title)}</a></p>`).join('');
+  const directGuides = guides.filter(g => g.choices.some(([id]) => id === p.id));
+  const categoryGuides = guides.filter(g => g.choices.some(([id]) => byId(id).cat === p.cat));
+  const relatedGuides = [...new Map([...directGuides, ...categoryGuides,
+    { title: 'How to install GIMP plugins', path: '/install/' },
+    ...guides.filter(g => ['missing-plugins', 'gimp-3-vs-2-10'].includes(g.slug))
+  ].map(g => [g.path || guideHref(g), g.title])).entries()].slice(0, 2);
   const dlHost = hostOf(dlURL);
   const srcHost = hostOf(p.url);
   const kindCls = p.kind === 'GEGL' ? 'chip ok' : 'chip type';
@@ -600,13 +627,12 @@ for (const p of plugins) {
   const canon = pluginHref(p);
   const trail = [...categoryTrail(p.cat), { name: p.name, path: canon }];
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(KIND_LABEL[p.kind] || p.kind)}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(v)}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}</div></div><div class="det-actions" id="downloads">${downloadButtonsHTML(p)}<a class="btn ${p.releaseAssets?.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : p.builtIn ? `${I('external')}Read GIMP manual` : `${I('external')}${p.releaseAssets?.length ? 'Release notes' : 'Get extension'}`}</a><span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(KIND_LABEL[p.kind] || p.kind)}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
-    ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
     ${installationHTML(p)}
     ${migration}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}
     <div class="side-card"><h2>Details</h2><div class="side-row"><span class="l">Type</span><span class="v">${esc(KIND_LABEL[p.kind] || p.kind)}</span></div><div class="side-row"><span class="l">License</span><span class="v">${esc(p.lic)}</span></div><div class="side-row"><span class="l">Updated</span><span class="v">${esc(p.upd)}</span></div><div class="side-row"><span class="l">Host</span><span class="v">${esc(srcHost)}</span></div></div><div class="side-card"><h2>Links</h2><a class="side-link" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? 'Source project' : p.builtIn ? 'GIMP manual' : `${I('download')}Upstream downloads`} ${I('external')}</a><a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('globe')}Official homepage ${I('external')}</a><button type="button" class="side-link" data-action="report-open" data-name="${esc(p.name)}" style="width:100%;text-align:left">${I('flag')}Report Error / Request Removal</button></div>${sources.length ? `<section class="side-card"><h2>Compatibility sources</h2>${sources.map(({ label, url }) => `<a class="side-link" href="${esc(url)}">${esc(label)} ${I('external')}</a>`).join('')}</section>` : ''}<div class="side-card"><h2>Tags</h2><div class="tags">${cardTagsHTML(p, 8, false)}</div></div></aside></div>
-    ${relatedHTML(p, byId, plugins)}
+    ${relatedHTML(p, byId, plugins, relatedGuides)}
     </div></div>`;
 
   const software = p.type === 'plugin' || p.type === 'script';
@@ -635,7 +661,7 @@ for (const p of plugins) {
       }
     }
   }));
-  addUrl(canon);
+  addUrl(canon, 'data/plugins.json', p.updated);
 }
 
 // 5. /install/
@@ -692,16 +718,17 @@ for (const { path, title, description, content, schema } of englishLandingPages(
       <article class="docs task-guide"><h1>${esc(title)}</h1><p class="lead">${esc(description)}</p>
       ${content}</article></div></div>`
   }));
-  addUrl(path);
+  addUrl(path, 'scripts/landing-pages.mjs');
 }
 
 for (const page of translatedPages) {
   const locale = locales[page.lang];
+  const noindex = ['nl', 'pl'].includes(page.lang) && !tier1[page.lang];
   writeFile(`${page.path.slice(1)}index.html`, layout({
     title: page.title, description: page.intro, canonicalPath: page.path, lang: page.lang,
-    schema: { '@type': 'WebPage' }, body: renderLocale(page, locale, byId)
+    noindex, schema: { '@type': 'WebPage' }, body: renderLocale(page, locale, byId)
   }));
-  addUrl(page.path);
+  if (!noindex) addUrl(page.path, tier1[page.lang] ? 'data/tier1.json' : 'data/locales.json', page.updated);
 }
 
 // 6. /submit/
@@ -749,9 +776,9 @@ writeFile('_headers', `/*
 
 ${pageHeaders}
 
-/sitemap.xml
+${['sitemap', 'sitemap-pages', 'sitemap-plugins'].map(name => `/${name}.xml
   Cache-Control: no-cache, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-store
+  Cloudflare-CDN-Cache-Control: no-store`).join('\n\n')}
 
 /events/*
   Cache-Control: no-store
@@ -797,5 +824,7 @@ ${localizedRedirects.map(([from, to]) => `${from} ${to} 301`).join('\n')}
 `);
 
 const lastModified = JSON.parse(fs.readFileSync(path.join(root, 'data/sitemap-lastmod.json'), 'utf8'));
-writeFile('sitemap.xml', renderSitemap({ dist, origin: SITE_URL, urls: sitemapUrls, lastModified }));
-console.log(`Built ${sitemapUrls.length} static pages into dist/ (assets: ${cssFile}, ${jsFile})`);
+for (const [file, xml] of renderSitemap({ root, dist, origin: SITE_URL, pages: sitemapPages, lastModified })) {
+  writeFile(file, xml);
+}
+console.log(`Built ${sitemapPages.length} indexable pages into dist/ (assets: ${cssFile}, ${jsFile})`);

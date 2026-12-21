@@ -2,7 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { esc } from '../src/shared.mjs';
 
-export function renderSitemap({ dist, origin, urls, lastModified }) {
+export const sitemapChildren = ['sitemap-pages.xml', 'sitemap-plugins.xml'];
+const namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+const declaration = '<?xml version="1.0" encoding="UTF-8"?>';
+
+export function renderSitemap({ root, dist, origin, pages: sources, lastModified }) {
+  const urls = sources.map(({ route }) => origin + route);
   const pages = new Map();
   const bodies = new Map();
   const redirects = new Set(fs.readFileSync(path.join(dist, '_redirects'), 'utf8')
@@ -61,9 +66,19 @@ export function renderSitemap({ dist, origin, urls, lastModified }) {
       throw new Error(`Invalid sitemap lastmod for ${route}: ${date}`);
     }
   }
-  const entries = urls.map(url => {
-    const date = lastModified[new URL(url).pathname];
-    return `  <url><loc>${esc(url)}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
-  });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
+  const entries = sitemapChildren.map(() => []);
+  for (const { route, source, updated } of sources) {
+    const file = path.join(root, source);
+    const date = updated || lastModified[route] || fs.statSync(file).mtime.toISOString().slice(0, 10);
+    const parsed = new Date(`${date}T00:00:00Z`);
+    if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) {
+      throw new Error(`Invalid update date for ${route}: ${date}`);
+    }
+    entries[Number(route.startsWith('/plugins/'))].push(`  <url><loc>${esc(origin + route)}</loc><lastmod>${date}</lastmod></url>`);
+  }
+  const index = sitemapChildren.map(file => `  <sitemap><loc>${esc(origin + '/' + file)}</loc></sitemap>`);
+  return [
+    ['sitemap.xml', `${declaration}\n<sitemapindex ${namespace}>\n${index.join('\n')}\n</sitemapindex>\n`],
+    ...sitemapChildren.map((file, i) => [file, `${declaration}\n<urlset ${namespace}>\n${entries[i].join('\n')}\n</urlset>\n`])
+  ];
 }
