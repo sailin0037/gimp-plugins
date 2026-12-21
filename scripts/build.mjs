@@ -425,18 +425,22 @@ for (const guide of guides) {
     ...guide.choices.map(([id]) => id),
     ...plugins.filter(p => extras.includes(`href="${pluginHref(p)}"`)).map(p => p.id)
   ])];
-  const names = guidePlugins.map(byId).flatMap(p => [[p.name, p], ...(p.slug === 'gmic' ? [['G’MIC', p]] : [])]);
+  const names = new Map(guidePlugins.map(byId).flatMap(p => [[esc(p.name), p],
+    ...(p.slug === 'gmic' ? [[esc('G’MIC'), p], [esc("G'MIC"), p]] : [])]));
+  const alternation = [...names.keys()].sort((a, b) => b.length - a.length)
+    .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const pluginNames = new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternation})(?![\\p{L}\\p{N}])`, 'gu');
   const linked = new Set();
-  const inline = value => {
-    const pattern = names.map(([name]) => name).sort((a, b) => b.length - a.length)
-      .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    return esc(value).replace(new RegExp(`(?<![\\p{L}\\p{N}])(?:${pattern})(?![\\p{L}\\p{N}])`, 'gu'), name => {
-      const plugin = names.find(([candidate]) => candidate === name)[1];
-      if (linked.has(plugin.id)) return name;
-      linked.add(plugin.id);
-      return `<a href="${pluginHref(plugin)}">${name}</a>`;
-    });
-  };
+  const inline = value => esc(value).replace(pluginNames, name => {
+    const plugin = names.get(name);
+    if (linked.has(plugin.id)) return name;
+    linked.add(plugin.id);
+    return `<a href="${pluginHref(plugin)}">${name}</a>`;
+  });
+  const lead = inline(guide.answer);
+  const steps = guide.steps.map(step => `<li>${inline(step)}</li>`).join('');
+  const additional = guidePlugins.map(byId)
+    .filter(plugin => !linked.has(plugin.id) && !extras.includes(`href="${pluginHref(plugin)}"`));
   const trail = [...guideTrailRoot, { name: guide.label, path }];
   writeFile(`events/guide/${guide.slug}.txt`, 'ok');
   const options = guidePlugins.map(id => {
@@ -449,15 +453,12 @@ for (const guide of guides) {
     ${breadcrumbsHTML(trail)}
     <article class="docs task-guide">
       <h1>${esc(guide.title)}</h1>
-      <p class="lead">${inline(guide.answer)}</p>
-      <ol>${guide.steps.map(step => `<li>${inline(step)}</li>`).join('')}</ol>
+      <p class="lead">${lead}</p>
+      <ol>${steps}</ol>
       ${extras}
       ${troubleshootingEntry ? troubleshootHTML(troubleshootingEntry, byId) : ''}
-      <p>${esc(guide.question)} Browse ${guidePlugins.map(id => {
-        const plugin = byId(id);
-        return `<a href="${pluginHref(plugin)}">${esc(plugin.name)}</a>`;
-      }).join(', ')}.</p>
-      <section class="related-plugins"><h2>${troubleshootingEntry ? 'More tools to check' : 'Tools mentioned'}</h2><div>${options.join('')}</div></section>
+      ${additional.length ? `<p>Also compare ${additional.map(plugin => `<a href="${pluginHref(plugin)}">${esc(plugin.name)}</a>`).join(', ')}.</p>` : ''}
+      <section class="related-plugins"><h2>${troubleshootingEntry ? 'More tools to check' : 'Tools mentioned'}</h2><p>${esc(guide.question)}</p><div>${options.join('')}</div></section>
       <p><a class="link" href="/install/">Find the installation folder for your operating system</a></p>
       ${guide.slug === 'missing-plugins' ? '<p><a href="/install/linux/">Check Linux, Flatpak and Snap plugin folders</a></p>' : ''}
       <h2>Documentation</h2>

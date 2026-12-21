@@ -983,9 +983,10 @@
     "featured": 23,
     "upd": "2009-06-30",
     "lic": "GPL-2.0",
-    "url": "http://members.ozemail.com.au/~hodsond/dbp.html",
-    "dlUrl": "http://members.ozemail.com.au/~hodsond/dbp.html",
-    "dlLabel": "Upstream project",
+    "updated": "2026-12-21",
+    "url": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/",
+    "dlUrl": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/",
+    "dlLabel": "Archived source",
     "tags": [
       "batch",
       "convert"
@@ -997,7 +998,7 @@
       "Resize, rotate, rename, reformat",
       "Simple dialog for basic queues"
     ],
-    "note": "Check the DBP build instructions for the GIMP libraries required by this older C++ plug-in. Install the compiled executable for a matching editor and test the output settings on a small batch.",
+    "note": "The original download host is offline. Debian Sources preserves a copy of the DBP source code. Check its build instructions and test the resulting executable with the matching GIMP version on a small batch.",
     "related": [
       "bimp",
       "batcher"
@@ -1082,7 +1083,7 @@
     "id": "refocus-it",
     "slug": "refocus-it",
     "name": "Refocus-it",
-    "author": "Refocus-it project",
+    "author": "Lukas Kunc",
     "type": "plugin",
     "kind": "Source",
     "cat": "correct",
@@ -1095,8 +1096,9 @@
     "featured": 26,
     "upd": "2008-12-01",
     "lic": "GPL-2.0",
-    "url": "https://sourceforge.net/projects/refocusit/",
-    "dlUrl": "https://sourceforge.net/projects/refocusit/",
+    "updated": "2026-12-21",
+    "url": "https://refocus-it.sourceforge.net/",
+    "dlUrl": "https://sourceforge.net/projects/refocus-it/files/refocus-it/",
     "dlLabel": "Upstream project",
     "tags": [
       "deblur",

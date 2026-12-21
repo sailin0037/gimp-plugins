@@ -1,6 +1,6 @@
 {
   "slug": "refocus-it",
-  "upstream": "https://sourceforge.net/projects/refocusit/",
+  "upstream": "https://refocus-it.sourceforge.net/",
   "catalog": {
     "gimp": [],
     "os": [

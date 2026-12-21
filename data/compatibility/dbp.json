@@ -1,6 +1,6 @@
 {
   "slug": "dbp",
-  "upstream": "http://members.ozemail.com.au/~hodsond/dbp.html",
+  "upstream": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/",
   "catalog": {
     "gimp": [],
     "os": [
