@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "Mesh Warp window showing the grid handles over a label design",
+  "summary": "Mesh Warp bends a layer using a grid of adjustable points, so different parts of an image can move by different amounts. It is useful for wrapping a flat label around a curved surface, shaping a fabric texture, or making a design follow an uneven edge. The GIMP 3.2 workflow uses a GEGL layer effect that can be reopened. The plugin also offers reusable transform presets and a pin mode for smaller local changes.",
+  "platforms": {
+    "Windows": [
+      "Read <strong>Help → About</strong> and make sure you are using GIMP 3.2 or newer for the editable layer effect. Get the Windows archive from the <a href=\"https://github.com/hexsian/gimp-mesh-warp/releases\">Mesh Warp release page</a> and extract it while GIMP is closed. The Python wrapper and native library should come from the same release so their filter settings agree.",
+      "Find the app’s user folders in <strong>Edit → Preferences → Folders → Plug-ins</strong>. On a typical GIMP 3.2 installation, put <code>mesh-warp.py</code> in <code>%APPDATA%\\GIMP\\3.2\\plug-ins\\mesh-warp\\</code>. Install <code>mesh-warp.dll</code> into <code>%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\</code> according to the upstream Windows instructions. Read those instructions before applying the same paths to a portable installation.",
+      "Restart GIMP and open <strong>Filters → Deform → Mesh Warp</strong>. Select a coloured layer with some transparency and move one grid vertex. Confirm that the preview changes and that the effect appears in the layer’s effects list after applying it. If the normal filter dialog cannot reopen the grid, invoke Mesh Warp again from the menu and verify the package’s re-editing notes."
+    ],
+    "Linux": [
+      "Go to the <a href=\"https://github.com/hexsian/gimp-mesh-warp\">upstream documentation</a> and choose the Linux package for your system. Check the runtime if you use Flatpak or Snap. The location for the GEGL shared library and the location for the Python wrapper can be different inside the packaging sandbox.",
+      "For native GIMP 3.2, place the Python file inside <code>~/.config/GIMP/3.2/plug-ins/mesh-warp/</code> and mark it executable. Put the matching <code>mesh-warp.so</code> in <code>~/.local/share/gegl-0.4/plug-ins/</code>. Use the upstream package-specific instructions and the <a href=\"/install/linux/\">Linux GIMP installation guide</a> to verify alternate locations before trying a sandboxed copy.",
+      "Open GIMP and choose <strong>Filters → Deform → Mesh Warp</strong>. If the menu is present but GEGL reports that it cannot create the operation, check the library location and distribution compatibility. Leave only the release you want to test in the active folders, restart the app, and try the same small layer again."
+    ],
+    "macOS": [
+      "Upstream documents a source build and labels macOS untested. Determine which GIMP version and chip architecture you use, then check the current release for a supported package. Choose the source build only if you can match the GEGL and GLib libraries used by the GIMP app.",
+      "Follow the project’s macOS build steps to compile the GEGL module. In a normal macOS GIMP 3.2 profile, the Python wrapper belongs under <code>~/Library/Application Support/GIMP/3.2/plug-ins/mesh-warp/</code>. Make the entry file executable and use the upstream library location for the compiled operation. The <a href=\"/install/mac/\">macOS install guide</a> helps verify the profile and distinguish the two components.",
+      "Restart GIMP and try <strong>Filters → Deform → Mesh Warp</strong> on an expendable layer. Confirm that both preview and application work before using an existing XCF. If you cannot verify that build, try GIMP’s built-in <strong>Tools → Transform Tools → Perspective</strong> for a rigid quadrilateral or use Warp Transform for local changes."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Illustration of a rectangular label with straight vertical and horizontal grid lines"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "The same illustrated label bowed in the middle as the grid follows a curved surface"
+    },
+    "prose": [
+      "The illustration shows why a mesh helps with curved surfaces. Start with the artwork on its own layer and put a reference photo below it. Line up the outer corners first, then pull the centre row or column to follow the strongest curve. Start with a sparse grid. Adding many points before the major lines are aligned makes the resulting surface harder to control.",
+      "Toggle the reference layer and inspect the design without the original behind it. Look for pinched type, excessive stretching, and edges that jump across adjacent cells. Save the XCF and reopen the effect before exporting a separate copy. If the shape needs to be reapplied to another label, save a preset and check it with an image of comparable proportions."
+    ]
+  },
+  "limits": [
+    "GIMP 3.0 may run parts of the plugin according to upstream, but the full editable effects workflow requires GIMP 3.2.",
+    "Mesh Warp moves pixels. It cannot supply unseen content, make a real 3D model, or keep vector text editable in every export.",
+    "Watchers that depend on GIMP’s GTK interface can behave differently after GIMP updates. The menu remains the alternative entry point documented by the author."
+  ],
+  "alternatives": [
+    [
+      "puppet-warp",
+      "controls local poses through pins when you need to bend a joint without outlining an entire grid."
+    ],
+    [
+      "liquid-rescale",
+      "changes the aspect ratio with seam carving for selected legacy workflows."
+    ]
+  ]
+}
