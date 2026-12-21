@@ -1,0 +1,14 @@
+{
+  "slug": "dbp",
+  "upstream": "http://members.ozemail.com.au/~hodsond/dbp.html",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

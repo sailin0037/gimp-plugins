@@ -1,0 +1,18 @@
+{
+  "slug": "export-layers",
+  "upstream": "https://github.com/kamilburda/gimp-export-layers",
+  "catalog": {
+    "gimp": [
+      "2.10",
+      "2.8"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

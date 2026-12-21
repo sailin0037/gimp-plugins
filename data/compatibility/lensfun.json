@@ -1,0 +1,15 @@
+{
+  "slug": "lensfun",
+  "upstream": "https://github.com/seebk/GIMP-Lensfun",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

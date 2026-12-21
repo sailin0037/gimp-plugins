@@ -1,0 +1,15 @@
+{
+  "slug": "fx-foundry",
+  "upstream": "https://gimpfx-foundry.sourceforge.net",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

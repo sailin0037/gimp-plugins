@@ -1,0 +1,16 @@
+{
+  "slug": "puppet-warp",
+  "upstream": "https://github.com/hexsian/puppet-warp-gimp",
+  "catalog": {
+    "gimp": [
+      "3.2"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

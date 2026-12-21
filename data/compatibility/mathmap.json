@@ -1,0 +1,14 @@
+{
+  "slug": "mathmap",
+  "upstream": "https://www.complang.tuwien.ac.at/schani/mathmap/",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

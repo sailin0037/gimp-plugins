@@ -1,0 +1,17 @@
+{
+  "slug": "elsamuko",
+  "upstream": "https://github.com/elsamuko/gimp-elsamuko",
+  "catalog": {
+    "gimp": [
+      "2.10"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

@@ -689,24 +689,25 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 #tracker p{max-width:80ch;color:var(--text-2);margin:10px 0}
 #tracker a{color:var(--accent);text-underline-offset:3px}
 #tracker a:hover{text-decoration:underline}
-#tracker small{display:block;font-size:12px;color:var(--text-2);font-weight:400;margin-top:6px}
 #tracker th,#tracker td{vertical-align:top}
 #tracker thead{background:var(--sunken)}
-#tracker .review{width:36%}
 #tracker tbody tr:hover{background:var(--hover)}
-.tracker-controls:not([hidden]){display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:28px 0 16px}
-.tracker-controls label{display:grid;gap:6px;flex:1 1 145px;min-width:0;font-size:13px;font-weight:600}
-.tracker-controls label:first-child{flex-basis:280px}
-.tracker-controls input,.tracker-controls select{min-width:0;height:42px;padding:0 12px;background:var(--raise);border:1px solid var(--border);border-radius:8px;font-size:15px;font-weight:400}
-.tracker-controls .btn{height:42px}
-@media(max-width:780px){
-  #tracker :is(table,tbody,th,td){display:block;width:100%}
-  #tracker thead{display:none}
-  #tracker tr:not([hidden]){display:block;border:1px solid var(--border);border-radius:var(--radius);background:var(--raise);margin-bottom:16px;padding:8px}
-  #tracker td[data-label]{display:flex;justify-content:space-between;gap:8px;text-align:right}
-  #tracker td[data-label]::before{content:attr(data-label);font-weight:600;white-space:nowrap}
-  #tracker .review{width:100%;border:0}
-}
+.tracker-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:24px 0 10px}
+.tracker-controls fieldset{min-width:0;border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.tracker-controls legend{padding:0 4px;font-size:13px;font-weight:600}
+.tracker-controls label{display:inline-flex;gap:4px;margin:0 10px 4px 0;font-size:14px;align-items:center}
+.tracker-controls input{accent-color:var(--accent)}
+#sortCompatibility{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.compat-scroll{overflow-x:auto}
+.compat-scroll td,.compat-scroll th{vertical-align:top}
+.compat-status{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:2px 9px;font-size:12px;white-space:nowrap}
+.compat-works{color:var(--green)}
+.compat-partial{color:var(--amber)}
+.compat-broken{color:var(--red)}
+.compat-unverified{color:var(--text-2)}
+.compatibility-card{margin-top:24px}
+.compatibility-card a{color:var(--accent)}
+.compatibility-card .workflow-table{margin-block:8px}
 .task-guide pre.code-row code{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:500px){
   .localized-nav{flex-wrap:wrap;gap:4px;padding-block:8px}

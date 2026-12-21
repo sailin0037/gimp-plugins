@@ -1,20 +1,5 @@
 import { PATHS, platforms, esc, pluginHref, installOptionsFor, installPathsHTML } from '../src/shared.mjs';
 
-export function compatibilityHTML(p) {
-  const v3 = p.v.find(v => v.startsWith('3.'));
-  const current = v3 === '3.x' ? 'Supported' : v3 ? 'GIMP ' + v3 : 'Unverified';
-  const classic = p.v.includes('2.10') ? 'Supported' : 'Unverified';
-  const row = (label, value) => `<div class="side-row"><span class="l">${esc(label)}</span><span class="v">${esc(value)}</span></div>`;
-  return `<section class="side-card"><h2>Compatibility</h2>
-    ${row('GIMP 3.x', p.status3 || current)}
-    ${row('GIMP 2.10', p.status210 || classic)}
-    ${p.v.includes('2.8') ? row('GIMP 2.8', 'Supported') : ''}
-    ${row('Platforms', p.os.map(os => PATHS[platforms[os]].label).join(', '))}
-    <a class="side-link" href="/compatibility/">Compare plugin compatibility</a>
-    ${!p.v.length ? '<a class="side-link" href="' + esc(p.url) + '">Check upstream requirements</a>' : ''}
-  </section>`;
-}
-
 export function installationHTML(p) {
   if (p.builtIn) return `<h2>Where to find ${esc(p.name)}</h2><p>${esc(p.note)} No separate installation is needed.</p>`;
   const folders = p.os.map(os => {

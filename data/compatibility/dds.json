@@ -1,0 +1,18 @@
+{
+  "slug": "dds",
+  "upstream": "https://gitlab.gnome.org/GNOME/gimp",
+  "catalog": {
+    "gimp": [
+      "2.10",
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

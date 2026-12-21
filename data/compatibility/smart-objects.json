@@ -1,0 +1,17 @@
+{
+  "slug": "smart-objects",
+  "upstream": "https://github.com/hexsian/smart-objects-gimp3.2",
+  "catalog": {
+    "gimp": [
+      "3.2+"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

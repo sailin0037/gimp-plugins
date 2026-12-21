@@ -1,0 +1,15 @@
+{
+  "slug": "ofnuts",
+  "upstream": "https://sourceforge.net/projects/gimp-tools/",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

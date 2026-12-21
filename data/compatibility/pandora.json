@@ -1,0 +1,17 @@
+{
+  "slug": "pandora",
+  "upstream": "https://github.com/akkana/gimp-plugins/blob/master/gimp3/pandora.py",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "openvino",
+  "upstream": "https://github.com/intel/openvino-ai-plugins-gimp",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

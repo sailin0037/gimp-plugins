@@ -1,0 +1,15 @@
+{
+  "slug": "bimp",
+  "upstream": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

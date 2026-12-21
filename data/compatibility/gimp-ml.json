@@ -1,0 +1,15 @@
+{
+  "slug": "gimp-ml",
+  "upstream": "https://github.com/kritiksoman/GIMP-ML",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

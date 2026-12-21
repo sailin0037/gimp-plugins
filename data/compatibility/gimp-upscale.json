@@ -1,0 +1,17 @@
+{
+  "slug": "gimp-upscale",
+  "upstream": "https://github.com/Nenotriple/gimp_upscale",
+  "catalog": {
+    "gimp": [
+      "3.0",
+      "2.10"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

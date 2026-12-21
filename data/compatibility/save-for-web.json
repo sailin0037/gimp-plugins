@@ -1,0 +1,15 @@
+{
+  "slug": "save-for-web",
+  "upstream": "https://github.com/auris/gimp-save-for-web",
+  "catalog": {
+    "gimp": [],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

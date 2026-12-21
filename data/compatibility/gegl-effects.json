@@ -1,0 +1,17 @@
+{
+  "slug": "gegl-effects",
+  "upstream": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects",
+  "catalog": {
+    "gimp": [
+      "2.10",
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

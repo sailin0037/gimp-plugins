@@ -1,0 +1,17 @@
+{
+  "slug": "akkana",
+  "upstream": "https://github.com/akkana/gimp-plugins",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "windows",
+      "linux",
+      "mac"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

@@ -426,32 +426,29 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     }
   });
 
-  const tracker = $('#tracker');
-  if (tracker) {
-    const controls = tracker.querySelector('.tracker-controls');
-    const search = controls.querySelector('input');
-    const version = controls.querySelector('[name="version"]');
-    const platform = controls.querySelector('[name="platform"]');
-    const rows = Array.from(tracker.querySelectorAll('tbody tr'));
-    function filterTracker() {
-      const query = normalizeSearch(search.value);
-      let count = 0;
-      for (const row of rows) {
-        row.hidden = !normalizeSearch(row.textContent).includes(query) ||
-          (version.value !== '' && !row.dataset.versions.split(' ').includes(version.value)) ||
-          (platform.value !== '' && !row.dataset.platforms.split(' ').includes(platform.value));
-        if (!row.hidden) count++;
-      }
-      $('#trackerCount').textContent = count ? `Showing ${count} of ${rows.length} listings` : 'No matches. Try another name or reset filters.';
-    }
-    controls.hidden = false;
-    controls.addEventListener('input', filterTracker);
-    $('#resetTracker').addEventListener('click', () => {
-      search.value = version.value = platform.value = '';
-      filterTracker();
-      search.focus();
+  const sort = $('#sortCompatibility');
+  if (sort) {
+    const headings = sort.closest('th');
+    const rows = sort.closest('table').tBodies[0];
+    sort.addEventListener('click', () => {
+      const reverse = headings.getAttribute('aria-sort') === 'ascending';
+      const sorted = Array.from(rows.rows).sort((a, b) => {
+        const order = a.cells[0].textContent.localeCompare(b.cells[0].textContent, 'en');
+        return reverse ? -order : order;
+      });
+      rows.append(...sorted);
+      headings.setAttribute('aria-sort', reverse ? 'descending' : 'ascending');
+      sort.querySelector('span').textContent = reverse ? '?' : '?';
     });
-    filterTracker();
+    sort.hidden = false;
+    $('#compatibilitySortLabel').hidden = true;
+  }
+  const relativeDate = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  for (const time of $('.compat-verified')) {
+    const now = new Date().toISOString().slice(0, 10);
+    const days = (Date.parse(time.dateTime) - Date.parse(now)) / 86400000;
+    time.textContent = relativeDate.format(days, 'day');
+    time.title = time.dateTime;
   }
 
   // Init
