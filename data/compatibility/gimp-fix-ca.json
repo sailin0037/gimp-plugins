@@ -1,0 +1,15 @@
+{
+  "slug": "gimp-fix-ca",
+  "upstream": "https://github.com/JoesCat/gimp3-fix-ca",
+  "catalog": {
+    "gimp": [
+      "3.x"
+    ],
+    "os": [
+      "linux"
+    ]
+  },
+  "tested": [],
+  "knownIssues": [],
+  "lastVerified": null
+}

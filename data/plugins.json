@@ -1807,60 +1807,67 @@
     ]
   },
   {
-    "id": "gimp-quick-selection",
-    "slug": "gimp-quick-selection",
-    "name": "GIMP Quick Selection Brush",
-    "author": "bunnywaffle",
+    "id": "gimp-fix-ca",
+    "slug": "gimp-fix-ca",
+    "name": "GIMP3 Fix-CA",
+    "author": "Kriang Lerdsuwanakij and Jose Da Silva",
     "type": "plugin",
-    "kind": "Python",
-    "cat": "retouch",
+    "kind": "Source",
+    "cat": "correct",
     "v": [
       "3.x"
     ],
     "confirmedVersions": [
-      "3.0",
-      "3.2"
+      "3.0"
     ],
-    "status3": "Upstream documents GIMP 3.0 and 3.2 setup.",
-    "status210": "Requires GIMP 3",
+    "status3": "Upstream documents GIMP 3.0 RC1 or later. Check the release for your exact version.",
+    "status210": "Use the separate GIMP 2 Fix-CA project.",
     "os": [
-      "Win",
-      "Linux",
-      "macOS"
+      "Linux"
     ],
     "legacy": false,
     "featured": 37,
-    "upd": "2026-11-25",
+    "upd": "2026-02-13",
     "updated": "2026-12-21",
     "lic": "GPL-3.0",
-    "url": "https://github.com/bunnywaffle/GIMP-Quick-Selection",
-    "dlUrl": "https://github.com/bunnywaffle/GIMP-Quick-Selection#option-2-manual-download",
-    "dlLabel": "Upstream install instructions",
+    "url": "https://github.com/JoesCat/gimp3-fix-ca",
+    "dlUrl": "https://github.com/JoesCat/gimp3-fix-ca/releases/tag/5.0",
+    "dlLabel": "Upstream release",
     "tags": [
-      "selection",
-      "masking",
-      "edge-aware"
+      "chromatic-aberration",
+      "color-fringing",
+      "lens-correction"
     ],
-    "desc": "Paint an edge-aware selection over a subject and refine it before applying it to your image.",
-    "about": "Brush over a product, person, or object to build a selection using the image edges. Add and subtract strokes while checking the preview overlay. When you apply the result, it becomes a regular GIMP selection that you can use for a mask, a cutout, or a local adjustment.",
+    "desc": "Correct chromatic aberration and color fringing by aligning color channels in photos and scans.",
+    "about": "Color fringes around high-contrast edges can be especially visible near the corners of a photo. Fix-CA lets you adjust red and blue channel alignment and preview the edges as you tune the correction. It also provides directional controls for fringes that run mostly along one axis, such as in some scans.",
     "feat": [
-      "Add, subtract, replace, and undo selection strokes",
-      "Adjustable overlay color and opacity",
-      "Modes for sharp contours, soft gradients, and small details"
+      "Lateral and directional correction controls",
+      "Adjustable optical center and interpolation",
+      "Preview for tuning corrections at visible edges"
     ],
-    "note": "Extract the upstream source ZIP and rename the extracted directory to GIMP-Quick-Selection. Copy it into the plug-ins directory listed in GIMP Preferences → Folders → Plug-ins, with GIMP-Quick-Selection.py directly inside. Mark the Python entry file executable on Linux or macOS. Restart GIMP, open an image with an active layer, and use Select → Quick Selection Brush (Edge-Aware).",
+    "note": "Download the version 5.0 source and follow the Linux build steps in the upstream README with the GIMP 3 development tools. Use the upstream gimptool install command for the compiled fix-ca binary, then restart GIMP. Open Filters → Colors → Chromatic Aberration.",
     "related": [
-      "resynthesizer",
-      "openfill",
+      "lensfun",
+      "gimp-fourier",
       "gmic"
     ],
     "sources": [
       {
-        "label": "Upstream usage and installation",
-        "url": "https://github.com/bunnywaffle/GIMP-Quick-Selection#readme",
+        "label": "Upstream build steps and correction examples",
+        "url": "https://github.com/JoesCat/gimp3-fix-ca#readme",
         "versions": [
           "3.x"
         ]
+      },
+      {
+        "label": "Version 5.0 source release",
+        "url": "https://github.com/JoesCat/gimp3-fix-ca/releases/tag/5.0"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download v5.0 source ZIP",
+        "url": "https://github.com/JoesCat/gimp3-fix-ca/archive/refs/tags/5.0.zip"
       }
     ]
   },
@@ -2077,56 +2084,71 @@
     "binaryUrl": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x64_gimp3.0.0-2.zip"
   },
   {
-    "id": "gimp-guides",
-    "slug": "gimp-guides",
-    "name": "GIMP Guides",
-    "author": "rajasegar",
+    "id": "pseudo-adjustment-layers",
+    "slug": "pseudo-adjustment-layers",
+    "name": "Pseudo Adjustment Layer",
+    "author": "yousei3",
     "type": "plugin",
-    "kind": "Script-Fu",
-    "cat": "transform",
+    "kind": "Python",
+    "cat": "fx",
     "v": [
-      "3.0"
+      "3.x"
     ],
-    "status3": "The maintainer reports testing on GIMP 3.0.4 for Linux.",
+    "confirmedVersions": [
+      "3.0",
+      "3.2"
+    ],
+    "status3": "Upstream targets GIMP 3.0 and 3.2 and documents a 3.2.2 merge limitation.",
     "status210": "Requires GIMP 3",
     "os": [
-      "Linux",
       "Win",
+      "Linux",
       "macOS"
     ],
     "legacy": false,
     "featured": 41,
-    "upd": "2026-11-04",
+    "upd": "2026-04-06",
     "updated": "2026-12-21",
-    "lic": "MIT",
-    "url": "https://github.com/rajasegar/gimp-guides-plugin",
-    "dlUrl": "https://github.com/rajasegar/gimp-guides-plugin#installation",
-    "dlLabel": "Upstream install instructions",
+    "lic": "License not verified",
+    "pythonFolder": "pseudo_adjustment_layers",
+    "url": "https://github.com/yousei3/GIMP3-Pseudo-Adjustment-Layers",
+    "dlUrl": "https://github.com/yousei3/GIMP3-Pseudo-Adjustment-Layers/releases/tag/Ver1.9.2",
+    "dlLabel": "Upstream release",
     "tags": [
-      "layout",
-      "guides",
-      "grid"
+      "adjustment-layers",
+      "non-destructive",
+      "gegl"
     ],
-    "desc": "Place reusable guide grids for layouts, image divisions, and social graphics in GIMP.",
-    "about": "Add a guide layout before placing text or aligning artwork. Choose a two-by-two or three-by-three grid for composition, a column layout for designs that need consistent alignment, or the Instagram layout for social artwork. Each preset is a separate standalone Script-Fu plug-in, so you can install only the ones you use.",
+    "desc": "Apply editable GEGL adjustments to a layer stack using a Photoshop-style adjustment workflow in GIMP.",
+    "about": "Use the plug-in to organize tonal or color adjustments without baking them into your source layers. Browse compatible filters, add the adjustment, and revisit its settings as you edit. The v1.9.2 release notes describe a GIMP 3.2.2 limitation where the native Merge Layer Group command can render groups with non-destructive filters incorrectly.",
     "feat": [
-      "Two-by-two and three-by-three grids",
-      "Configurable columns and a twelve-column preset",
-      "Instagram guide layout"
+      "Searchable list of compatible filters",
+      "Favorites and user-defined filter groups",
+      "Editable adjustments through GIMP’s non-destructive filters"
     ],
-    "note": "Copy the desired guides-2x2, guides-3x3, guides-columns, guides-12col, or guides-instagram folder into the user plug-ins directory. Keep the matching .scm file inside each folder. Restart GIMP and look under Image → Guides. The project includes Windows and macOS installation instructions. Its published test result is for Linux.",
+    "note": "Extract the Ver1.9.2 ZIP and copy its pseudo_adjustment_layers folder into the user plug-ins directory, keeping pseudo_adjustment_layers.py inside. On Linux and macOS, make the Python file executable. Restart GIMP, open Filters → Pseudo Adjustment Layer, and use Reset List on the first run to build the filter list. Check the upstream release notes before merging an adjustment group.",
     "related": [
-      "stroke-arrows",
-      "ofnuts",
-      "mesh-warp"
+      "gimp-layer-workflow",
+      "smart-objects",
+      "gegl-effects"
     ],
     "sources": [
       {
-        "label": "Upstream usage and installation",
-        "url": "https://github.com/rajasegar/gimp-guides-plugin#readme",
+        "label": "Upstream workflow and installation",
+        "url": "https://github.com/yousei3/GIMP3-Pseudo-Adjustment-Layers#readme",
         "versions": [
-          "3.0"
+          "3.x"
         ]
+      },
+      {
+        "label": "Ver1.9.2 release and known limitations",
+        "url": "https://github.com/yousei3/GIMP3-Pseudo-Adjustment-Layers/releases/tag/Ver1.9.2"
+      }
+    ],
+    "releaseAssets": [
+      {
+        "label": "Download Ver1.9.2 ZIP",
+        "url": "https://github.com/yousei3/GIMP3-Pseudo-Adjustment-Layers/releases/download/Ver1.9.2/pseudo_adjustment_layers.zip"
       }
     ]
   }
