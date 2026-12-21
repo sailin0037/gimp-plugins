@@ -116,10 +116,12 @@ export function initSubmission({ $, LS, toast, issueDraftURL }) {
       vers = [$('#v210').checked ? '2.10' : null, $('#v3x').checked ? '3.x' : null].filter(Boolean),
       confirm = $('#fConfirm').checked;
     if (!vers.length) vers.push('Unverified / Check Repo');
-    const typeOk = !!typeRaw && (typeRaw !== 'other' || typeCustom.length >= 2);
+    const needsPlugin = ['Python', 'Python + GEGL'].includes(kindRaw);
+    const typeOk = !!typeRaw && (typeRaw !== 'other' || typeCustom.length >= 2) && (!needsPlugin || typeRaw === 'plugin');
     const catOk = !!catRaw && (catRaw !== 'other' || catCustom.length >= 2);
     const kindOk = !!kindRaw && (kindRaw !== 'other' || kindCustom.length >= 2);
     const errType = $('#errType'); if (errType) errType.textContent = typeRaw === 'other' ? 'Enter a custom type (at least 2 characters).' : 'Pick a type.';
+    if (errType && needsPlugin) errType.textContent = 'Choose Plugin for a Python extension.';
     const errCat = $('#errCat'); if (errCat) errCat.textContent = catRaw === 'other' ? 'Enter a custom category (at least 2 characters).' : 'Pick a category.';
     const type = typeRaw === 'other' ? typeCustom : typeRaw;
     const typeLabel = typeRaw === 'other' ? typeCustom : (TYPES[typeRaw] || typeRaw);

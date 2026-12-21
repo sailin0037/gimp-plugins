@@ -84,6 +84,12 @@ for (const p of plugins) {
   if (!isText(p.author)) errors.push(`${label}: missing author`);
   if (!VALID_TYPES.has(p.type)) errors.push(`${label}: invalid type "${p.type}"`);
   if (!VALID_KINDS.has(p.kind)) errors.push(`${label}: invalid kind "${p.kind}"`);
+  if (['Python', 'GEGL'].includes(p.kind) && p.type !== 'plugin') {
+    errors.push(`${label}: Python and GEGL extensions must be classified as plugins`);
+  }
+  if (p.geglFilter && !p.pythonFolder) {
+    errors.push(`${label}: hybrid plugins need a Python folder alongside their GEGL operation`);
+  }
   if (p.pythonFolder !== undefined && (!['GEGL', 'Python'].includes(p.kind) ||
     typeof p.pythonFolder !== 'string' || !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(p.pythonFolder))) {
     errors.push(`${label}: invalid Python plug-in folder`);

@@ -1,4 +1,4 @@
-import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL, TYPES, KIND_LABEL, esc, I, pluginHref } from './shared.mjs';
+import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL, TYPES, kindLabel, esc, I, pluginHref } from './shared.mjs';
 
 (function () {
   'use strict';
@@ -125,7 +125,7 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     const q = normalizeSearch(query);
     const name = normalizeSearch(p.name);
     const tags = normalizeSearch(p.tags.join(' '));
-    const fields = normalizeSearch([name, tags, category, p.author, p.kind, p.lic, TYPES[p.type],
+    const fields = normalizeSearch([name, tags, category, p.author, kindLabel(p), p.kind, p.lic, TYPES[p.type],
       p.os.join(' '), p.os.includes('Win') ? 'Windows' : '', p.desc, p.about, ...p.feat].join(' '));
     const words = q.split(/\s+/).filter(word => !['gimp', 'plugin', 'plugins', 'for', 'in', 'to', 'how', 'a', 'an'].includes(word));
     for (const word of words) {
@@ -265,7 +265,7 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
       .sort((a, b) => b.score - a.score)
       .slice(0, 5).map(hit => hit.p);
     box.innerHTML = hits.length
-      ? hits.map((p, i) => `<a class="sug-item${i === S.sugIdx ? ' sel' : ''}" href="${pluginHref(p)}" role="option"><div class="sug-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div><div class="n">${esc(p.name)}</div><div class="t">${esc(KIND_LABEL[p.kind] || p.kind)} · ${esc(catName(p.cat))}</div></div></a>`).join('') +
+      ? hits.map((p, i) => `<a class="sug-item${i === S.sugIdx ? ' sel' : ''}" href="${pluginHref(p)}" role="option"><div class="sug-icon" aria-hidden="true">${I(catIcon(p.cat))}</div><div><div class="n">${esc(p.name)}</div><div class="t">${esc(kindLabel(p))} · ${esc(catName(p.cat))}</div></div></a>`).join('') +
         `<a class="sug-all" href="${extHref({ q })}">${I('arrowR')}All results for \u201C${esc(q)}\u201D</a>`
       : `<a class="sug-all" href="${extHref({ q })}">${I('search')}Search for \u201C${esc(q)}\u201D</a>`;
     box.classList.add('show');

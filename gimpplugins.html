@@ -795,7 +795,13 @@ const CATS=[
  {id:'anim',name:'Animation',icon:'film'},{id:'ui',name:'UI & Themes',icon:'palette'}
 ];
 const TYPES={plugin:'Plugin',script:'Script',brush:'Brush pack',theme:'Theme'};
-const KIND_LABEL = { GEGL: 'GEGL', Python: 'Script (Python)', Binary: 'Binary', Source: 'Source', 'Built-in': 'Built-in', 'Script-Fu': 'Script (Script-Fu)', Brushes: 'Brushes', Theme: 'Theme' };
+const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python plug-in', Binary: 'Binary', Source: 'Source', 'Built-in': 'Built-in', 'Script-Fu': 'Script (Script-Fu)', Brushes: 'Brushes', Theme: 'Theme' };
+
+function kindLabel(p) {
+  if (p.kind === 'GEGL' && p.pythonFolder) return 'Python + GEGL plug-in';
+  if (p.geglFilter) return 'Python plug-in + optional GEGL';
+  return KIND_LABEL[p.kind] || p.kind;
+}
 const P=[
   {
     "id": "gmic",
@@ -2065,13 +2071,13 @@ const P=[
       "deform"
     ],
     "desc": "Pin parts of a layer in place and drag other pins to change a pose or bend an object.",
-    "about": "Open Tools > Transform Tools > Puppet Warp (ARAP) on a layer. Place pins around the areas you want to anchor, then move or rotate a pin to reshape the surrounding pixels. The deformation stays editable as a layer filter.",
+    "about": "Open Filters > Deform > Puppet Warp (ARAP) on a layer. Place pins around the areas you want to anchor, then move or rotate a pin to reshape the surrounding pixels. The deformation stays editable as a layer filter.",
     "feat": [
       "Choose from five deformation modes for rigid or flexible shapes",
       "Adjust pin depth to control which parts overlap",
       "Reopen the filter to refine the pose"
     ],
-    "note": "Hybrid GEGL + Python plug-in (similar setup to Mesh Warp). Keep the Python files and matching GEGL library from the same release together inside plug-ins/puppet-warp/. Windows x64 and Linux x86_64 packages include compiled libraries; run the filter once and restart GIMP so GEGL registers the operation under gegl-0.4/plug-ins/. The Linux release requires glibc 2.38 or newer. Author reports testing on GIMP 3.3 (dev).",
+    "note": "Install the puppet-warp folder with puppet-warp.py and the matching GEGL library from the same release. On Windows x64 and Linux x86_64, run Filters > Deform > Puppet Warp (ARAP) once, then restart GIMP. If automatic registration fails, check for puppet-warp.dll or puppet-warp.so in the GEGL folder below. The Linux release requires glibc 2.38 or newer. The author also reports success on the GIMP 3.3 development build.",
     "slug": "puppet-warp",
     "type": "plugin",
     "legacy": false,
@@ -2763,7 +2769,7 @@ function listingViews({ catName, saved = new Set(), dateLabel = rel }) {
         ${topics.map(tag => `<span class="tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}
       </div>
       <div class="card-foot">
-        ${esc([...platforms, KIND_LABEL[p.kind]].join(' \u00b7 '))}
+        ${esc([...platforms, kindLabel(p)].join(' \u00b7 '))}
         <div class="card-actions">
           ${p.releaseAssets?.length === 1 ? `<a href="${esc(p.releaseAssets[0].url)}" aria-label="${esc(p.releaseAssets[0].label)} for ${esc(p.name)}">${p.kind === 'Source' ? 'Download source' : 'Download'}</a>` : ''}
           ${p.releaseAssets?.length > 1 ? `<a href="${pluginHref(p)}#downloads">Downloads</a>` : ''}
@@ -2792,7 +2798,7 @@ function installOptionsFor(p, osKey) {
   if (p.kind === 'GEGL' || p.geglFilter) {
     rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: set.gegl });
     if (osKey === 'linux') {
-      rows.push({ label: 'GEGL operation (Flatpak fallback)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
+      rows.push({ label: 'GEGL operation (Flatpak with isolated data)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
     }
     if (!p.pythonFolder) return rows;
   }
@@ -2817,7 +2823,7 @@ function installOptionsFor(p, osKey) {
       rows.push({ label: label + ' brushes', path: profile + 'brushes' + separator });
     } else {
       const subfolder = p.pythonFolder ? p.pythonFolder + separator : '';
-      rows.push({ label: label + ' plug-ins', path: profile + 'plug-ins' + separator + subfolder });
+      rows.push({ label: label + (p.pythonFolder ? ' Python plug-in' : ' plug-ins'), path: profile + 'plug-ins' + separator + subfolder });
     }
   }
   return rows;
@@ -2920,7 +2926,7 @@ function renderHome(){
     '<div class="grid4">'+feat.map(cardHTML).join('')+'</div></section>'+
     '<section class="section"><div class="sec-head"><div><h2>Compatible with GIMP 3.x</h2><p class="sub">Ready for GIMP 3.0, 3.2 and newer releases.</p></div>'+
     '<a class="see-all" href="/extensions/?ver=3.x">See all '+I('arrowR')+'</a></div><div class="grid4">'+v3.map(cardHTML).join('')+'</div></section>'+
-    '<section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu and Python automation for repeatable work.</p></div>'+
+    '<section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu scripts for repeatable edits. Python plug-ins are listed under Plugins.</p></div>'+
     '<a class="see-all" href="/extensions/?type=script">See all '+I('arrowR')+'</a></div>'+
     '<div class="grid4">'+scripts.map(cardHTML).join('')+'</div></section>'+
     '<section class="section" id="recent"><div class="sec-head"><div><h2>Recently updated</h2><p class="sub">Latest upstream releases in the directory.</p></div>'+
@@ -2993,7 +2999,7 @@ function renderDiscover(){
   const heading=singleCat?catName(singleCat):preset==='plugin'?'GIMP Plugins':preset?TYPES[preset]+'s':'All extensions';
   const sub=singleCat?'Browse '+catName(singleCat).toLowerCase()+' extensions for GIMP.':
     preset==='plugin'?'Find plugins, GEGL filters and tools for your GIMP workflow.':
-    preset==='script'?'Script-Fu and Python automation for repeatable workflows.':
+    preset==='script'?'Script-Fu scripts for repeatable edits. Python plug-ins are listed under Plugins.':
     preset==='brush'?'Natural-media brush sets and tool presets for painting.':
     preset==='theme'?'Layout patches, icon sets and themes for GIMP.':'Browse and filter every extension in the community directory.';
   const active=(d.types.size?1:0)+(d.cats.size?1:0)+(d.ver!=='all'?1:0)+(d.oss?1:0)+(d.saved?1:0);
@@ -3086,7 +3092,7 @@ function renderDetail(p){
     '<nav class="crumbs"><a href="/">Home</a><span>/</span><a href="/extensions/?type='+p.type+'">'+TYPES[p.type]+'s</a><span>/</span><span>'+esc(p.name)+'</span></nav>'+
     '<div class="det-head">'+
     '<div class="det-info"><h1>'+esc(p.name)+'</h1>'+listingCreditHTML(p)+
-    '<div class="det-chips"><span class="'+kindCls+'">'+esc(KIND_LABEL[p.kind]||p.kind)+'</span><span class="chip">'+esc(catName(p.cat))+'</span>'+
+    '<div class="det-chips"><span class="'+kindCls+'">'+esc(kindLabel(p))+'</span><span class="chip">'+esc(catName(p.cat))+'</span>'+
     p.v.map(v=>'<span class="chip ok">GIMP '+esc(v)+'</span>').join('')+
     (p.legacy?'<span class="chip warn">legacy</span>':'')+'</div></div>'+
     '<div class="det-actions" id="downloads">'+downloadButtonsHTML(p)+'<a class="btn '+(p.releaseAssets?.length?'btn-secondary':'btn-primary btn-lg')+'" href="'+esc(dlURL)+'" target="_blank" rel="noopener noreferrer">'+(p.kind==='Source'?I('code')+'View source':p.builtIn?I('external')+'Read GIMP manual':I('external')+(p.releaseAssets?.length?'Release notes':'Get extension'))+'</a>'+
@@ -3096,7 +3102,7 @@ function renderDetail(p){
     '<button type="button" class="btn btn-secondary" data-action="share" data-id="'+p.id+'" aria-label="Copy link" title="Copy canonical link">'+I('share')+'</button></div></div>'+
     '<div class="det-stats">'+
     '<div class="det-stat">'+I('code')+'<div><b>'+esc(p.lic)+'</b><span>license</span></div></div>'+
-    '<div class="det-stat">'+I('layers')+'<div><b>'+esc(KIND_LABEL[p.kind]||p.kind)+'</b><span>plugin type</span></div></div>'+
+    '<div class="det-stat">'+I('layers')+'<div><b>'+esc(kindLabel(p))+'</b><span>plugin type</span></div></div>'+
     '<div class="det-stat">'+I('globe')+'<div><b>'+esc((p.os||[]).join(' / '))+'</b><span>platforms</span></div></div>'+
     '<div class="det-stat">'+I('clock')+'<div><b>'+rel(p.upd)+'</b><span>last updated</span></div></div></div></div>'+
     '<div class="det-layout" style="margin-top:26px"><div class="det-content">'+
@@ -3106,7 +3112,7 @@ function renderDetail(p){
     (p.legacy?'<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>':'')+
     '</div><aside>'+compatibilityHTML(p)+
     '<div class="side-card"><h2>Details</h2>'+
-    '<div class="side-row"><span class="l">Type</span><span class="v">'+esc(KIND_LABEL[p.kind]||p.kind)+'</span></div>'+
+    '<div class="side-row"><span class="l">Type</span><span class="v">'+esc(kindLabel(p))+'</span></div>'+
     '<div class="side-row"><span class="l">License</span><span class="v">'+esc(p.lic)+'</span></div>'+
     '<div class="side-row"><span class="l">Updated</span><span class="v">'+esc(p.upd)+'</span></div>'+
     '<div class="side-row"><span class="l">Host</span><span class="v">'+esc(srcHost)+'</span></div></div>'+
@@ -3232,7 +3238,7 @@ function updateSEO(r,pp){
   let desc=DEF_DESC;
   let canonPath=r.path||'/';
   if(r.name==='detail'&&pp){
-    title=pp.name+' — GIMP '+pp.v.join(' / ')+' '+KIND_LABEL[pp.kind]+' | gimpplugins';
+    title=pp.name+' — GIMP '+pp.v.join(' / ')+' '+kindLabel(pp)+' | gimpplugins';
     desc=pp.desc+' Licensed under '+pp.lic+'. Direct official upstream link and OS install paths for '+((pp.os||[]).join(', '))+'.';
     canonPath=pluginHref(pp);
   }else if(r.name==='discover'){
@@ -3355,7 +3361,7 @@ function renderSuggest(){
   const hits = P.filter(p => searchScore(p, q, catName(p.cat))).sort((a,b) => searchScore(b,q,catName(b.cat)) - searchScore(a,q,catName(a.cat))).slice(0,5);
   if(!hits.length){box.innerHTML='<div class="sug-all" data-action="sug-all" data-q="'+esc(q)+'">'+I('search')+'Search for \u201C'+esc(q)+'\u201D</div>'}
   else{box.innerHTML=hits.map((p,i)=>'<div class="sug-item'+(i===S.sugIdx?' sel':'')+'" data-action="sug-item" data-id="'+p.id+'" role="option">'+
-    '<div class="sug-icon" aria-hidden="true">'+I(catIcon(p.cat))+'</div><div><div class="n">'+esc(p.name)+'</div><div class="t">'+esc(KIND_LABEL[p.kind]||p.kind)+' · '+esc(catName(p.cat))+'</div></div></div>').join('')+
+    '<div class="sug-icon" aria-hidden="true">'+I(catIcon(p.cat))+'</div><div><div class="n">'+esc(p.name)+'</div><div class="t">'+esc(kindLabel(p))+' · '+esc(catName(p.cat))+'</div></div></div>').join('')+
     '<div class="sug-all" data-action="sug-all" data-q="'+esc(q)+'">'+I('arrowR')+'All results for \u201C'+esc(q)+'\u201D</div>'}
   box.classList.add('show');
 }

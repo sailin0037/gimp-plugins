@@ -4,7 +4,13 @@ export const ISSUE_URL = 'https://github.com/sailin0037/gimp-plugins/issues/new'
 export const SUBMIT_ISSUE_URL = `${ISSUE_URL}?template=submit-extension.yml`;
 
 export const TYPES = { plugin: 'Plugin', script: 'Script', brush: 'Brush pack', theme: 'Theme' };
-export const KIND_LABEL = { GEGL: 'GEGL', Python: 'Script (Python)', Binary: 'Binary', Source: 'Source', 'Built-in': 'Built-in', 'Script-Fu': 'Script (Script-Fu)', Brushes: 'Brushes', Theme: 'Theme' };
+export const KIND_LABEL = { GEGL: 'GEGL', Python: 'Python plug-in', Binary: 'Binary', Source: 'Source', 'Built-in': 'Built-in', 'Script-Fu': 'Script (Script-Fu)', Brushes: 'Brushes', Theme: 'Theme' };
+
+export function kindLabel(p) {
+  if (p.kind === 'GEGL' && p.pythonFolder) return 'Python + GEGL plug-in';
+  if (p.geglFilter) return 'Python plug-in + optional GEGL';
+  return KIND_LABEL[p.kind] || p.kind;
+}
 
 export const PATHS = {
   windows: { label: 'Windows', v3: '%APPDATA%\\GIMP\\3.0\\plug-ins\\<plugin-folder>\\', v2: '%APPDATA%\\GIMP\\2.10\\plug-ins\\', gegl: '%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\', scripts3: '%APPDATA%\\GIMP\\3.0\\scripts\\', scripts2: '%APPDATA%\\GIMP\\2.10\\scripts\\', brushes3: '%APPDATA%\\GIMP\\3.0\\brushes\\', brushes2: '%APPDATA%\\GIMP\\2.10\\brushes\\', theme3: '%APPDATA%\\GIMP\\3.0\\', theme2: '%APPDATA%\\GIMP\\2.10\\' },
@@ -142,7 +148,7 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
         ${topics.map(tag => `<span class="tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}
       </div>
       <div class="card-foot">
-        ${esc([...platforms, KIND_LABEL[p.kind]].join(' \u00b7 '))}
+        ${esc([...platforms, kindLabel(p)].join(' \u00b7 '))}
         <div class="card-actions">
           ${p.releaseAssets?.length === 1 ? `<a data-event="download/${p.slug}" href="${esc(p.releaseAssets[0].url)}" aria-label="${esc(p.releaseAssets[0].label)} for ${esc(p.name)}">${p.kind === 'Source' ? 'Download source' : 'Download'}</a>` : ''}
           ${p.releaseAssets?.length > 1 ? `<a href="${pluginHref(p)}#downloads">Downloads</a>` : ''}
@@ -168,7 +174,7 @@ export function installOptionsFor(p, osKey) {
   if (p.kind === 'GEGL' || p.geglFilter) {
     rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: set.gegl });
     if (osKey === 'linux') {
-      rows.push({ label: 'GEGL operation (Flatpak fallback)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
+      rows.push({ label: 'GEGL operation (Flatpak with isolated data)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
     }
     if (!p.pythonFolder) return rows;
   }
@@ -193,7 +199,7 @@ export function installOptionsFor(p, osKey) {
       rows.push({ label: label + ' brushes', path: profile + 'brushes' + separator });
     } else {
       const subfolder = p.pythonFolder ? p.pythonFolder + separator : '';
-      rows.push({ label: label + ' plug-ins', path: profile + 'plug-ins' + separator + subfolder });
+      rows.push({ label: label + (p.pythonFolder ? ' Python plug-in' : ' plug-ins'), path: profile + 'plug-ins' + separator + subfolder });
     }
   }
   return rows;

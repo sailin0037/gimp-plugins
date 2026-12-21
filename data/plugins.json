@@ -1267,13 +1267,13 @@
       "deform"
     ],
     "desc": "Pin parts of a layer in place and drag other pins to change a pose or bend an object.",
-    "about": "Open Tools > Transform Tools > Puppet Warp (ARAP) on a layer. Place pins around the areas you want to anchor, then move or rotate a pin to reshape the surrounding pixels. The deformation stays editable as a layer filter.",
+    "about": "Open Filters > Deform > Puppet Warp (ARAP) on a layer. Place pins around the areas you want to anchor, then move or rotate a pin to reshape the surrounding pixels. The deformation stays editable as a layer filter.",
     "feat": [
       "Choose from five deformation modes for rigid or flexible shapes",
       "Adjust pin depth to control which parts overlap",
       "Reopen the filter to refine the pose"
     ],
-    "note": "Hybrid GEGL + Python plug-in (similar setup to Mesh Warp). Keep the Python files and matching GEGL library from the same release together inside plug-ins/puppet-warp/. Windows x64 and Linux x86_64 packages include compiled libraries; run the filter once and restart GIMP so GEGL registers the operation under gegl-0.4/plug-ins/. The Linux release requires glibc 2.38 or newer. Author reports testing on GIMP 3.3 (dev).",
+    "note": "Install the puppet-warp folder with puppet-warp.py and the matching GEGL library from the same release. On Windows x64 and Linux x86_64, run Filters > Deform > Puppet Warp (ARAP) once, then restart GIMP. If automatic registration fails, check for puppet-warp.dll or puppet-warp.so in the GEGL folder below. The Linux release requires glibc 2.38 or newer. The author also reports success on the GIMP 3.3 development build.",
     "slug": "puppet-warp",
     "type": "plugin",
     "legacy": false,
