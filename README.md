@@ -2,7 +2,7 @@
 
 [![Validate & Build](https://github.com/sailin0037/gimp-plugins/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sailin0037/gimp-plugins/actions/workflows/ci.yml)
 
-[**Browse the directory**](https://gimpplugins.com/extensions/) · [Installation guide](https://gimpplugins.com/guides/install/) · [Submit an extension](https://gimpplugins.com/submit/) · [Report an error or request removal](https://github.com/sailin0037/gimp-plugins/issues/new)
+[**Browse the directory**](https://gimpplugins.com/extensions/) · [Installation guide](https://gimpplugins.com/install/) · [Submit an extension](https://gimpplugins.com/submit/) · [Report an error or request removal](https://github.com/sailin0037/gimp-plugins/issues/new)
 
 GIMP Plugins is an independent community directory of free and open source GIMP plug-ins, GEGL filters, scripts, brushes, and themes. Each listing credits the author, identifies the license, and links to the upstream project for downloads and installation instructions.
 

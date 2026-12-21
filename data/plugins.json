@@ -30,7 +30,7 @@
       "denoise"
     ],
     "desc": "Reduce noise, sharpen details and give photos a film look with G’MIC filters.",
-    "about": "G'MIC-Qt opens a searchable collection of filters inside GIMP. Preview a denoising or sharpening filter on part of the image, then adjust the settings before applying it to the full layer.",
+    "about": "G'MIC-Qt (often searched as G'MIC or g++ mic) opens a searchable collection of filters inside GIMP. Preview a denoising or sharpening filter on part of the image, then adjust the settings before applying it to the full layer.",
     "feat": [
       "600+ filters with live preview and zoomable before/after",
       "Film emulation packs measured from real stocks",
@@ -938,7 +938,7 @@
       "Choose DDS compression and mipmap options",
       "Export BC7 textures in GIMP 3.2"
     ],
-    "note": "Use GIMP 2.10.10 or newer for built-in DDS support. For BC7 export, use GIMP 3.2.",
+    "note": "Use GIMP 2.10.10 or newer for built-in DDS support on Linux, Windows and macOS. The separate gimp-dds plug-in was for older releases such as GIMP 2.8. For BC7 export, use GIMP 3.2.",
     "builtIn": true,
     "sources": [
       {

@@ -29,7 +29,7 @@ export function installationHTML(p) {
     ${!p.v.length ? '<p>Compatibility is unverified. These are reference paths only. Confirm the version with the author before installing.</p>' : ''}
     ${p.kind === 'Python' || p.pythonFolder ? '<p>On Unix systems, mark the Python entry file as executable for manual installs.</p>' : ''}
     ${folders}
-    <p class="install-note">Check Preferences &rarr; Folders in GIMP for custom paths. <a class="link" href="/guides/install/">Installation guide</a></p>
+    <p class="install-note">Check Preferences &rarr; Folders in GIMP for custom paths. <a class="link" href="/install/">Installation guide</a></p>
   </section>`;
 }
 

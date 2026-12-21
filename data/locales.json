@@ -1,0 +1,324 @@
+{
+  "de": {
+    "name": "Deutsch",
+    "og": "de_DE",
+    "ui": [
+      "Verzeichnis",
+      "Installation",
+      "KI-Plugins",
+      "Sprache",
+      "Zum Inhalt",
+      "Hauptnavigation",
+      "Unabhängiges Verzeichnis für GIMP-Erweiterungen. Die Downloads stammen von den jeweiligen Projekten.",
+      "Bei GIMP nachsehen",
+      "Details auf Englisch"
+    ],
+    "home": [
+      "GIMP Plugins Sammlung — Kostenlose Erweiterungen & Filter (GIMP 3.x)",
+      "GIMP Plugins & Erweiterungen Verzeichnis",
+      "Kostenlose Filter, Skripte und Erweiterungen für GIMP 3.x finden. Prüfe vor dem Download, welche Version und welches Betriebssystem das Projekt unterstützt."
+    ],
+    "install": [
+      "plugins-installieren",
+      "GIMP Plugin hinzufügen & installieren (Windows, Mac & Linux)",
+      "So installierst du GIMP Plugins (GIMP 3.x & 2.10 Anleitung)",
+      "Öffne in GIMP Einstellungen → Ordner → Plugins. Die dort eingetragenen Ordner sind maßgeblich, besonders bei Flatpak oder Snap."
+    ],
+    "ai": [
+      "ki-plugins",
+      "Die besten GIMP KI-Plugins — Hintergrund entfernen & Upscaling",
+      "Kostenlose KI-Plugins für GIMP (OpenVINO, Rembg & Resynthesizer)",
+      "Vergleiche Werkzeuge zur Freistellung, Vergrößerung und Retusche. OpenVINO und Rembg benötigen Modelle. Resynthesizer ergänzt vorhandene Texturen."
+    ],
+    "steps": [
+      "Lade die Ausgabe für deine GIMP-Version vom jeweiligen Projekt herunter und entpacke sie.",
+      "Lege das Plugin für GIMP 3 in einen gleichnamigen Unterordner, etwa my-tool/my-tool.py. Unter Linux muss die Startdatei ausführbar sein.",
+      "Starte GIMP neu und suche den Befehl mit /. Ein Plugin für GIMP 2.10 benötigt für GIMP 3 eine passende Portierung."
+    ],
+    "cards": [
+      "Farblooks und Fotoeffekte mit Vorschau ausprobieren.",
+      "Bildbereiche aus benachbarten Texturen rekonstruieren. Für „Auswahl heilen“ müssen auch die zugehörigen Skripte installiert sein.",
+      "Tastenkürzel und Anordnung an Photoshop annähern. Sichere vorher dein GIMP-Profil.",
+      "Viele Bilder in einem Durchlauf skalieren oder exportieren.",
+      "Bilder lokal hochskalieren und Bereiche mit Stable Diffusion bearbeiten. Prüfe die Hardwareanforderungen.",
+      "Hintergründe mit einem lokalen Modell freistellen. Die Anleitung behandelt Linux und Flatpak."
+    ],
+    "paths": [
+      "Installationsordner",
+      "Beispielpfade für GIMP 3.0. Verwende bei 3.2 den Ordner 3.2 und bei 2.10 den Ordner 2.10, sofern GIMP diesen anzeigt.",
+      "Installation Schritt für Schritt"
+    ]
+  },
+  "fr": {
+    "name": "Français",
+    "og": "fr_FR",
+    "ui": [
+      "Annuaire",
+      "Installation",
+      "Plugins IA",
+      "Langue",
+      "Aller au contenu",
+      "Navigation principale",
+      "Annuaire indépendant des extensions GIMP. Les téléchargements proviennent des projets d’origine.",
+      "Consulter GIMP",
+      "Fiche en anglais"
+    ],
+    "home": [
+      "Plugins GIMP — Annuaire d’Extensions, Filtres & Scripts Gratuits",
+      "Meilleurs Plugins et Extensions pour GIMP 3.x",
+      "Comparez les extensions gratuites de GIMP pour la retouche, les filtres et le traitement par lots. Vérifiez la version de GIMP utilisée avant le téléchargement."
+    ],
+    "install": [
+      "installer-plugins",
+      "Comment installer un plugin sur GIMP (Windows, Mac, Linux)",
+      "Guide d’installation des plugins GIMP et emplacement du dossier",
+      "Ouvrez Préférences → Dossiers → Greffons pour trouver le dossier utilisé par votre installation. Flatpak et Snap peuvent utiliser des emplacements différents."
+    ],
+    "ai": [
+      "plugins-ia",
+      "Plugins IA pour GIMP — Supprimer l’arrière-plan & Upscaling",
+      "Plugins d’Intelligence Artificielle Gratuits pour GIMP",
+      "Choisissez un outil pour détourer un sujet, agrandir une photo ou réparer une zone. OpenVINO et Rembg utilisent des modèles, tandis que Resynthesizer reconstruit les textures voisines."
+    ],
+    "steps": [
+      "Téléchargez la version compatible avec votre GIMP sur le site du projet, puis décompressez l’archive.",
+      "Dans GIMP 3, placez le greffon dans un sous-dossier du même nom, par exemple my-tool/my-tool.py. Sous Linux, rendez le fichier exécutable.",
+      "Relancez GIMP et recherchez la commande avec /. Les anciens greffons destinés à GIMP 2.10 nécessitent une version adaptée à GIMP 3."
+    ],
+    "cards": [
+      "Prévisualisez des effets photo et des rendus colorimétriques.",
+      "Réparez une sélection en reprenant la texture environnante. Installez aussi les scripts nécessaires à la correction de sélection.",
+      "Retrouvez des raccourcis et une disposition proches de Photoshop. Sauvegardez votre profil avant l’installation.",
+      "Redimensionnez et exportez plusieurs images en une seule opération.",
+      "Agrandissez des images ou utilisez Stable Diffusion en local. Vérifiez les exigences du modèle et du matériel.",
+      "Détourez un sujet avec un modèle local. Le projet documente Linux et Flatpak."
+    ],
+    "paths": [
+      "Dossiers des greffons",
+      "Exemples pour GIMP 3.0. Utilisez le dossier 3.2 ou 2.10 si cette version est indiquée dans vos préférences.",
+      "Installer un greffon pas à pas"
+    ]
+  },
+  "es": {
+    "name": "Español",
+    "og": "es_ES",
+    "ui": [
+      "Directorio",
+      "Instalación",
+      "Plugins de IA",
+      "Idioma",
+      "Ir al contenido",
+      "Navegación principal",
+      "Directorio independiente de extensiones para GIMP. Las descargas proceden de los proyectos originales.",
+      "Consultar GIMP",
+      "Ficha en inglés"
+    ],
+    "home": [
+      "Plugins para GIMP — Directorio de Extensiones y Filtros Gratis",
+      "Los Mejores Plugins y Extensiones para GIMP 3.x",
+      "Encuentra filtros, scripts y extensiones gratuitas para GIMP 3.x. Consulta los requisitos de cada herramienta antes de descargarla."
+    ],
+    "install": [
+      "instalar-plugins",
+      "Cómo instalar plugins en GIMP (Windows, Mac y Linux)",
+      "Cómo añadir e instalar plugins en GIMP paso a paso",
+      "En GIMP, abre Preferencias → Carpetas → Complementos para localizar la carpeta activa. Flatpak y Snap pueden usar rutas distintas."
+    ],
+    "ai": [
+      "quitar-fondo-ia",
+      "Plugins IA para GIMP — Quitar fondo y eliminar objetos gratis",
+      "Plugins de Inteligencia Artificial para GIMP (Rembg, OpenVINO y Resynthesizer)",
+      "Elige una herramienta para quitar el fondo, ampliar una foto o retocar una zona. Rembg y OpenVINO usan modelos. Resynthesizer toma prestada la textura de alrededor."
+    ],
+    "steps": [
+      "Descarga desde el proyecto la versión compatible con tu GIMP y extrae el archivo.",
+      "En GIMP 3, guarda el complemento en una subcarpeta con el mismo nombre, como my-tool/my-tool.py. En Linux, concede permiso de ejecución al archivo de entrada.",
+      "Reinicia GIMP y busca el comando con /. Los complementos antiguos para GIMP 2.10 necesitan una adaptación a GIMP 3."
+    ],
+    "cards": [
+      "Prueba efectos fotográficos y ajustes de color con vista previa.",
+      "Rellena una selección con las texturas cercanas. Instala los scripts complementarios para usar la opción de sanar una selección.",
+      "Acerca los atajos y la distribución de paneles a Photoshop. Haz una copia de seguridad del perfil antes de instalarlo.",
+      "Cambia el tamaño y exporta muchas imágenes en un solo lote.",
+      "Amplía imágenes y usa Stable Diffusion de forma local. Consulta los requisitos del modelo y del equipo.",
+      "Quita el fondo con un modelo local. El proyecto documenta la instalación en Linux y Flatpak."
+    ],
+    "paths": [
+      "Carpetas de complementos",
+      "Estas rutas son ejemplos para GIMP 3.0. Si las preferencias indican 3.2 o 2.10, usa la carpeta de esa versión.",
+      "Pasos para instalar un complemento"
+    ]
+  },
+  "pt": {
+    "name": "Português",
+    "og": "pt_BR",
+    "ui": [
+      "Diretório",
+      "Instalação",
+      "Plug-ins de IA",
+      "Idioma",
+      "Ir para o conteúdo",
+      "Navegação principal",
+      "Diretório independente de extensões para o GIMP. Os downloads vêm dos projetos originais.",
+      "Consultar o GIMP",
+      "Detalhes em inglês"
+    ],
+    "home": [
+      "Plugins para GIMP — Diretório de Extensões e Filtros Grátis",
+      "Melhores Plugins, Filtros e Scripts para GIMP",
+      "Encontre extensões gratuitas para retocar fotos, aplicar filtros e automatizar exportações. Confirme a versão do GIMP antes de baixar."
+    ],
+    "install": [
+      "instalar-plugins",
+      "Como instalar plugins no GIMP (Windows, Mac e Linux)",
+      "Guia Completo: Onde colocar e como instalar plugins no GIMP",
+      "Em Preferências → Pastas → Plug-ins, confira a pasta usada pelo seu GIMP. As instalações por Flatpak e Snap podem usar outros caminhos."
+    ],
+    "steps": [
+      "Baixe a versão compatível no site do projeto e extraia os arquivos.",
+      "No GIMP 3, coloque o plug-in em uma subpasta com o mesmo nome, como my-tool/my-tool.py. No Linux, marque o arquivo de entrada como executável.",
+      "Reinicie o GIMP e procure o comando com /. Um plug-in feito para o GIMP 2.10 precisa de uma versão adaptada para funcionar no GIMP 3."
+    ],
+    "cards": [
+      "Experimente efeitos e ajustes de cor com prévia.",
+      "Preencha áreas selecionadas usando as texturas próximas. A correção de seleção também precisa dos scripts auxiliares.",
+      "Use atalhos e painéis parecidos com os do Photoshop. Faça uma cópia do perfil antes da instalação.",
+      "Redimensione e exporte vários arquivos de uma vez.",
+      "Amplie imagens localmente e experimente a edição com Stable Diffusion em um equipamento compatível."
+    ],
+    "paths": [
+      "Pastas de plug-ins",
+      "Caminhos de exemplo para o GIMP 3.0. Use a pasta 3.2 ou 2.10 se essa for a versão indicada nas preferências.",
+      "Passo a passo"
+    ]
+  },
+  "it": {
+    "name": "Italiano",
+    "og": "it_IT",
+    "ui": [
+      "Raccolta",
+      "Installazione",
+      "Plugin IA",
+      "Lingua",
+      "Vai al contenuto",
+      "Navigazione principale",
+      "Raccolta indipendente di estensioni per GIMP. I file si scaricano dai progetti originali.",
+      "Consulta GIMP",
+      "Scheda in inglese"
+    ],
+    "home": [
+      "Plugin per GIMP — Raccolta di Estensioni e Filtri Gratuiti",
+      "I Migliori Plugin ed Estensioni per GIMP 3.x",
+      "Trova estensioni gratuite per ritoccare foto, applicare filtri ed esportare in serie. Controlla la compatibilità prima di scaricarle."
+    ],
+    "install": [
+      "installare-plugin",
+      "Come installare plugin su GIMP (Windows, Mac e Linux)",
+      "Guida all’installazione dei plugin su GIMP 3.x e 2.10",
+      "Apri Preferenze → Cartelle → Plug-in per verificare la cartella attiva. Le installazioni tramite Flatpak o Snap possono usare percorsi diversi."
+    ],
+    "steps": [
+      "Scarica dal progetto la versione adatta al tuo GIMP ed estrai l’archivio.",
+      "In GIMP 3, metti il plug-in in una sottocartella con lo stesso nome, per esempio my-tool/my-tool.py. Su Linux, rendi eseguibile il file di avvio.",
+      "Riavvia GIMP e cerca il comando con /. I plug-in per GIMP 2.10 richiedono una versione adattata a GIMP 3."
+    ],
+    "cards": [
+      "Prova filtri fotografici e correzioni cromatiche con anteprima.",
+      "Ricostruisci un’area usando le trame vicine. Installa anche gli script richiesti per correggere una selezione.",
+      "Usa scorciatoie e pannelli simili a Photoshop. Salva una copia del profilo prima di applicare la modifica.",
+      "Ridimensiona ed esporta più file in una sola operazione.",
+      "Ingrandisci le immagini e modifica aree con Stable Diffusion in locale. Verifica i requisiti hardware."
+    ],
+    "paths": [
+      "Cartelle dei plug-in",
+      "Percorsi di esempio per GIMP 3.0. Se le preferenze indicano 3.2 o 2.10, usa la cartella corrispondente.",
+      "I passaggi per l’installazione"
+    ]
+  },
+  "nl": {
+    "name": "Nederlands",
+    "og": "nl_NL",
+    "ui": [
+      "Overzicht",
+      "Installatie",
+      "AI-plug-ins",
+      "Taal",
+      "Naar inhoud",
+      "Hoofdnavigatie",
+      "Onafhankelijke gids voor GIMP-uitbreidingen. Je downloadt bestanden bij de oorspronkelijke projecten.",
+      "Bekijk GIMP",
+      "Uitleg in het Engels"
+    ],
+    "home": [
+      "GIMP Plugins — Gratis Extensies, Filters & Installatiegids",
+      "Beste GIMP Plugins & Handleiding voor Installeren (GIMP 3.x)",
+      "Vind gratis plug-ins voor fotobewerking, filters en het verwerken van meerdere bestanden. Controleer eerst welke versie van GIMP je hebt."
+    ],
+    "install": [
+      "#installatie",
+      "",
+      "Plug-ins installeren",
+      "Open Voorkeuren → Mappen → Plug-ins om de actieve map te vinden. Flatpak en Snap kunnen andere mappen gebruiken."
+    ],
+    "steps": [
+      "Download bij de maker de versie voor jouw GIMP en pak het archief uit.",
+      "Plaats een GIMP 3-plug-in in een submap met dezelfde naam, bijvoorbeeld my-tool/my-tool.py. Maak het bestand op Linux uitvoerbaar.",
+      "Start GIMP opnieuw en zoek met / naar de opdracht. Voor een oude plug-in voor GIMP 2.10 heb je een versie nodig die is aangepast voor GIMP 3."
+    ],
+    "cards": [
+      "Probeer foto-effecten en kleurfilters met een voorvertoning.",
+      "Vul een selectie met textuur uit de omgeving. Installeer ook de bijbehorende scripts om een selectie te herstellen.",
+      "Gebruik sneltoetsen en panelen die op Photoshop lijken. Maak eerst een reservekopie van je profiel.",
+      "Verklein of exporteer meerdere afbeeldingen in één keer.",
+      "Vergroot afbeeldingen lokaal en probeer Stable Diffusion op geschikte hardware."
+    ],
+    "paths": [
+      "Mappen voor plug-ins",
+      "Voorbeeldpaden voor GIMP 3.0. Gebruik de map 3.2 of 2.10 als je voorkeuren die versie aangeven.",
+      "Installeren in drie stappen"
+    ]
+  },
+  "pl": {
+    "name": "Polski",
+    "og": "pl_PL",
+    "ui": [
+      "Katalog",
+      "Instalacja",
+      "Wtyczki AI",
+      "Język",
+      "Przejdź do treści",
+      "Menu główne",
+      "Niezależny katalog rozszerzeń do GIMP-a. Pliki pobierasz ze stron poszczególnych projektów.",
+      "Zobacz stronę GIMP-a",
+      "Opis po angielsku"
+    ],
+    "home": [
+      "Wtyczki do GIMP — Darmowe Pluginy, Filtry i Instrukcja Instalacji",
+      "Najlepsze Wtyczki (Pluginy) do GIMP i Jak Je Zainstalować",
+      "Znajdź darmowe wtyczki do retuszu, filtrowania i obróbki wsadowej. Przed pobraniem sprawdź wersję GIMP-a oraz system operacyjny."
+    ],
+    "install": [
+      "#instalacja",
+      "",
+      "Jak zainstalować wtyczki",
+      "Otwórz Preferencje → Katalogi → Wtyczki, aby sprawdzić aktywną ścieżkę. Pakiety Flatpak i Snap mogą korzystać z innych katalogów."
+    ],
+    "steps": [
+      "Pobierz zgodną wersję ze strony projektu i rozpakuj archiwum.",
+      "W GIMP-ie 3 umieść wtyczkę w podkatalogu o tej samej nazwie, na przykład my-tool/my-tool.py. W Linuksie nadaj plikowi uprawnienie do wykonywania.",
+      "Uruchom ponownie GIMP-a i naciśnij /, aby wyszukać polecenie. Wtyczki z GIMP-a 2.10 wymagają wersji dostosowanej do GIMP-a 3."
+    ],
+    "cards": [
+      "Sprawdź efekty fotograficzne i korekcję kolorów na podglądzie.",
+      "Wypełnij zaznaczenie teksturą z otoczenia. Do funkcji leczenia zaznaczenia potrzebne są też dodatkowe skrypty.",
+      "Dostosuj skróty i układ paneli do nawyków z Photoshopa. Najpierw zrób kopię profilu.",
+      "Zmień rozmiar lub wyeksportuj wiele plików w jednej operacji.",
+      "Powiększaj obrazy lokalnie i używaj Stable Diffusion na zgodnym sprzęcie."
+    ],
+    "paths": [
+      "Katalogi wtyczek",
+      "Przykładowe ścieżki dla GIMP-a 3.0. Użyj katalogu 3.2 lub 2.10, jeśli taka wersja widnieje w preferencjach.",
+      "Instalacja krok po kroku"
+    ]
+  }
+}
