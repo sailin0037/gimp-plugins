@@ -243,7 +243,7 @@ ${ldTag}
 <div id="modalRoot"></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <script type="module" src="${jsFile}"></script>
-${analyticsScript}
+${canonicalPath === '/404.html' ? '' : analyticsScript}
 </body>
 </html>`;
 }
@@ -608,10 +608,12 @@ writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 
 // 9. Hosting headers & redirects (Cloudflare Pages / Netlify compatible)
 // Match only page routes so asset responses get a single Cache-Control policy.
+// The site uses a manual analytics beacon. Prevent Cloudflare from injecting another one.
+const htmlNoTransform = analyticsScript ? ', no-transform' : '';
 const pageHeaders = ['/', '/extensions/*', '/categories/*', '/plugins/*', '/guides/*', '/submit/']
   .map(route => `${route}
-  Cache-Control: public, max-age=300, stale-while-revalidate=60
-  Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=300
+  Cache-Control: public, max-age=300, stale-while-revalidate=60${htmlNoTransform}
+  Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=300${htmlNoTransform}
   Link: <${cssFile}>; rel=preload; as=style, <${fontFile}>; rel=preload; as=font; type="font/woff2"; crossorigin`)
   .join('\n\n');
 writeFile('_headers', `/*
