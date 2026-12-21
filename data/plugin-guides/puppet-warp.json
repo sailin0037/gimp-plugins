@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "Puppet Warp ARAP dialog showing fixed pins and a moved joint on an illustration layer",
+  "summary": "Puppet Warp lets you bend artwork in GIMP 3.2 by placing anchor pins on a transparent layer and moving a joint or edge. It is useful for repositioning an arm in a character sketch, changing the curve of a ribbon, or nudging one part of an isolated object. The plugin uses a GEGL layer effect that can be reopened to adjust pins. It also provides controls for how far the deformation spreads around each pin.",
+  "platforms": {
+    "Windows": [
+      "Open <strong>Help → About</strong> and confirm that your app is GIMP 3.2. Choose the Windows x64 archive from the <a href=\"https://github.com/hexsian/puppet-warp-gimp/releases\">Puppet Warp release page</a>. Close GIMP and extract the bundle. Keep the Python files and their supporting library together so the entry point can find the native operation and its helper files.",
+      "Put the contents in <code>%APPDATA%\\GIMP\\3.2\\plug-ins\\puppet-warp\\</code> when that matches your app’s profile. Use <strong>Edit → Preferences → Folders → Plug-ins</strong> and the <a href=\"/install/windows/\">Windows plug-in installation paths</a> for portable or customized installs. Check that <code>puppet-warp.py</code> sits directly inside the named folder.",
+      "Open GIMP, choose a drawable layer and run <strong>Filters → Deform → Puppet Warp (ARAP)</strong> once. The plug-in tries to install its GEGL library in <code>%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\</code>. When it prompts for a restart, close GIMP completely and launch it again. Verify that the same command can open a test layer and apply a small visible change."
+    ],
+    "Linux": [
+      "Read the <a href=\"https://github.com/hexsian/puppet-warp-gimp\">upstream README</a> and release notes for the architecture and system libraries. Select a Linux package suitable for your GIMP install. Check for differences between the host runtime and a Flatpak or Snap runtime before using a compiled shared library.",
+      "In a native install, copy the extracted files into <code>~/.config/GIMP/3.2/plug-ins/puppet-warp/</code> if that is the active profile. Mark the <code>puppet-warp.py</code> file executable. The <a href=\"/install/linux/\">Linux plug-in installation guide</a> explains where to look when your installation is sandboxed or configured to use a custom profile.",
+      "Start GIMP and run <strong>Filters → Deform → Puppet Warp (ARAP)</strong>. After first launch, restart for GEGL to load <code>puppet-warp.so</code> from its user folder. If the dialog opens but cannot apply a filter, inspect the GEGL file and its loader errors. A working Python dialog shows that GIMP found the wrapper, but the native operation has to load too."
+    ],
+    "macOS": [
+      "Check the project’s releases for a macOS build explicitly matching your chip. The catalog shows Windows and Linux packages. A Linux <code>.so</code> or Windows <code>.dll</code> is the wrong binary format for this setup, even if you install the Python portion in the correct folder.",
+      "If the upstream project adds a supported Mac build, confirm its GIMP requirement and use its package instructions for both components. <strong>GIMP → Preferences → Folders → Plug-ins</strong> shows the active app path. Keep the files for any new build matched to the same release and refer to the <a href=\"/install/mac/\">macOS installation guide</a> if your app uses a different profile.",
+      "After a documented installation, open <strong>Filters → Deform → Puppet Warp (ARAP)</strong> and try a duplicate layer before opening a large project. If no Mac build is available, use GIMP’s <strong>Tools → Transform Tools → Warp Transform</strong> for modest local adjustments or check Mesh Warp’s distinct upstream build notes."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Illustrated straight ribbon with pins at the two ends and an intermediate control point"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "The ribbon bent upward at the intermediate pin while both outer anchor points stay in place"
+    },
+    "prose": [
+      "The example illustrates how pin placement changes the result. Put the subject on its own transparent layer before opening Puppet Warp. Set the two anchor pins first, then add a movable pin between them. Move the middle pin in a small step and look at the silhouette and transparent edges. The more room you leave between control points, the easier it is to see which pin influences the curve.",
+      "Click OK, save the XCF and reopen the filter on that layer to verify the editable workflow. Look for unintended movement around the ends of the ribbon and adjust the pin influence if the anchors are holding too much or too little of the subject. For delivery to someone without the plugin, export a flattened copy alongside your editable file."
+    ]
+  },
+  "limits": [
+    "Pins deform the existing pixels. They cannot reconstruct a hidden hand, an occluded object edge or background that was never captured.",
+    "A large movement can stretch textures or pull edges beyond the available bounds. Make small changes and check the preview at the output size.",
+    "Reopening the filter on another system depends on its GIMP and GEGL setup. Keep a rendered copy for interchange."
+  ],
+  "alternatives": [
+    [
+      "mesh-warp",
+      "uses a grid and handles for precise control of surfaces and multiple edges."
+    ],
+    [
+      "liquid-rescale",
+      "works on a different problem: changing image proportions by removing low-detail seams in a compatible older GIMP setup."
+    ]
+  ]
+}
