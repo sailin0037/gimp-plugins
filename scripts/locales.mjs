@@ -37,7 +37,7 @@ export function localizedRoutes(locales, tier1) {
       pages.push({ lang, topic: 'ai', path: routes.ai, title: ai[1], heading: ai[2], intro: ai[3] });
     }
     if (tier) {
-      if (oldInstall !== installSlug) redirects.push([`/${lang}/${oldInstall}/`, routes.install]);
+      if (!oldInstall.startsWith('#') && oldInstall !== installSlug) redirects.push([`/${lang}/${oldInstall}/`, routes.install]);
       if (ai[0] !== aiSlug) redirects.push([`/${lang}/${ai[0]}/`, routes.ai]);
       for (const [topic, slug, label] of [['batch', batchSlug, tier.nav[0]], ['photoshop', photoshopSlug, tier.nav[1]]]) {
         const [heading, intro] = tier[topic];
@@ -48,7 +48,10 @@ export function localizedRoutes(locales, tier1) {
     }
     locale.routes = routes;
   }
-  for (const { lang, topic, path } of pages) groups[topic][lang] = path;
+  for (const page of pages) {
+    groups[page.topic][page.lang] = page.path;
+    page.updated = tier1[page.lang]?.updated;
+  }
   return { pages, groups, redirects };
 }
 
@@ -78,7 +81,11 @@ export function renderLocale(page, locale, byId) {
     ai: tier ? [4, 7, 5, 1] : [4, 5, 1],
     batch: [3], photoshop: [2, 0, 6, 3]
   }[topic] || [];
-  const listings = cardIndexes.map(index => [...cards[index], locale.cards[index] || tier.extraCards[index - 6]]);
+  const listings = cardIndexes.map(index => {
+    const description = locale.cards[index] || tier?.extraCards[index - 6];
+    if (!description?.trim()) throw new Error(`Missing ${page.lang} description for ${cards[index][0]}`);
+    return [...cards[index], description];
+  });
   if (topic === 'home' && tier) {
     for (const [id, description] of Object.entries(tier.hubPlugins)) {
       const plugin = byId(id);
@@ -97,7 +104,9 @@ export function renderLocale(page, locale, byId) {
     ${topic === 'install' ? installHTML : ''}
     ${sections}
     ${topic !== 'install' ? selection : ''}
-    ${topic === 'home' && locale.install[0].startsWith('#') ? installHTML : ''}
+    ${topic === 'home' && locale.install[0].startsWith('#') ? (tier
+      ? `<p id="${esc(locale.install[0].slice(1))}"><a href="${locale.routes.install}">${esc(locale.install[2])}</a></p>`
+      : installHTML) : ''}
     <nav class="local-links" aria-label="${esc(locale.ui[5])}">
       ${topic !== 'install' ? `<a href="${locale.routes.install}">${esc(install)}</a>` : ''}
       ${topic !== 'ai' && locale.routes.ai ? `<a href="${locale.routes.ai}">${esc(ai)}</a>` : ''}

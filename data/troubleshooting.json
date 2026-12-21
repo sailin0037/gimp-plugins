@@ -1,0 +1,315 @@
+[
+  {
+    "slug": "plugin-not-showing",
+    "path": "/guides/missing-plugins/",
+    "title": "GIMP plugin not showing",
+    "description": "Find a missing GIMP plugin by checking the installed version, active profile, folder structure and menu entry.",
+    "symptom": "You copied an extension into a GIMP folder, restarted the app and still cannot find its command. It may appear in an older copy of GIMP, open a standalone window instead of an in-editor dialog, or show up in action search as a disabled command. Each case points to a different part of the install.",
+    "cause": "GIMP searches the folders of the running application and loads extensions of several different kinds. A GIMP 2 Python plug-in might be present on disk and still fail to load in GIMP 3. A standalone copy of <a href=\"/plugins/gmic/\">G’MIC</a> can run even when the G’MIC-Qt plug-in is absent. Textures, brushes and themes can be working without adding a Filters command.",
+    "steps": [
+      [
+        "Identify the active GIMP",
+        "Open Help → About and write down the version. If you have versions 2.10 and 3.2 installed, identify which shortcut or launcher opened the app. On Linux, check whether it came from a system package, Flatpak or Snap. Use the installation instructions for that app rather than a folder left over from an earlier release."
+      ],
+      [
+        "Identify the extension package",
+        "Return to the developer’s release page and find the asset for GIMP, your operating system and your processor. An archive of source files generally requires a build before GIMP can load a compiled plug-in. For a Python extension, use the author’s whole package when it contains companion modules. For a brush pack, look for the brush in the Brushes dock instead of expecting a menu item."
+      ],
+      [
+        "Confirm the actual folder",
+        "Open Edit → Preferences → Folders and inspect both Plug-ins and Scripts. Keep a GIMP 3 executable and its namesake folder together, such as <code>my-tool/my-tool.py</code>. When the author provides a GEGL operation, use its documented <code>gegl-0.4/plug-ins</code> folder. See the <a href=\"/install/\">installation folder guide</a> for the differences across packages."
+      ],
+      [
+        "Check permissions and registration",
+        "For an executable on Linux or macOS, check the permissions and follow the author’s instruction for enabling execution. Keep the app’s usual security settings and install only a suitable build. Restart fully, open an RGB image, select a regular pixel layer and press <kbd>/</kbd> to search using part of the command’s name."
+      ],
+      [
+        "Separate a missing command from an inactive one",
+        "If action search finds it but it is disabled, check the input conditions. A command can require a selection, a layer with transparency or an image in RGB mode. If there is no command at all, remove duplicate versions from the active folder by moving them aside with GIMP closed, then retry with one verified package."
+      ]
+    ],
+    "verify": [
+      "Run the command on a new small image. Confirm that the dialog appears, a preview updates when you change a setting, and applying it changes the expected layer. Restart and run it again. If the failure persists, record the exact GIMP version, operating system, source package and whether action search listed the command. Compare those details with the <a href=\"/compatibility/\">compatibility tracker</a>.",
+      "Save a screen capture of the active Preferences folder list if you ask for help. When you include the incomplete menu result and the extracted directory structure with your report, another reader can spot duplicate folders or observe that a package installed outside the app?s profile."
+    ],
+    "tools": [
+      "gmic",
+      "gegl-effects",
+      "batcher"
+    ],
+    "updated": "2026-12-21"
+  },
+  {
+    "slug": "bimp-not-working",
+    "title": "BIMP not working in GIMP",
+    "description": "Diagnose why BIMP is missing or fails to export, and migrate a test batch from GIMP 2.10 to Batcher on GIMP 3.",
+    "symptom": "The installer says BIMP was installed, but File → Batch Image Manipulation is missing. Or BIMP opens and accepts a list of pictures but produces no files. A missing menu item usually points to the editor or package. When the dialog opens, test its input, manipulation settings and output folder separately before reinstalling.",
+    "cause": "The original <a href=\"/plugins/bimp/\">BIMP plugin</a> uses GIMP’s 2.x plug-in interface. It cannot be migrated to GIMP 3 by copying its executable into another profile. On 2.10, an older portable build or incompatible package can fail to load. Once BIMP is active, a write permission issue or a setting that cannot process one of the input formats can stop the batch.",
+    "steps": [
+      [
+        "Decide which GIMP you want to use",
+        "Open Help → About. For current GIMP 3 work, install <a href=\"/plugins/batcher/\">Batcher</a> and recreate the operations in the original order. Consider keeping GIMP 2.10 for old jobs that depend on an existing BIMP workflow. If both editors are installed, label each shortcut so you know which app you launched for the next test."
+      ],
+      [
+        "Install the BIMP package for your GIMP 2 setup",
+        "Read the upstream release notes through the BIMP listing and choose a platform package. With GIMP closed, run the installer or follow the upstream build instructions. In GIMP 2.10, use Preferences → Folders → Plug-ins to confirm where the editor searches. A file in the 3.2 profile is irrelevant to a separately running 2.10 executable."
+      ],
+      [
+        "Start a tiny test batch",
+        "Open File → Batch Image Manipulation and add two ordinary JPEGs that open correctly on their own. Pick files with different dimensions and keep their original copies in a separate directory. Add only one operation, such as resizing to a fixed width while maintaining proportions. This isolates the file-loading and basic conversion steps from more complicated filters."
+      ],
+      [
+        "Choose and inspect the output destination",
+        "Make a fresh ordinary folder that your user can write to and point BIMP at it. Avoid using the source folder because export names can collide with the originals. Run the test and compare the output file count with the input file count. If nothing is written, try saving an ordinary image from GIMP into the same destination to check access."
+      ],
+      [
+        "Restore actions in sequence",
+        "Add file format, rename, watermark or other actions one at a time. Check the order before each test. A watermark placed before resizing can change size with the image; one added after resizing has a different relationship to the final resolution. If you move to GIMP 3, use the <a href=\"/guides/batch-resize-images/\">batch resizing walkthrough</a> to test the equivalent steps."
+      ]
+    ],
+    "verify": [
+      "Open both test outputs and confirm their pixel dimensions, orientation and filenames. Repeat using one file in the format that previously failed, then check the destination for partial output. If your problematic input opens in the editor and the smallest batch still fails, report the GIMP version, plugin release, operation order and exact file format on the upstream issue tracker.",
+      "If renaming is the only failing action, test with simple filenames like sample-one.jpg and sample-two.jpg. A successful run with those files gives you a clean point of comparison when you reintroduce names with spaces, Unicode characters or duplicate base names."
+    ],
+    "tools": [
+      "bimp",
+      "batcher",
+      "dbp"
+    ],
+    "updated": "2026-12-21"
+  },
+  {
+    "slug": "resynthesizer-install",
+    "title": "Install Resynthesizer and find Heal Selection",
+    "description": "Install the matching Resynthesizer engine and companion commands, then verify Heal Selection on a sample in GIMP.",
+    "symptom": "The Resynthesizer source archive is downloaded, but there is no Heal Selection command. You might see a Resynthesize entry without Heal Selection, or Heal Selection may report that it cannot run the synthesis engine. These are two components, so a working menu item does not prove that the entire suite is installed.",
+    "cause": "The <a href=\"/plugins/resynthesizer/\">Resynthesizer suite</a> includes a native engine and companion commands. A plain GitHub source ZIP needs a build or a distributor’s compiled package. GIMP 3 requires the GIMP 3 branch or release of the project. Copying an older Python command into GIMP 3 does not provide the native part or migrate the old APIs.",
+    "steps": [
+      [
+        "Check the GIMP release and packaging",
+        "Use Help → About to identify the editor and note whether your Linux version is native or Flatpak. On Mac or Windows, check your processor architecture too. Keep the information near you when reading the package notes. The upstream GIMP 3 release is separate from the archived branch built for the GIMP 2 API."
+      ],
+      [
+        "Match the package to that editor",
+        "Read the <a href=\"https://github.com/bootchk/resynthesizer/wiki/Install-Resynthesizer\">author’s installation wiki</a>. On Flatpak, check the extension branch against the installed app. On a native system, prefer a suitable distribution package or follow the build notes for the native engine. The upstream README does not provide a tested Windows binary, so review any Windows package’s publisher before you use it."
+      ],
+      [
+        "Install both parts",
+        "Quit the editor and follow the selected package instructions for the native engine and its accompanying commands. Confirm the active folder under Preferences → Folders → Plug-ins. If this release has separate script files, use its instructions for the appropriate scripts or plug-ins folder. Keep the components together by release so a command does not call an engine from a different branch."
+      ],
+      [
+        "Find the action by name",
+        "Reopen GIMP and load an RGB photo. Select a regular layer and draw a small selection with Free Select. Check Filters → Enhance or press the slash key to search for Heal Selection. If only the lower-level synthesis command appears, revisit the companion commands in the package. If Heal Selection appears without working, inspect where the engine was installed and restart."
+      ],
+      [
+        "Test with a surface the tool can sample",
+        "Choose a mark surrounded by grass, paper grain or similar texture. Duplicate the layer and select just beyond the object. Try Heal Selection, then inspect the edge and texture at normal zoom and at 100 percent. Pick a different photo for the first test if the selected object crosses a hard boundary or covers most of the surrounding texture."
+      ]
+    ],
+    "verify": [
+      "Confirm that the command runs without a missing-procedure message and changes the duplicate layer. Keep the original visible underneath and toggle the duplicate to compare. If a large area looks artificial but the small texture test succeeds, the installation is working. The <a href=\"/remove-objects/\">object removal guide</a> compares texture synthesis with cloning and other options.",
+      "If you only need to verify registration, check the command list with one fresh layer and a small selection. A second test with larger content measures the practical limits of the tool separately from installation, and gives you a straightforward sample to share when asking for help."
+    ],
+    "tools": [
+      "resynthesizer",
+      "openfill"
+    ],
+    "updated": "2026-12-21"
+  },
+  {
+    "slug": "python-fu-gimp-3",
+    "title": "Fix Python-Fu plugins in GIMP 3",
+    "description": "Identify a GIMP 2 Python-Fu script, install the GIMP 3 port in its own folder, and verify that GIMP registers the command.",
+    "symptom": "A file ending in .py worked in GIMP 2.10, but in GIMP 3 it does not appear in action search. It may produce a Python import error, register a command that fails to open, or be ignored after you drop it straight into the plug-ins folder. Verify the port, layout and environment separately.",
+    "cause": "GIMP 3 uses a Python 3 plug-in API based on GObject introspection. GIMP 2 Python-Fu scripts commonly use the older <code>gimpfu</code> API and Python 2. Installing Python 3 separately or renaming the file does not rewrite those imports and calls. Even a compatible plug-in can fail if its entry file is nested incorrectly or its dependencies are absent.",
+    "steps": [
+      [
+        "Look for the GIMP 3 version",
+        "Read the release notes and confirm the exact GIMP minor version the author names. If the source imports <code>gimpfu</code>, treat it as a GIMP 2 script unless the author documents a compatibility approach. The <a href=\"/plugins/batcher/\">Batcher listing</a> is an example of an extension with current GIMP 3 requirements and version-specific notes."
+      ],
+      [
+        "Use the full release package",
+        "Download the archive intended for GIMP and extract it completely before you move it. Keep any modules, templates or model configuration in the relative locations supplied by the release. Copying only the apparent entry point is safe only when the author says the plug-in is self-contained. Other Python files in a release can be helpers rather than executable entry points."
+      ],
+      [
+        "Create the expected folder structure",
+        "Look under Preferences → Folders → Plug-ins. A typical layout is a folder called <code>tool-name</code> containing <code>tool-name.py</code> at its top level. Avoid an extra archive-name directory that leaves the actual entry point two folders deep. On macOS and Linux, mark the entry executable if required by the package. Confirm your path with the <a href=\"/install/\">GIMP plugin installation guide</a>."
+      ],
+      [
+        "Respect GIMP’s runtime",
+        "Follow the author’s dependency instructions for your version and platform. GIMP’s plug-in runtime can differ from the interpreter launched in Terminal, so a module test in another Python environment is not conclusive. Sandbox packages also have different filesystem access. A filter that uses native libraries, such as <a href=\"/plugins/mesh-warp/\">Mesh Warp</a>, needs the separate matching native component too."
+      ],
+      [
+        "Restart and isolate",
+        "Quit every GIMP window, restart the correct app and search for the plugin’s registered action. Test one compatible version at a time. If the old and new releases share a name, move the old copy outside the scanned folder while the editor is closed. Do not migrate all legacy scripts into GIMP 3 at once, since their failures become difficult to distinguish."
+      ]
+    ],
+    "verify": [
+      "Open a small RGB image, run the action and check that the plugin produces the expected layer or dialog without an import error. If the same action fails on a second start, save the exact missing-module or procedure message and confirm the package version with the author. A registered entry that fails later is a different problem from a file GIMP never loads.",
+      "If the older extension does not have a published port, keep a copy of its original install instructions alongside the script. That makes it easier to reproduce an archived workflow, and prevents a future edit from mixing its settings with your current GIMP profile."
+    ],
+    "tools": [
+      "batcher",
+      "mesh-warp",
+      "openfill"
+    ],
+    "updated": "2026-12-21"
+  },
+  {
+    "slug": "plugin-install-mac",
+    "path": "/install/mac/",
+    "title": "Fix a GIMP plugin installation on macOS",
+    "description": "Find the active GIMP plug-ins folder on macOS, check Apple silicon or Intel compatibility, and verify a manual install.",
+    "symptom": "An extension has been copied to your Mac but does not appear in GIMP, or GIMP reports an incompatible executable. Sometimes the installation used a folder under the Library for another version, or Finder shows the copied file without its actual extension. Start with the active profile and the exact package release.",
+    "cause": "macOS GIMP installations vary by GIMP series, processor architecture and distribution. A plug-in built for Linux or Windows cannot load into the Mac app. A native Mac binary also needs compatible libraries and architecture. GIMP’s files are commonly under the hidden user Library, and a profile for an older app can coexist with the current one.",
+    "steps": [
+      [
+        "Check GIMP and your Mac",
+        "Use the About dialog to note the GIMP release and check About This Mac for Apple silicon or Intel. Find a package whose publisher lists the appropriate combination. For example, <a href=\"/plugins/gmic/\">G’MIC-Qt</a> and <a href=\"/plugins/resynthesizer/\">Resynthesizer</a> have their own community packaging instructions. A package-manager build may be intended to work with GIMP installed by that same manager."
+      ],
+      [
+        "Open the correct folder",
+        "In GIMP go to Preferences → Folders → Plug-ins. Open Finder and use Command + Shift + G to visit the directory shown there. Common profiles are under <code>~/Library/Application Support/GIMP/</code>. Check the numbered folder and keep your custom plug-ins in a user-writable directory rather than changing files inside the signed application bundle."
+      ],
+      [
+        "Install by package type",
+        "Extract the download. Put a GIMP 3 executable and its matching subfolder together as the developer describes. Put legacy Script-Fu files into the script folder when their instructions say to. A GEGL library belongs in its documented GEGL directory. <a href=\"/plugins/photogimp/\">PhotoGIMP</a> instead merges profile settings and should be installed from its own instructions after you back up your profile."
+      ],
+      [
+        "Check file access and provenance",
+        "If the upstream instructions require the executable bit, apply it to the specific entry file. Confirm a download came from the publisher or a distributor you trust. For a blocked app or binary, check the publisher’s signing and compatibility notes and use a supported build. Leave macOS protections enabled while diagnosing. Copying a third-party executable between GIMP profiles cannot resolve an architectural mismatch."
+      ],
+      [
+        "Restart and look in the expected menu",
+        "Quit GIMP completely, then launch the same copy. Open an RGB test image and press the slash key to search for the command. Carefully read the author’s expected menu label, because different filters register under Filters, File or Layer. If a GEGL wrapper opens but the operation does not, check whether its separate native library loaded."
+      ]
+    ],
+    "verify": [
+      "Run the plug-in on a duplicate layer and check that it produces the stated effect. Restart once more to verify that the menu entry persists. If it fails, compare the app path, architecture, plugin method and exact error with the developer’s instructions. Include those details when reporting the problem so the maintainer can distinguish a package error from a folder error.",
+      "For a package manager install, note the tool used to install both GIMP and its plugin. Two apps named GIMP in Applications can look alike, so confirm the full app location before assuming that a working plug-in from one copy has disappeared from the other."
+    ],
+    "tools": [
+      "gmic",
+      "resynthesizer",
+      "photogimp"
+    ],
+    "updated": "2026-12-21"
+  },
+  {
+    "slug": "gegl-plugin-missing",
+    "title": "Fix a missing GEGL plugin in GIMP",
+    "description": "Put GEGL modules in the right directory, match native libraries to the editor runtime, and verify the operation in GIMP.",
+    "symptom": "A file ending in .dll or .so is on disk but the GEGL effect does not appear in GIMP. A companion Python dialog can open and still show an error when you apply the effect. Some installations work in a native copy while the same operation is missing in the Flatpak or Snap copy.",
+    "cause": "GEGL loads native operations from its own library search paths. The ordinary GIMP plug-ins folder is for GIMP’s executable procedures. Some extensions need both a registered procedure and a GEGL operation. The operating system, CPU architecture and GEGL runtime must match the library. On Linux, the sandbox can also hide a folder that the host app can see.",
+    "steps": [
+      [
+        "Identify which files the project ships",
+        "Review the project’s installation notes. The <a href=\"/plugins/gegl-effects/\">GEGL Effects listing</a> ships operations for text styling. <a href=\"/plugins/mesh-warp/\">Mesh Warp</a> has a Python file and a matching native library. Download the files from the same release and keep the archive open until you understand which paths apply to which file."
+      ],
+      [
+        "Confirm the package environment",
+        "On GIMP, open Help → About and note whether you are in GIMP 2.10, 3.0 or 3.2. On Linux, record how the app was installed. Check the project release for a package that matches both your platform and the libraries used by the GIMP app, especially when you run GIMP inside Flatpak."
+      ],
+      [
+        "Place the library where GEGL can see it",
+        "Quit GIMP. On a typical Windows user setup, place supported modules under <code>%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\</code>. On a typical native Linux setup, use <code>~/.local/share/gegl-0.4/plug-ins/</code> if the project specifies it. Use the <a href=\"/install/\">GIMP install guide</a> for package paths. Put any separate Python wrapper into the active GIMP plug-ins folder according to its instructions."
+      ],
+      [
+        "Test registration and application",
+        "Restart GIMP, create a small RGB image with a normal drawable layer and press the slash key to search for the expected command. For GEGL Effects on GIMP 2.10, use Tools → GEGL Operation and choose the required operation after preparing the layer as the author describes. In GIMP 3, check the filter’s registered menu or action name."
+      ],
+      [
+        "Isolate loader errors",
+        "If a wrapper opens but applying it fails, inspect the location and build of the native library. Moving an older operation of the same name outside the scanned folder can help identify a duplicate. Leave a backup and test only one copy. If GIMP still cannot load it, check the publisher’s supported runtime instead of adding unrelated libraries to the app directory."
+      ]
+    ],
+    "verify": [
+      "Apply a simple effect with a visible result, such as a contrasting outline on a text layer. On GIMP 3, check whether the effect can be reopened if the developer documents that capability. Quit, reopen the project and repeat. If only one packaging variant fails, report which package and which module path you used.",
+      "A missing operation in an XCF created on another computer can also be an interchange problem. Ask for the operation?s name and package version, or request a flattened export for reference. Check that the plug-in opens a fresh test XCF before trying to repair the shared project."
+    ],
+    "tools": [
+      "gegl-effects",
+      "mesh-warp",
+      "puppet-warp"
+    ],
+    "updated": "2026-12-21"
+  },
+  {
+    "slug": "gimp-crashes-on-startup-plugin",
+    "title": "Recover when a plugin crashes GIMP at startup",
+    "description": "Isolate a plugin that crashes GIMP during loading, restore a working profile without deleting settings, and verify a clean restart.",
+    "symptom": "GIMP closes, freezes, or never opens after you install or update an extension. The splash screen may stop while loading plug-ins, and no image needs to be open for the failure to occur. Save the last visible message if available. Begin recovery with a reversible change so that your custom resources remain accessible.",
+    "cause": "GIMP can scan plug-ins and load GEGL operations while starting. A binary built for a different runtime, a damaged archive, or two versions with the same operation name can make startup fail. A broken profile or a separate GIMP installation problem can produce similar symptoms. Isolating one recent change at a time narrows the work.",
+    "steps": [
+      [
+        "Note what changed",
+        "Write down the last GIMP upgrade, plug-in release or profile change. If you recently added both a Python file and a GEGL library for a tool like <a href=\"/plugins/puppet-warp/\">Puppet Warp</a>, record both paths. Close the app completely. Wait for it to exit or use the operating system’s normal app controls if it is stuck."
+      ],
+      [
+        "Move the most recent addition outside the scanned folders",
+        "Back up the candidate extension and move it to a holding folder outside the GIMP profile. Keep the Python folder and related modules together. For a GEGL operation, move its newly added library too if the first change has no effect. Use the <a href=\"/install/\">installation folders guide</a> to identify the relevant profile while the editor cannot start."
+      ],
+      [
+        "Check the editor after each move",
+        "Restart the same GIMP app. If it opens, leave the removed item aside while you verify the normal installation. Restore any other files one at a time with the app closed. If it still fails, isolate the next change you recorded instead of changing several unrelated settings together. Keep track of each moved path so you can restore it."
+      ],
+      [
+        "Try a temporary fresh profile when needed",
+        "If the files you added do not explain the crash, close GIMP and make a copy of the active profile. Rename the original profile folder temporarily so GIMP can generate fresh preferences on the next start. Keep the original directory and brushes nearby for a later restore. If the app still fails with a fresh profile, report the GIMP or platform error separately from the plug-in."
+      ],
+      [
+        "Check the replacement before reinstalling",
+        "Read the project’s release notes and confirm the exact GIMP version and architecture. For an extension like <a href=\"/plugins/gegl-effects/\">GEGL Effects</a>, check the native library as well as the application packaging. If you cannot identify a compatible release, keep the working setup and report the issue with the crash message and package details."
+      ]
+    ],
+    "verify": [
+      "Start the editor twice and open a small image without the suspected item. Verify that your normal tools and preferences are available after you restore the working profile. Only reintroduce a confirmed compatible package, with a copy of the working profile saved elsewhere. If failures return only with that package present, give the maintainer the isolated filename and exact startup steps.",
+      "If a crash report is available, include the top error and time of the failure. Remove paths containing usernames or other personal information before sharing the log. Compare the next clean start to that same timestamp and stop restoring files if instability returns."
+    ],
+    "tools": [
+      "puppet-warp",
+      "gegl-effects",
+      "mesh-warp"
+    ],
+    "updated": "2026-12-21"
+  },
+  {
+    "slug": "script-fu-vs-python",
+    "title": "Script-Fu vs Python plugins in GIMP",
+    "description": "Tell Scheme and Python plug-ins apart, choose the correct GIMP folders, and troubleshoot scripts after moving to GIMP 3.",
+    "symptom": "A download contains .scm or .py files, but the instructions say to put them in different places. Moving one file into a folder that worked for another script may leave the command missing. Even when the files end in the same language extension, a package designed for another GIMP series can fail after registration.",
+    "cause": "Script-Fu runs Scheme procedures. Python plug-ins run Python code against GIMP’s plug-in API. Legacy Scheme scripts often live in the user’s scripts directory, while executable plug-in packages can have their own folder in plug-ins. The author’s instructions and target GIMP release determine the actual layout, especially for modern standalone Script-Fu plug-ins.",
+    "steps": [
+      [
+        "Read the package and release notes",
+        "See which file is the entry point and which version the author supports. An archive can contain both a Python wrapper and secondary scripts. The <a href=\"/plugins/elsamuko/\">Elsamuko collection</a> is a legacy Script-Fu example. <a href=\"/plugins/batcher/\">Batcher</a> uses a GIMP 3 Python package with its own version requirements."
+      ],
+      [
+        "Check the two folder lists",
+        "Open Preferences → Folders → Scripts and Preferences → Folders → Plug-ins. For traditional GIMP 2.10 Script-Fu, the .scm file usually goes in the first directory. A GIMP 3 Python package typically uses a same-named folder inside plug-ins. Use the author’s release layout and the <a href=\"/install/\">GIMP install folder guide</a> when a script is packaged as an executable plug-in."
+      ],
+      [
+        "Match the procedure API",
+        "A GIMP 2 Python-Fu script built around <code>gimpfu</code> needs a port for GIMP 3. A legacy Scheme script may also call procedures renamed or removed in newer releases. If the author provides separate branches, choose the one for your app. If it has no port, keep it in a separate legacy environment or look for a modern equivalent for that particular task."
+      ],
+      [
+        "Refresh or restart",
+        "After copying a traditional Scheme file, GIMP 2.10 may offer Filters → Script-Fu → Refresh Scripts. Restart when the refresh command is absent or when a full executable plug-in was added. Find the procedure by name in action search. A script may be registered under Colors, Layer or one of the Filters categories instead of under Script-Fu."
+      ],
+      [
+        "Test just the command you need",
+        "Open a small RGB image and try the one specific script. Compare the output to the author's example. For a Python package, keep its dependencies as shipped. For Scheme, check error messages for a missing procedure rather than adding unrelated files. See <a href=\"/guides/python-fu-gimp-3/\">how to fix an older Python-Fu plug-in on GIMP 3</a> for a targeted diagnosis."
+      ]
+    ],
+    "verify": [
+      "Run the chosen action twice on a copy of the same image and check that it appears after restarting. If a single effect fails while others from a collection succeed, report the exact file and failed procedure instead of treating the whole pack as broken. Save your working app version and package version with any exports that depend on this workflow.",
+      "When you need several effects, keep a record of what you installed in each directory. If a GIMP upgrade drops one effect, the record lets you check that particular project?s supported version and reinstall only the required file. This also makes it easier to remove conflicting copies."
+    ],
+    "tools": [
+      "elsamuko",
+      "batcher",
+      "akkana"
+    ],
+    "updated": "2026-12-21"
+  }
+]
