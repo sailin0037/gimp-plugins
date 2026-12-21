@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "GIMP 2.10 showing the Elsamuko Cyanotype script dialog and an RGB image",
+  "summary": "Elsamuko is a collection of Script-Fu effects for GIMP, including cyanotype, vintage colours, film grain, and decorative photo borders. The individual Scheme files register their own menu entries. Choose one effect that matches the job and install just that script if you want to keep the menu uncluttered. The published installation instructions cover the GIMP 2.10 script folder, so verify an individual port before expecting the same effect on GIMP 3.",
+  "platforms": {
+    "Windows": [
+      "Launch GIMP 2.10 and open <strong>Help → About</strong> to verify the editor version. Download the scripts from the <a href=\"https://github.com/elsamuko/gimp-elsamuko\">original Elsamuko repository</a> or use the author’s <a href=\"https://elsamuko.github.io/gimp-elsamuko/scripts.html\">effect gallery</a> to choose a script. Extract the ZIP so that the individual <code>.scm</code> files are visible.",
+      "In <strong>Edit → Preferences → Folders → Scripts</strong>, identify the writable user directory, commonly <code>%APPDATA%\\GIMP\\2.10\\scripts\\</code>. Copy one file such as <code>elsamuko-cyanotype.scm</code> into that folder. The <a href=\"/install/windows/\">Windows installation guide</a> lists both script and plug-in paths. Use the script path for the legacy Scheme collection.",
+      "Open an image, choose <strong>Filters → Script-Fu → Refresh Scripts</strong> if your build offers it, or restart GIMP. Look for Cyanotype under <strong>Filters → Artistic</strong>. For other scripts, use the category shown in the upstream menu list. A missing effect may be registered under Colors or Layer instead of under a collection named Elsamuko."
+    ],
+    "Linux": [
+      "Decide whether to use your distribution’s GIMP 2.10 script package or install selected files manually. Older distribution instructions name package collections that may no longer exist in a current release. Check that your package and the app target the same GIMP series. Do not rely on the package name alone if the machine already uses GIMP 3.",
+      "For a manual install, extract the author's archive and copy the selected files to <code>~/.config/GIMP/2.10/scripts/</code> when that is the active path. Confirm it under <strong>Edit → Preferences → Folders → Scripts</strong>. For a sandboxed copy, identify its own profile using the <a href=\"/install/linux/\">Linux plug-in paths guide</a>. Keep third-party files in the user-writable profile so you can remove them individually.",
+      "Refresh via <strong>Filters → Script-Fu → Refresh Scripts</strong> when available, or quit and reopen the editor. Test Cyanotype in <strong>Filters → Artistic</strong>. If GIMP lists the entry but shows an unknown procedure error, record which exact script and editor releases you are using before adding more scripts."
+    ],
+    "macOS": [
+      "Confirm GIMP 2.10 from the app’s About dialog and download the Scheme source files from the author. The scripts do not need an Intel or Apple silicon binary of their own, but they do rely on the version of GIMP and Script-Fu supplied with the editor. Verify that any 3.x port explicitly covers the effect you need.",
+      "Open <strong>GIMP → Preferences → Folders → Scripts</strong> and locate the user path. On a standard legacy Mac install, it is a folder such as <code>~/Library/Application Support/GIMP/2.10/scripts/</code>. Use Finder’s Go to Folder command if Library is hidden. The <a href=\"/install/mac/\">macOS GIMP library paths guide</a> distinguishes the script folder from the binary plug-ins folder.",
+      "Copy a single extracted file into the active folder, then refresh the scripts or restart GIMP. Choose <strong>Filters → Artistic → Cyanotype</strong> on an expendable RGB image to check the install. If nothing changes after an installation, compare the folder name and file extension first. Finder can hide a trailing <code>.txt</code> if the script was saved from the browser incorrectly."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Original illustration in muted greens with an orange sun"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "The same illustration rendered in deep cyan-blue and pale highlights to show a cyanotype-style palette"
+    },
+    "prose": [
+      "The illustration shows a palette change that is easy to assess with a photo containing both bright and dark areas. Save an XCF and duplicate the layer before running the Cyanotype command. Compare the shadows and highlights after it completes. If the midtones become too flat, try a different input picture or adjust the source contrast on a copy first.",
+      "Choose the final effect based on the mood and the output size. Film grain can be subtle at full resolution and nearly invisible in a thumbnail. A decorative border can make a photo feel smaller inside its frame. Export a small copy to check the actual result while leaving your original layers available in the XCF."
+    ]
+  },
+  "limits": [
+    "The upstream package does not establish that every older Scheme procedure still works in GIMP 3.",
+    "Script positions vary by effect. A command can be registered in Colors, Layer, or a Filters submenu.",
+    "Some effects change image layers directly. Save an editable copy before applying them to an important image."
+  ],
+  "alternatives": [
+    [
+      "gmic",
+      "offers a wider filter library with previews and packages for both GIMP 2.10 and GIMP 3."
+    ],
+    [
+      "fx-foundry",
+      "is another legacy Script-Fu collection. Check individual procedures against your editor version."
+    ]
+  ]
+}
