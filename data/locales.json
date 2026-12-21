@@ -290,7 +290,8 @@
       "Vul een selectie met textuur uit de omgeving. Installeer ook de bijbehorende scripts om een selectie te herstellen.",
       "Gebruik sneltoetsen en panelen die op Photoshop lijken. Maak eerst een reservekopie van je profiel.",
       "Verklein of exporteer meerdere afbeeldingen in één keer.",
-      "Vergroot afbeeldingen lokaal en probeer Stable Diffusion op geschikte hardware."
+      "Vergroot afbeeldingen lokaal en probeer Stable Diffusion op geschikte hardware.",
+      "Verwijder de achtergrond van een onderwerp en controleer de randen op een effen laag voordat je exporteert."
     ],
     "paths": [
       "Mappen voor plug-ins",
@@ -339,7 +340,8 @@
       "Wypełnij zaznaczenie teksturą z otoczenia. Do funkcji leczenia zaznaczenia potrzebne są też dodatkowe skrypty.",
       "Dostosuj skróty i układ paneli do nawyków z Photoshopa. Najpierw zrób kopię profilu.",
       "Zmień rozmiar lub wyeksportuj wiele plików w jednej operacji.",
-      "Powiększaj obrazy lokalnie i używaj Stable Diffusion na zgodnym sprzęcie."
+      "Powiększaj obrazy lokalnie i używaj Stable Diffusion na zgodnym sprzęcie.",
+      "Usuń tło wokół obiektu i przed eksportem obejrzyj krawędzie na warstwie w jednolitym kolorze."
     ],
     "paths": [
       "Katalogi wtyczek",
