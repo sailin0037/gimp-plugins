@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "BIMP dialog showing a list of source images, a resize action and an output folder",
+  "summary": "BIMP runs the same GIMP 2 image operations on a folder of files. It can resize product photos, add a watermark, change the file format, or rename a collection in a single pass. You build an ordered list of actions and specify a destination before starting the batch. It is especially useful when a shop or gallery needs many exports at a fixed size and the original files must remain available for future edits.",
+  "platforms": {
+    "Windows": [
+      "Check <strong>Help → About</strong> in GIMP. The original BIMP project targets the GIMP 2 API, which is the interface used by the 2.10 series. If you have GIMP 3, use the <a href=\"/plugins/batcher/\">Batcher plugin</a> instead. Installing BIMP into a GIMP 3 plug-ins folder will not convert it or make its menu entry appear.",
+      "With GIMP 2.10 closed, open the <a href=\"https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases\">official BIMP release page</a> and choose the Windows installer. If several versions of GIMP coexist, confirm that the installer targets the active GIMP 2 configuration. Check <strong>Edit → Preferences → Folders → Plug-ins</strong> if your installation is portable or uses a custom folder. The <a href=\"/install/windows/\">Windows GIMP install guide</a> shows how to find that directory.",
+      "Restart GIMP 2.10 and open <strong>File → Batch Image Manipulation</strong>. Add two test images and a resize action before you process a real folder. If the dialog is empty or clipped in a portable build, verify the portable app and its runtime against the upstream notes. Use a normal packaged GIMP 2.10 install if the portable version cannot display the controls correctly."
+    ],
+    "Linux": [
+      "Confirm that your distribution has GIMP 2.10 and the matching development packages. The <a href=\"https://github.com/alessandrofrancesconi/gimp-plugin-bimp\">BIMP build instructions</a> require a GIMP 2 build environment with <code>gimptool</code> and GEGL. Modern packages for GIMP 3 may use similar names, so read their descriptions before installing dependencies.",
+      "If your distribution ships a compatible BIMP package, install it through its package manager. If building, extract the tagged upstream source and use its documented build and per-user installation commands. Run them from the directory containing the Makefile and read the error output if the compiler cannot find the GIMP headers. Consult <a href=\"/install/linux/\">native and Flatpak plug-in paths</a> when more than one GIMP installation is present.",
+      "Open the native GIMP 2.10 installation and look in <strong>File → Batch Image Manipulation</strong>. Try the two test images with a separate output folder. If you use Flatpak instead, look for an extension matching the installed application branch. A binary built against the libraries on the host machine may not load inside Flatpak."
+    ],
+    "macOS": [
+      "Read the GIMP version in the app’s About dialog, then check the upstream release notes for a macOS build that names a compatible GIMP series and architecture. The author warns that some OS and GIMP combinations are unsupported. A different Mac model or a newer OS can change which published package is usable.",
+      "Quit GIMP 2.10 and follow the selected package instructions. For a manual install, check <strong>GIMP → Preferences → Folders → Plug-ins</strong> and use the path for the active profile. The <a href=\"/install/mac/\">macOS plug-in installation guide</a> explains why a path containing spaces must remain quoted if you copy a file in Terminal.",
+      "Reopen the correct GIMP app and check <strong>File → Batch Image Manipulation</strong>. If there is no compatible package, consider Batcher on GIMP 3. If you keep an older GIMP profile around for archived projects, isolate it from the current production app so a batch goes through the intended editor."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Illustration of three source photos with different widths and heights"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "The same illustrated photos resized to a common width while retaining their original proportions"
+    },
+    "prose": [
+      "The examples illustrate a resize that preserves proportions. Start with a landscape and a portrait from the same job. Add a Resize operation, request the intended width and keep the aspect-ratio option enabled. A portrait can remain taller than its landscape neighbour after both exports reach the same width.",
+      "Choose a new output folder, run the test, and open both exports to check dimensions, orientation and image quality. If the publishing system caps the longest edge, measure both outputs before you run the rest. The <a href=\"/guides/batch-resize-images/\">batch resize guide for GIMP 3</a> covers the same verification routine using Batcher."
+    ]
+  },
+  "limits": [
+    "The original BIMP targets GIMP 2. A working package for that series provides no evidence that it is usable in GIMP 3.",
+    "A batch uses shared settings across the selected images. An input set with different orientations or colour needs can require multiple batches.",
+    "Verify that the export format stores the required data before processing everything. JPEG cannot keep alpha transparency."
+  ],
+  "alternatives": [
+    [
+      "batcher",
+      "supports modern GIMP workflows, including folder conversion and layer export."
+    ],
+    [
+      "dbp",
+      "is a legacy batch processor worth checking only when maintaining an older GIMP setup."
+    ]
+  ]
+}
