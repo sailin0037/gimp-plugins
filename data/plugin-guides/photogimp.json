@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-21",
+  "screenshotAlt": "PhotoGIMP workspace with its toolbox, document canvas and rearranged docks",
+  "summary": "PhotoGIMP is a profile patch that rearranges GIMP 3’s tools and docks and assigns familiar Photoshop-style shortcuts. It can help a photographer or designer get back to cropping, selecting and managing layers without relearning every keyboard command on the first day. It also supplies settings such as a splash screen and canvas templates. You still launch and use GIMP, so native image operations, file handling and plug-ins remain GIMP workflows.",
+  "platforms": {
+    "Windows": [
+      "Open GIMP 3 once, check the full version under <strong>Help → About</strong>, and quit. The current PhotoGIMP package is built for GIMP 3. If you use both 2.10 and 3.x, target the profile belonging to the app that you intend to launch. The numbered package folder and the numbered profile folder can differ.",
+      "Use <kbd>Windows</kbd> + <kbd>R</kbd> to open <code>%APPDATA%\\GIMP</code>. Copy the active profile to a backup location while GIMP is closed. This preserves dock positions, shortcuts and other existing preferences. Download the matching archive from the <a href=\"https://github.com/Diolinux/PhotoGIMP/releases\">official PhotoGIMP releases</a> and extract it fully.",
+      "Open the extracted <code>3.0</code> folder and copy its contents into the active profile, for example <code>%APPDATA%\\GIMP\\3.2\\</code> if that is the folder created by your GIMP app. Keep the copy of your original profile until the new workspace is working. Reopen GIMP and compare <strong>Edit → Keyboard Shortcuts</strong> and the tools shown around the canvas."
+    ],
+    "Linux": [
+      "Start and quit each GIMP copy you actually use. Establish whether the target is native or Flatpak. Native GIMP usually keeps settings under <code>~/.config/GIMP/</code>. Flatpak uses <code>~/.var/app/org.gimp.GIMP/config/GIMP/</code>. The <a href=\"/install/linux/\">Linux installation folders guide</a> helps identify which path matches the application you launch.",
+      "Back up the active folder. Download and extract the Linux PhotoGIMP archive from the official repository and follow the enclosed installer instructions. Upstream’s script can ask which package to patch if both native and Flatpak GIMP are installed. Read the selected destination before applying the change. For a manual install, preserve the configuration file names and copy into the active version folder rather than adding an extra layer of nesting.",
+      "Start the targeted GIMP from its existing launcher. Check <strong>Edit → Keyboard Shortcuts</strong> and the positions of the toolbox and layer docks. If the app looks the same, confirm that you configured the copy you just started. On Flatpak, hidden profile directories may require showing hidden files in the file manager."
+    ],
+    "macOS": [
+      "Open the GIMP 3 app once, quit it completely and open Finder. Use <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> to visit <code>~/Library/Application Support/GIMP/</code>. Make a copy of the numbered GIMP 3 profile before merging anything, particularly if you already spent time arranging the workspace.",
+      "Extract the official PhotoGIMP archive, open the packaged <code>3.0</code> folder and copy its contents into the numbered profile used by your app. If the destination is <code>3.2</code>, the bundled configuration files belong immediately inside that folder. Review Finder’s replace or merge prompt. See <a href=\"/install/mac/\">how to find the active GIMP profile on macOS</a> when multiple versions are installed.",
+      "Reopen GIMP, load a test image and compare the layout, then inspect <strong>Edit → Keyboard Shortcuts</strong>. Try a familiar action like selecting the Crop tool, using the shortcut shown in the app. If you want to roll back, quit GIMP and restore the saved version folder. Keep both profiles until you confirm which settings you prefer."
+    ]
+  },
+  "example": {
+    "before": {
+      "file": "before.png",
+      "alt": "Schematic of a GIMP workspace with tools, a canvas, and independent dock panels"
+    },
+    "after": {
+      "file": "after.png",
+      "alt": "Schematic of a workspace with the tool strip regrouped and the docks arranged in a right column"
+    },
+    "prose": [
+      "This schematic shows the type of layout change a profile patch makes. Try one task in the new workspace before migrating your existing project settings. Open a duplicate image, make a rectangular selection and use the crop or transform controls. Follow the shortcuts listed inside GIMP instead of assuming that every Photoshop key combination has the same action.",
+      "Keep track of the settings you want to transfer back from your original profile. If the new layout helps but a shortcut conflicts with your habits, edit the one mapping rather than switching between profiles mid-project. The <a href=\"/photoshop-to-gimp/\">Photoshop-to-GIMP guide</a> maps common tasks and explains what happens when you exchange document files."
+    ]
+  },
+  "limits": [
+    "PhotoGIMP cannot add Photoshop’s editing engine, commercial extensions or complete PSD feature support.",
+    "Replacing profile settings can overwrite your own shortcuts or dock positions. The backup gives you a way to recover them.",
+    "The current GIMP 3 profile uses GIMP 3 configuration files. Keep a separate setup for an older 2.10 editor."
+  ],
+  "alternatives": [
+    [
+      "paint-studio",
+      "is an older toolkit for painting resources. Check its version notes before borrowing individual assets."
+    ],
+    [
+      "smart-objects",
+      "adds a linked-layer workflow on GIMP 3.2 when that feature is the specific reason for switching."
+    ]
+  ]
+}
