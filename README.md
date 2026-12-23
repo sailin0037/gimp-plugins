@@ -21,7 +21,7 @@ GIMP Plugins is an independent community directory of free and open source GIMP 
 
 ### Edit the catalog
 
-The [upstream release monitor](https://github.com/sailin0037/gimp-plugins/actions/workflows/releases.yml) checks GitHub release feeds daily at 06:17 UTC. Open the run summary to review candidate releases, or run `python scripts/check-releases.py` locally with Python 3 and curl. Confirm the GIMP package, version requirements and asset URLs before updating a listing. Maintainers can link to their listing from a project README with `[GIMP compatibility and installation](https://gimpplugins.com/plugins/YOUR-SLUG/)`.
+The [upstream release monitor](https://github.com/sailin0037/gimp-plugins/actions/workflows/releases.yml) checks GitHub metadata and download links daily at 06:17 UTC. The run summary lists stable releases, archived repositories, license differences, and packages that differ from the catalog. Run `python scripts/check-releases.py` locally with Python 3.9 or later. Set `GH_TOKEN` in your environment if you hit GitHub's unauthenticated rate limit. Confirm version requirements and packages before updating a listing. Maintainers can link to their listing from a project README with `[GIMP compatibility and installation](https://gimpplugins.com/plugins/YOUR-SLUG/)`.
 
 1. Add or update the entry in [data/plugins.json](data/plugins.json). Use a category ID from [data/categories.json](data/categories.json). Keep existing slugs stable so bookmarked links continue to work.
 2. Link to the GIMP extension itself. For a standalone application with a GIMP integration, list the dedicated plug-in. Keep cards text-only.
@@ -35,6 +35,22 @@ The [upstream release monitor](https://github.com/sailin0037/gimp-plugins/action
 | `binaryUrl` | A direct upstream compiled asset URL for a `Binary` listing |
 | `v` and `sources` | Each version in `v` needs a source with a label, URL, and matching `versions` entry. Use `"v": []` when support is unverified. |
 | `upd` | The upstream release date in `YYYY-MM-DD` format |
+
+### Add a compatibility result
+
+Open `data/compatibility/<slug>.json`, or create it with `slug` and an empty `tested` array. Add one entry to `tested` after running the plug-in on that setup. Record the release, exact GIMP version, OS, test date, and what happened. The listing displays each dated entry as **Tested by us**. This example shows the format.
+
+```json
+{
+  "release": "1.2.10",
+  "gimp": "3.2.8",
+  "os": "Windows 11 x64",
+  "date": "YYYY-MM-DD",
+  "result": "Batch Convert opened and exported both sample images as JPEG."
+}
+```
+
+Put linked upstream documentation and community reports in `evidence` with `type` set to `upstream` or `community` and a `source` URL. The optional `install`, `workflow`, and `knownIssues` fields supply the corresponding sections on the listing page.
 
 ## Run locally
 

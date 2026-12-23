@@ -1,0 +1,44 @@
+{
+  "slug": "bimp",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "2.6",
+      "gimp": "2.10",
+      "os": "Windows",
+      "result": "Upstream documents the GIMP 2.10 series and provides a Windows installer for BIMP 2.6.",
+      "source": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/tag/v2.6"
+    },
+    {
+      "type": "community",
+      "release": "2.6",
+      "gimp": "2.10.34",
+      "os": "macOS Big Sur 11.7.6",
+      "date": "2023-05-14",
+      "result": "A user reported that the menu entry did not appear after installing the macOS archive.",
+      "source": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/issues/367"
+    }
+  ],
+  "install": {
+    "package": "Windows installer, macOS archive, or Linux source build",
+    "requirements": "GIMP 2.10. Linux builds need the GIMP 2 and GEGL development packages.",
+    "steps": [
+      "Choose the BIMP 2.6 package for your OS. For Linux, follow the upstream build instructions.",
+      "Restart GIMP 2.10 after installation."
+    ],
+    "check": "Open File → Batch Image Manipulation. The dialog should let you add images and processing actions."
+  },
+  "workflow": {
+    "title": "Resize a folder of images for the web",
+    "steps": [
+      "Add two sample images and a Resize action. Keep the aspect ratio.",
+      "Set a separate output folder and apply the action.",
+      "Check the output dimensions before running the rest of the batch."
+    ],
+    "result": "The output folder contains smaller copies and the original images stay in place."
+  },
+  "knownIssues": [
+    "The original BIMP 2.6 release uses the GIMP 2 plug-in API. For GIMP 3, rebuild your batch in Batcher and test the output on two files first."
+  ],
+  "tested": []
+}

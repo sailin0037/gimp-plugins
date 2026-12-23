@@ -196,6 +196,32 @@ for (const p of plugins) {
   }
 }
 
+for (const file of fs.readdirSync(path.join(root, 'data/compatibility'))) {
+  if (!file.endsWith('.json')) continue;
+  try {
+    const record = JSON.parse(fs.readFileSync(path.join(root, 'data/compatibility', file), 'utf8'));
+    if (file !== `${record.slug}.json` || !slugs.has(record.slug)) throw new Error('expected a matching catalog slug');
+    const validEntry = entry => isText(entry?.release) && isText(entry.gimp) && isText(entry.os) &&
+      isText(entry.result) && (entry.date === undefined || isDate(entry.date)) &&
+      (entry.source === undefined || isValidHttpUrl(entry.source));
+    if (!Array.isArray(record.tested) || !record.tested.every(entry => validEntry(entry) && isDate(entry.date) &&
+      /^\d+\.\d+\.\d+(?:[-+].+)?$/.test(entry.gimp))) {
+      throw new Error('each site test needs a release, exact GIMP version, OS, date and result');
+    }
+    if (record.evidence !== undefined && (!Array.isArray(record.evidence) || !record.evidence.every(entry =>
+      validEntry(entry) && ['upstream', 'community'].includes(entry.type) && isValidHttpUrl(entry.source)))) {
+      throw new Error('upstream and community evidence require a release, GIMP version, OS, result and source URL');
+    }
+    if (record.install && (!['package', 'requirements', 'check'].every(key => isText(record.install[key])) ||
+      !isTextList(record.install.steps) || !record.install.steps.length)) throw new Error('invalid installation guide');
+    if (record.workflow && (!isText(record.workflow.title) || !isText(record.workflow.result) ||
+      !isTextList(record.workflow.steps) || !record.workflow.steps.length)) throw new Error('invalid example workflow');
+    if (record.knownIssues !== undefined && !isTextList(record.knownIssues)) throw new Error('invalid known issues');
+  } catch (err) {
+    errors.push(`${file}: ${err.message}`);
+  }
+}
+
 if (warnings.length) {
   console.warn(`Warnings (${warnings.length}):`);
   for (const w of warnings) console.warn(`  - ${w}`);

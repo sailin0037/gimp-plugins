@@ -1,0 +1,35 @@
+{
+  "slug": "batcher",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "1.2.10",
+      "gimp": "3.2 or later",
+      "os": "Windows, Linux, macOS",
+      "result": "The installation guide requires Batcher 1.2.2 or later for GIMP 3.2 and provides steps for each platform.",
+      "source": "https://kamilburda.github.io/batcher/docs/installation/"
+    }
+  ],
+  "install": {
+    "package": "Python plug-in ZIP",
+    "requirements": "GIMP 3 with Python plug-in support. On Windows, use GIMP 3.0.0-1 or later.",
+    "steps": [
+      "Extract the 1.2.10 ZIP and copy the complete batcher folder to an active GIMP plug-ins folder.",
+      "Restart GIMP."
+    ],
+    "check": "Open File → Batch Convert and confirm you can add a sample image."
+  },
+  "workflow": {
+    "title": "Convert a folder of PNGs to JPEG",
+    "steps": [
+      "Open Batch Convert and add two sample PNG files.",
+      "Choose JPEG as the output format and set a separate destination folder.",
+      "Run the batch and open the JPEGs to check the result before adding the rest of the folder."
+    ],
+    "result": "Batcher writes JPEG copies to the destination folder."
+  },
+  "knownIssues": [
+    "The first Windows GIMP 3.0.0 installer can prevent Batcher from loading. Install GIMP 3.0.0-1 or later with Python support."
+  ],
+  "tested": []
+}

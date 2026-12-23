@@ -10,6 +10,36 @@
     ]
   },
   "tested": [],
-  "knownIssues": [],
-  "lastVerified": null
+  "lastVerified": null,
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "5.0",
+      "gimp": "3.0 RC1 or later",
+      "os": "Linux",
+      "result": "The upstream build instructions target GIMP 3 and ship source. This is a build requirement.",
+      "source": "https://github.com/JoesCat/gimp3-fix-ca#readme"
+    }
+  ],
+  "install": {
+    "package": "C source archive",
+    "requirements": "GIMP 3 development tools, a C toolchain, and the dependencies in the upstream build instructions.",
+    "steps": [
+      "Extract the 5.0 source ZIP. Build it using the commands for your system in the upstream README.",
+      "Install the compiled plug-in with the documented gimptool command and restart GIMP."
+    ],
+    "check": "Open an RGB photo and look for Filters → Colors → Chromatic Aberration."
+  },
+  "workflow": {
+    "title": "Reduce color fringing at the edge of a photo",
+    "steps": [
+      "Duplicate the image layer and zoom in on a dark edge against a bright background.",
+      "Open Chromatic Aberration and adjust the red and blue channels in the preview.",
+      "Apply the correction and toggle the duplicate layer to compare the same crop."
+    ],
+    "result": "Look for a narrower color fringe with the edge detail still visible."
+  },
+  "knownIssues": [
+    "For GIMP 2.10, use the separate GIMP 2 Fix-CA project. Rebuild version 5.0 against the GIMP 3 development files for your installation."
+  ]
 }

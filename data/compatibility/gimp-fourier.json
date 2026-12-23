@@ -12,6 +12,44 @@
     ]
   },
   "tested": [],
-  "knownIssues": [],
-  "lastVerified": null
+  "lastVerified": null,
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "0.4.5+gimp3rc1",
+      "gimp": "3.0.0",
+      "os": "Windows x86 and x64",
+      "result": "The release assets include separate Windows ZIPs labeled GIMP 3.0.0.",
+      "source": "https://github.com/rpeyron/plugin-gimp-fourier/releases/expanded_assets/v0.4.5%2Bgimp3rc1"
+    },
+    {
+      "type": "upstream",
+      "release": "0.4.5+gimp3rc1",
+      "gimp": "2.10.38",
+      "os": "Windows x64",
+      "result": "The release also provides a separate GIMP 2.10.38 ZIP.",
+      "source": "https://github.com/rpeyron/plugin-gimp-fourier/releases/expanded_assets/v0.4.5%2Bgimp3rc1"
+    }
+  ],
+  "install": {
+    "package": "Windows binary ZIP or Linux source tarball",
+    "requirements": "Use a binary matching your GIMP version and architecture. Linux builds require FFTW and GIMP development libraries.",
+    "steps": [
+      "On Windows, extract the matching ZIP and copy the fourier folder with its DLL into the GIMP plug-ins directory. On Linux, use the documented build instructions.",
+      "Restart GIMP."
+    ],
+    "check": "Open an image and look for FFT Forward and FFT Inverse under Filters → Generic."
+  },
+  "workflow": {
+    "title": "Reduce a repeating pattern in a scanned photo",
+    "steps": [
+      "Duplicate the scan and run FFT Forward on the copy.",
+      "Follow the linked upstream moiré walkthrough to remove the frequency peaks associated with the pattern.",
+      "Run FFT Inverse and compare fine details with the original layer at the same zoom."
+    ],
+    "result": "A successful edit reduces the repeating pattern while keeping important edges sharp."
+  },
+  "knownIssues": [
+    "Use the package labeled for your GIMP series. GIMP 3.2 compatibility is unverified for the published Windows ZIPs."
+  ]
 }

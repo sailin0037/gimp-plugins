@@ -10,6 +10,36 @@
     ]
   },
   "tested": [],
-  "knownIssues": [],
-  "lastVerified": null
+  "lastVerified": null,
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "Upstream source build",
+      "gimp": "3.2.8",
+      "os": "Linux",
+      "result": "The maintainer reports testing with GIMP 3.2.8 and documents a native Linux build.",
+      "source": "https://github.com/sandbranch/gimp-fusion#building-and-installing"
+    }
+  ],
+  "install": {
+    "package": "C source build",
+    "requirements": "Native GIMP 3, GIMP development headers, Meson, Ninja, and a C compiler.",
+    "steps": [
+      "Follow the upstream Meson build instructions. Set the plugindir option to the active plug-ins directory in GIMP Preferences.",
+      "Run ninja -C build install and restart GIMP."
+    ],
+    "check": "Open an image and confirm that Image → Focus Stack appears."
+  },
+  "workflow": {
+    "title": "Stack a pair of macro shots",
+    "steps": [
+      "Open two photographs of the same subject taken at different focus distances as layers.",
+      "Run Image → Focus Stack. Enable alignment if the frames shifted between exposures.",
+      "Inspect the resulting layer and compare the subject detail with both inputs."
+    ],
+    "result": "The output layer should combine sharp detail from different distances. Check edges where the source frames shift or overlap."
+  },
+  "knownIssues": [
+    "The published install instructions cover native Linux. If the plug-in menu is missing, check that Meson built the GIMP plug-in and installed it in the directory your running GIMP uses."
+  ]
 }
