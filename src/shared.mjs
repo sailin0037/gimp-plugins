@@ -142,7 +142,7 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
       ${row ? `<div class="row-controls"><time datetime="${p.upd}">${dateLabel(p.upd)}</time>${saveButton(p, true)}</div>` : saveButton(p, false)}
       <h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3>
       <p class="card-desc">${esc(p.desc)}</p>
-      <p class="card-credit">By ${esc(p.author)}<span>${esc(p.lic)}${p.v.length ? '' : ' &middot; Compatibility unverified'}</span></p>
+      <p class="card-credit">By ${esc(p.author)}<span>${esc(p.lic)}${p.v.length || p.legacy ? '' : ' &middot; Compatibility unverified'}</span></p>
       <div class="tags">
         ${status ? `<span class="tag ver">${esc(status)}</span>` : ''}
         ${p.legacy ? '<span class="tag legacy">Legacy</span>' : ''}

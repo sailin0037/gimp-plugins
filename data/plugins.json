@@ -189,7 +189,8 @@
     "type": "plugin",
     "kind": "Binary",
     "cat": "batch",
-    "v": [],
+    "v": ["2.10"],
+    "status3": "Use Batcher",
     "os": [
       "Win",
       "Linux",
@@ -208,7 +209,7 @@
       "watermark",
       "convert"
     ],
-    "desc": "Resize, rename, watermark or convert a whole folder of images at once.",
+    "desc": "Resize, rename, watermark or convert images in bulk on GIMP 2.10. For GIMP 3, use Batcher.",
     "about": "BIMP applies an ordered list of edits to a folder of images. For a product gallery, resize the originals, add a watermark, and export renamed copies in one run.",
     "feat": [
       "Chain multiple operations in a single run",
@@ -220,6 +221,11 @@
       {
         "label": "BIMP official release",
         "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/tag/v2.6"
+      },
+      {
+        "label": "GIMP 2.10 compatibility in the BIMP 2.0 release notes",
+        "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/tag/v2.0",
+        "versions": ["2.10"]
       },
       {
         "label": "Upstream discussion of GIMP 3 compatibility",
@@ -642,13 +648,19 @@
       "effects",
       "archive"
     ],
-    "desc": "The classic 100+ Script-Fu collection: borders, shadows, photo effects, batch helpers.",
+    "desc": "Legacy Script-Fu collection for GIMP 2.6 with borders, shadows, photo effects and batch helpers.",
     "about": "FX Foundry collects Script-Fu effects for borders, shadows and photographic treatments. Pick a single script to try a frame or color treatment before loading the entire collection.",
     "feat": [
       "100+ classic Script-Fu effects",
       "Borders, shadows and photo treatments"
     ],
     "note": "The archive targets GIMP 2.6. Check each .scm file for obsolete procedures before trying it on a newer version. Copy a compatible script to the scripts folder and restart GIMP.",
+    "sources": [
+      {
+        "label": "FX Foundry release for GIMP 2.6",
+        "url": "https://gimpfx-foundry.sourceforge.net/"
+      }
+    ],
     "related": [
       "elsamuko",
       "gmic"
