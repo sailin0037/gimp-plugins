@@ -209,7 +209,7 @@
       "watermark",
       "convert"
     ],
-    "desc": "Resize, rename, watermark or convert images in bulk on GIMP 2.10. For GIMP 3, use Batcher.",
+    "desc": "Resize, rename, watermark or convert images in bulk on GIMP 2.10. BIMP is broken on GIMP 3+. Use Batcher instead.",
     "about": "BIMP applies an ordered list of edits to a folder of images. For a product gallery, resize the originals, add a watermark, and export renamed copies in one run.",
     "feat": [
       "Chain multiple operations in a single run",

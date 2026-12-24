@@ -43,7 +43,7 @@ export function installationHTML(p, install) {
     </details>`;
   }).join('');
   const screenshot = p.screenshot
-    ? `<figure class="plugin-screenshot"><img src="/images/plugins/${p.slug}/screenshot.png" alt="${esc(p.screenshot.alt)}" width="${p.screenshot.width}" height="${p.screenshot.height}" loading="lazy"></figure>`
+    ? `<figure class="plugin-screenshot" id="plugin-screenshot"><img src="/images/plugins/${p.slug}/screenshot.png" alt="${esc(p.screenshot.alt)}" width="${p.screenshot.width}" height="${p.screenshot.height}" loading="lazy"></figure>`
     : '';
   return `${screenshot}<section class="det-install-card" id="installHelper">
     <h2>How to install ${esc(p.name)}</h2>

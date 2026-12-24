@@ -205,7 +205,8 @@ for (const file of fs.readdirSync(path.join(root, 'data/compatibility'))) {
       isText(entry.result) && (entry.date === undefined || isDate(entry.date)) &&
       (entry.source === undefined || isValidHttpUrl(entry.source));
     if (!Array.isArray(record.tested) || !record.tested.every(entry => validEntry(entry) && isDate(entry.date) &&
-      /^\d+\.\d+\.\d+(?:[-+].+)?$/.test(entry.gimp))) {
+      /^\d+\.\d+\.\d+(?:[-+].+)?$/.test(entry.gimp) &&
+      (entry.passed === undefined || typeof entry.passed === 'boolean'))) {
       throw new Error('each site test needs a release, exact GIMP version, OS, date and result');
     }
     if (record.evidence !== undefined && (!Array.isArray(record.evidence) || !record.evidence.every(entry =>

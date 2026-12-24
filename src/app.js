@@ -126,11 +126,11 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     const name = normalizeSearch(p.name);
     const tags = normalizeSearch(p.tags.join(' '));
     const fields = normalizeSearch([name, tags, category, p.author, kindLabel(p), p.kind, p.lic, TYPES[p.type],
-      p.os.join(' '), p.os.includes('Win') ? 'Windows' : '', p.desc, p.about, ...p.feat].join(' '));
+      p.os.join(' '), p.os.includes('Win') ? 'Windows' : '', p.verified?.gimp, p.desc, p.about, ...p.feat].join(' '));
     const words = q.split(/\s+/).filter(word => !['gimp', 'plugin', 'plugins', 'for', 'in', 'to', 'how', 'a', 'an'].includes(word));
     for (const word of words) {
-      if (['3', '3.x', '3.0', '3.2', '2.10', '2.8'].includes(word)) {
-        if (!matchesVersion(p, word === '3' ? '3.x' : word)) return 0;
+      if (['3', '3+', '3.x', '3.0', '3.2', '2.10', '2.8'].includes(word)) {
+        if (!matchesVersion(p, word === '3' || word === '3+' ? '3.x' : word)) return 0;
       } else if (!fields.includes(word)) return 0;
     }
     if (name.includes(q)) return 10;
