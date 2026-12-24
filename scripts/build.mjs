@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SITE_URL as DEFAULT_SITE_URL, INDEXNOW_KEY, SUBMIT_ISSUE_URL, TYPES, kindLabel, platforms,
-  esc, I, pluginHref, catHref, hostOf, formatDate, PATHS,
+  esc, I, pluginHref, catHref, hostOf, formatDate, PATHS, downloadAssets,
   supportsGimp3, downloadButtonsHTML, cardTagsHTML, listingViews, listingCreditHTML, guidePathsFor, installPathsHTML
 } from '../src/shared.mjs';
 import { compatibilityHTML, evidenceHTML, installationHTML, relatedHTML, workflowHTML } from './details.mjs';
@@ -65,7 +65,7 @@ const catalog = JSON.stringify({
     type: p.type, kind: p.kind, cat: p.cat, lic: p.lic, os: p.os, v: p.v, confirmedVersions: p.confirmedVersions,
     desc: p.desc, about: p.about, tags: p.tags, feat: p.feat,
     legacy: p.legacy, builtIn: p.builtIn, featured: p.featured, upd: p.upd, releaseAssets: p.releaseAssets,
-    verified: p.verified
+    verified: p.verified, binaryUrl: p.binaryUrl, binaryDownloadLabel: p.binaryDownloadLabel
   }))
 });
 const catalogModule = `export default ${catalog};\n`;
@@ -274,7 +274,7 @@ ${locale ? `<footer><div class="wrap">
         <a href="/photoshop-to-gimp/">Switch from Photoshop</a>
         <a href="/registry/">GIMP Plugin Registry</a>
         ${guides.slice(0, 3).map(g => `<a href="${guideHref(g)}">${esc(g.label)}</a>`).join('\n        ')}
-        <a href="/install/#migration">GIMP 3.x migration</a>
+        <a href="/install/#migration">GIMP 3+ migration</a>
         <a href="/submit/">Submit an extension</a>
         <a href="https://docs.gimp.org" target="_blank" rel="noopener noreferrer">GIMP documentation ↗</a>
       </div>
@@ -488,7 +488,7 @@ const migrationHTML = `<section class="collection-intro docs" id="migration">
 const gimp210Help = `<section class="collection-intro docs">
   <h2>What to install on GIMP 2.10</h2>
   <ul>
-    <li><a href="/plugins/gmic/">G’MIC</a> adds a library of image effects. Pick a GIMP 2.10 build for your platform from upstream.</li>
+    <li><a href="/plugins/gmic-plugin/">G’MIC</a> adds a library of image effects. Pick a GIMP 2.10 build for your platform from upstream.</li>
     <li><a href="/plugins/export-layers/">Export Layers</a> saves layers as separate files. Check the upstream release notes for the older GIMP 2.10 branch and its Python requirements.</li>
     <li><a href="/plugins/wavelet-decompose/">Wavelet Decompose</a> is built in. Open <strong>Filters → Enhance → Wavelet Decompose</strong> to separate texture and tones without downloading a plug-in.</li>
   </ul>
@@ -601,7 +601,8 @@ for (const c of cats) {
 
 // 4. /plugins/<slug>/
 for (const p of plugins) {
-  if (p.releaseAssets?.length) writeFile(`events/download/${p.slug}.txt`, 'ok');
+  const downloads = downloadAssets(p);
+  if (downloads.length) writeFile(`events/download/${p.slug}.txt`, 'ok');
   const dlURL = p.dlUrl || p.url;
   const taskLinks = guides.filter(g => g.choices.some(([id]) => id === p.id))
     .map(g => `<p><a class="link" href="${guideHref(g)}">${esc(g.title)}</a></p>`).join('');
@@ -615,7 +616,7 @@ for (const p of plugins) {
     : p.id === 'export-layers' ? '<p><a class="link" href="/plugins/batcher/">Use Batcher for batch processing in GIMP 3</a>.</p>' : '';
   const canon = pluginHref(p);
   const trail = [...categoryTrail(p.cat), { name: p.name, path: canon }];
-  const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(v)}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}</div></div><div class="det-actions" id="downloads">${downloadButtonsHTML(p)}<a class="btn ${p.releaseAssets?.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : p.builtIn ? `${I('external')}Read GIMP manual` : `${I('external')}${p.releaseAssets?.length ? 'Release notes' : 'Get extension'}`}</a><span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
+  const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(v)}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by me · ${esc(p.verified.os)}</span>` : ''}</div></div><div class="det-actions" id="downloads">${downloadButtonsHTML(p)}<a class="btn ${downloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : p.builtIn ? `${I('external')}Read GIMP manual` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : 'Get extension'}`}</a><span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
     ${evidenceHTML(record)}
@@ -628,7 +629,7 @@ for (const p of plugins) {
 
   const software = p.type === 'plugin' || p.type === 'script';
   writeFile(`plugins/${p.slug}/index.html`, layout({
-    title: `${p.name} for GIMP${p.v.length ? ' ' + p.v.join(' / ') : ''} | ${p.builtIn ? 'Usage guide' : p.releaseAssets ? 'Downloads and installation' : 'Installation and compatibility'}`,
+    title: p.pageTitle || `${p.name} for GIMP${p.v.length ? ' ' + p.v.join(' / ') : ''} | ${p.builtIn ? 'Usage guide' : downloads.length ? 'Downloads and installation' : 'Installation and compatibility'}`,
     description: p.desc,
     canonicalPath: canon,
     nav: p.type === 'script' ? 'scripts' : p.type === 'brush' ? 'brushes' : 'plugins',
@@ -645,7 +646,7 @@ for (const p of plugins) {
         url: p.url,
         ...(software ? {
           applicationCategory: 'MultimediaApplication',
-          ...(p.releaseAssets ? { downloadUrl: p.releaseAssets.map(asset => asset.url) } : {}),
+          ...(downloads.length ? { downloadUrl: downloads.map(asset => asset.url) } : {}),
           operatingSystem: osNames(p).join(', '),
           ...(p.v.length ? { softwareRequirements: `GIMP ${p.v.join(' / ')}` } : {})
         } : { genre: TYPES[p.type] }),
@@ -794,6 +795,10 @@ ${pageHeaders}
   Access-Control-Allow-Origin: *
 `);
 writeFile('_redirects', `/plugins/deevad/ /categories/paint/ 301
+/plugins/gmic/ /plugins/gmic-plugin/ 301
+/plugins/gmic /plugins/gmic-plugin/ 301
+/plugins/gmic%20plugin/ /plugins/gmic-plugin/ 301
+/plugins/gmic%20plugin /plugins/gmic-plugin/ 301
 /guides/install/ /install/ 301
 /guides/remove-background/ /remove-background/ 301
 /guides/remove-objects/ /remove-objects/ 301

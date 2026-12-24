@@ -6,7 +6,7 @@ const englishPaths = {
   batch: '/guides/batch-resize-images/', photoshop: '/photoshop-to-gimp/'
 };
 const cards = [
-  ["G’MIC-Qt", '/plugins/gmic/'],
+  ["G’MIC-Qt", '/plugins/gmic-plugin/'],
   ['Resynthesizer', '/plugins/resynthesizer/'],
   ['PhotoGIMP', '/plugins/photogimp/'],
   ['Batcher', '/plugins/batcher/'],

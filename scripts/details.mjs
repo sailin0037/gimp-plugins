@@ -6,7 +6,7 @@ export function compatibilityHTML(p) {
   const classic = p.v.includes('2.10') ? 'Documented by upstream' : 'Unverified';
   const row = (label, value) => `<div class="side-row"><span class="l">${esc(label)}</span><span class="v">${esc(value)}</span></div>`;
   return `<section class="side-card"><h2>Compatibility</h2>
-    ${row('GIMP 3.x', p.status3 || current)}
+    ${row('GIMP 3+', p.status3 || current)}
     ${row('GIMP 2.10', p.status210 || classic)}
     ${p.v.includes('2.8') ? row('GIMP 2.8', 'Documented by upstream') : ''}
     ${row('Listed platforms', p.os.map(os => PATHS[platforms[os]].label).join(', '))}
@@ -43,11 +43,12 @@ export function installationHTML(p, install) {
     </details>`;
   }).join('');
   const screenshot = p.screenshot
-    ? `<figure class="plugin-screenshot" id="plugin-screenshot"><img src="/images/plugins/${p.slug}/screenshot.png" alt="${esc(p.screenshot.alt)}" width="${p.screenshot.width}" height="${p.screenshot.height}" loading="lazy"></figure>`
+    ? `<figure class="plugin-screenshot" id="plugin-screenshot"><img src="/images/plugins/${p.slug}/screenshot.png" alt="${esc(p.screenshot.alt)}" width="${p.screenshot.width}" height="${p.screenshot.height}" loading="lazy">${p.screenshot.caption ? `<figcaption>${esc(p.screenshot.caption)}</figcaption>` : ''}</figure>`
     : '';
   return `${screenshot}<section class="det-install-card" id="installHelper">
     <h2>How to install ${esc(p.name)}</h2>
     ${install ? `<p><strong>${esc(install.package)}</strong>. ${esc(install.requirements)}</p>
+      ${install.prerequisite ? `<p><a class="link" href="${esc(install.prerequisite.url)}">${esc(install.prerequisite.label)}</a></p>` : ''}
       <ol>${install.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
       <p><strong>Check the installation.</strong> ${esc(install.check)}</p>` : `<p>${esc(p.note)}</p>`}
     ${p.kind === 'Source' && !install ? '<p>Follow the upstream build steps first. Only use these folders for compiled plug-ins that support manual installation.</p>' : ''}

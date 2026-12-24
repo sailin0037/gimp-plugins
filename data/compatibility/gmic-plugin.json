@@ -1,0 +1,31 @@
+{
+  "slug": "gmic-plugin",
+  "install": {
+    "package": "Windows x64 installer",
+    "requirements": "Install GIMP 3.2.8 first. This is the GIMP version I tested.",
+    "prerequisite": {
+      "label": "Download GIMP 3.2.8",
+      "url": "https://www.gimp.org/release/3.2.8/"
+    },
+    "steps": [
+      "Close GIMP and download the official G'MIC-Qt 4.1.1 Windows installer using the download button above.",
+      "If you saved the installer inside a ZIP, extract it first. Open the .exe and follow the installation prompts. The direct download is already an .exe.",
+      "Reopen GIMP and open a sample image."
+    ],
+    "check": "Go to Filters → G'MIC-Qt. Choose a filter, check the preview, then click OK to apply it."
+  },
+  "tested": [
+    {
+      "release": "4.1.1",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-23",
+      "passed": true,
+      "result": "The filters I tried worked. Lightweight filters previewed normally. Some heavier filters showed a preview error and took longer to process, but still worked when applied. The sample images still showed in the preview. Overall, good."
+    }
+  ],
+  "knownIssues": [
+    "If a heavier filter shows a preview error, try applying it to a copy of the layer and give it time to process.",
+    "If Windows Security blocks the installer, stop and verify the download with the G'MIC publisher."
+  ]
+}

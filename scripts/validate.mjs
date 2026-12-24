@@ -109,6 +109,10 @@ for (const p of plugins) {
   if (!isDate(p.upd)) errors.push(`${label}: invalid upd date "${p.upd}"`);
   if (typeof p.legacy !== 'boolean') errors.push(`${label}: legacy must be a boolean`);
   if (p.dlLabel !== undefined && !isText(p.dlLabel)) errors.push(`${label}: invalid download label`);
+  if (p.pageTitle !== undefined && !isText(p.pageTitle)) errors.push(`${label}: invalid page title`);
+  if (p.binaryDownloadLabel !== undefined && (p.kind !== 'Binary' || !isText(p.binaryDownloadLabel))) {
+    errors.push(`${label}: a direct download label requires a binary listing`);
+  }
   if (p.builtIn !== undefined && (typeof p.builtIn !== 'boolean' || p.type !== 'plugin')) {
     errors.push(`${label}: builtIn must be a boolean on a plug-in listing`);
   }
@@ -215,6 +219,10 @@ for (const file of fs.readdirSync(path.join(root, 'data/compatibility'))) {
     }
     if (record.install && (!['package', 'requirements', 'check'].every(key => isText(record.install[key])) ||
       !isTextList(record.install.steps) || !record.install.steps.length)) throw new Error('invalid installation guide');
+    const prerequisite = record.install?.prerequisite;
+    if (prerequisite !== undefined && (!isText(prerequisite?.label) || !isValidHttpUrl(prerequisite?.url))) {
+      throw new Error('invalid installation prerequisite link');
+    }
     if (record.workflow && (!isText(record.workflow.title) || !isText(record.workflow.result) ||
       !isTextList(record.workflow.steps) || !record.workflow.steps.length)) throw new Error('invalid example workflow');
     if (record.knownIssues !== undefined && !isTextList(record.knownIssues)) throw new Error('invalid known issues');

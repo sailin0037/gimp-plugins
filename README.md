@@ -25,7 +25,7 @@ The [upstream release monitor](https://github.com/sailin0037/gimp-plugins/action
 
 1. Add or update the entry in [data/plugins.json](data/plugins.json). Use a category ID from [data/categories.json](data/categories.json). Keep existing slugs stable so bookmarked links continue to work.
 2. Link to the GIMP extension itself. For a standalone application with a GIMP integration, list the dedicated plug-in. Keep cards text-only.
-3. Choose the format and record evidence for compatibility. Use [G’MIC-Qt](https://gimpplugins.com/plugins/gmic/) as an example of a listing with both a compiled download and version sources.
+3. Choose the format and record evidence for compatibility. Use [G’MIC-Qt](https://gimpplugins.com/plugins/gmic-plugin/) as an example of a listing with both a compiled download and version sources.
 4. Run `npm run build`, preview the listing and its category, then open a pull request. GitHub Actions validates the catalog and builds the site.
 
 | Field | What to record |
