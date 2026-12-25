@@ -1406,7 +1406,7 @@
     "url": "https://github.com/hexsian/smart-objects-gimp3.2",
     "dlUrl": "https://github.com/hexsian/smart-objects-gimp3.2/releases/tag/v2.0.0",
     "dlLabel": "GIMP release v2.0.0",
-    "pageTitle": "Smart Objects for GIMP 3.2+ – Download, Install & Photoshop-Style Layers",
+    "pageTitle": "Smart Objects for GIMP 3.2+ – Download, Install & Full Guide",
     "status3": "GIMP 3.2.8 for Windows, verified by us",
     "status210": "Requires GIMP 3.2+ (LinkLayer API)",
     "tags": [
@@ -1414,11 +1414,11 @@
       "linked-layers",
       "xcf",
       "non-destructive",
-      "embed",
+      "mockups",
       "filter-mask"
     ],
-    "desc": "Download Smart Objects for GIMP 3.2+. Embed or link layer contents, edit them in a separate tab, and keep every transform non-destructive. Free and open source.",
-    "about": "Smart Objects brings Photoshop-style Smart Objects to GIMP 3.2 and newer using GIMP’s native Gimp.LinkLayer API, persistent XCF parasites (Base64-wrapped zlib with SHA-256 verification and atomic I/O), and the automatic smart-object-watcher sync service. Embed or link layer contents, edit them in a separate tab with auto-sync, replace artwork without rebuilding compositions, and use the optional Filter Mask GEGL operations to gate multiple live filters with one paintable mask. We manually installed and tested v2.0.0 on GIMP 3.2.8 for Windows.",
+    "desc": "Download Smart Objects for GIMP 3.2+. Resize layers without losing quality, edit contents in a separate tab and replace artwork in mockups. Free, open source.",
+    "about": "Smart Objects brings the first complete Photoshop-style Smart Object workflow to GIMP 3.2 and newer. Built on GIMP’s native Gimp.LinkLayer API, persistent XCF parasites (Base64-wrapped zlib with SHA-256 verification and atomic I/O), and the automatic smart-object-watcher sync service, it lets you resize layers without losing quality, edit embedded or linked .xcf contents in a separate tab, swap artwork instantly in mockups with Replace Contents, and control multiple live filters with one paintable Filter Mask. We manually installed and verified v2.0.0 on GIMP 3.2.8 for Windows.",
     "feat": [
       "Non-destructive scale and rotate while preserving editable .xcf contents",
       "Embedded mode (portable compressed parasite) and Linked mode (live file + backup copy)",
@@ -1443,14 +1443,14 @@
         "url": "https://github.com/hexsian/smart-objects-gimp3.2/releases/tag/v2.0.0"
       },
       {
-        "label": "GIMP 3.2 release notes (LinkLayer API context)",
-        "url": "https://www.gimp.org/release-notes/"
+        "label": "GIMP 3.2 release notes (Link Layers & Rasterize)",
+        "url": "https://www.gimp.org/release-notes/gimp-3.2.html"
       }
     ],
     "related": [
-      "mesh-warp",
       "gegl-effects",
-      "puppet-warp"
+      "gmic",
+      "resynthesizer"
     ],
     "pythonFolder": "smart-objects",
     "releaseAssets": [
