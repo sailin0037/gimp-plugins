@@ -148,7 +148,7 @@
     ],
     "slug": "resynthesizer",
     "name": "Resynthesizer",
-    "author": "Lloyd Konneker / Paul Harrison",
+    "author": "Paul Harrison / Lloyd Konneker",
     "type": "plugin",
     "kind": "Source",
     "cat": "retouch",
@@ -165,45 +165,70 @@
     "upd": "2026-03-31",
     "lic": "GPL-3.0",
     "url": "https://github.com/bootchk/resynthesizer",
-    "dlUrl": "https://github.com/bootchk/resynthesizer",
-    "dlLabel": "Upstream project",
+    "dlUrl": "https://github.com/bootchk/resynthesizer/releases/tag/v3.0.1",
+    "dlLabel": "Official releases",
+    "pageTitle": "Resynthesizer for GIMP 3.2.8 – Download & Install | Heal Selection",
+    "status3": "GIMP 3.2.8 for Windows, verified by us",
     "tags": [
       "heal",
       "texture",
-      "content-aware"
+      "content-aware",
+      "object-removal",
+      "restoration"
     ],
-    "desc": "Remove unwanted objects and fill the gaps with texture from nearby areas.",
-    "about": "Resynthesizer fills a selection with texture sampled from nearby pixels. Use Heal Selection for small distractions on a textured background, or use texture transfer to fill an area from a separate sample.",
+    "desc": "Download and install Resynthesizer for GIMP 3.2.8 on Windows. Remove unwanted objects using Heal Selection, repair photos, and fill backgrounds with surrounding textures.",
+    "about": "Resynthesizer is a free, open-source texture synthesis plugin for GIMP, originally developed by Paul Harrison and maintained by Lloyd Konneker and contributors. Its popular Heal Selection feature acts as a free, offline alternative to Photoshop Content-Aware Fill—automatically removing unwanted objects, people, power lines, scratches, and blemishes by sampling surrounding textures. Official GitHub releases provide source code for GIMP 3; we also link an independently compiled Windows x64 community build from gimp-forum.net that we manually verified on GIMP 3.2.8.",
     "feat": [
-      "Heal Selection: erase objects with surrounding texture",
-      "Heal transparency and texture transfer",
-      "Uncrop: extend canvases with plausible content",
-      "Scriptable wrappers for batch cleanup"
+      "Heal Selection: remove unwanted objects, people, and distractions using surrounding texture",
+      "Heal Transparency: fill transparent regions using nearby image content",
+      "Photo restoration: repair scratches, dust marks, and small tears offline",
+      "Background extension (Uncrop, where companion plugins are bundled)",
+      "Texture synthesis and transfer from existing image samples",
+      "Local processing — no cloud AI or internet connection required",
+      "Free and open source (GPL-3.0), no subscription or activation key"
     ],
-    "note": "Use the GIMP 3 release from upstream. Install both the synthesis engine and the companion plug-ins for commands such as Heal Selection. The upstream wiki documents Linux Flatpak and macOS installation. The maintainer does not publish a tested Windows build in this repository.",
+    "note": "Copy all extracted plugin folders (resynthesizer plus the companion Script-Fu folders plug-in-heal-selection, plug-in-heal-transparency, and plug-in-resynth-controls) into your GIMP plug-ins folder and restart GIMP. The Windows x64 ZIP is a community build from gimp-forum.net (independent of the upstream GitHub repo) that we manually tested on GIMP 3.2.8. Linux Flatpak and macOS installation steps are documented in the upstream wiki.",
     "sources": [
       {
-        "label": "Resynthesizer release for GIMP 3",
+        "label": "Resynthesizer 3.0.1 release (GitHub)",
         "url": "https://github.com/bootchk/resynthesizer/releases/tag/v3.0.1",
         "versions": [
           "3.x"
         ]
       },
       {
-        "label": "Upstream installation notes",
-        "url": "https://github.com/bootchk/resynthesizer#installation"
+        "label": "Upstream GIMP 3 installation wiki",
+        "url": "https://github.com/bootchk/resynthesizer/wiki/Installing-Resynthesizer3-Plugins"
+      },
+      {
+        "label": "Windows x64 community build thread (gimp-forum.net)",
+        "url": "https://www.gimp-forum.net/Thread-Resynthesizer-for-Windows-Gimp-3"
       }
     ],
     "related": [
       "openfill",
-      "wavelet-decompose"
+      "wavelet-decompose",
+      "gmic"
     ],
     "releaseAssets": [
       {
         "label": "Download source ZIP",
         "url": "https://github.com/bootchk/resynthesizer/archive/refs/tags/v3.0.1.zip"
       }
-    ]
+    ],
+    "communityDownloads": [
+      {
+        "label": "Download Windows build (community)",
+        "url": "https://www.gimp-forum.net/attachment.php?aid=13634",
+        "source": "https://www.gimp-forum.net/Thread-Resynthesizer-for-Windows-Gimp-3"
+      }
+    ],
+    "screenshot": {
+      "alt": "GIMP 3.2.8 after running Resynthesizer Heal Selection to remove a person from a street photograph",
+      "width": 1280,
+      "height": 746,
+      "caption": "My GIMP 3.2.8 screenshot after manually installing Resynthesizer and running Heal Selection on a street photograph."
+    }
   },
   {
     "id": "bimp",

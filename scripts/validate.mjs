@@ -120,6 +120,13 @@ for (const p of plugins) {
     !p.sources.every((source) => isText(source?.label) && isValidHttpUrl(source?.url)))) {
     errors.push(`${label}: sources must contain labels and valid URLs`);
   }
+  if (p.communityDownloads !== undefined) {
+    if (!Array.isArray(p.communityDownloads) || !p.communityDownloads.length || !p.communityDownloads.every(file =>
+      isText(file?.label) && isValidHttpUrl(file.url) && /^https:\/\//i.test(file.url) &&
+      isValidHttpUrl(file.source) && /^https:\/\//i.test(file.source))) {
+      errors.push(`${label}: communityDownloads must contain label, https url, and https provenance source URL`);
+    }
+  }
   if (p.releaseAssets !== undefined) {
     const repo = isValidHttpUrl(p.url) && new URL(p.url);
     const githubRepo = repo?.hostname === 'github.com' && repo.origin + repo.pathname.replace(/\/$/, '');

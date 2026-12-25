@@ -1,0 +1,306 @@
+{
+  "slug": "resynthesizer",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "3.0.1",
+      "gimp": "3+",
+      "os": "Linux, macOS, source",
+      "result": "Official GitHub release provides Resynthesizer 3.0.1 source code for GIMP 3, with upstream wiki documentation for Linux Flatpak and macOS installation. The repository does not publish a tested Windows binary build.",
+      "source": "https://github.com/bootchk/resynthesizer/releases/tag/v3.0.1"
+    },
+    {
+      "type": "community",
+      "release": "3.0.1 (Windows x64 zip)",
+      "gimp": "3.2.4",
+      "os": "Windows",
+      "result": "Independently compiled Windows x64 community archive (resynthesizer.zip, attachment aid=13634) reported working on GIMP 3.2.4 by forum contributors, and manually verified working on GIMP 3.2.8 for Windows by us.",
+      "source": "https://www.gimp-forum.net/Thread-Resynthesizer-for-Windows-Gimp-3"
+    }
+  ],
+  "install": {
+    "package": "Community Windows x64 ZIP (resynthesizer.zip) or official GitHub source code (3.0.1)",
+    "requirements": "GIMP 3 (3.0 or 3.2+) is required—older GIMP 2.10 binaries and Python companion scripts do not work in GIMP 3. The Windows community ZIP includes the compiled engine and Script-Fu companion plugins.",
+    "downloadNote": "The Windows build is distributed independently of the upstream developer on gimp-forum.net. We personally downloaded, installed, and verified it on GIMP 3.2.8 for Windows. The official GitHub release archive contains source code that must be compiled before running as a native plugin.",
+    "steps": [
+      "Check your installed GIMP version via Help → About GIMP (we tested on GIMP 3.2.8 for Windows).",
+      "Download the community Windows x64 archive (resynthesizer.zip) using the button above, or follow the upstream wiki for Linux/macOS.",
+      "Extract the ZIP archive and keep all plugin folders and their files intact.",
+      "Open Edit → Preferences → Folders → Plug-Ins in GIMP, close GIMP completely, and copy all extracted plugin folders into your personal plug-ins directory.",
+      "Reopen GIMP, load a photograph, make a selection, and run Filters → Enhance → Heal Selection."
+    ],
+    "warning": "The Windows community ZIP is not a single-click installer and is independent of the official GitHub repository. Copy all four extracted folders (resynthesizer plus the companion Script-Fu folders) into your GIMP plug-ins folder—copying only resynthesizer.exe leaves Heal Selection missing.",
+    "sections": [
+      {
+        "heading": "Windows installation (GIMP 3.2 / 3.0)",
+        "paragraphs": [
+          "Download the community Windows x64 archive (resynthesizer.zip) from gimp-forum.net using the button above, then review the forum discussion if you want contributor notes.",
+          "Right-click the downloaded ZIP file and choose Extract All. Keep every plugin folder intact—the archive contains both the processing engine and the Script-Fu companion plugins required for Heal Selection and Heal Transparency.",
+          "Close GIMP completely. Copy all four extracted folders directly into your personal GIMP plug-ins folder (%APPDATA%\\GIMP\\3.2\\plug-ins\\ for GIMP 3.2 or %APPDATA%\\GIMP\\3.0\\plug-ins\\ for GIMP 3.0, or the exact path shown under Edit → Preferences → Folders → Plug-Ins)."
+        ],
+        "tree": "plug-ins/\n  plug-in-heal-selection/\n    plug-in-heal-selection.scm\n  plug-in-heal-transparency/\n    plug-in-heal-transparency.scm\n  plug-in-resynth-controls/\n    plug-in-resynth-controls.scm\n  resynthesizer/\n    resynthesizer.exe"
+      },
+      {
+        "heading": "Linux installation",
+        "paragraphs": [
+          "If you installed GIMP via Flatpak, check for the matching Resynthesizer extension: flatpak search Resynthesizer, then install with flatpak install flathub org.gimp.GIMP.Plugin.Resynthesizer (choosing the branch matching your GIMP runtime).",
+          "For manually compiled builds, install into ~/.config/GIMP/3.2/plug-ins/ (GIMP 3.2) or ~/.config/GIMP/3.0/plug-ins/ (GIMP 3.0) following the upstream installation wiki."
+        ]
+      },
+      {
+        "heading": "macOS installation",
+        "paragraphs": [
+          "Check the developer's macOS installation documentation for a compatible package and compilation instructions. Standard user plug-in directories are ~/Library/Application Support/GIMP/3.2/plug-ins/ and ~/Library/Application Support/GIMP/3.0/plug-ins/. Confirm your active folder in GIMP Preferences."
+        ]
+      },
+      {
+        "heading": "Recommended Heal Selection settings",
+        "paragraphs": [
+          "The best sampling width depends on image resolution, object size, and surrounding textures. Treat these values as starting points—higher-resolution photos may need wider sampling, though overly wide values can pull in unrelated textures and slow processing."
+        ],
+        "list": [
+          "Small dust particles: 10–20 pixels",
+          "Skin blemishes: 10–30 pixels",
+          "Thin power lines: 20–40 pixels",
+          "Small unwanted objects: 30–60 pixels",
+          "Objects on grass or sand: 50–100 pixels",
+          "Larger image repairs: 100–200 pixels"
+        ]
+      },
+      {
+        "heading": "Where Resynthesizer works best",
+        "list": [
+          "Excellent: grass, sand and beaches, plain walls",
+          "Very good: clouds and sky, concrete and pavement",
+          "Good: skin blemishes, repeating textures",
+          "Variable or challenging: water surfaces, complex buildings, faces and facial features, detailed text, large missing objects"
+        ]
+      },
+      {
+        "heading": "More editing workflows",
+        "list": [
+          "Remove a person from a photo: duplicate the layer, select the person and their shadow with the Free Select Tool (F), run Filters → Enhance → Heal Selection, then clean up edges with the Clone Tool.",
+          "Remove power lines: work in short sections along the wire with a small margin so nearby buildings and trees stay sharp.",
+          "Restore old photos: zoom in, select individual scratches, dust marks, or small tears, apply Heal Selection, and finish fine detail with the Heal Tool.",
+          "Fill transparent areas: select the layer and run Filters → Enhance → Heal Transparency (included in the tested Windows archive).",
+          "Extend a background (Uncrop): available when the Uncrop companion plugin is included in your installed package—not bundled in the minimal Windows community archive above."
+        ]
+      },
+      {
+        "heading": "Resynthesizer vs alternatives",
+        "list": [
+          "vs Photoshop Content-Aware Fill: both remove objects by sampling surrounding textures and run locally. Photoshop adds a dedicated sampling workspace; Resynthesizer is free, open source, and runs directly inside GIMP.",
+          "vs GIMP Heal Tool: Resynthesizer automatically reconstructs larger selections without manual source picking. GIMP's built-in Heal Tool is better for precise skin retouching and final touch-ups.",
+          "vs G'MIC-Qt: Resynthesizer specializes in texture-based object removal. G'MIC-Qt adds 650+ filters for denoising, sharpening, color grading, and artistic effects—you can install both."
+        ]
+      }
+    ],
+    "check": "Restart GIMP, open a photograph, select a small area with the Free Select Tool (F), and run Filters → Enhance → Heal Selection (or press / and search for Heal Selection)."
+  },
+  "workflow": {
+    "title": "How to remove unwanted objects in GIMP using Resynthesizer",
+    "steps": [
+      "Open your photograph in GIMP and right-click the image layer → Duplicate Layer so the original stays untouched.",
+      "Select the Free Select Tool (press F) and draw around the unwanted object, leaving a small margin and including any unwanted shadows.",
+      "Open Filters → Enhance → Heal Selection (or press / and search for Heal Selection).",
+      "Adjust the sampling width based on how much surrounding texture Resynthesizer should examine (start with defaults or 30–60 px for small objects).",
+      "Click OK and wait for texture synthesis to complete, then press Ctrl + Shift + A to deselect.",
+      "Zoom in to inspect for repeated patterns, faint edges, or remaining shadows. Use GIMP's Clone or Heal Tool for small final touch-ups."
+    ],
+    "result": "The selected object is seamlessly replaced with surrounding background texture—processed completely offline inside GIMP without uploading your image."
+  },
+  "knownIssues": [
+    "Heal Selection missing from Filters → Enhance: make sure you copied all four extracted folders (including plug-in-heal-selection/), not just resynthesizer.exe.",
+    "Resynthesizer missing after installation: verify you copied the folders into the plug-ins path shown in GIMP Preferences and restarted GIMP.",
+    "Download contains only source files: the official GitHub archive requires compilation; Windows users can use the precompiled community ZIP linked above.",
+    "GIMP 2.10 version fails in GIMP 3: GIMP 2.10 binaries and Python scripts are incompatible—install a GIMP 3 build.",
+    "Heal Selection is greyed out: open an image, select an editable layer, and create an active selection first.",
+    "Repeated patterns or faint outlines: adjust the sampling width, expand the selection slightly to include shadows, or process complex objects in smaller sections.",
+    "Processing takes too long: reduce the selected area or lower the sampling width on high-resolution images.",
+    "Uncrop not visible: availability depends on your package; the minimal Windows community ZIP above includes Heal Selection, Heal Transparency, and resynth-controls."
+  ],
+  "tested": [
+    {
+      "release": "3.0.1 (community Windows x64 zip)",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-25",
+      "passed": true,
+      "result": "Confirmed working on GIMP 3.2.8 for Windows. It is not a single-click installer—you have to manually copy and paste the plugin folders into your GIMP plug-ins folder. The results were mind-blowing—shockingly good object removal—making it a must-install plugin for GIMP. Verified by kraven0037."
+    }
+  ],
+  "faq": [
+    {
+      "group": "Installation and compatibility",
+      "items": [
+        {
+          "q": "Does Resynthesizer work with GIMP 3?",
+          "a": "Yes. Resynthesizer 3.0 and newer releases were updated for GIMP 3 compatibility. Installation requirements depend on your operating system and chosen package."
+        },
+        {
+          "q": "Does Resynthesizer work with GIMP 3.2.8?",
+          "a": "Yes. We manually installed and tested the community Windows x64 build (resynthesizer.zip, based on 3.0.1) on GIMP 3.2.8 for Windows on December 25, 2026, and confirmed Heal Selection works properly."
+        },
+        {
+          "q": "Where can I download Resynthesizer for GIMP 3?",
+          "a": "The official source code is hosted on GitHub. Windows users can also use the community-compiled x64 ZIP linked above from gimp-forum.net, which we tested on GIMP 3.2.8."
+        },
+        {
+          "q": "How do I install Resynthesizer on Windows 11?",
+          "a": "Download the community Windows ZIP, extract all files, and copy all four extracted folders (resynthesizer, plug-in-heal-selection, plug-in-heal-transparency, and plug-in-resynth-controls) into %APPDATA%\\GIMP\\3.2\\plug-ins\\. Restart GIMP and look under Filters → Enhance → Heal Selection."
+        },
+        {
+          "q": "Where is the Resynthesizer plugin folder in Windows?",
+          "a": "Open GIMP and go to Edit → Preferences → Folders → Plug-Ins. For standard GIMP 3.2 installs it is %APPDATA%\\GIMP\\3.2\\plug-ins\\, and for GIMP 3.0 it is %APPDATA%\\GIMP\\3.0\\plug-ins\\."
+        },
+        {
+          "q": "Do I need to extract the Resynthesizer ZIP file?",
+          "a": "Yes. Extract the archive completely before copying the plugin folders into your GIMP plug-ins directory."
+        },
+        {
+          "q": "Why does the GitHub download contain source code instead of an installer?",
+          "a": "The official GitHub repository distributes source code that must be compiled into native binaries. Windows users who do not want to compile it can use the precompiled community ZIP linked above."
+        },
+        {
+          "q": "Do I need Python to use Resynthesizer in GIMP 3?",
+          "a": "No. The GIMP 3 companion plugins (Heal Selection, Heal Transparency, and resynth-controls) use Script-Fu (.scm) scripts. Older tutorials mentioning Python scripts apply to GIMP 2.10."
+        },
+        {
+          "q": "Can I install the GIMP 2.10 version of Resynthesizer in GIMP 3?",
+          "a": "No. GIMP 2.10 binaries and Python companion scripts are generally incompatible with GIMP 3. Use a GIMP 3 build."
+        },
+        {
+          "q": "Is Resynthesizer available for Linux?",
+          "a": "Yes. Linux users can install the Flatpak extension (org.gimp.GIMP.Plugin.Resynthesizer) when compatible with their GIMP runtime, or compile from source into ~/.config/GIMP/3.2/plug-ins/."
+        },
+        {
+          "q": "Is Resynthesizer available for macOS?",
+          "a": "The upstream wiki documents macOS installation steps. Package availability depends on your macOS version, CPU architecture, and installed GIMP release."
+        }
+      ]
+    },
+    {
+      "group": "How to use Resynthesizer",
+      "items": [
+        {
+          "q": "Where is Heal Selection in GIMP?",
+          "a": "After installing both the Resynthesizer engine and companion plugins, open Filters → Enhance → Heal Selection. You can also press / and search for Heal Selection."
+        },
+        {
+          "q": "Does GIMP have Content-Aware Fill?",
+          "a": "Yes, via Resynthesizer's Heal Selection filter, which automatically fills selected areas using surrounding image textures."
+        },
+        {
+          "q": "How do I remove unwanted objects from a photograph in GIMP?",
+          "a": "Select the unwanted object with the Free Select Tool (F), open Filters → Enhance → Heal Selection, adjust the sampling width if needed, and click OK."
+        },
+        {
+          "q": "Can Resynthesizer remove people from photographs?",
+          "a": "Yes. Select the person and their shadow, then run Heal Selection. It works best against consistent textures such as pavement, grass, sand, or walls."
+        },
+        {
+          "q": "Can I remove power lines using Resynthesizer?",
+          "a": "Yes. Select short sections of the wire with a small margin and apply Heal Selection repeatedly for cleaner results around buildings or trees."
+        },
+        {
+          "q": "Can Resynthesizer remove scratches from old photographs?",
+          "a": "Yes. Zoom in, select individual scratches or dust marks, and apply Heal Selection to rebuild them from nearby texture."
+        },
+        {
+          "q": "Can I remove skin blemishes using Resynthesizer?",
+          "a": "Yes. Use a small sampling width (10–30 px) for small blemishes, and finish fine portrait work with GIMP's built-in Heal Tool."
+        },
+        {
+          "q": "Can Resynthesizer fill transparent areas?",
+          "a": "Yes. Run Filters → Enhance → Heal Transparency when the plug-in-heal-transparency companion plugin is installed."
+        },
+        {
+          "q": "Can Resynthesizer extend an image background?",
+          "a": "Yes, using the Uncrop companion plugin when included in your installed Resynthesizer package. Note that the minimal Windows community ZIP linked above includes Heal Selection, Heal Transparency, and resynth-controls without Uncrop."
+        },
+        {
+          "q": "Does Resynthesizer use artificial intelligence?",
+          "a": "No. Resynthesizer uses local texture-synthesis algorithms rather than generative AI or cloud services."
+        },
+        {
+          "q": "Can Resynthesizer generate completely new objects?",
+          "a": "No. It reconstructs selected regions from existing nearby pixels—it is built for object removal and repair, not text-to-image generation."
+        },
+        {
+          "q": "Can I use Resynthesizer without an internet connection?",
+          "a": "Yes. Everything runs locally on your computer after installation."
+        },
+        {
+          "q": "Will Resynthesizer permanently change my original photograph?",
+          "a": "It modifies the active layer. Duplicate your layer first and export under a new filename to keep your original photo safe."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting and common problems",
+      "items": [
+        {
+          "q": "Why is Resynthesizer not showing up in GIMP?",
+          "a": "Common causes include installing a GIMP 2.10 build, downloading source code instead of binaries, copying files into the wrong plug-ins folder, omitting companion plugin folders, nesting an extra folder, or forgetting to restart GIMP."
+        },
+        {
+          "q": "Why is Heal Selection missing from the Filters menu?",
+          "a": "Heal Selection requires the plug-in-heal-selection companion folder in addition to resynthesizer/resynthesizer.exe. Make sure all extracted folders are inside plug-ins/."
+        },
+        {
+          "q": "Why is Heal Selection greyed out?",
+          "a": "Make sure an image is open, an editable layer is selected, and you have an active selection around the area to heal."
+        },
+        {
+          "q": "Why does Resynthesizer show a plugin execution error?",
+          "a": "The engine binary may be missing, incompatible with your GIMP version, or mismatched with its companion scripts. Reinstall all folders together from the same package."
+        },
+        {
+          "q": "Why does Resynthesizer leave repeated patterns?",
+          "a": "Try adjusting the sampling width or healing smaller areas separately so the sampler has cleaner nearby texture."
+        },
+        {
+          "q": "Why does the removed object leave a visible outline?",
+          "a": "Expand your selection slightly to include the object's edge and shadow before running Heal Selection again."
+        },
+        {
+          "q": "Why is Resynthesizer running slowly?",
+          "a": "Large selections, high-resolution images, and wide sampling widths increase processing time. Work on smaller sections or lower the sampling width."
+        },
+        {
+          "q": "How do I improve Heal Selection results?",
+          "a": "Select the full object plus its shadow with a small margin, avoid unrelated nearby textures, process complex areas in smaller pieces, and polish edges with the Clone Tool."
+        },
+        {
+          "q": "How do I update Resynthesizer?",
+          "a": "Close GIMP, back up your existing Resynthesizer folders, and replace both the engine and companion folders from the updated matching package."
+        },
+        {
+          "q": "How do I uninstall Resynthesizer?",
+          "a": "Close GIMP, delete the resynthesizer and plug-in-heal-*/plug-in-resynth-controls folders from your plug-ins directory, and restart GIMP."
+        }
+      ]
+    },
+    {
+      "group": "General questions",
+      "items": [
+        {
+          "q": "Is Resynthesizer free to use?",
+          "a": "Yes. Resynthesizer is free, open-source software licensed under GPL-3.0."
+        },
+        {
+          "q": "Is Resynthesizer a good alternative to Photoshop Content-Aware Fill?",
+          "a": "Yes. For removing unwanted objects, repairing scratches, and filling simple textured backgrounds inside GIMP, Resynthesizer is a strong free alternative."
+        },
+        {
+          "q": "Is Resynthesizer better than the Clone Tool?",
+          "a": "Resynthesizer is faster for automatically filling larger selections; the Clone Tool gives tighter manual control. Combining both gives the best results."
+        },
+        {
+          "q": "Is Resynthesizer worth installing?",
+          "a": "Yes. After hands-on testing on GIMP 3.2.8 for Windows, it is one of our must-install plugins for photography cleanup and object removal."
+        }
+      ]
+    }
+  ]
+}
