@@ -1,0 +1,252 @@
+{
+  "slug": "smart-objects",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v2.0.0",
+      "gimp": "3.2+",
+      "os": "Windows, Linux, macOS",
+      "result": "Built on GIMP 3.2's native Gimp.LinkLayer API with persistent XCF parasites (zlib + Base64, SHA-256 verified, atomic I/O) and background smart-object-watcher extension. Prebuilt v2.0.0 release ZIPs provided for Windows and Linux.",
+      "source": "https://github.com/hexsian/smart-objects-gimp3.2/releases/tag/v2.0.0"
+    }
+  ],
+  "install": {
+    "package": "Prebuilt Windows/Linux ZIP (v2.0.0) or repo installers (install.bat / install.sh)",
+    "requirements": "Requires GIMP 3.2 or newer (uses the Gimp.LinkLayer API introduced in GIMP 3.2; will not load in GIMP 3.0 or 2.10). Python 3 is bundled with GIMP 3.2. Optional Filter Mask requires matching smart-fx-begin and smart-fx-end GEGL libraries.",
+    "downloadNote": "We manually installed and verified Smart Objects v2.0.0 on GIMP 3.2.8 for Windows (all 15 Layer → Smart Object commands confirmed). Note: v2.0.0 release ZIPs contain manual copy-paste folders; install.bat / install.sh are in the full GitHub repository.",
+    "steps": [
+      "Confirm you are running GIMP 3.2 or newer (Help → About GIMP). It will not load in GIMP 3.0 or 2.10.",
+      "Download smart-objects-windows.zip or smart-objects-linux.zip above (or clone the GitHub repo to use install.bat / install.sh).",
+      "Extract and copy smart-objects/ (and optionally smart-filter-mask-guard/) into your GIMP 3.2 plug-ins folder; mark smart-objects.py executable on Linux/macOS.",
+      "Optional (for Filter Mask): copy smart-fx-begin and smart-fx-end (.dll on Windows, .so on Linux) into gegl-0.4/plug-ins/, and remove any old standalone smart-filter-mask/ folder.",
+      "Restart GIMP and check Layer → Smart Object (and Help → Plug-in Browser for smart-object-watcher)."
+    ],
+    "warning": "Smart Objects requires GIMP 3.2 or newer for the Gimp.LinkLayer API—it will not load in GIMP 3.0 or 2.10. Always install smart-fx-begin and smart-fx-end from the same release build, and remove any old standalone smart-filter-mask/ folder.",
+    "sections": [
+      {
+        "heading": "Verified Windows ZIP layout (v2.0.0)",
+        "paragraphs": [
+          "The v2.0.0 Windows ZIP contains the Python plug-in (with Vietnamese and German locales), the optional guard plug-in, and the optional Filter Mask GEGL DLLs:"
+        ],
+        "tree": "%APPDATA%\\GIMP\\3.2\\plug-ins\\\n  smart-objects\\\n    smart-objects.py\n    locale\\...\n  smart-filter-mask-guard\\        (optional)\n    smart-filter-mask-guard.py\n\n%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\  (optional, Filter Mask)\n  smart-fx-begin.dll\n  smart-fx-end.dll"
+      },
+      {
+        "heading": "Quick repo installer (Linux / macOS / Windows)",
+        "paragraphs": [
+          "If you clone or download the full GitHub repository, you can run ./install.sh (or ./install.sh --uninstall) on Linux/macOS, or double-click install.bat / run .\\install.ps1 (or -Uninstall) on Windows. The installers auto-detect native, Flatpak, Snap, macOS, and Windows plug-in folders."
+        ]
+      },
+      {
+        "heading": "Manual Linux / macOS note",
+        "paragraphs": [
+          "On Linux and macOS, make the Python entry script executable: chmod +x ~/.config/GIMP/3.2/plug-ins/smart-objects/smart-objects.py (adjust the path for Flatpak or macOS). Place smart-fx-begin.so and smart-fx-end.so in ~/.local/share/gegl-0.4/plug-ins/ (Flatpak isolated data: ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/; macOS: ~/Library/Application Support/gegl-0.4/plug-ins/)."
+        ]
+      },
+      {
+        "heading": "Complete Layer → Smart Object commands",
+        "list": [
+          "Convert to Smart Object (Embedded): stores contents inside the parent .xcf as a compressed Base64-wrapped zlib parasite (SHA-256 verified, single source of truth).",
+          "Convert to Linked Smart Object: saves contents as an external .xcf (live source) plus an embedded portable backup parasite.",
+          "Edit Contents: opens the contents file in a separate tab; save (Ctrl + S) and smart-object-watcher auto-syncs within 1–3 seconds.",
+          "Replace Contents...: swaps artwork (.xcf, .png, .jpg, .svg, etc.) and switches to Linked mode while keeping transforms/masks intact.",
+          "Relink to File...: points to a moved file while preserving current mode (Embedded stays Embedded, Linked stays Linked).",
+          "Make Unique: detaches a shared instance into its own contents file.",
+          "Export Contents... / Embed Linked Data / Unembed (Convert to Linked): export or toggle storage mode anytime.",
+          "New Smart Object via Copy: independent duplicate preserving non-destructive transforms, masks, and layer effects.",
+          "Convert to Layers (Unpack): restores internal layers as an editable group without flattening (note: outer Smart Object transforms are not transferred).",
+          "Save & Sync Smart Objects / Smart Object Info / Cleanup Unused Files: force-sync & save, inspect LINKED/EMBEDDED + OK/MISSING status, or safely trash orphaned files on saved projects.",
+          "Filter Mask (Add / Sync / Remove): one disabled-mask paint surface gating every non-destructive filter between Smart Filter Begin and Smart Filter End."
+        ]
+      },
+      {
+        "heading": "How it works under the hood",
+        "list": [
+          "Native Gimp.LinkLayer + persistent XCF parasites (gimp-smart-obj-src and gimp-smart-obj-meta) with atomic temp-file writes and SHA-256 integrity checks.",
+          "Background smart-object-watcher polls every 1 s when active and relaxes to 3 s when idle; auto-restores embedded/backup copies when opened on another machine.",
+          "Filter Mask writes changed regions to a compact .hxm cache file (25 ms tick while painting, 400 ms at rest) so brush strokes update in near real time.",
+          "Debug env vars: SMART_FILTER_MASK_DEBUG=1, HEXSIAN_FX_DEBUG=1, SMART_FILTER_MASK_WINDOW=0, SMART_FILTER_MASK_LIVE=0."
+        ]
+      },
+      {
+        "heading": "Smart Objects vs built-in GIMP 3.2 link layers vs Photoshop",
+        "list": [
+          "vs Built-in link layers (File → Open as Link Layer): GIMP 3.2 link layers only reference external files. This plugin adds embedded portable contents, Edit Contents auto-sync, Replace/Relink/Make Unique, unpack to editable group, cross-machine restore, and a shared Filter Mask.",
+          "vs Photoshop Smart Objects: matches non-destructive transforms, embedded/linked modes, Edit/Replace Contents, Make Unique, and shared Filter Mask—free and open source (GPL-3.0), without Adobe cloud libraries."
+        ]
+      },
+      {
+        "heading": "Best practices & workflows",
+        "list": [
+          "Reusable logos: use Linked Smart Objects pointing at one logo.xcf; edit once to refresh every open composition, or use Make Unique for variants.",
+          "Mockups: use Replace Contents... to swap screenshots while keeping transforms, masks, and shadows intact.",
+          "Sharing / archiving: use Embed Linked Data or Save & Sync Smart Objects + Smart Object Info first so nothing is MISSING.",
+          "Non-XCF contents (.png, .jpg, .svg): use File → Overwrite (not Save) in the contents tab so the link updates.",
+          "Flatten permanently: use GIMP's built-in Layer → Rasterize."
+        ]
+      }
+    ],
+    "check": "Open an image in GIMP 3.2+, verify Layer → Smart Object appears (and right-click a layer in the Layers dock), and confirm smart-object-watcher is listed in Help → Plug-in Browser."
+  },
+  "workflow": {
+    "title": "How to edit Smart Object contents & apply a shared Filter Mask",
+    "steps": [
+      "Right-click a layer in the Layers dock and choose Smart Object → Convert to Smart Object (embedded) or Convert to Linked Smart Object.",
+      "Scale or rotate freely—the underlying contents file stays untouched.",
+      "Right-click the Smart Object → Edit Contents, make edits in the new tab, and press Ctrl + S. Wait 2–3 seconds for smart-object-watcher to sync the parent (or run Save & Sync Smart Objects).",
+      "For a shared Filter Mask: run Layer → Smart Object → Filter Mask → Add Filter Mask, add live filters (e.g. Gaussian Blur or Curves) between Begin and End, select the layer mask, and paint black to hide or white to reveal."
+    ],
+    "result": "Your composition updates automatically when contents are saved, and one paintable mask gates every non-destructive filter placed between Smart Filter Begin and End."
+  },
+  "knownIssues": [
+    "Commands missing from menus: confirm GIMP 3.2 or newer—Gimp.LinkLayer is unavailable in GIMP 3.0 and 2.10.",
+    "Manual Linux/macOS install not loading: ensure smart-objects.py is executable (chmod +x).",
+    "Contents edits not showing immediately: wait 2–3 seconds for the debounced watcher tick, or run Layer → Smart Object → Save & Sync Smart Objects.",
+    "Non-XCF contents (.png, .jpg, .svg) not updating: use File → Overwrite instead of Save in the contents tab.",
+    "Add Filter Mask reports missing operations: install matching smart-fx-begin and smart-fx-end libraries from the same release into gegl-0.4/plug-ins/ and restart GIMP.",
+    "Filter added after Smart Filter End is not masked: select the mask or run Sync Filter Mask to move End back on top.",
+    "Watcher killed after Undo History jump: install the optional smart-filter-mask-guard plugin to auto-restart it (the 'returned no return values' message is harmless).",
+    "Convert to Layers (Unpack) loses outer transforms: expected limitation—layers restore at their original internal size; a notice lets you Ctrl + Z.",
+    "Smart Object shows MISSING status: use Relink to File... to point it at the moved file.",
+    "Old standalone smart-filter-mask/ folder present: remove it to avoid duplicate PDB command registration.",
+    "Cleanup Unused Files on unsaved images: unsaved projects share the global gimp-smart-objects/ folder—run Cleanup on saved projects only."
+  ],
+  "tested": [
+    {
+      "release": "v2.0.0",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-25",
+      "passed": true,
+      "result": "Confirmed working on GIMP 3.2.8 for Windows. All Layer → Smart Object menu commands loaded cleanly (screenshot captured). Verified by sailin0037."
+    }
+  ],
+  "faq": [
+    {
+      "group": "Installation and compatibility",
+      "items": [
+        {
+          "q": "What is Smart Objects for GIMP?",
+          "a": "A free, open-source plugin by Hexsian bringing Photoshop-style Smart Objects to GIMP 3.2+: embedded or linked .xcf contents, non-destructive transforms, Edit/Replace Contents auto-sync, and an optional shared Filter Mask."
+        },
+        {
+          "q": "Is Smart Objects free?",
+          "a": "Yes. It is released under GPL-3.0, and your own artwork requires no attribution."
+        },
+        {
+          "q": "Does Smart Objects work with GIMP 3.2?",
+          "a": "Yes—and GIMP 3.2 or newer is required because it uses the native Gimp.LinkLayer API. It will not load in GIMP 3.0 or 2.10."
+        },
+        {
+          "q": "Does Smart Objects work with GIMP 3.2.8?",
+          "a": "Yes. We manually installed and tested v2.0.0 on GIMP 3.2.8 for Windows on December 25, 2026, and confirmed the full Layer → Smart Object menu loads cleanly."
+        },
+        {
+          "q": "Does GIMP have Smart Objects natively?",
+          "a": "GIMP 3.2 introduced native link layers (File → Open as Link Layer) for basic external linking. This plugin builds on that API to add embedded portability, Edit Contents auto-sync, Replace/Relink/Make Unique, unpack to editable layers, and a shared Filter Mask."
+        },
+        {
+          "q": "Where do I download Smart Objects?",
+          "a": "Use the direct v2.0.0 Windows or Linux ZIP download buttons above, or visit github.com/hexsian/smart-objects-gimp3.2."
+        },
+        {
+          "q": "Does Smart Objects require Python?",
+          "a": "Yes, using the Python 3 environment already bundled with standard GIMP 3.2 installations."
+        },
+        {
+          "q": "Does Smart Objects work on Windows, Linux, and macOS?",
+          "a": "Yes. Prebuilt v2.0.0 ZIPs cover Windows and Linux, and the repository installers (install.sh / install.bat) detect native, Flatpak, Snap, macOS, and Windows plug-in folders."
+        },
+        {
+          "q": "Where are Smart Object commands located?",
+          "a": "Under Layer → Smart Object and in the Layers dock right-click menu. Filter Mask commands sit under Layer → Smart Object → Filter Mask."
+        },
+        {
+          "q": "How do I uninstall Smart Objects?",
+          "a": "Run ./install.sh --uninstall (Linux/macOS) or .\\install.ps1 -Uninstall (Windows), or delete the smart-objects/, smart-filter-mask-guard/, and smart-fx-* files manually."
+        }
+      ]
+    },
+    {
+      "group": "Usage and workflow",
+      "items": [
+        {
+          "q": "How do I update a logo across multiple compositions?",
+          "a": "Use Convert to Linked Smart Object pointing at the same logo.xcf in each design. Edit logo.xcf once—every open design refreshes via smart-object-watcher."
+        },
+        {
+          "q": "How do I send a project to another computer?",
+          "a": "Use Embedded Smart Objects (or Linked, which also keeps a portable backup parasite). Contents extract automatically when opened on the other machine."
+        },
+        {
+          "q": "What file formats can Smart Object contents be?",
+          "a": ".xcf is native for full multi-layer editing. Replace Contents also accepts .png, .jpg, .svg, and other formats (use File → Overwrite instead of Save when editing non-XCF files)."
+        },
+        {
+          "q": "Can a Smart Object contain multiple layers and groups?",
+          "a": "Yes. Converting a multi-layer selection packages the entire layer tree inside the contents .xcf."
+        },
+        {
+          "q": "Can I convert text layers to Smart Objects?",
+          "a": "Yes—text stays editable inside the contents file."
+        },
+        {
+          "q": "Can I paint directly on a Smart Object?",
+          "a": "No—painting requires rasterizing (Layer → Rasterize), which ends the smart workflow. Use Edit Contents instead."
+        },
+        {
+          "q": "Do Smart Objects work with GIMP’s non-destructive filters?",
+          "a": "Yes. Because each Smart Object is a native Gimp.LinkLayer, GIMP 3.2’s live filters, masks, and transforms work normally on it."
+        },
+        {
+          "q": "Does the Filter Mask replace normal layer masks?",
+          "a": "No. It uses a disabled layer mask strictly as a paint surface gating all filters between Smart Filter Begin and Smart Filter End."
+        },
+        {
+          "q": "Why must smart-fx-begin and smart-fx-end come from the same build?",
+          "a": "The two GEGL operations communicate via a shared in-memory tag; always update both together from the same release."
+        },
+        {
+          "q": "What happens if I delete the contents file manually?",
+          "a": "On the next open/restore pass, the plugin extracts the embedded parasite copy (or linked backup) and relinks automatically. If none exists, it prompts you to Relink to File..."
+        },
+        {
+          "q": "Does it work if I move my project folder to another drive?",
+          "a": "Usually yes—linked mode resolves basenames across Windows and POSIX paths and checks the local smart objects/ folder automatically."
+        },
+        {
+          "q": "Does Smart Objects need an internet connection?",
+          "a": "No. Everything runs locally offline."
+        },
+        {
+          "q": "What languages is the plugin translated into?",
+          "a": "The v2.0.0 package ships with Vietnamese and German translations under locale/."
+        }
+      ]
+    },
+    {
+      "group": "Technical and troubleshooting",
+      "items": [
+        {
+          "q": "What is the smart-object-watcher process?",
+          "a": "A persistent GIMP extension that watches contents files (1 s active / 3 s idle), syncs XCF parasites atomically with SHA-256 verification, restores missing files on open, and drives Filter Mask live previews."
+        },
+        {
+          "q": "Why does GIMP sometimes show 'returned no return values'?",
+          "a": "A harmless message from the optional smart-filter-mask-guard plugin restarting the watcher after an Undo History jump."
+        },
+        {
+          "q": "Why are my unpacked layers the wrong size?",
+          "a": "Convert to Layers (Unpack) does not transfer outer non-destructive transforms on the Smart Object itself; layers unpack at their original internal dimensions."
+        },
+        {
+          "q": "Does embedded mode make .xcf files larger?",
+          "a": "Yes—embedded contents are zlib-compressed and Base64-encoded (~33% overhead on the compressed stream to avoid PyGI’s parasite byte limit). Use Linked mode for large repeated photos."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested Smart Objects?",
+          "a": "Yes. We manually installed and tested v2.0.0 on GIMP 3.2.8 for Windows on December 25, 2026, confirming the full Layer → Smart Object menu loads cleanly."
+        }
+      ]
+    }
+  ]
+}
