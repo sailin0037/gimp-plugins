@@ -753,7 +753,74 @@ writeFile('404.html', layout({
 }));
 
 // 8. sitemap.xml & robots.txt
-writeFile('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+writeFile('robots.txt', `# ============================================================
+# robots.txt — gimpplugins.com
+# Policy: FULL OPEN — every bot, every page, no restrictions.
+# Last updated: 2026-12-25
+# ============================================================
+
+# ---------------- ALL BOTS: EVERYTHING ALLOWED ----------------
+User-agent: *
+Allow: /
+
+# ---------------- AI SEARCH BOTS (explicit allow) ----------------
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# ---------------- AI TRAINING BOTS (explicit allow) ----------------
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# ---------------- GOOGLE TOOLS ----------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# ---------------- OTHERS ----------------
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# ---------------- SITEMAPS ----------------
+Sitemap: ${SITE_URL}/sitemap.xml
+`);
 writeFile(`${INDEXNOW_KEY}.txt`, `${INDEXNOW_KEY}\n`);
 
 // 9. Hosting headers & redirects (Cloudflare Pages / Netlify compatible)
