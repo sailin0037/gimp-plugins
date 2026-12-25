@@ -840,14 +840,14 @@
       "layers",
       "export"
     ],
-    "desc": "Convert image files to any file format provided by GIMP Export layers as separate images Export images opened in GIMP any img formate we needed",
-    "about": "Convert image files to any file format provided by GIMP Export layers as separate images Export images opened in GIMP any img formate we needed",
+    "desc": "Convert image files to any format supported by GIMP, export layers as separate images, and export open images in any format you need.",
+    "about": "Convert image files to any format supported by GIMP, export layers as separate images, and export open images in any format you need.",
     "feat": [
       "Convert folders of images to formats available in GIMP",
       "Resize, crop, rename or watermark multiple images",
       "Export layers and filter which layers are included"
     ],
-    "note": "Batcher requires GIMP 3.0.0 or later. For GIMP 3.2 or later, you must install Batcher 1.2.2 or later. if paste batcher.py directly in plugins folder of gimp it will not show up in menu gimp just ignores it",
+    "note": "Batcher requires GIMP 3.0.0 or later. For GIMP 3.2 or later, you must install Batcher 1.2.2 or later. If you paste batcher.py directly into the GIMP plug-ins folder, it will not show up in the menu — GIMP simply ignores it.",
     "sources": [
       {
         "label": "Installation and version requirements",
@@ -874,7 +874,7 @@
         "url": "https://github.com/kamilburda/batcher/releases/download/1.2.10/batcher-1.2.10.zip"
       }
     ],
-    "pageTitle": "Batcher - Batch image processing plug-in for GIMP | img formate conversion plugin for gimp 3,3.2.8"
+    "pageTitle": "Batcher - Batch image processing plug-in for GIMP | Image format conversion plugin for GIMP 3 & 3.2.8"
   },
   {
     "id": "photoflow",

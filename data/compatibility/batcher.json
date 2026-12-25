@@ -80,7 +80,7 @@
         ]
       }
     ],
-    "warning": "if paste batcher.py directly in plugins folder of gimp it will not show up in menu gimp just ignores it",
+    "warning": "If you paste batcher.py directly into the GIMP plug-ins folder, it will not show up in the menu — GIMP simply ignores it.",
     "check": "Open File → Batch Convert and confirm you can add a sample image."
   },
   "workflow": {
@@ -106,7 +106,7 @@
       "os": "Windows",
       "date": "2026-12-24",
       "passed": true,
-      "result": "me tested it manually confirmed working on gimp 3.2.8 windows — batcher is really usefull to convert imgs loacally and this has been working great teasted by kraven0037"
+      "result": "Manually tested and confirmed working on GIMP 3.2.8 (Windows). Batcher is really useful for converting images locally and works great. Tested by kraven0037."
     }
   ],
   "faq": [
