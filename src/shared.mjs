@@ -183,7 +183,11 @@ export function installOptionsFor(p, osKey) {
   if (p.kind === 'GEGL' || p.geglFilter) {
     rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: p.geglPaths?.[osKey] || set.gegl });
     if (osKey === 'windows' && !p.geglPaths?.windows) {
-      rows.push({ label: 'Expanded AppData path', path: 'C:\\Users\\%USERNAME%\\AppData\\Local\\gegl-0.4\\plug-ins\\' });
+      rows.push({ label: 'Expanded AppData path (GEGL)', path: 'C:\\Users\\%USERNAME%\\AppData\\Local\\gegl-0.4\\plug-ins\\' });
+      if (!p.pythonFolder) {
+        rows.push({ label: 'GIMP 3.2 plug-ins folder (reference only)', path: '%APPDATA%\\GIMP\\3.2\\plug-ins\\' });
+        rows.push({ label: 'GIMP 3.0 plug-ins folder (reference only)', path: '%APPDATA%\\GIMP\\3.0\\plug-ins\\' });
+      }
     }
     if (osKey === 'linux') {
       rows.push({ label: 'GEGL operation (Flatpak with isolated data)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });

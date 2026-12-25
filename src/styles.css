@@ -757,14 +757,6 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 .install-shot figcaption{padding:9px 12px;font-size:12.5px;line-height:1.45;color:var(--text-2);background:var(--raise);border-top:1px solid var(--soft)}
 .install-check{margin:16px 0 8px;padding:12px 14px;background:var(--green-soft);border:1px solid rgba(76,195,138,.28);border-radius:8px;font-size:13.5px;color:var(--text)}
 .install-unix-note{font-size:13px;color:var(--text-3);margin:8px 0 0}
-.det-install-card details{background:var(--sunken);border:1px solid var(--soft);border-radius:10px;padding:0 16px;margin-top:10px;transition:border-color .15s,background .15s}
-.det-install-card details:hover{border-color:var(--border)}
-.det-install-card details[open]{border-color:rgba(77,141,255,.45);box-shadow:inset 3px 0 0 var(--accent);padding-bottom:14px}
-.det-install-card details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-size:14.5px;font-weight:700;color:var(--text);cursor:pointer;list-style:none}
-.det-install-card details>summary::-webkit-details-marker{display:none}
-.det-install-card details>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--text-3);border-bottom:2px solid var(--text-3);transform:rotate(45deg);margin-top:-4px;transition:transform .2s ease,border-color .15s ease,margin-top .2s ease}
-.det-install-card details[open]>summary{color:var(--accent);border-bottom:1px solid var(--soft);margin-bottom:10px}
-.det-install-card details[open]>summary::after{transform:rotate(-135deg);margin-top:4px;border-color:var(--accent)}
 .det-install-card .code-row pre{margin:0;width:100%;overflow-x:auto}
 .det-install-card .code-row pre code{white-space:pre}
 @media(max-width:560px){
