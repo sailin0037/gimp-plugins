@@ -774,38 +774,74 @@
     "id": "liquid-rescale",
     "slug": "liquid-rescale",
     "name": "Liquid Rescale",
-    "author": "Carlo Baldassi",
+    "author": "Carlo Baldassi (port by sandbranch)",
     "type": "plugin",
     "kind": "Source",
     "cat": "transform",
-    "v": [],
-    "os": [
-      "Win",
-      "Linux",
-      "macOS"
+    "v": [
+      "3.2"
     ],
-    "legacy": true,
+    "os": [
+      "Linux"
+    ],
+    "legacy": false,
     "featured": 15,
-    "upd": "2018-03-22",
+    "upd": "2026-12-08",
     "lic": "GPL-2.0",
     "url": "https://liquidrescale.wikidot.com",
     "dlUrl": "https://liquidrescale.wikidot.com/en:download-page",
-    "dlLabel": "Upstream project",
+    "dlLabel": "Legacy 2.10 downloads",
+    "pageTitle": "Liquid Rescale for GIMP 3 – Download & Content-Aware Scaling",
+    "status3": "Community port 0.8.0 (native Linux x86-64)",
+    "status210": "Original 0.7.1 (Win / Linux / macOS — legacy)",
     "tags": [
       "seam-carving",
-      "resize"
+      "resize",
+      "content-aware",
+      "aspect-ratio"
     ],
-    "desc": "Seam carving: resize images while protecting faces and features from distortion.",
-    "about": "Liquid Rescale changes an image's proportions by removing or inserting narrow seams of pixels. Paint a preservation mask over a subject so that resizing affects the background first.",
+    "desc": "Download Liquid Rescale for GIMP 3 on Linux. Resize images without stretching subjects using content-aware scaling. Includes GIMP 2.10 downloads and installation.",
+    "about": "Liquid Rescale is a free, open-source content-aware resizing plugin powered by liblqr and seam carving. Original author Carlo Baldassi’s 0.7.1 release only supports GIMP 2.x (2.6 / 2.10) and is incompatible with GIMP 3+. An independent community port by sandbranch (0.8.0) brings Liquid Rescale to GIMP 3, with a prebuilt native Linux x86-64 archive for GIMP 3.2 (Flatpak, Snap, Windows, and macOS binaries are unavailable). A newer successor, Liquid Rescale TNG, adds live previews and interactive keep/remove/straight-line controls.",
     "feat": [
-      "Content-aware scaling via seam carving",
-      "Preservation masks protect faces and products",
-      "Resize without squashing subjects"
+      "Content-aware scaling via seam carving (liblqr)",
+      "Preservation masks protect faces, people, and products",
+      "Removal masks guide seams through unwanted regions",
+      "Adjust aspect ratios without squashing key subjects",
+      "Free and open source (GPL-2.0), local offline processing"
     ],
-    "note": "The author lists GIMP 2.6 or newer for version 0.7.1. Check the build instructions for the liblqr dependency and use a package compiled against your editor's API.",
+    "note": "The community GIMP 3 port (0.8.0) provides a prebuilt tarball only for native Linux x86-64 GIMP 3.2 installations (not Flatpak, Snap, Windows, or macOS). Original 0.7.1 supports GIMP 2.6–2.10 only. Check Layer → Liquid rescale… (plug-in-lqr) after installing.",
+    "sources": [
+      {
+        "label": "GIMP 3.2 community port 0.8.0 (Linux x86-64)",
+        "url": "https://github.com/sandbranch/gimp-lqr/releases/tag/lqr-gimp3-0.8.0",
+        "versions": [
+          "3.2"
+        ]
+      },
+      {
+        "label": "GIMP 3 community port repository (sandbranch)",
+        "url": "https://github.com/sandbranch/gimp-lqr"
+      },
+      {
+        "label": "Liquid Rescale TNG (successor with live preview)",
+        "url": "https://github.com/sandbranch/gimp-lqr-tng"
+      },
+      {
+        "label": "Original Liquid Rescale 0.7.1 (GIMP 2.10)",
+        "url": "https://liquidrescale.wikidot.com/en:download-page"
+      }
+    ],
     "related": [
       "mesh-warp",
-      "puppet-warp"
+      "puppet-warp",
+      "resynthesizer"
+    ],
+    "communityDownloads": [
+      {
+        "label": "Download Linux GIMP 3.2 port (0.8.0)",
+        "url": "https://github.com/sandbranch/gimp-lqr/releases/download/lqr-gimp3-0.8.0/lqr-gimp3-0.8.0-linux-x86_64.tar.gz",
+        "source": "https://github.com/sandbranch/gimp-lqr/releases/tag/lqr-gimp3-0.8.0"
+      }
     ]
   },
   {

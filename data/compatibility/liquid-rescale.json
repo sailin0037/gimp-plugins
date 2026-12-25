@@ -1,0 +1,224 @@
+{
+  "slug": "liquid-rescale",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "0.7.1 (original)",
+      "gimp": "2.10 / 2.6+",
+      "os": "Windows, Linux, macOS",
+      "result": "Original Liquid Rescale 0.7.1 by Carlo Baldassi targets the older GIMP 2 plug-in API (GIMP 2.6 / 2.10) and is incompatible with GIMP 3+.",
+      "source": "https://liquidrescale.wikidot.com/en:download-page"
+    },
+    {
+      "type": "community",
+      "release": "lqr-gimp3-0.8.0",
+      "gimp": "3.2",
+      "os": "Native Linux x86-64",
+      "result": "Community port by sandbranch provides a precompiled Linux x86-64 tarball (lqr-gimp3-0.8.0-linux-x86_64.tar.gz, 700 KB) with SHA256SUMS for native GIMP 3.2 installations. Flatpak, Snap, Windows, and macOS prebuilt binaries are not provided. Not yet independently tested by us.",
+      "source": "https://github.com/sandbranch/gimp-lqr/releases/tag/lqr-gimp3-0.8.0"
+    },
+    {
+      "type": "community",
+      "release": "Liquid Rescale TNG",
+      "gimp": "3+",
+      "os": "Linux (source / successor)",
+      "result": "Successor project by sandbranch (gimp-lqr-tng) adds a live preview and interactive keep/remove/straight-line painting directly in the dialog. Not yet independently tested by us.",
+      "source": "https://github.com/sandbranch/gimp-lqr-tng"
+    }
+  ],
+  "install": {
+    "package": "Native Linux x86-64 tarball (lqr-gimp3-0.8.0-linux-x86_64.tar.gz) or legacy 0.7.1 (GIMP 2.10)",
+    "requirements": "The GIMP 3 community port prebuilt archive targets native Linux x86-64 GIMP 3.2 installations only (not Flatpak, Snap, Windows, or macOS). Original 0.7.1 requires GIMP 2.10 / liblqr.",
+    "downloadNote": "The GIMP 3 port (0.8.0) is maintained independently by sandbranch, not by original author Carlo Baldassi. No verified prebuilt GIMP 3 binary exists for Windows or macOS—do not copy the GIMP 2.10 build into GIMP 3.",
+    "steps": [
+      "Check Help → About GIMP to confirm you are running a native Linux x86-64 build of GIMP 3.2 (Flatpak and Snap are unsupported by the prebuilt tarball).",
+      "Download lqr-gimp3-0.8.0-linux-x86_64.tar.gz using the Linux port button above (verify checksum against SHA256SUMS on the release page if desired).",
+      "Extract into your home directory: tar -xzf ~/Downloads/lqr-gimp3-0.8.0-linux-x86_64.tar.gz -C ~",
+      "Restart GIMP completely, open an image, and run Layer → Liquid rescale…"
+    ],
+    "warning": "No verified prebuilt GIMP 3 package exists for Windows, macOS, Flatpak, or Snap. Copying the legacy GIMP 2.10 release (0.7.1) into GIMP 3 will not work.",
+    "sections": [
+      {
+        "heading": "Native Linux GIMP 3.2 installation (0.8.0 tarball)",
+        "paragraphs": [
+          "Download lqr-gimp3-0.8.0-linux-x86_64.tar.gz from the button above, then extract it into your home directory so it lands in your GIMP 3.2 user plug-ins folder:"
+        ],
+        "tree": "cd ~/Downloads\ntar -xzf lqr-gimp3-0.8.0-linux-x86_64.tar.gz -C ~"
+      },
+      {
+        "heading": "Build GIMP 3 port from source (Meson & Ninja)",
+        "paragraphs": [
+          "For GIMP 3.0 or other Linux setups, clone sandbranch/gimp-lqr, install the maintainer's required build dependencies (including liblqr and GIMP 3 dev headers), and build with Meson/Ninja (replace 3.2 with 3.0 for GIMP 3.0):"
+        ],
+        "tree": "git clone https://github.com/sandbranch/gimp-lqr.git\ncd gimp-lqr\nmeson setup build -Dgimp_plugindir=$HOME/.config/GIMP/3.2/plug-ins/gimp-lqr-plugin\nninja -C build install"
+      },
+      {
+        "heading": "Windows, macOS & GIMP 2.10 status",
+        "list": [
+          "GIMP 3 on Windows / macOS: no verified prebuilt binary exists for the community port; the Linux tarball cannot run on Windows or macOS.",
+          "GIMP 3 Flatpak / Snap: the prebuilt native Linux package is unsupported for sandboxed Flatpak/Snap builds.",
+          "GIMP 2.10 (Windows, Linux, macOS): use original Liquid Rescale 0.7.1 from liquidrescale.wikidot.com (incompatible with GIMP 3+)."
+        ]
+      },
+      {
+        "heading": "Liquid Rescale TNG (newer GIMP 3 successor)",
+        "paragraphs": [
+          "The same maintainer (sandbranch) also builds Liquid Rescale TNG (https://github.com/sandbranch/gimp-lqr-tng), adding a live preview and interactive paint controls directly inside the dialog to protect subjects, mark objects for removal, and keep straight lines straight. We have not independently tested Liquid Rescale TNG."
+        ]
+      },
+      {
+        "heading": "Best uses & comparisons",
+        "list": [
+          "Best suited for: landscapes, beaches, open skies, grass, website banners, wallpapers, and product photos (with preservation masks).",
+          "Use caution on: portraits/faces (protect carefully), architecture/straight lines, group photos, text, and geometric illustrations.",
+          "vs Standard GIMP scaling: normal scaling stretches everything equally when changing aspect ratios; Liquid Rescale removes low-importance background seams first.",
+          "vs Photoshop Content-Aware Scale: both protect key subjects while changing aspect ratios; Liquid Rescale is free and open source inside GIMP.",
+          "vs Resynthesizer / AI upscaling: Liquid Rescale changes image proportions via seam carving (no AI models needed). Use Resynthesizer to remove objects without changing dimensions, and OpenVINO Super Resolution to upscale resolution."
+        ]
+      }
+    ],
+    "check": "Open an image in GIMP, select its layer, and run Layer → Liquid rescale… (or search for plug-in-lqr in the Procedure Browser)."
+  },
+  "workflow": {
+    "title": "How to resize an image without stretching it",
+    "steps": [
+      "Open your photograph in GIMP and duplicate the original image layer.",
+      "Select the duplicated layer and open Layer → Liquid rescale…",
+      "Optionally configure a preservation mask over faces, people, or key products you want to protect.",
+      "Enter your target width and height (start with smaller aspect-ratio changes, such as 1920 × 1080 → 1440 × 1080).",
+      "Apply the operation, compare against the original layer, and export the finished image."
+    ],
+    "result": "Background areas (sky, grass, sand, walls) compress or expand first so your main subject keeps natural proportions."
+  },
+  "knownIssues": [
+    "Original Liquid Rescale 0.7.1 fails to load in GIMP 3+ because it uses the GIMP 2 plug-in API.",
+    "No verified prebuilt GIMP 3 binary exists for Windows or macOS—the 0.8.0 tarball is native Linux x86-64 only.",
+    "Flatpak and Snap builds of GIMP are unsupported by the prebuilt Linux x86-64 tarball.",
+    "Missing from Filters menu: expected—open Layer → Liquid rescale… (procedure: plug-in-lqr).",
+    "Distorted faces or curved buildings: use smaller dimension changes, paint a preservation mask over important regions, or try Liquid Rescale TNG's straight-line protection.",
+    "Slow processing on large images: test on smaller dimensions or duplicate/crop unnecessary outer space first.",
+    "Missing liblqr dependency when building from source: install liblqr and GIMP 3 development headers before running Meson."
+  ],
+  "tested": [],
+  "faq": [
+    {
+      "group": "Installation and compatibility",
+      "items": [
+        {
+          "q": "What is Liquid Rescale in GIMP?",
+          "a": "Liquid Rescale is a free content-aware resizing plugin that uses seam carving (liblqr) to resize images while preserving important subjects and reducing distortion."
+        },
+        {
+          "q": "Is Liquid Rescale free?",
+          "a": "Yes. Both original Liquid Rescale (GPL-2.0) and the community GIMP 3 port are free and open source."
+        },
+        {
+          "q": "Does Liquid Rescale work with GIMP 3?",
+          "a": "Yes, via sandbranch's independent community GIMP 3 port (0.8.0). Original Liquid Rescale 0.7.1 is incompatible with GIMP 3+."
+        },
+        {
+          "q": "Does Liquid Rescale work with GIMP 3.2.8?",
+          "a": "The community port provides a prebuilt tarball targeting native Linux x86-64 GIMP 3.2 installs. We have not yet independently tested the exact GIMP 3.2.8 build."
+        },
+        {
+          "q": "Where can I download Liquid Rescale for GIMP 3?",
+          "a": "Use the Linux GIMP 3.2 port download button above for lqr-gimp3-0.8.0-linux-x86_64.tar.gz from sandbranch's GitHub releases page."
+        },
+        {
+          "q": "Is Liquid Rescale available for GIMP 3 on Windows?",
+          "a": "Not as a verified prebuilt package. The 0.8.0 release only provides a native Linux x86-64 archive."
+        },
+        {
+          "q": "Can I install the Linux Liquid Rescale package on Windows?",
+          "a": "No. The Linux x86-64 binary cannot run inside Windows GIMP."
+        },
+        {
+          "q": "Does Liquid Rescale support GIMP 2.10?",
+          "a": "Yes. Original Liquid Rescale 0.7.1 supports GIMP 2.6 through 2.10 (linked under Legacy 2.10 downloads)."
+        },
+        {
+          "q": "Can I install Liquid Rescale in GIMP Flatpak?",
+          "a": "The prebuilt native Linux tarball does not support Flatpak or Snap builds of GIMP."
+        },
+        {
+          "q": "Where is Liquid Rescale located in GIMP?",
+          "a": "Open an image and navigate to Layer → Liquid rescale… (procedure name: plug-in-lqr)."
+        },
+        {
+          "q": "Does Liquid Rescale require Python?",
+          "a": "No. It is a compiled native plugin backed by the liblqr library."
+        }
+      ]
+    },
+    {
+      "group": "Content-aware image resizing",
+      "items": [
+        {
+          "q": "Does GIMP have Content-Aware Scale?",
+          "a": "Yes, through Liquid Rescale, which uses seam carving to compress or expand low-importance areas first."
+        },
+        {
+          "q": "How do I resize an image without stretching it in GIMP?",
+          "a": "Open Layer → Liquid rescale…, protect key subjects with a preservation mask, and change the target dimensions gradually."
+        },
+        {
+          "q": "Can Liquid Rescale change an image's aspect ratio?",
+          "a": "Yes. It adjusts width and height independently while trying to preserve important subjects."
+        },
+        {
+          "q": "Can Liquid Rescale remove unwanted objects?",
+          "a": "Yes, using a removal mask when shrinking dimensions. For removing objects without changing dimensions, use Resynthesizer's Heal Selection."
+        },
+        {
+          "q": "Can Liquid Rescale enlarge images?",
+          "a": "Yes, by inserting seams—though it is designed for changing proportions rather than recovering fine high-res detail (use AI upscaling for that)."
+        },
+        {
+          "q": "Does Liquid Rescale use artificial intelligence?",
+          "a": "No. It uses classical seam carving algorithms with no AI models or cloud processing."
+        },
+        {
+          "q": "Does Liquid Rescale require a GPU?",
+          "a": "No. It runs on CPU locally; speed depends on image size and resize amount."
+        },
+        {
+          "q": "Can Liquid Rescale work offline?",
+          "a": "Yes. All processing runs locally offline after installation."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting and alternatives",
+      "items": [
+        {
+          "q": "Why is Liquid Rescale not showing up in GIMP 3?",
+          "a": "Check that you installed the GIMP 3 community port (not legacy 0.7.1) on a native Linux x86-64 GIMP 3.2 build, and look under Layer → Liquid rescale… (not Filters)."
+        },
+        {
+          "q": "Why does Liquid Rescale distort faces?",
+          "a": "Use a preservation mask over faces and make smaller resizing adjustments when background space is limited."
+        },
+        {
+          "q": "Why do buildings become distorted after using Liquid Rescale?",
+          "a": "Seam carving can bend straight lines and geometry. Protect structural areas, try Liquid Rescale TNG's straight-line controls, or crop normally when accuracy matters."
+        },
+        {
+          "q": "What is the difference between Liquid Rescale and Resynthesizer?",
+          "a": "Liquid Rescale changes image dimensions via seam carving; Resynthesizer removes/fills selected regions with surrounding textures without changing canvas size."
+        },
+        {
+          "q": "What is Liquid Rescale TNG?",
+          "a": "A newer successor project by sandbranch (github.com/sandbranch/gimp-lqr-tng) featuring live previews and interactive keep, remove, and straight-line painting inside its dialog."
+        },
+        {
+          "q": "Is Liquid Rescale a Photoshop Content-Aware Scale alternative?",
+          "a": "Yes. It brings free, open-source content-aware scaling directly into GIMP."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested Liquid Rescale for GIMP 3?",
+          "a": "Not yet—we reviewed the community port, release archive, and documentation. Hands-on verification on Linux GIMP 3.2 is pending."
+        }
+      ]
+    }
+  ]
+}
