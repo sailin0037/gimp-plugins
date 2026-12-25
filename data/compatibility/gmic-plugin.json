@@ -27,5 +27,155 @@
   "knownIssues": [
     "If a heavier filter shows a preview error, try applying it to a copy of the layer and give it time to process.",
     "If Windows Security blocks the installer, stop and verify the download with the G'MIC publisher."
+  ],
+  "faq": [
+    {
+      "group": "Installation and Setup",
+      "items": [
+        {
+          "q": "Does G'MIC work with GIMP 3.2.8?",
+          "a": "Yes. We manually installed and tested G'MIC-Qt 4.1.1 on GIMP 3.2.8 for Windows on December 23, 2026. We successfully opened the plugin, applied filters and verified the results. You can view our original testing screenshot above."
+        },
+        {
+          "q": "How do I install G'MIC in GIMP 3?",
+          "a": "Install GIMP on your computer, then close GIMP completely. Download the official G'MIC-Qt installer for your GIMP version, run it and follow the instructions. Restart GIMP, open an image, and navigate to Filters → G'MIC-Qt."
+        },
+        {
+          "q": "Where can I download G'MIC for GIMP?",
+          "a": "Use the download button above to download G'MIC-Qt directly from the official developer's website. We link to the original distribution source without repackaging the installer."
+        },
+        {
+          "q": "Which version of G'MIC should I download?",
+          "a": "Choose the G'MIC-Qt plugin that matches your operating system and installed GIMP version. We tested G'MIC-Qt 4.1.1 with GIMP 3.2.8 on Windows."
+        },
+        {
+          "q": "Do I need to extract the G'MIC ZIP file before installation?",
+          "a": "If you downloaded a ZIP archive, extract it before installation. If you downloaded the Windows .exe installer directly, you can run it without extraction."
+        },
+        {
+          "q": "Do I need to manually copy G'MIC into the GIMP plugins folder?",
+          "a": "The official Windows installer normally handles plugin installation automatically. Manual installation may be necessary if you download the ZIP distribution or use a custom GIMP installation."
+        },
+        {
+          "q": "Do I need to install Python to use G'MIC?",
+          "a": "No. G'MIC-Qt is a compiled plugin and does not require a separate Python installation."
+        },
+        {
+          "q": "Where can I find G'MIC after installing it?",
+          "a": "Open an image in GIMP and navigate to Filters → G'MIC-Qt. A separate window will open containing the available filters, search bar, preview panel and adjustment controls."
+        },
+        {
+          "q": "Does G'MIC support GIMP 2.10?",
+          "a": "Yes. Separate G'MIC-Qt downloads are available for GIMP 2.10 and GIMP 3. Make sure you download the correct build for your installed version."
+        },
+        {
+          "q": "Is G'MIC free to download and use?",
+          "a": "Yes. G'MIC is a free, open-source image-processing framework. The G'MIC-Qt plugin requires no subscription or activation key."
+        }
+      ]
+    },
+    {
+      "group": "How to Use G'MIC in GIMP",
+      "items": [
+        {
+          "q": "How do I use G'MIC filters in GIMP?",
+          "a": "Open an image in GIMP and duplicate the original layer. Navigate to Filters → G'MIC-Qt, search for a filter or browse the categories, adjust the filter settings while checking the preview, and click OK to apply the effect."
+        },
+        {
+          "q": "How many filters does G'MIC have?",
+          "a": "G'MIC-Qt provides more than 650 filters covering image enhancement, artistic effects, photo restoration, color grading, textures, distortions and other image-processing operations. The available filter count can change with updates."
+        },
+        {
+          "q": "What are the best G'MIC filters for beginners?",
+          "a": "Useful filters to start with include: Film Emulation (apply cinematic and photographic color styles), Smooth [Anisotropic] (reduce noise while preserving important edges), Sharpen [Unsharp Mask] (enhance fine details), Cartoon (create illustrated and comic-style effects), Light Rays (add creative lighting effects), and Bokeh (create decorative out-of-focus light effects)."
+        },
+        {
+          "q": "How do I search for a specific G'MIC filter?",
+          "a": "Open G'MIC-Qt and enter a keyword in the search field above the filter list. Try searching for terms such as sharpen, denoise, cartoon, film or blur to find related effects."
+        },
+        {
+          "q": "How do I reduce image noise using G'MIC?",
+          "a": "Open G'MIC-Qt and search for smoothing or denoising filters. Start with a low smoothing strength and gradually increase it while checking the preview. Excessive smoothing can remove important image details."
+        },
+        {
+          "q": "How do I sharpen a blurry image using G'MIC?",
+          "a": "Search for sharpening filters inside G'MIC-Qt. Select a filter and gradually increase its strength while checking the preview at full resolution. Sharpening can improve perceived detail, although severely blurred images may have lost information that cannot be recovered."
+        },
+        {
+          "q": "How do I turn a photo into a cartoon using G'MIC?",
+          "a": "Open your photo, navigate to Filters → G'MIC-Qt and search for Cartoon. Adjust the available smoothing, edge and color settings until you achieve the desired appearance, then click OK."
+        },
+        {
+          "q": "Can I use G'MIC for color grading?",
+          "a": "Yes. G'MIC includes color adjustment, film emulation and photographic effects that allow you to change the mood, contrast and overall appearance of an image."
+        },
+        {
+          "q": "Can I apply multiple G'MIC filters to one image?",
+          "a": "Yes. Apply your first filter and continue with another effect. For greater control, duplicate your layer before applying each major effect so you can adjust or remove individual changes later."
+        },
+        {
+          "q": "Can I preview G'MIC filters before applying them?",
+          "a": "Yes. G'MIC-Qt includes a live preview panel that displays the effect of your selected filter before you apply it to the image."
+        },
+        {
+          "q": "Can I use G'MIC without an internet connection?",
+          "a": "Yes. Most installed G'MIC filters process images locally and work offline. An internet connection may be required to update the filter list or download additional resources."
+        },
+        {
+          "q": "Will G'MIC permanently change my original photo?",
+          "a": "G'MIC can modify the selected layer depending on your output settings. Duplicate your original layer before applying filters and export the edited image under a different filename to preserve the original."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting and Common Problems",
+      "items": [
+        {
+          "q": "Why is G'MIC not showing up in GIMP after installation?",
+          "a": "Common causes include installing a G'MIC build intended for a different GIMP version, installing the standalone application instead of the GIMP plugin, using an incorrect plugin directory, leaving GIMP open during installation, or having conflicting installations of older G'MIC versions. Restart GIMP, open an image and check the Filters menu again."
+        },
+        {
+          "q": "Why is G'MIC greyed out in GIMP?",
+          "a": "Make sure an image is open and an editable layer is selected. If the option remains unavailable, check the image mode and try converting the image to RGB using Image → Mode → RGB."
+        },
+        {
+          "q": "Why is G'MIC running slowly?",
+          "a": "High-resolution images and complex filters require more processing power and memory. Try testing the filter on a smaller image, reducing the preview size or lowering the filter's processing intensity."
+        },
+        {
+          "q": "Why are some G'MIC filters missing?",
+          "a": "Your filter definitions may be outdated, or a search term may be restricting the displayed results. Clear the search field and use the filter update button inside G'MIC-Qt while connected to the internet."
+        },
+        {
+          "q": "How do I update G'MIC filters?",
+          "a": "Open G'MIC-Qt and click the update or refresh button near the filter list. Updating the filter definitions can provide new and improved filters without reinstalling the entire plugin."
+        },
+        {
+          "q": "What should I do if Windows Security blocks the G'MIC installer?",
+          "a": "Verify that the installer was downloaded directly from the official G'MIC website. Check the file and publisher information before proceeding. If Windows Security reports a threat, stop the installation and verify the download with the developer."
+        },
+        {
+          "q": "How do I uninstall G'MIC from GIMP?",
+          "a": "Close GIMP and check your operating system's installed applications for G'MIC-Qt. If you installed it manually, remove the corresponding G'MIC plugin folder from your GIMP plug-ins directory and restart GIMP."
+        }
+      ]
+    },
+    {
+      "group": "General Questions",
+      "items": [
+        {
+          "q": "What is the difference between G'MIC and G'MIC-Qt?",
+          "a": "G'MIC is the underlying image-processing framework. G'MIC-Qt provides a graphical interface that allows users to browse, preview and apply G'MIC filters inside supported applications such as GIMP."
+        },
+        {
+          "q": "Is G'MIC worth installing in GIMP?",
+          "a": "Yes. G'MIC is one of the first plugins we recommend installing for photo editing and creative image processing. It brings hundreds of additional filters into a single searchable interface, making it useful for beginners and experienced GIMP users."
+        },
+        {
+          "q": "Which G'MIC version was tested by GIMPPlugins.com?",
+          "a": "Plugin: G'MIC-Qt 4.1.1 · GIMP version: 3.2.8 · Operating system: Windows · Installation method: Official Windows installer · Installation status: Successful · Filter application: Working · Original screenshot: Available above · Last tested: December 23, 2026. Official resources: https://gmic.eu/ · https://gmic.eu/download.html · https://www.gimp.org/downloads/ · https://gimpplugins.com/compatibility/"
+        }
+      ]
+    }
   ]
 }
