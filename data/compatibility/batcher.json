@@ -21,6 +21,13 @@
     "sections": [
       {
         "heading": "Windows",
+        "image": {
+          "src": "/images/plugins/batcher/windows-path.png",
+          "width": 1431,
+          "height": 178,
+          "alt": "Windows File Explorer address bar showing %APPDATA%\\GIMP\\3.2\\plug-ins\\batcher\\",
+          "caption": "Paste %APPDATA%\\GIMP\\3.2\\plug-ins\\batcher\\ into the Windows File Explorer address bar and press Enter to jump to the plug-ins folder."
+        },
         "paragraphs": [
           "For GIMP 3.2 or later, make sure you download Batcher 1.2.2 or later.",
           "On Windows, GIMP 3.0.0-1 or later is required. GIMP 3.0.0 is not supported. There was originally an issue that prevented several plug-ins, including Batcher, from working. You can check the installed GIMP version in Help → About GIMP.",
