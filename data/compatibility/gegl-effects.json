@@ -88,7 +88,7 @@
       "os": "Windows",
       "date": "2026-12-23",
       "passed": true,
-      "result": "Working on GIMP 3.2.8 (Windows). It is not a single-click installer—you have to manually copy and paste the DLL files directly into the main gegl-0.4/plug-ins/ folder (not inside a subfolder). Everything works fine; tested on text layers. Verified by kraven0037."
+      "result": "Working on GIMP 3.2.8 (Windows). It is not a single-click installer—you have to manually copy and paste the DLL files directly into the main gegl-0.4/plug-ins/ folder (not inside a subfolder). Everything works fine; tested on text layers. Verified by sailin0037."
     }
   ],
   "faq": [

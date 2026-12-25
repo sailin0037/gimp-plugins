@@ -38,7 +38,7 @@
       "os": "Windows",
       "date": "2026-12-25",
       "passed": true,
-      "result": "Manually tested built-in Wavelet Decompose on GIMP 3.2.8. Confirmed it is available directly under Filters → Enhance → Wavelet Decompose… and works with no separate download or installation required. Verified by kraven0037."
+      "result": "Manually tested built-in Wavelet Decompose on GIMP 3.2.8. Confirmed it is available directly under Filters → Enhance → Wavelet Decompose… and works with no separate download or installation required. Verified by sailin0037."
     }
   ],
   "faq": [

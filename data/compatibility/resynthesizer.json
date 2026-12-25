@@ -126,7 +126,7 @@
       "os": "Windows",
       "date": "2026-12-25",
       "passed": true,
-      "result": "Confirmed working on GIMP 3.2.8 for Windows. It is not a single-click installer—you have to manually copy and paste the plugin folders into your GIMP plug-ins folder. The results were mind-blowing—shockingly good object removal—making it a must-install plugin for GIMP. Verified by kraven0037."
+      "result": "Confirmed working on GIMP 3.2.8 for Windows. It is not a single-click installer—you have to manually copy and paste the plugin folders into your GIMP plug-ins folder. The results were mind-blowing—shockingly good object removal—making it a must-install plugin for GIMP. Verified by sailin0037."
     }
   ],
   "faq": [

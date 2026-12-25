@@ -96,7 +96,7 @@
       "os": "Windows",
       "date": "2026-12-25",
       "passed": true,
-      "result": "Confirmed working on GIMP 3.2.8 for Windows. All four menu entries appeared under Layer → OpenVINO-AI-Plugins (FastSD, Semantic Segmentation, Stable Diffusion, Super Resolution), and we generated a 512 × 512 orange sports car image using Stable Diffusion. During heavy Stable Diffusion model runs, your PC may slow down—be aware of it. Verified by kraven0037."
+      "result": "Confirmed working on GIMP 3.2.8 for Windows. All four menu entries appeared under Layer → OpenVINO-AI-Plugins (FastSD, Semantic Segmentation, Stable Diffusion, Super Resolution), and we generated a 512 × 512 orange sports car image using Stable Diffusion. During heavy Stable Diffusion model runs, your PC may slow down—be aware of it. Verified by sailin0037."
     }
   ],
   "faq": [

@@ -108,7 +108,7 @@
       "os": "Windows",
       "date": "2026-12-25",
       "passed": false,
-      "result": "During manual testing on GIMP 3.2.8 for Windows, the expected Photoshop-style layout did not work correctly, and several keyboard shortcuts—including B (Brush Tool) and V (Move Tool)—failed to behave as expected. We request the PhotoGIMP developer investigate and fix these GIMP 3.2.8 bugs. Always back up your GIMP profile before installing. Tested by kraven0037."
+      "result": "During manual testing on GIMP 3.2.8 for Windows, the expected Photoshop-style layout did not work correctly, and several keyboard shortcuts—including B (Brush Tool) and V (Move Tool)—failed to behave as expected. We request the PhotoGIMP developer investigate and fix these GIMP 3.2.8 bugs. Always back up your GIMP profile before installing. Tested by sailin0037."
     }
   ],
   "faq": [

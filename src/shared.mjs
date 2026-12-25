@@ -152,7 +152,7 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
       <p class="card-credit">By ${esc(p.author)}<span>${esc(p.lic)}${p.v.length || p.legacy ? '' : ' &middot; Compatibility unverified'}</span></p>
       <div class="tags">
         ${status ? `<span class="tag ver">${esc(status)}</span>` : ''}
-        ${p.verified ? `<span class="tag ver">Verified by me · ${esc(p.verified.os)}</span>` : ''}
+        ${p.verified ? `<span class="tag ver">Verified by us · ${esc(p.verified.os)}</span>` : ''}
         ${p.verifiedIssue ? '<span class="tag legacy">Compatibility issues</span>' : ''}
         ${p.legacy ? '<span class="tag legacy">Legacy</span>' : ''}
         ${topics.map(tag => `<span class="tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}
