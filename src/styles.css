@@ -752,7 +752,7 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 .install-sec ul{margin:10px 0 0 18px;font-size:13.5px;line-height:1.6;color:var(--text-2)}
 .install-sec li{margin-bottom:5px}
 .install-sec .code-row{margin:10px 0;background:var(--code-bg)}
-.install-shot{margin:0 0 14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--code-bg)}
+.install-shot{margin:10px 0 14px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--code-bg)}
 .install-shot img{display:block;width:100%;height:auto}
 .install-shot figcaption{padding:9px 12px;font-size:12.5px;line-height:1.45;color:var(--text-2);background:var(--raise);border-top:1px solid var(--soft)}
 .install-check{margin:16px 0 8px;padding:12px 14px;background:var(--green-soft);border:1px solid rgba(76,195,138,.28);border-radius:8px;font-size:13.5px;color:var(--text)}

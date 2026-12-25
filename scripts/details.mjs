@@ -63,10 +63,14 @@ export function faqSchema(record) {
 
 export function installationHTML(p, install) {
   if (p.builtIn) return `<h2>Where to find ${esc(p.name)}</h2><p>${esc(p.note)} No separate installation is needed.</p>`;
+  const winImage = install?.sections?.find(sec => sec.heading === 'Windows')?.image;
   const folders = (p.v.length ? p.os : []).map(os => {
     const key = platforms[os];
+    const shotHTML = key === 'windows' && winImage
+      ? `<figure class="install-shot"><img src="${esc(winImage.src)}" alt="${esc(winImage.alt)}" width="${winImage.width}" height="${winImage.height}" loading="lazy"><figcaption>${esc(winImage.caption)}</figcaption></figure>`
+      : '';
     return `<details data-platform="${key}"><summary>${esc(PATHS[key].label)}</summary>
-      ${installPathsHTML(installOptionsFor(p, key))}
+      ${shotHTML}${installPathsHTML(installOptionsFor(p, key))}
     </details>`;
   }).join('');
   const screenshot = p.screenshot
@@ -74,25 +78,21 @@ export function installationHTML(p, install) {
     : '';
   return `${screenshot}<section class="det-install-card" id="installHelper">
     <h2>How to install ${esc(p.name)}</h2>
-    ${install ? `<p class="install-lead"><strong>${esc(install.package)}</strong>. ${esc(install.requirements)}</p>
-      ${install.downloadNote ? `<p class="install-sub">${esc(install.downloadNote)}</p>` : ''}
+    ${install ? `<p><strong>${esc(install.package)}</strong>. ${esc(install.requirements)}</p>
+      ${install.downloadNote ? `<p>${esc(install.downloadNote)}</p>` : ''}
       ${install.prerequisite ? `<p><a class="link" href="${esc(install.prerequisite.url)}">${esc(install.prerequisite.label)}</a></p>` : ''}
-      ${install.steps?.length ? `<ol class="install-steps">${install.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}
-      ${install.warning ? `<div class="callout install-warn"><b>Important:</b> ${esc(install.warning)}</div>` : ''}
-      ${folders ? `<div class="install-folders-wrap"><div class="install-folders-label">Quick folder paths</div>${folders}</div>` : ''}
-      ${install.sections?.length ? `<div class="install-sections">${install.sections.map(sec => `<div class="install-sec">
-        <h3>${esc(sec.heading)}</h3>
-        ${sec.image ? `<figure class="install-shot"><img src="${esc(sec.image.src)}" alt="${esc(sec.image.alt)}" width="${sec.image.width}" height="${sec.image.height}" loading="lazy"><figcaption>${esc(sec.image.caption)}</figcaption></figure>` : ''}
+      ${install.steps?.length ? `<ol>${install.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}
+      ${install.sections?.length ? install.sections.map(sec => `<h3>${esc(sec.heading)}</h3>
         ${(sec.paragraphs || []).map(txt => `<p>${esc(txt)}</p>`).join('')}
-        ${sec.tree ? `<div class="code-row"><pre><code>${esc(sec.tree)}</code></pre></div>` : ''}
         ${sec.list?.length ? `<ul>${sec.list.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
-      </div>`).join('')}</div>` : ''}
-      ${install.check ? `<p class="install-check"><strong>Check the installation.</strong> ${esc(install.check)}</p>` : ''}` : `<p>${esc(p.note)}</p>`}
+        ${sec.tree ? `<div class="code-row"><pre><code>${esc(sec.tree)}</code></pre></div>` : ''}`).join('') : ''}
+      ${install.warning ? `<div class="callout">${esc(install.warning)}</div>` : ''}
+      ${install.check ? `<p><strong>Check the installation.</strong> ${esc(install.check)}</p>` : ''}` : `<p>${esc(p.note)}</p>`}
     ${p.kind === 'Source' && !install ? '<p>Follow the upstream build steps first. Only use these folders for compiled plug-ins that support manual installation.</p>' : ''}
     ${!p.v.length ? '<p>Check the upstream instructions for your GIMP version and installation folder.</p>' : ''}
-    ${p.kind === 'Python' || p.pythonFolder ? '<p class="install-unix-note">On Unix systems, mark the Python entry file as executable for manual installs.</p>' : ''}
-    ${p.kind === 'Script-Fu' && p.type === 'plugin' ? '<p class="install-unix-note">Keep each .scm file in its matching plug-in folder. On Unix systems, make the .scm file executable.</p>' : ''}
-    ${!install ? folders : ''}
+    ${p.kind === 'Python' || p.pythonFolder ? '<p>On Unix systems, mark the Python entry file as executable for manual installs.</p>' : ''}
+    ${p.kind === 'Script-Fu' && p.type === 'plugin' ? '<p>Keep each .scm file in its matching plug-in folder. On Unix systems, make the .scm file executable.</p>' : ''}
+    ${folders}
     <p class="install-note">Check Preferences &rarr; Folders in GIMP for custom paths. <a class="link" href="/install/">Installation guide</a></p>
   </section>`;
 }
