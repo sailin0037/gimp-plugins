@@ -142,8 +142,8 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
   function listingHTML(p, row) {
     const platforms = p.os.map(os => os === 'Win' ? 'Windows' : os);
     const downloads = downloadAssets(p);
-    const status = p.verified ? `GIMP ${p.verified.gimp}` : p.v.length ? p.v.map(gimpVersionLabel).join(' \u00b7 ') : p.kind === 'GEGL' ? 'GEGL' : '';
-    const topics = p.tags.slice(0, status || p.legacy ? 2 : 3);
+    const status = p.verified ? `GIMP ${p.verified.gimp}` : p.verifiedIssue ? `GIMP ${p.verifiedIssue.gimp}` : p.v.length ? p.v.map(gimpVersionLabel).join(' \u00b7 ') : p.kind === 'GEGL' ? 'GEGL' : '';
+    const topics = p.tags.slice(0, status || p.legacy || p.verifiedIssue ? 2 : 3);
     return `<article class="card${row ? ' row-card' : ''}" data-action="open" data-href="${pluginHref(p)}">
       <small class="eyebrow">${esc(catName(p.cat))}</small>
       ${row ? `<div class="row-controls"><time datetime="${p.upd}">${dateLabel(p.upd)}</time>${saveButton(p, true)}</div>` : saveButton(p, false)}
@@ -153,6 +153,7 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
       <div class="tags">
         ${status ? `<span class="tag ver">${esc(status)}</span>` : ''}
         ${p.verified ? `<span class="tag ver">Verified by me · ${esc(p.verified.os)}</span>` : ''}
+        ${p.verifiedIssue ? '<span class="tag legacy">Compatibility issues</span>' : ''}
         ${p.legacy ? '<span class="tag legacy">Legacy</span>' : ''}
         ${topics.map(tag => `<span class="tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}
       </div>

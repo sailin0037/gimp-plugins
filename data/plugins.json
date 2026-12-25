@@ -327,6 +327,8 @@
     "v": [
       "3.x"
     ],
+    "status3": "GIMP 3.2.8 Windows — compatibility issues",
+    "status210": "Requires GIMP 3 (see older releases)",
     "os": [
       "Win",
       "Linux",
@@ -339,20 +341,24 @@
     "url": "https://github.com/Diolinux/PhotoGIMP",
     "dlUrl": "https://github.com/Diolinux/PhotoGIMP/releases",
     "dlLabel": "Official releases",
+    "pageTitle": "PhotoGIMP Download for GIMP 3 – Make GIMP Look Like Photoshop",
     "tags": [
       "layout",
       "shortcuts",
       "photoshop",
-      "splash"
+      "splash",
+      "ui"
     ],
-    "desc": "A patch that makes GIMP feel like home for Photoshop users — layout, shortcuts, splash.",
-    "about": "PhotoGIMP changes the toolbox layout, keyboard shortcuts and startup artwork in your GIMP profile. It helps users moving from Photoshop keep familiar tools and shortcuts close at hand.",
+    "desc": "Download PhotoGIMP for Windows and learn how to make GIMP look like Photoshop. Includes installation steps, shortcuts, and GIMP 3.2.8 compatibility issues.",
+    "about": "PhotoGIMP is a free, open-source configuration patch by Diolinux that modifies GIMP’s default interface, tool ordering, keyboard shortcuts, panel positions, and preferences to resemble Adobe Photoshop. During our manual testing on GIMP 3.2.8 for Windows, the expected Photoshop-style layout did not work correctly, and several keyboard shortcuts—including B (Brush Tool) and V (Move Tool)—failed to behave as expected. Always back up your GIMP profile before installing.",
     "feat": [
-      "Photoshop-style tool grouping and panels",
-      "Familiar keyboard shortcuts out of the box",
-      "Refreshed splash screen and icons"
+      "Photoshop-inspired toolbox arrangement and panel positions",
+      "Preconfigured Photoshop-style keyboard shortcuts (shortcutsrc)",
+      "Modified window layout, docks, and GIMP preferences",
+      "Optional refreshed PhotoGIMP splash screen and icon",
+      "Free and open source (GPL-3.0), runs locally offline"
     ],
-    "note": "Back up your GIMP profile and close GIMP. On Linux, use the PhotoGIMP Linux ZIP and follow the supplied install.sh instructions for native or Flatpak GIMP. On Windows and macOS, copy the contents of the archive?s 3.0 folder into the profile directory for the GIMP version you launch.",
+    "note": "Back up your GIMP profile and close GIMP first. On Windows and macOS, copy the contents of PhotoGIMP’s extracted 3.0 folder into your active GIMP profile directory (not plug-ins/ and not nested inside another 3.0 folder). On Linux, follow the official GitHub installation instructions. During our GIMP 3.2.8 Windows test, the layout and B/V shortcuts did not work as expected.",
     "sources": [
       {
         "url": "https://github.com/Diolinux/PhotoGIMP",
@@ -360,13 +366,23 @@
         "versions": [
           "3.x"
         ]
+      },
+      {
+        "url": "https://github.com/Diolinux/PhotoGIMP/releases/tag/3.1",
+        "label": "PhotoGIMP 3.1 release (GitHub)"
       }
     ],
     "related": [
-      "paint-studio",
+      "gegl-effects",
+      "gmic",
       "smart-objects"
     ],
-    "status210": "Requires GIMP 3"
+    "releaseAssets": [
+      {
+        "label": "Download PhotoGIMP for Windows (.ZIP)",
+        "url": "https://github.com/Diolinux/PhotoGIMP/releases/download/3.1/PhotoGIMP.zip"
+      }
+    ]
   },
   {
     "id": "openvino",

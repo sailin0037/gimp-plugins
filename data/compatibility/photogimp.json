@@ -1,0 +1,285 @@
+{
+  "slug": "photogimp",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "3.1",
+      "gimp": "3+",
+      "os": "Windows, Linux, macOS",
+      "result": "Developer documents PhotoGIMP for GIMP 3, modifying keyboard shortcuts (shortcutsrc), tool ordering (toolrc), window layout (sessionrc), docks (dockrc), and preferences (gimprc). Provides direct Windows ZIP download on GitHub Releases.",
+      "source": "https://github.com/Diolinux/PhotoGIMP/releases/tag/3.1"
+    }
+  ],
+  "install": {
+    "package": "Manual configuration patch ZIP (PhotoGIMP.zip)",
+    "requirements": "Requires an existing GIMP 3 installation. PhotoGIMP modifies your GIMP user profile directory—NOT the plug-ins folder. Back up your existing GIMP configuration before installing.",
+    "downloadNote": "The Windows button links directly to the official PhotoGIMP 3.1 release ZIP on GitHub (matching the latest/download/PhotoGIMP.zip alias). We do not modify or repackage the download.",
+    "steps": [
+      "Install GIMP 3 from gimp.org, launch it once so it creates its profile folders, then close GIMP completely.",
+      "Back up your existing GIMP profile folder first (on Windows, press Win + R, paste %APPDATA%\\GIMP\\, and copy your 3.2 or 3.0 folder to a safe backup location).",
+      "Download PhotoGIMP.zip above, extract it, open the extracted 3.0 folder, and copy all files inside it into your active GIMP profile directory (for example %APPDATA%\\GIMP\\3.2\\ or %APPDATA%\\GIMP\\3.0\\)—do not nest an extra 3.0 folder.",
+      "Restart GIMP and check the toolbox layout, panels, and shortcuts (especially B for Brush and V for Move)."
+    ],
+    "warning": "During our manual testing on GIMP 3.2.8 for Windows, the Photoshop-style layout and several keyboard shortcuts—including B (Brush Tool) and V (Move Tool)—failed to work as expected. Always keep a backup of your original GIMP profile folder before replacing configuration files.",
+    "sections": [
+      {
+        "heading": "Windows installation (GIMP 3.2 / 3.0)",
+        "paragraphs": [
+          "Open GIMP once and close it completely. Press Windows + R, paste %APPDATA%\\GIMP\\, and copy your active version folder (3.2 or 3.0) to a backup location such as Documents\\GIMP-3.2-Backup\\.",
+          "Extract PhotoGIMP.zip, open the extracted 3.0 folder, select everything inside (Ctrl + A), and copy it (Ctrl + C) directly into %APPDATA%\\GIMP\\3.2\\ (GIMP 3.2 / 3.2.8) or %APPDATA%\\GIMP\\3.0\\ (GIMP 3.0).",
+          "Avoid creating a nested 3.0 subfolder inside your existing profile folder. Restart GIMP and verify layout and shortcuts."
+        ]
+      },
+      {
+        "heading": "Linux installation",
+        "paragraphs": [
+          "Close GIMP and back up your existing configuration folder first. Standard Linux configuration paths are ~/.config/GIMP/3.2/ and ~/.config/GIMP/3.0/ (for Flatpak setups with isolated config, also check ~/.var/app/org.gimp.GIMP/config/GIMP/).",
+          "Follow the official Linux installation instructions in the PhotoGIMP GitHub repository for native or Flatpak setups."
+        ]
+      },
+      {
+        "heading": "macOS installation",
+        "paragraphs": [
+          "Launch GIMP once, close it completely, and back up your existing config folder under ~/Library/Application Support/GIMP/3.2/ or ~/Library/Application Support/GIMP/3.0/.",
+          "Extract PhotoGIMP.zip, copy the contents of the extracted 3.0 folder into your active GIMP profile folder, and restart GIMP. We have not independently tested PhotoGIMP on macOS."
+        ]
+      },
+      {
+        "heading": "PhotoGIMP configuration files explained",
+        "list": [
+          "shortcutsrc — Keyboard shortcut assignments (check this first if B or V do not work)",
+          "toolrc — Toolbox configuration and tool ordering",
+          "sessionrc — Window layout and panel positions",
+          "dockrc — Dock and panel configuration",
+          "gimprc — General GIMP preferences"
+        ]
+      },
+      {
+        "heading": "Photoshop shortcut reference (for manual setup)",
+        "paragraphs": [
+          "If PhotoGIMP shortcuts fail on GIMP 3.2.8, you can assign them manually in Edit → Keyboard Shortcuts. These are reference mappings—not verified working PhotoGIMP mappings on GIMP 3.2.8."
+        ],
+        "list": [
+          "Move Tool: V · Brush Tool: B · Eraser Tool: E · Crop Tool: C · Type Tool: T",
+          "Rectangular Marquee: M · Lasso: L · Eyedropper: I · Clone Stamp: S · Gradient: G",
+          "Pen / Paths: P · Zoom: Z · Hand / Pan: H · Reset colors: D · Swap colors: X",
+          "Undo: Ctrl + Z · Copy: Ctrl + C · Paste: Ctrl + V · Save: Ctrl + S · Select All: Ctrl + A · Deselect: Ctrl + D"
+        ]
+      },
+      {
+        "heading": "How to uninstall PhotoGIMP & restore GIMP",
+        "paragraphs": [
+          "Restore your backup: close GIMP, open %APPDATA%\\GIMP\\ (or your OS profile path), rename the modified 3.2 folder (e.g. 3.2-PhotoGIMP-backup), copy your original backup back as 3.2, and restart GIMP.",
+          "No backup? Rename your active 3.2 folder to a backup name and restart GIMP so it generates a fresh default profile. Keep the old folder until you recover any custom brushes, plug-ins, or presets."
+        ]
+      },
+      {
+        "heading": "PhotoGIMP vs standard GIMP vs Photoshop",
+        "list": [
+          "vs Standard GIMP: same image-editing engine and free GPL-3.0 license; PhotoGIMP only changes layout, tool order, shortcuts, and preferences.",
+          "vs Adobe Photoshop: PhotoGIMP helps make GIMP feel familiar, but does not add Photoshop's proprietary engine, native Smart Objects, Camera Raw, or Generative Fill."
+        ]
+      }
+    ],
+    "check": "Restart GIMP and check toolbox layout, panel positions, and shortcuts—specifically B (Paintbrush) and V (Move Tool). On GIMP 3.2.8 Windows we observed both shortcuts and the layout failing."
+  },
+  "workflow": {
+    "title": "How to fix broken B and V shortcuts manually in GIMP 3.2.8",
+    "steps": [
+      "Open GIMP and navigate to Edit → Keyboard Shortcuts.",
+      "Search for Paintbrush, select the action, press B, resolve any conflict prompt, and confirm.",
+      "Search for Move, select the Move Tool action, press V, resolve any conflict prompt, and confirm.",
+      "Return to the canvas and press B and V to confirm both tools activate properly."
+    ],
+    "result": "You get reliable Photoshop-style B (Brush) and V (Move) shortcuts even when PhotoGIMP's shortcutsrc fails to apply on GIMP 3.2.8."
+  },
+  "knownIssues": [
+    "GIMP 3.2.8 Windows layout bug: during our manual testing, the expected Photoshop-style workspace layout did not load correctly.",
+    "B (Brush Tool) and V (Move Tool) shortcuts not working: several Photoshop-style shortcuts failed in our GIMP 3.2.8 Windows test. Assign them manually in Edit → Keyboard Shortcuts.",
+    "Additional keyboard shortcuts failed to behave as expected on GIMP 3.2.8 Windows—we encourage the PhotoGIMP developer to fix GIMP 3.2.8 compatibility.",
+    "PhotoGIMP missing from Filters menu: expected behavior, because PhotoGIMP is a configuration patch rather than a traditional filter plug-in.",
+    "Nested 3.0 folder mistake: copy the contents inside PhotoGIMP's extracted 3.0 folder directly into your active GIMP profile directory.",
+    "Preferences overwritten or broken layout: restore your pre-install profile backup, or rename the active version folder to reset GIMP to defaults."
+  ],
+  "tested": [
+    {
+      "release": "3.1 (latest PhotoGIMP.zip)",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-25",
+      "passed": false,
+      "result": "During manual testing on GIMP 3.2.8 for Windows, the expected Photoshop-style layout did not work correctly, and several keyboard shortcuts—including B (Brush Tool) and V (Move Tool)—failed to behave as expected. We request the PhotoGIMP developer investigate and fix these GIMP 3.2.8 bugs. Always back up your GIMP profile before installing. Tested by kraven0037."
+    }
+  ],
+  "faq": [
+    {
+      "group": "Download and installation",
+      "items": [
+        {
+          "q": "What is PhotoGIMP?",
+          "a": "PhotoGIMP is a free, open-source configuration patch that customizes GIMP's interface, tool arrangement, keyboard shortcuts, and workspace to resemble Adobe Photoshop."
+        },
+        {
+          "q": "Is PhotoGIMP free to download?",
+          "a": "Yes. PhotoGIMP is free and open source under GPL-3.0. It requires no subscription, activation key, or paid license."
+        },
+        {
+          "q": "Where can I download PhotoGIMP?",
+          "a": "Use the download button above to download PhotoGIMP.zip directly from the official Diolinux GitHub releases page."
+        },
+        {
+          "q": "How do I download PhotoGIMP for Windows?",
+          "a": "Download the official PhotoGIMP.zip archive above, extract it, and copy the contents inside its 3.0 folder into your active GIMP configuration directory (after backing up)."
+        },
+        {
+          "q": "Is PhotoGIMP a separate application?",
+          "a": "No. PhotoGIMP requires an existing GIMP installation and modifies its configuration files."
+        },
+        {
+          "q": "Do I need to install GIMP before PhotoGIMP?",
+          "a": "Yes. Install GIMP, open it once so it creates its profile folders, then close it before copying PhotoGIMP's files."
+        },
+        {
+          "q": "Does PhotoGIMP have an EXE installer?",
+          "a": "No. The official Windows release is distributed as a ZIP archive containing configuration files."
+        },
+        {
+          "q": "Do I need to extract PhotoGIMP before installing it?",
+          "a": "Yes. Extract PhotoGIMP.zip before copying the contents of its 3.0 folder into your GIMP profile directory."
+        },
+        {
+          "q": "Where do I install PhotoGIMP on Windows?",
+          "a": "Press Windows + R, enter %APPDATA%\\GIMP\\, and open the folder matching your installed GIMP version (for example 3.2 or 3.0)."
+        },
+        {
+          "q": "Should I install PhotoGIMP in the GIMP plug-ins folder?",
+          "a": "No. PhotoGIMP modifies GIMP's main configuration directory—installing it inside the plug-ins folder will not apply the layout customization."
+        },
+        {
+          "q": "Do I need Python to install PhotoGIMP?",
+          "a": "No. Installing PhotoGIMP's configuration files does not require a separate Python installation."
+        }
+      ]
+    },
+    {
+      "group": "GIMP 3 compatibility",
+      "items": [
+        {
+          "q": "Does PhotoGIMP work with GIMP 3?",
+          "a": "The current PhotoGIMP release targets GIMP 3+, though compatibility varies by minor version and operating system."
+        },
+        {
+          "q": "Does PhotoGIMP work with GIMP 3.2.8?",
+          "a": "No—not cleanly. During our manual testing on GIMP 3.2.8 for Windows, the Photoshop-style layout and several keyboard shortcuts (including B and V) did not work as expected."
+        },
+        {
+          "q": "Is PhotoGIMP compatible with GIMP 2.10?",
+          "a": "Current PhotoGIMP releases target GIMP 3+. GIMP 2.10 users should look at older releases on the GitHub releases page."
+        },
+        {
+          "q": "Does PhotoGIMP work on Windows 11?",
+          "a": "Windows instructions are provided by the developer, though GIMP 3.2.8 on Windows currently has layout and shortcut issues in our testing."
+        },
+        {
+          "q": "Is PhotoGIMP available for Linux?",
+          "a": "Yes. The developer provides Linux installation instructions covering native and Flatpak setups."
+        },
+        {
+          "q": "Is PhotoGIMP available for macOS?",
+          "a": "Yes, via manual configuration copy into ~/Library/Application Support/GIMP/. We have not independently tested macOS."
+        }
+      ]
+    },
+    {
+      "group": "Photoshop appearance and keyboard shortcuts",
+      "items": [
+        {
+          "q": "How do I make GIMP look like Photoshop?",
+          "a": "Install PhotoGIMP (after backing up) or manually customize GIMP's dark theme, dockable panels, toolbox order, and keyboard shortcuts in Edit → Preferences."
+        },
+        {
+          "q": "Can I make GIMP 3 look like Photoshop?",
+          "a": "Yes. GIMP 3 supports custom themes, rearranged panels, and custom keyboard shortcuts natively—even without PhotoGIMP."
+        },
+        {
+          "q": "Is PhotoGIMP a Photoshop theme for GIMP?",
+          "a": "Technically it is a configuration patch that alters layout, tool ordering, dock positions, preferences, and keyboard shortcuts—not just colors."
+        },
+        {
+          "q": "Does PhotoGIMP include Photoshop keyboard shortcuts?",
+          "a": "It is designed to include them via shortcutsrc, but during our GIMP 3.2.8 Windows test several mappings (including B and V) did not work properly."
+        },
+        {
+          "q": "Why is the B shortcut not working in PhotoGIMP?",
+          "a": "The Paintbrush mapping failed to apply in our GIMP 3.2.8 test. Open Edit → Keyboard Shortcuts, search for Paintbrush, and assign B manually."
+        },
+        {
+          "q": "Why is the V shortcut not working in PhotoGIMP?",
+          "a": "The Move Tool mapping failed to apply in our GIMP 3.2.8 test. Open Edit → Keyboard Shortcuts, search for Move, and assign V manually."
+        },
+        {
+          "q": "Can I use Photoshop shortcuts in GIMP without PhotoGIMP?",
+          "a": "Yes. Use GIMP's built-in Edit → Keyboard Shortcuts editor to bind any shortcut directly."
+        },
+        {
+          "q": "Can PhotoGIMP open Photoshop PSD files?",
+          "a": "PhotoGIMP uses GIMP's built-in PSD support; some advanced Photoshop features may not transfer identically."
+        },
+        {
+          "q": "Does PhotoGIMP add Photoshop filters to GIMP?",
+          "a": "No. For extra filters and effects, install extensions such as G'MIC-Qt, GEGL Effects, or Resynthesizer."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting",
+      "items": [
+        {
+          "q": "Why is PhotoGIMP not working after installation?",
+          "a": "Common causes include copying to the wrong GIMP version folder, nesting an extra 3.0 folder, leaving GIMP open while copying, existing config conflicts, or GIMP 3.2.8 compatibility issues."
+        },
+        {
+          "q": "Why does GIMP still look the same after installing PhotoGIMP?",
+          "a": "Verify the files landed directly inside your active GIMP profile directory (not inside plug-ins/ or a nested 3.0 folder) and restart GIMP completely."
+        },
+        {
+          "q": "Why is PhotoGIMP not showing up in the Filters menu?",
+          "a": "PhotoGIMP is a configuration patch, not a filter plugin, so it does not add a Filters menu entry."
+        },
+        {
+          "q": "Why are PhotoGIMP shortcuts not working in GIMP 3.2.8?",
+          "a": "We observed this exact issue during our manual test on GIMP 3.2.8 for Windows. Check shortcutsrc and bind B, V, and other key shortcuts manually in Edit → Keyboard Shortcuts."
+        },
+        {
+          "q": "Can I uninstall PhotoGIMP without uninstalling GIMP?",
+          "a": "Yes. Restore your profile backup, or rename your active version folder so GIMP regenerates default settings."
+        },
+        {
+          "q": "Will installing PhotoGIMP remove my brushes and plugins?",
+          "a": "PhotoGIMP modifies configuration files and can change preferences or resource paths—back up your entire GIMP profile directory first."
+        },
+        {
+          "q": "Will PhotoGIMP delete my photographs?",
+          "a": "No. Normal installation only touches GIMP's configuration directory, not your saved image files."
+        }
+      ]
+    },
+    {
+      "group": "General questions",
+      "items": [
+        {
+          "q": "Is PhotoGIMP better than Photoshop?",
+          "a": "PhotoGIMP gives GIMP a Photoshop-inspired workspace for free, though it lacks proprietary Adobe features like native Smart Objects, Camera Raw, and Generative Fill."
+        },
+        {
+          "q": "Is PhotoGIMP worth installing?",
+          "a": "It can help users migrating from Photoshop, but on GIMP 3.2.8 for Windows we encountered layout and shortcut bugs—back up first and consider manual shortcut setup."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested PhotoGIMP?",
+          "a": "Yes. We manually tested PhotoGIMP on GIMP 3.2.8 for Windows on December 25, 2026, and documented layout issues along with broken B and V keyboard shortcuts."
+        }
+      ]
+    }
+  ]
+}
