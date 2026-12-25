@@ -406,21 +406,26 @@
     "url": "https://github.com/intel/openvino-ai-plugins-gimp",
     "dlUrl": "https://github.com/intel/openvino-ai-plugins-gimp/releases/latest",
     "dlLabel": "Direct release",
+    "pageTitle": "OpenVINO AI Plugins for GIMP 3.2.8 – Download & Stable Diffusion",
     "tags": [
       "ai",
       "upscale",
       "diffusion",
-      "segmentation"
+      "segmentation",
+      "inpainting"
     ],
-    "desc": "Local AI tools for GIMP 3+ — Stable Diffusion, super-resolution and segmentation.",
-    "about": "Intel's OpenVINO tools run image models locally for tasks such as upscaling, inpainting and segmentation. Use a segmentation model to isolate a subject or an upscaler to enlarge a small crop.",
+    "desc": "Download OpenVINO AI plugins for GIMP 3.2.8. Generate AI images, upscale photos and use Stable Diffusion locally. Manually tested on Windows.",
+    "about": "OpenVINO AI Plugins for GIMP is a free, open-source collection of AI tools by Intel that brings Stable Diffusion, FastSD, Super Resolution, Semantic Segmentation, and AI inpainting directly into GIMP. Models run locally on compatible Intel CPUs, GPUs, and NPUs. We manually installed and tested OpenVINO AI Plugins on GIMP 3.2.8 for Windows and successfully generated a 512 × 512 image with Stable Diffusion—note that during heavy Stable Diffusion model runs, your PC may slow down.",
     "feat": [
-      "Stable Diffusion txt2img / img2img / inpainting",
-      "Super-resolution upscaling",
-      "One-click subject masks via segmentation",
-      "Runs locally via OpenVINO on GPU or CPU"
+      "Stable Diffusion text-to-image, image-to-image, and AI inpainting",
+      "FastSD: accelerated diffusion for faster local experimentation",
+      "AI Super Resolution upscaling for low-resolution images",
+      "Semantic Segmentation to identify objects and assist masking",
+      "ControlNet support (with compatible models)",
+      "Runs locally offline after setup on supported Intel CPU, GPU, and NPU",
+      "Free and open source (Apache-2.0)"
     ],
-    "note": "Follow Intel?s installation instructions and download the models for your workflow. Release 3.3.0 requires Python 3.10 or newer and OpenVINO 2026.2 or newer. Intel tested the Linux setup on Ubuntu 24.04 and lists Flatpak as unsupported.",
+    "note": "Follow Intel’s installation instructions (install.bat on Windows, install.sh on Linux) and download the models for your workflow. Release 3.3.0 requires Python 3.10+ (Windows guide lists 3.10–3.14) and OpenVINO 2026.2+. Intel tested Linux on Ubuntu 24.04 and lists Flatpak as unsupported. During heavy Stable Diffusion model runs, your PC may slow down.",
     "sources": [
       {
         "url": "https://github.com/intel/openvino-ai-plugins-gimp",
@@ -432,6 +437,14 @@
       {
         "label": "Release 3.3.0 runtime requirements",
         "url": "https://github.com/intel/openvino-ai-plugins-gimp/releases/tag/3.3.0"
+      },
+      {
+        "label": "Official Windows installation guide",
+        "url": "https://github.com/intel/openvino-ai-plugins-gimp/blob/main/Docs/user_guide_for_windows_users.md"
+      },
+      {
+        "label": "Official Linux installation guide",
+        "url": "https://github.com/intel/openvino-ai-plugins-gimp/blob/main/Docs/linux_install_guide.md"
       }
     ],
     "related": [
@@ -439,7 +452,14 @@
       "resynthesizer",
       "gimp-upscale"
     ],
-    "status210": "Requires GIMP 3"
+    "status3": "GIMP 3.2.8 for Windows, verified by us",
+    "status210": "Requires GIMP 3",
+    "screenshot": {
+      "alt": "GIMP 3.2.8 showing the OpenVINO AI Plugins menu and a Stable Diffusion-generated orange sports car under a starry night sky",
+      "width": 1280,
+      "height": 718,
+      "caption": "OpenVINO AI Plugins running successfully on GIMP 3.2.8 for Windows—showing the generated 512 × 512 sports car layer and all four Layer → OpenVINO-AI-Plugins entries (FastSD, Semantic Segmentation, Stable Diffusion, Super Resolution)."
+    }
   },
   {
     "id": "ofnuts",
