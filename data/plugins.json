@@ -199,7 +199,9 @@
     "type": "plugin",
     "kind": "Binary",
     "cat": "batch",
-    "v": ["2.10"],
+    "v": [
+      "2.10"
+    ],
     "status3": "Use Batcher",
     "os": [
       "Win",
@@ -235,7 +237,9 @@
       {
         "label": "GIMP 2.10 compatibility in the BIMP 2.0 release notes",
         "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/tag/v2.0",
-        "versions": ["2.10"]
+        "versions": [
+          "2.10"
+        ]
       },
       {
         "label": "Upstream discussion of GIMP 3 compatibility",
@@ -836,14 +840,14 @@
       "layers",
       "export"
     ],
-    "desc": "Batch-convert images, resize whole folders, or export layers as separate files in GIMP 3.",
-    "about": "Batcher applies a sequence of actions to files, open images, or layers. Use it to convert folders of images, add watermarks, or export layers with naming rules.",
+    "desc": "Convert image files to any file format provided by GIMP Export layers as separate images Export images opened in GIMP any img formate we needed",
+    "about": "Convert image files to any file format provided by GIMP Export layers as separate images Export images opened in GIMP any img formate we needed",
     "feat": [
       "Convert folders of images to formats available in GIMP",
       "Resize, crop, rename or watermark multiple images",
       "Export layers and filter which layers are included"
     ],
-    "note": "GIMP 3.2 or later requires Batcher 1.2.2 or newer. On Windows, use GIMP 3.0.0-1 or later and enable Python plug-in support when installing from gimp.org. Extract the ZIP, copy the complete batcher folder into the active plug-ins directory and restart. Open File ? Batch Convert.",
+    "note": "Batcher requires GIMP 3.0.0 or later. For GIMP 3.2 or later, you must install Batcher 1.2.2 or later. if paste batcher.py directly in plugins folder of gimp it will not show up in menu gimp just ignores it",
     "sources": [
       {
         "label": "Installation and version requirements",
@@ -869,7 +873,8 @@
         "label": "Download GIMP 3 ZIP",
         "url": "https://github.com/kamilburda/batcher/releases/download/1.2.10/batcher-1.2.10.zip"
       }
-    ]
+    ],
+    "pageTitle": "Batcher - Batch image processing plug-in for GIMP | img formate conversion plugin for gimp 3,3.2.8"
   },
   {
     "id": "photoflow",

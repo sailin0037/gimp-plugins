@@ -6,17 +6,74 @@
       "release": "1.2.10",
       "gimp": "3.2 or later",
       "os": "Windows, Linux, macOS",
-      "result": "The installation guide requires Batcher 1.2.2 or later for GIMP 3.2 and provides steps for each platform.",
+      "result": "Batcher requires GIMP 3.0.0 or later. For GIMP 3.2 or later, you must install Batcher 1.2.2 or later.",
       "source": "https://kamilburda.github.io/batcher/docs/installation/"
     }
   ],
   "install": {
-    "package": "Python plug-in ZIP",
-    "requirements": "GIMP 3 with Python plug-in support. On Windows, use GIMP 3.0.0-1 or later.",
+    "package": "Download",
+    "requirements": "Batcher requires GIMP 3.0.0 or later. For GIMP 3.2 or later, you must install Batcher 1.2.2 or later.",
+    "downloadNote": "Batcher can currently be installed only manually by copying files from a ZIP archive. Download latest release (1.2.10, July 26, 2026). If you do not see the downloaded archive, check if your browser blocked the download.",
     "steps": [
-      "Extract the 1.2.10 ZIP and copy the complete batcher folder to an active GIMP plug-ins folder.",
-      "Restart GIMP."
+      "Copy the batcher folder from the downloaded archive to one of the folders chosen in Preferences → Folders → Plug-Ins.",
+      "If you have GIMP opened, you must restart GIMP."
     ],
+    "sections": [
+      {
+        "heading": "Windows",
+        "paragraphs": [
+          "For GIMP 3.2 or later, make sure you download Batcher 1.2.2 or later.",
+          "On Windows, GIMP 3.0.0-1 or later is required. GIMP 3.0.0 is not supported. There was originally an issue that prevented several plug-ins, including Batcher, from working. You can check the installed GIMP version in Help → About GIMP.",
+          "If you installed GIMP from gimp.org, make sure you enabled support for Python plug-ins (this is checked by default). The Microsoft Store version of GIMP enables Python support automatically.",
+          "Locate the folder containing GIMP plug-ins - open GIMP and go to Edit → Preferences → Folders → Plug-Ins. If you cannot locate any of the folders on your system, you can add a custom folder.",
+          "Copy the batcher folder from the downloaded archive to one of the folders chosen in the previous step. The folder hierarchy should look like this:"
+        ],
+        "tree": "plug-ins/batcher/batcher.py",
+        "list": [
+          "If you have GIMP opened, you must restart GIMP."
+        ]
+      },
+      {
+        "heading": "Linux — Flatpak",
+        "paragraphs": [
+          "For GIMP 3.2 or later, make sure you download Batcher 1.2.2 or later.",
+          "Locate the folder containing GIMP plug-ins - open GIMP and go to Edit → Preferences → Folders → Plug-Ins. If you cannot locate any of the folders on your system, you can add a custom folder.",
+          "Copy the batcher folder from the downloaded archive to one of the folders chosen in the previous step. The folder hierarchy should look like this:"
+        ],
+        "tree": "plug-ins/\n     ...other plug-in folders...\n     batcher/\n         ...other Batcher files and folders...\n         batcher.py",
+        "list": [
+          "If you have GIMP opened, you must restart GIMP."
+        ]
+      },
+      {
+        "heading": "Linux — Other installers or unofficial sources",
+        "paragraphs": [
+          "For GIMP 3.2 or later, make sure you download Batcher 1.2.2 or later.",
+          "If you installed GIMP and/or Batcher via a package manager, make sure the following dependencies are installed:"
+        ],
+        "list": [
+          "Python 3.7 or later",
+          "Pycairo library, i.e. Python bindings for the cairo library, including GObject bindings. For example, on Debian-based distributions, python3-gi-cairo is required.",
+          "GObject bindings for the GExiv2 library. For example, on Debian-based distributions, gir1.2-gexiv2-0.10 is required.",
+          "Locate the folder containing GIMP plug-ins - open GIMP and go to Edit → Preferences → Folders → Plug-Ins. If you cannot locate any of the folders on your system, you can add a custom folder.",
+          "Copy the batcher folder from the downloaded archive to one of the folders chosen in the previous step. If you have GIMP opened, you must restart GIMP."
+        ],
+        "tree": "plug-ins/\n     ...other plug-in folders...\n     batcher/\n         ...other Batcher files and folders...\n         batcher.py"
+      },
+      {
+        "heading": "macOS",
+        "paragraphs": [
+          "For GIMP 3.2 or later, make sure you download Batcher 1.2.2 or later.",
+          "Locate the folder containing GIMP plug-ins - open GIMP and go to GIMP → Preferences (or Settings) → Folders → Plug-Ins. If you cannot locate any of the folders on your system, you can add a custom folder.",
+          "Copy the batcher folder from the downloaded archive to one of the folders chosen in the previous step. The folder hierarchy should look like this:"
+        ],
+        "tree": "plug-ins/\n     ...other plug-in folders...\n     batcher/\n         ...other Batcher files and folders...\n         batcher.py",
+        "list": [
+          "If you have GIMP opened, you must restart GIMP."
+        ]
+      }
+    ],
+    "warning": "if paste batcher.py directly in plugins folder of gimp it will not show up in menu gimp just ignores it",
     "check": "Open File → Batch Convert and confirm you can add a sample image."
   },
   "workflow": {
@@ -29,7 +86,11 @@
     "result": "Batcher writes JPEG copies to the destination folder."
   },
   "knownIssues": [
-    "The first Windows GIMP 3.0.0 installer can prevent Batcher from loading. Install GIMP 3.0.0-1 or later with Python support."
+    "If the How to adjust file format options export option is set to Interactively, and you press the Export button, it may seem as though nothing happens. In that case, the file format dialog may be displayed behind GIMP. If so, select the dialog in the taskbar to bring it up.",
+    "For Batch Convert, import options for unrecognized file formats cannot be adjusted and default values will be used.",
+    "Images created by custom actions (e.g. via plug-in-decompose) are currently not usable in Batcher. This will be resolved in a future version.",
+    "When saving presets for a custom action, some arguments are currently not saved. These include fonts, brushes, palettes, gradients and patterns.",
+    "For the built-in Color Balance and Hue-Saturation actions, non-default blend mode or opacity values below 100 will not produce the same results as the corresponding tools in GIMP due to a technical limitation."
   ],
   "tested": [
     {
@@ -38,7 +99,7 @@
       "os": "Windows",
       "date": "2026-12-24",
       "passed": true,
-      "result": "Batcher is working on GIMP 3.2.8. Verified by me."
+      "result": "me tested it manually confirmed working on gimp 3.2.8 windows — batcher is really usefull to convert imgs loacally and this has been working great teasted by kraven0037"
     }
   ]
 }

@@ -48,9 +48,15 @@ export function installationHTML(p, install) {
   return `${screenshot}<section class="det-install-card" id="installHelper">
     <h2>How to install ${esc(p.name)}</h2>
     ${install ? `<p><strong>${esc(install.package)}</strong>. ${esc(install.requirements)}</p>
+      ${install.downloadNote ? `<p>${esc(install.downloadNote)}</p>` : ''}
       ${install.prerequisite ? `<p><a class="link" href="${esc(install.prerequisite.url)}">${esc(install.prerequisite.label)}</a></p>` : ''}
-      <ol>${install.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
-      <p><strong>Check the installation.</strong> ${esc(install.check)}</p>` : `<p>${esc(p.note)}</p>`}
+      ${install.steps?.length ? `<ol>${install.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}
+      ${install.sections?.length ? install.sections.map(sec => `<h3>${esc(sec.heading)}</h3>
+        ${(sec.paragraphs || []).map(txt => `<p>${esc(txt)}</p>`).join('')}
+        ${sec.list?.length ? `<ul>${sec.list.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
+        ${sec.tree ? `<div class="code-row"><pre><code>${esc(sec.tree)}</code></pre></div>` : ''}`).join('') : ''}
+      ${install.warning ? `<div class="callout">${esc(install.warning)}</div>` : ''}
+      ${install.check ? `<p><strong>Check the installation.</strong> ${esc(install.check)}</p>` : ''}` : `<p>${esc(p.note)}</p>`}
     ${p.kind === 'Source' && !install ? '<p>Follow the upstream build steps first. Only use these folders for compiled plug-ins that support manual installation.</p>' : ''}
     ${!p.v.length ? '<p>Check the upstream instructions for your GIMP version and installation folder.</p>' : ''}
     ${p.kind === 'Python' || p.pythonFolder ? '<p>On Unix systems, mark the Python entry file as executable for manual installs.</p>' : ''}
