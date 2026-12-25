@@ -188,7 +188,7 @@ export function installOptionsFor(p, osKey) {
   const isRegularPlugin = p.kind !== 'Theme' && p.kind !== 'Brushes' && !(p.kind === 'Script-Fu' && p.type !== 'plugin');
   const addRefPluginPaths = () => {
     const ref = refPaths[osKey];
-    if (!ref || !isRegularPlugin) return;
+    if (!ref || !isRegularPlugin || !supportsGimp3(p)) return;
     for (const ver of ['3.2', '3.0']) {
       if (!rows.some(r => r.path.includes(ref[ver]))) {
         rows.push({ label: `GIMP ${ver} plug-ins folder (reference only)`, path: ref[ver] });

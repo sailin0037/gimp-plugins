@@ -241,7 +241,7 @@
     "v": [
       "2.10"
     ],
-    "status3": "Use Batcher",
+    "status3": "Broken on GIMP 3+ — use Batcher",
     "os": [
       "Win",
       "Linux",
@@ -254,23 +254,33 @@
     "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp",
     "dlUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/latest",
     "dlLabel": "Direct release",
+    "pageTitle": "BIMP GIMP Plugin Download – Batch Resize Images & GIMP 3 Alternative",
     "tags": [
       "batch",
       "resize",
       "watermark",
-      "convert"
+      "convert",
+      "rename"
     ],
-    "desc": "Resize, rename, watermark or convert images in bulk on GIMP 2.10. BIMP is broken on GIMP 3+. Use Batcher instead.",
-    "about": "BIMP applies an ordered list of edits to a folder of images. For a product gallery, resize the originals, add a watermark, and export renamed copies in one run.",
+    "desc": "Download BIMP for GIMP 2.10 to batch resize, convert, rename and watermark images. BIMP is broken on GIMP 3+ — use Batcher, manually tested on GIMP 3.2.8.",
+    "about": "BIMP (Batch Image Manipulation Plugin) is a free, open-source plugin by Alessandro Francesconi for GIMP 2.10 that chains resizing, cropping, format conversion, compression, renaming, rotation, color adjustments, and watermarking across entire folders of images locally. We confirmed original BIMP 2.6 only works below GIMP 3 (GIMP 2.x) because of the GIMP 3 plug-in API change. Using GIMP 3+? Use Batcher instead—manually verified by us on GIMP 3.2.8 for Windows. An independent community port (sandbranch/gimp-bimp) also exists, though we have not independently verified it.",
     "feat": [
-      "Chain multiple operations in a single run",
-      "Watermarks with position, opacity and scaling",
-      "Per-format quality settings on conversion"
+      "Batch resize, crop, rotate, and flip entire folders of images",
+      "Convert between supported formats with per-format quality and compression settings",
+      "Add text or image watermarks with position, opacity, and scaling",
+      "Batch rename files using sequential naming patterns",
+      "Apply color correction, curves, sharpening, blur, or compatible custom procedures",
+      "Chain multiple operations and save/reuse manipulation sets",
+      "Local offline processing — free and open source"
     ],
-    "note": "The original BIMP project uses the GIMP 2 API. Check the release for an installer matching your editor and platform. On Linux, follow the build instructions for the GIMP and GEGL development packages.",
+    "note": "Original BIMP 2.6 only works on GIMP 2.10 (below GIMP 3) because of the GIMP 3 plug-in API change. Use Batcher for GIMP 3+. On Windows, run the official installer targeting GIMP 2.10. On Linux, build from source against GIMP 2 and GEGL development packages.",
     "sources": [
       {
-        "label": "BIMP official release",
+        "label": "BIMP official website",
+        "url": "https://alessandrofrancesconi.it/projects/bimp/"
+      },
+      {
+        "label": "BIMP 2.6 release (GitHub)",
         "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/tag/v2.6"
       },
       {
@@ -283,20 +293,25 @@
       {
         "label": "Upstream discussion of GIMP 3 compatibility",
         "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/issues/433"
+      },
+      {
+        "label": "Independent community GIMP 3 port (unverified)",
+        "url": "https://github.com/sandbranch/gimp-bimp"
       }
     ],
     "binaryUrl": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_win32.exe",
     "related": [
       "batcher",
+      "export-layers",
       "dbp"
     ],
     "releaseAssets": [
       {
-        "label": "Download Windows installer",
+        "label": "Download BIMP 2.6 (Windows)",
         "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_win32.exe"
       },
       {
-        "label": "Download macOS archive",
+        "label": "Download BIMP 2.6 (macOS)",
         "url": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/download/v2.6/gimp-plugin-bimp_macos.tar.gz"
       }
     ]

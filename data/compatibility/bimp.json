@@ -6,7 +6,7 @@
       "release": "2.6",
       "gimp": "2.10",
       "os": "Windows",
-      "result": "Upstream documents the GIMP 2.10 series and provides a Windows installer for BIMP 2.6.",
+      "result": "Upstream documents the GIMP 2.10 series and provides a Windows installer for BIMP 2.6. Older GIMP 2.8 users require BIMP 1.18.",
       "source": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases/tag/v2.6"
     },
     {
@@ -17,28 +17,292 @@
       "date": "2023-05-14",
       "result": "A user reported that the menu entry did not appear after installing the macOS archive.",
       "source": "https://github.com/alessandrofrancesconi/gimp-plugin-bimp/issues/367"
+    },
+    {
+      "type": "community",
+      "release": "Community GIMP 3 port (sandbranch/gimp-bimp)",
+      "gimp": "3.2.8",
+      "os": "Ubuntu Linux",
+      "result": "An independent community port (not maintained by Alessandro Francesconi) reports successful testing on GIMP 3.2.8 under native Ubuntu. We have not independently verified this community port.",
+      "source": "https://github.com/sandbranch/gimp-bimp"
     }
   ],
   "install": {
-    "package": "Windows installer, macOS archive, or Linux source build",
-    "requirements": "GIMP 2.10. Linux builds need the GIMP 2 and GEGL development packages.",
+    "package": "Windows installer (.exe), macOS archive (.tar.gz), or Linux source build",
+    "requirements": "GIMP 2.10 only (original BIMP 2.6 uses the GIMP 2 plug-in API and does not work on GIMP 3+). Linux builds need GIMP 2 and GEGL development packages.",
+    "downloadNote": "We verified that original BIMP works only below GIMP 3 (GIMP 2.10). Because of the GIMP 3 API change, BIMP 2.6 is broken on GIMP 3+—use Batcher instead, which we manually tested on GIMP 3.2.8 for Windows.",
     "steps": [
-      "Choose the BIMP 2.6 package for your OS. For Linux, follow the upstream build instructions.",
-      "Restart GIMP 2.10 after installation."
+      "Check your GIMP version in Help → About GIMP. Confirm you are running GIMP 2.10 before installing original BIMP 2.6 (GIMP 3+ users should install Batcher instead).",
+      "Download the BIMP 2.6 package for your OS using the buttons above (or BIMP 1.18 if you need GIMP 2.8).",
+      "Close GIMP 2.10 completely, run the Windows installer (or follow the macOS archive / Linux source build instructions), and restart GIMP 2.10."
     ],
-    "check": "Open File → Batch Image Manipulation. The dialog should let you add images and processing actions."
+    "warning": "Original BIMP 2.6 only works on GIMP 2.10 (below GIMP 3). Copying BIMP files into a GIMP 3+ plug-ins folder will not work because of the GIMP 3 plug-in API change. Use Batcher for GIMP 3+.",
+    "sections": [
+      {
+        "heading": "Windows installation (GIMP 2.10)",
+        "paragraphs": [
+          "Close GIMP 2.10 completely, download the official BIMP 2.6 Windows installer above, and run it.",
+          "Confirm the installer targets your GIMP 2.10 installation. For manual checks or troubleshooting, check %APPDATA%\\GIMP\\2.10\\plug-ins\\ (or Edit → Preferences → Folders → Plug-Ins inside GIMP 2.10).",
+          "Restart GIMP 2.10 and open File → Batch Image Manipulation."
+        ]
+      },
+      {
+        "heading": "Linux installation (GIMP 2.10 source build)",
+        "paragraphs": [
+          "Linux users can compile original BIMP from source against GIMP 2.10 development libraries. On Debian/Ubuntu-based systems with those packages available, install dependencies: sudo apt install build-essential libgimp2.0-dev libgegl-dev.",
+          "Extract the BIMP source code, open a terminal in that folder, and run make followed by make install.",
+          "Restart GIMP 2.10 and check File → Batch Image Manipulation. The standard user plug-ins folder for GIMP 2.10 is ~/.config/GIMP/2.10/plug-ins/."
+        ]
+      },
+      {
+        "heading": "macOS installation (GIMP 2.10)",
+        "paragraphs": [
+          "Confirm you are running GIMP 2.10, download the macOS archive above, extract it, and follow the included instructions.",
+          "Compatibility varies by macOS version and CPU architecture (community reports exist for older macOS releases where the menu entry did not appear).",
+          "Standard user plug-ins folder for GIMP 2.10: ~/Library/Application Support/GIMP/2.10/plug-ins/."
+        ]
+      },
+      {
+        "heading": "Using GIMP 3 or GIMP 3.2.8?",
+        "list": [
+          "Recommended alternative — Batcher: we manually installed and verified Batcher 1.2.10 on GIMP 3.2.8 for Windows. It covers bulk resizing, cropping, format conversion, renaming, watermarking, and exporting layers as separate images.",
+          "Independent community port — sandbranch/gimp-bimp: maintained separately from the original BIMP project; its developer reports testing on GIMP 3.2.8 under Ubuntu. We have not independently verified it."
+        ]
+      },
+      {
+        "heading": "What you can do with BIMP (GIMP 2.10)",
+        "list": [
+          "Batch resize by pixels or percentage while preserving aspect ratio.",
+          "Convert PNG, JPG, and other supported formats with per-format quality/compression settings.",
+          "Add text or image watermarks with custom position, opacity, and scaling.",
+          "Batch rename using sequential patterns (for example product-001.jpg, product-002.jpg).",
+          "Batch crop, rotate, flip, adjust colors/curves, sharpen, blur, or run compatible custom GIMP procedures.",
+          "Save and reuse manipulation sets for repeatable workflows—all processed locally offline."
+        ]
+      },
+      {
+        "heading": "Suggested starting export settings",
+        "list": [
+          "Website photos: 1600 px wide, JPG, quality 80–85",
+          "Blog images: 1200 px wide, JPG, quality 80–85",
+          "Product photos: 2000 px wide, JPG, quality 85–90",
+          "Thumbnails: 400 px wide, JPG, quality 75–85",
+          "Email attachments: 1000 px wide, JPG, quality 75–80",
+          "Online portfolios: 2400 px wide, JPG, quality 85–95",
+          "Transparent logos & screenshots: PNG (lossless)"
+        ]
+      },
+      {
+        "heading": "BIMP 2.6 vs Batcher",
+        "list": [
+          "GIMP 2.10 support: BIMP 2.6 (Yes) · Batcher (No)",
+          "GIMP 3+ / 3.2.8 support: BIMP 2.6 (No — broken by API change) · Batcher (Yes — verified by us on Windows 3.2.8)",
+          "Batch resize, crop, convert, rename, watermark, chained actions: both support these workflows",
+          "Layer exporting, conditional filtering, and live preview: stronger in Batcher",
+          "Price: both are free and open source"
+        ]
+      }
+    ],
+    "check": "Restart GIMP 2.10 and open File → Batch Image Manipulation to confirm the BIMP dialog opens and lets you add sample images."
   },
   "workflow": {
-    "title": "Resize a folder of images for the web",
+    "title": "How to batch resize images in GIMP 2.10 using BIMP",
     "steps": [
-      "Add two sample images and a Resize action. Keep the aspect ratio.",
-      "Set a separate output folder and apply the action.",
-      "Check the output dimensions before running the rest of the batch."
+      "Launch GIMP 2.10 and open File → Batch Image Manipulation.",
+      "Click Add images and select your photographs (or add an entire folder).",
+      "Click Add → Resize, choose pixels or percentages (for example 1600 px wide), and preserve the aspect ratio.",
+      "Optionally chain extra steps such as Change format and compression (JPEG quality 80–85), Rename, or Add a watermark.",
+      "Choose a separate output folder so your original photographs cannot be accidentally overwritten.",
+      "Click Apply and inspect the exported images (test on two sample files before running a huge folder)."
     ],
-    "result": "The output folder contains smaller copies and the original images stay in place."
+    "result": "The output folder contains consistently resized, renamed, or converted copies while your original images stay untouched."
   },
   "knownIssues": [
-    "The original BIMP 2.6 release uses the GIMP 2 plug-in API. For GIMP 3, rebuild your batch in Batcher and test the output on two files first."
+    "BIMP missing from GIMP 3+: original BIMP 2.6 uses the GIMP 2 plug-in API and is incompatible with GIMP 3+. Install Batcher instead.",
+    "Copying BIMP files into a GIMP 3+ plug-ins folder does not work due to the API change.",
+    "BIMP missing in GIMP 2.10: verify the installer targeted GIMP 2.10, check the 2.10 plug-ins directory, and restart GIMP.",
+    "macOS menu entry missing: reported by users on older macOS releases (upstream issue #367).",
+    "Images look stretched: enable proportional resizing to preserve the aspect ratio.",
+    "Transparent PNG background turns solid after JPG conversion: JPEG does not support transparency—export as PNG instead.",
+    "Original images overwritten: always choose a separate output folder before clicking Apply.",
+    "Processing is slow: reduce batch size and target dimensions for very large folders."
   ],
-  "tested": []
+  "tested": [],
+  "faq": [
+    {
+      "group": "Installation and compatibility",
+      "items": [
+        {
+          "q": "What is BIMP in GIMP?",
+          "a": "BIMP stands for Batch Image Manipulation Plugin. It allows you to resize, crop, convert, compress, rename, and watermark multiple images automatically inside GIMP 2.10."
+        },
+        {
+          "q": "Is BIMP free to download?",
+          "a": "Yes. BIMP is a free, open-source GIMP plugin developed by Alessandro Francesconi. It requires no subscription or activation key."
+        },
+        {
+          "q": "Where can I download BIMP for GIMP?",
+          "a": "Use the download buttons above to download BIMP 2.6 directly from the developer's official GitHub release page."
+        },
+        {
+          "q": "What is the latest original version of BIMP?",
+          "a": "The original developer's release page lists BIMP 2.6 for GIMP 2.10. Independent community ports may use different version numbers."
+        },
+        {
+          "q": "How do I install BIMP in GIMP?",
+          "a": "Install GIMP 2.10, download the official BIMP 2.6 installer or package for your operating system, complete the installation, and restart GIMP 2.10. Open File → Batch Image Manipulation to use it."
+        },
+        {
+          "q": "Does BIMP work with GIMP 3?",
+          "a": "No. Original BIMP 2.6 relies on the GIMP 2 plug-in API and is broken on GIMP 3+. We verified it works only below GIMP 3 (GIMP 2.10). Use Batcher on GIMP 3+, or check the unverified community port if you specifically need the original BIMP interface."
+        },
+        {
+          "q": "Does BIMP work with GIMP 3.2.8?",
+          "a": "No. Original BIMP 2.6 does not support GIMP 3.2.8. We manually tested Batcher on GIMP 3.2.8 for Windows and recommend it for batch image processing."
+        },
+        {
+          "q": "Does BIMP work with GIMP 2.10?",
+          "a": "Yes. BIMP 2.6 was built for GIMP 2.10 and works on GIMP 2.x releases."
+        },
+        {
+          "q": "Does BIMP work with GIMP 2.8?",
+          "a": "BIMP 2.0 and newer do not support GIMP 2.8. Use the legacy BIMP 1.18 release from the official GitHub releases page if you run GIMP 2.8."
+        },
+        {
+          "q": "Where is BIMP located after installation?",
+          "a": "Open GIMP 2.10 and navigate to File → Batch Image Manipulation."
+        },
+        {
+          "q": "Does BIMP require Python?",
+          "a": "No. BIMP is a compiled native plugin and does not require a separate Python installation for its standard features."
+        },
+        {
+          "q": "Is BIMP available for Windows 11?",
+          "a": "Yes, for GIMP 2.10 via the official Windows installer above. If you use GIMP 3+ on Windows 11, install Batcher instead."
+        },
+        {
+          "q": "Is BIMP available for macOS?",
+          "a": "The developer provides a macOS archive on GitHub for GIMP 2.10, though compatibility varies across macOS versions and architectures."
+        },
+        {
+          "q": "Can I install BIMP on Linux?",
+          "a": "Yes, on GIMP 2.10 by compiling from source using the GIMP 2 and GEGL development packages (build-essential, libgimp2.0-dev, libgegl-dev)."
+        }
+      ]
+    },
+    {
+      "group": "Batch image processing",
+      "items": [
+        {
+          "q": "Can GIMP resize multiple images at once?",
+          "a": "Yes. Use BIMP with GIMP 2.10, or Batcher with GIMP 3+, to resize multiple images automatically."
+        },
+        {
+          "q": "How do I batch resize images in GIMP?",
+          "a": "Open File → Batch Image Manipulation in GIMP 2.10, add your images, select Resize, enter target dimensions while preserving aspect ratio, pick an output folder, and click Apply."
+        },
+        {
+          "q": "How do I batch resize images in GIMP 3?",
+          "a": "Install Batcher and open File → Batch Convert. Add your images, add a scaling action, choose an output folder, and click Run."
+        },
+        {
+          "q": "Can BIMP process an entire folder of images?",
+          "a": "Yes. You can add individual files or an entire folder and apply the same operations automatically."
+        },
+        {
+          "q": "Can BIMP resize hundreds of images at once?",
+          "a": "Yes. Speed depends on your RAM, CPU, image dimensions, and selected operations."
+        },
+        {
+          "q": "Can BIMP convert PNG to JPG?",
+          "a": "Yes. Add your PNG images, choose Change format and compression, select JPEG, pick a quality level, and click Apply."
+        },
+        {
+          "q": "Can BIMP convert JPG to PNG?",
+          "a": "Yes. Select PNG as the output format. Note that converting JPG to PNG cannot restore details already lost to JPEG compression."
+        },
+        {
+          "q": "Can BIMP convert images to WebP?",
+          "a": "Export formats depend on what your GIMP 2.10 installation supports. GIMP 3+ users can use Batcher for WebP conversion."
+        },
+        {
+          "q": "Can BIMP compress multiple images simultaneously?",
+          "a": "Yes. Use Change format and compression to set JPEG quality (typically 80–90 for web photos) across all files."
+        },
+        {
+          "q": "Can BIMP add watermarks to multiple photographs?",
+          "a": "Yes. BIMP supports both text and image watermarks with position, opacity, and scaling controls."
+        },
+        {
+          "q": "Can BIMP rename multiple files automatically?",
+          "a": "Yes. Use the rename manipulation to apply consistent sequential filename patterns."
+        },
+        {
+          "q": "Can I crop multiple images at once using BIMP?",
+          "a": "Yes. Add a Crop manipulation, set dimensions and position, pick an output folder, and run the batch."
+        },
+        {
+          "q": "Can I resize and convert images at the same time?",
+          "a": "Yes. Chain Resize, Rename, Watermark, Sharpen, and Change format and compression inside a single batch."
+        },
+        {
+          "q": "Can I save BIMP settings for future use?",
+          "a": "Yes. BIMP lets you save and reload manipulation sets for repeatable workflows."
+        },
+        {
+          "q": "Can BIMP preserve the original aspect ratio?",
+          "a": "Yes. Enable proportional resizing to avoid stretching or distorting images."
+        },
+        {
+          "q": "Will BIMP overwrite my original images?",
+          "a": "Only if you export into the same folder with the same filenames. Always choose a separate output folder."
+        },
+        {
+          "q": "Can I use BIMP without an internet connection?",
+          "a": "Yes. All batch processing happens locally on your computer."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting and alternatives",
+      "items": [
+        {
+          "q": "Why is BIMP not showing up in GIMP?",
+          "a": "Check your GIMP version, plug-ins directory, and compatibility. On GIMP 3+, original BIMP 2.6 will never load because of the plug-in API change."
+        },
+        {
+          "q": "Why did BIMP disappear after upgrading to GIMP 3?",
+          "a": "GIMP 3 introduced a new plug-in API. Original BIMP 2.6 requires GIMP 2.10 and cannot run natively in GIMP 3+."
+        },
+        {
+          "q": "Can I copy BIMP from GIMP 2.10 to GIMP 3?",
+          "a": "No. Copying compiled GIMP 2.10 plugin files into a GIMP 3+ folder will not make them compatible."
+        },
+        {
+          "q": "What is the best BIMP alternative for GIMP 3?",
+          "a": "Batcher. It provides almost all the same batch resizing, conversion, renaming, watermarking, and layer-exporting features on GIMP 3+, and we manually verified it on GIMP 3.2.8 for Windows."
+        },
+        {
+          "q": "Is Batcher the same as BIMP?",
+          "a": "No. Batcher is a separate open-source plugin by Kamil Burda built specifically for GIMP 3+."
+        },
+        {
+          "q": "Should I downgrade to GIMP 2.10 to use BIMP?",
+          "a": "For batch resizing, converting, renaming, or watermarking, stay on GIMP 3+ and use Batcher. Only keep GIMP 2.10 if you specifically rely on an original BIMP workflow."
+        },
+        {
+          "q": "Why are my resized images blurry?",
+          "a": "Avoid enlarging small images unnecessarily and try a higher JPEG export quality setting (85–95)."
+        },
+        {
+          "q": "Why are my images stretched after batch resizing?",
+          "a": "Enable proportional resizing / preserve aspect ratio so width and height scale together."
+        },
+        {
+          "q": "How do I uninstall BIMP?",
+          "a": "Close GIMP and run the uninstaller from your OS app settings if available. For manual installs, remove the BIMP files from your GIMP 2.10 plug-ins directory and restart GIMP."
+        }
+      ]
+    }
+  ]
 }

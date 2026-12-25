@@ -620,7 +620,7 @@ for (const p of plugins) {
   const sources = p.sources || [];
   const record = compatibilityRecords.get(p.slug);
   const migration = p.id === 'bimp'
-    ? '<p class="callout info">Using GIMP 3? <a class="link" href="/plugins/batcher/">Install Batcher for batch processing</a>. BIMP was built for the GIMP 2 plug-in API.</p>'
+    ? '<p class="callout info">Using GIMP 3+? Because of the GIMP 3 plug-in API change, original BIMP 2.6 only works below GIMP 3 (GIMP 2.10). <a class="link" href="/plugins/batcher/">Download Batcher instead</a> — manually tested and verified by us on GIMP 3.2.8 for Windows.</p>'
     : p.id === 'export-layers' ? '<p><a class="link" href="/plugins/batcher/">Use Batcher for batch processing in GIMP 3</a>.</p>' : '';
   const canon = pluginHref(p);
   const trail = [...categoryTrail(p.cat), { name: p.name, path: canon }];
