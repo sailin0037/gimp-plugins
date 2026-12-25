@@ -7,7 +7,7 @@ import {
   esc, I, pluginHref, catHref, hostOf, formatDate, PATHS, downloadAssets,
   supportsGimp3, gimpVersionLabel, downloadButtonsHTML, cardTagsHTML, listingViews, listingCreditHTML, guidePathsFor, installPathsHTML
 } from '../src/shared.mjs';
-import { compatibilityHTML, evidenceHTML, faqHTML, faqSchema, installationHTML, relatedHTML, workflowHTML } from './details.mjs';
+import { compatibilityHTML, evidenceHTML, faqHTML, faqSchema, installationHTML, relatedHTML, windowsPathImageHTML, workflowHTML } from './details.mjs';
 import { disabledPluginHelp, englishLandingPages, installAnswer, installFAQ, installLinks, taskExtras } from './landing-pages.mjs';
 import { localizedRoutes, renderLocale } from './locales.mjs';
 import { renderSitemap } from './sitemap.mjs';
@@ -672,7 +672,7 @@ const docsBody = `<div class="page"><div class="wrap">${breadcrumbsHTML(guideTra
   <div class="det-install-card" id="installHelper">${Object.entries(PATHS).map(([os, { label }]) => `
     <details data-platform="${os}">
       <summary>${esc(label)} installation folders</summary>
-      ${installPathsHTML(guidePathsFor(os))}
+      ${os === 'windows' ? windowsPathImageHTML() : ''}${installPathsHTML(guidePathsFor(os))}
     </details>`).join('')}
   </div>
   <div class="callout info"><b>Flatpak on Linux.</b> Official Flathub GIMP 3+ uses the standard profile folder <code>~/.config/GIMP/3.2/</code> (or <code>3.0/</code>). Since GIMP 3.2, <kbd>Preferences</kbd> → <kbd>Folders</kbd> reports the exact active path directly. For GEGL filters, use <code>~/.local/share/gegl-0.4/plug-ins/</code> (or <code>~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/</code> if your package isolates XDG data).</div>

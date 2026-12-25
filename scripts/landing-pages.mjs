@@ -50,7 +50,7 @@ export const installPages = Object.entries(PATHS).map(([os, { label }]) => {
     title: `How to install GIMP plugins on ${label}`,
     description: `Find the ${label} plug-in folders for GIMP 3.0, 3.2 and 2.10. Install downloads and troubleshoot missing commands.`,
     schema: installFAQ(answer),
-    content: `<div class="det-install-card">${installPathsHTML(rows.slice(0, 4))}</div>
+    content: `<div class="det-install-card">${os === 'windows' ? `<figure class="install-shot"><img src="/images/install/windows-plugins-path.png" alt="Windows File Explorer address bar showing %APPDATA%\\GIMP\\3.2\\plug-ins\\" width="1919" height="175" loading="lazy"><figcaption>Paste %APPDATA%\\GIMP\\3.2\\plug-ins\\ into the Windows File Explorer address bar and press Enter to open your GIMP 3.2 plug-ins folder.</figcaption></figure>` : ''}${installPathsHTML(rows.slice(0, 4))}</div>
       ${osExamples[os]}
       <h2>Install and find a plug-in</h2>
       <ol>

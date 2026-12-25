@@ -61,14 +61,26 @@ export function faqSchema(record) {
   };
 }
 
+const DEFAULT_WIN_PLUGINS_IMAGE = {
+  src: '/images/install/windows-plugins-path.png',
+  width: 1919,
+  height: 175,
+  alt: 'Windows File Explorer address bar showing %APPDATA%\\GIMP\\3.2\\plug-ins\\',
+  caption: 'Paste %APPDATA%\\GIMP\\3.2\\plug-ins\\ into the Windows File Explorer address bar and press Enter to open your GIMP 3.2 plug-ins folder.'
+};
+
+export function windowsPathImageHTML(img = DEFAULT_WIN_PLUGINS_IMAGE) {
+  return `<figure class="install-shot"><img src="${esc(img.src)}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy"><figcaption>${esc(img.caption)}</figcaption></figure>`;
+}
+
 export function installationHTML(p, install) {
   if (p.builtIn) return `<h2>Where to find ${esc(p.name)}</h2><p>${esc(p.note)} No separate installation is needed.</p>`;
-  const winImage = install?.sections?.find(sec => sec.heading === 'Windows')?.image;
+  const winOptions = installOptionsFor(p, 'windows');
+  const usesGimp32Plugins = winOptions.some(row => /\\GIMP\\3\.2\\plug-ins\\/i.test(row.path));
+  const winImage = install?.sections?.find(sec => sec.heading === 'Windows')?.image || (usesGimp32Plugins ? DEFAULT_WIN_PLUGINS_IMAGE : null);
   const folders = (p.v.length ? p.os : []).map(os => {
     const key = platforms[os];
-    const shotHTML = key === 'windows' && winImage
-      ? `<figure class="install-shot"><img src="${esc(winImage.src)}" alt="${esc(winImage.alt)}" width="${winImage.width}" height="${winImage.height}" loading="lazy"><figcaption>${esc(winImage.caption)}</figcaption></figure>`
-      : '';
+    const shotHTML = key === 'windows' && winImage ? windowsPathImageHTML(winImage) : '';
     return `<details data-platform="${key}"><summary>${esc(PATHS[key].label)}</summary>
       ${shotHTML}${installPathsHTML(installOptionsFor(p, key))}
     </details>`;
