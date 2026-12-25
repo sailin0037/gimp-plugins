@@ -74,7 +74,10 @@ export function windowsPathImageHTML(img = DEFAULT_WIN_PLUGINS_IMAGE) {
 }
 
 export function installationHTML(p, install) {
-  if (p.builtIn) return `<h2>Where to find ${esc(p.name)}</h2><p>${esc(p.note)} No separate installation is needed.</p>`;
+  const screenshot = p.screenshot
+    ? `<figure class="plugin-screenshot" id="plugin-screenshot"><img src="/images/plugins/${p.slug}/screenshot.png" alt="${esc(p.screenshot.alt)}" width="${p.screenshot.width}" height="${p.screenshot.height}" loading="lazy">${p.screenshot.caption ? `<figcaption>${esc(p.screenshot.caption)}</figcaption>` : ''}</figure>`
+    : '';
+  if (p.builtIn) return `${screenshot}<section class="det-install-card" id="how-to-use"><h2>Where to find ${esc(p.name)}</h2><p>${esc(p.note)} No separate installation or download is needed.</p></section>`;
   const winOptions = installOptionsFor(p, 'windows');
   const usesGimp32Plugins = winOptions.some(row => /\\GIMP\\3\.2\\plug-ins\\/i.test(row.path));
   const winImage = install?.sections?.find(sec => /^Windows\b/i.test(sec.heading))?.image || (usesGimp32Plugins ? DEFAULT_WIN_PLUGINS_IMAGE : null);
@@ -85,9 +88,6 @@ export function installationHTML(p, install) {
       ${shotHTML}${installPathsHTML(installOptionsFor(p, key))}
     </details>`;
   }).join('');
-  const screenshot = p.screenshot
-    ? `<figure class="plugin-screenshot" id="plugin-screenshot"><img src="/images/plugins/${p.slug}/screenshot.png" alt="${esc(p.screenshot.alt)}" width="${p.screenshot.width}" height="${p.screenshot.height}" loading="lazy">${p.screenshot.caption ? `<figcaption>${esc(p.screenshot.caption)}</figcaption>` : ''}</figure>`
-    : '';
   return `${screenshot}<section class="det-install-card" id="installHelper">
     <h2>How to install ${esc(p.name)}</h2>
     ${install ? `<p><strong>${esc(install.package)}</strong>. ${esc(install.requirements)}</p>

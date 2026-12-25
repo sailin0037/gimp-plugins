@@ -1,0 +1,185 @@
+{
+  "slug": "wavelet-decompose",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "Built-in filter",
+      "gimp": "3.2 / 3.0 / 2.10",
+      "os": "Windows, Linux, macOS",
+      "result": "Included with GIMP 2.10, 3.0, and 3.2. Default Scales = 5, supports optional layer grouping and per-scale masks, uses Grain Merge (Grain Merge Legacy for integer precision), and is disabled for Indexed color images.",
+      "source": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html"
+    }
+  ],
+  "workflow": {
+    "title": "How to use Wavelet Decompose for frequency separation & skin retouching",
+    "steps": [
+      "Open your image in GIMP and check Image → Mode → RGB (Wavelet Decompose is disabled on Indexed images).",
+      "Duplicate the original layer (Ctrl + Shift + D) so you can easily compare before and after.",
+      "Open Filters → Enhance → Wavelet Decompose… (or press / and search Wavelet Decompose).",
+      "Start with Scales: 5, enable Create a layer group to store the decomposition, and enable Add a layer mask to each scale layer. Click OK.",
+      "Toggle individual scales (Scale 1 = finest pores/noise, Scale 2–3 = small blemishes/medium textures, Scale 4–5 = broader contrast, Residual = color & lighting).",
+      "Select a scale’s layer mask and paint softly with black at 10–20% opacity to reduce unwanted texture/blemishes without destroying natural pores—or duplicate a scale and tune opacity for selective sharpening.",
+      "Save as XCF to keep your editable layers and masks, then export JPG/PNG/WebP."
+    ],
+    "result": "Fine textures, blemishes, noise, and broad color/lighting sit on separate editable layers so you can retouch naturally while keeping your original intact."
+  },
+  "knownIssues": [
+    "Wavelet Decompose grayed out: convert Indexed images to RGB via Image → Mode → RGB and select an editable layer.",
+    "Image looks unchanged after running: expected behavior—the layers initially reconstruct the original image until you hide, mask, or adjust individual scales.",
+    "Detail layers appear mostly gray: normal—neutral gray (#808080 / RGB 128,128,128) represents zero added detail in Grain Merge mode.",
+    "Skin looks too smooth or plastic: lower your edits or restore texture on the layer mask; keep fine pores in Scale 1 intact.",
+    "Halos near transparent edges or high memory use: check layer boundaries and reduce scale count on very large images.",
+    "Can’t find it: press / and search Wavelet Decompose, or look under Filters → Enhance → Wavelet Decompose…"
+  ],
+  "tested": [
+    {
+      "release": "Built-in",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-25",
+      "passed": true,
+      "result": "Manually tested built-in Wavelet Decompose on GIMP 3.2.8. Confirmed it is available directly under Filters → Enhance → Wavelet Decompose… and works with no separate download or installation required. Verified by kraven0037."
+    }
+  ],
+  "faq": [
+    {
+      "group": "Installation and compatibility",
+      "items": [
+        {
+          "q": "Is Wavelet Decompose built into GIMP?",
+          "a": "Yes. Wavelet Decompose is built directly into GIMP and requires no separate plugin download or installation."
+        },
+        {
+          "q": "Does Wavelet Decompose work with GIMP 3?",
+          "a": "Yes. It ships built into GIMP 3.0 and GIMP 3.2."
+        },
+        {
+          "q": "Does Wavelet Decompose work with GIMP 3.2.8?",
+          "a": "Yes. We manually tested Wavelet Decompose on GIMP 3.2.8 on December 25, 2026, and confirmed the built-in filter works under Filters → Enhance."
+        },
+        {
+          "q": "Where can I download Wavelet Decompose for GIMP?",
+          "a": "No download is needed. Install GIMP itself and open Filters → Enhance → Wavelet Decompose…."
+        },
+        {
+          "q": "How do I install Wavelet Decompose in GIMP 3?",
+          "a": "No manual installation is required—it is already included with GIMP 3."
+        },
+        {
+          "q": "Where is Wavelet Decompose located in GIMP?",
+          "a": "Open an image and navigate to Filters → Enhance → Wavelet Decompose… (or press / and search Wavelet Decompose)."
+        },
+        {
+          "q": "Does Wavelet Decompose require Python?",
+          "a": "No separate Python installation is required."
+        },
+        {
+          "q": "Is Wavelet Decompose available on Windows, Linux, and macOS?",
+          "a": "Yes. It is bundled with standard GIMP desktop releases on Windows, Linux, and macOS."
+        },
+        {
+          "q": "Is Wavelet Decompose free?",
+          "a": "Yes. It is included free with GIMP under GPL-3.0."
+        }
+      ]
+    },
+    {
+      "group": "Frequency separation and editing",
+      "items": [
+        {
+          "q": "What does Wavelet Decompose do in GIMP?",
+          "a": "It separates an image into multiple detail layers (scales) plus a Residual layer so you can edit fine texture, blemishes, noise, sharpness, and broad color independently."
+        },
+        {
+          "q": "Does GIMP have frequency separation?",
+          "a": "Yes. Wavelet Decompose provides multi-scale frequency separation natively inside GIMP."
+        },
+        {
+          "q": "How do I perform frequency separation in GIMP?",
+          "a": "Open Filters → Enhance → Wavelet Decompose…, pick your scale count (default 5), enable layer grouping and masks, and edit each scale separately."
+        },
+        {
+          "q": "How many scales should I use in Wavelet Decompose?",
+          "a": "Five scales is the default and a great starting point for general photo editing. Try 5–6 for portraits or 6–7 for very high-resolution images."
+        },
+        {
+          "q": "What is Scale 1 in Wavelet Decompose?",
+          "a": "Scale 1 holds the finest pixel-level details—fine pores, sensor noise, subtle fabric grain, and crisp edges."
+        },
+        {
+          "q": "What is the Residual layer in Wavelet Decompose?",
+          "a": "The Residual layer holds broad colors, overall lighting, global contrast, and large tonal transitions left after detail scales are extracted."
+        },
+        {
+          "q": "Why does Wavelet Decompose use Grain Merge?",
+          "a": "Grain Merge combines each detail scale back onto the Residual layer to reconstruct the original image."
+        },
+        {
+          "q": "What is the difference between Grain Merge and Grain Merge Legacy?",
+          "a": "GIMP uses Grain Merge Legacy for integer-precision images to avoid reconstruction errors, and regular Grain Merge for floating-point precision."
+        },
+        {
+          "q": "Can Wavelet Decompose be used for skin retouching?",
+          "a": "Yes. Isolate the scale showing uneven texture or blemishes and soften it via its layer mask while keeping natural pores intact."
+        },
+        {
+          "q": "How do I smooth skin without losing texture in GIMP?",
+          "a": "Mask out unwanted medium-scale texture (typically Scales 2–3) with a soft, low-opacity (10–20%) black brush while leaving fine pores in Scale 1 untouched."
+        },
+        {
+          "q": "Can Wavelet Decompose remove image noise?",
+          "a": "Yes. Reducing opacity or masking fine scales (Scale 1–2) softens high-frequency noise; for heavier denoising, try G'MIC-Qt."
+        },
+        {
+          "q": "Can Wavelet Decompose sharpen photographs?",
+          "a": "Yes. Duplicate the scale containing the detail size you want (often Scale 1–3) and dial down the duplicate layer’s opacity."
+        },
+        {
+          "q": "Can Wavelet Decompose restore old photographs?",
+          "a": "It helps isolate surface texture and scratches; combine it with the Heal Tool, Clone Tool, or Resynthesizer for missing areas."
+        },
+        {
+          "q": "Does Wavelet Decompose use artificial intelligence?",
+          "a": "No. It uses mathematical wavelet decomposition locally with no AI models or internet needed."
+        },
+        {
+          "q": "What is neutral gray in Wavelet Decompose?",
+          "a": "50% neutral gray (#808080 / RGB 128,128,128 in 8-bit) represents zero detail contribution. Painting gray directly on a scale removes detail, though layer masks are safer and reversible."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting",
+      "items": [
+        {
+          "q": "Why is Wavelet Decompose grayed out?",
+          "a": "Your image is likely in Indexed color mode. Switch to RGB via Image → Mode → RGB and select an editable layer."
+        },
+        {
+          "q": "Why does nothing happen after applying Wavelet Decompose?",
+          "a": "That is expected—all generated scales add up back to the original image until you hide, mask, or modify individual layers."
+        },
+        {
+          "q": "Why are my Wavelet Decompose layers gray?",
+          "a": "Neutral gray is the baseline meaning zero change in Grain Merge mode—completely normal for detail scale layers."
+        },
+        {
+          "q": "Can I delete an individual Wavelet Decompose layer?",
+          "a": "Yes, though hiding a layer or lowering opacity is safer while experimenting so you don’t permanently lose that frequency band."
+        },
+        {
+          "q": "Can I undo Wavelet Decompose?",
+          "a": "Yes—press Ctrl + Z or delete the decomposition layer group if you kept a duplicate of your original layer."
+        },
+        {
+          "q": "How do I save a Wavelet Decompose project?",
+          "a": "Save as XCF to keep all layers, masks, and groups editable. Export JPG, PNG, or WebP separately for sharing."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested Wavelet Decompose?",
+          "a": "Yes. We tested the built-in Wavelet Decompose filter on GIMP 3.2.8 on December 25, 2026, and confirmed it appears and works under Filters → Enhance."
+        }
+      ]
+    }
+  ]
+}

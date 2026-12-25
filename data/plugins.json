@@ -534,40 +534,60 @@
     "lic": "GPL-3.0",
     "url": "https://gitlab.gnome.org/GNOME/gimp",
     "dlUrl": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html",
-    "dlLabel": "GIMP manual",
+    "dlLabel": "Official GIMP documentation",
+    "pageTitle": "Wavelet Decompose in GIMP 3.2.8 – Frequency Separation & Skin Retouching",
+    "status3": "Built-in — GIMP 3.2.8 verified by us",
+    "status210": "Built-in (GIMP 2.10)",
     "tags": [
       "frequency-separation",
       "skin",
-      "detail"
+      "detail",
+      "sharpening",
+      "denoise"
     ],
-    "desc": "Wavelet Decompose ships with GIMP 2.10 and 3.2. It separates fine detail from broader tones.",
-    "about": "This built-in filter separates an image into layers at different scales of detail. Edit individual scales to adjust fine texture or broader features independently.",
+    "desc": "Learn how to use Wavelet Decompose in GIMP 3.2.8 for frequency separation, skin retouching, sharpening and noise reduction. Built-in filter, no download needed.",
+    "about": "Wavelet Decompose is a built-in GIMP filter that separates an image into editable detail layers (scales) plus a Residual layer containing broad color and lighting. It powers multi-scale frequency separation for skin retouching, blemish cleanup, selective sharpening, noise reduction, and photo restoration—no plugin download, Python setup, or AI models needed. We manually verified Wavelet Decompose on GIMP 3.2.8.",
     "feat": [
-      "Create separate detail layers at several scales",
-      "Optionally group the scales or add a mask to each one"
+      "Multi-scale frequency separation into adjustable detail layers (default: 5 scales) plus Residual layer",
+      "Optional layer group and per-scale layer masks for non-destructive edits",
+      "Skin retouching & blemish cleanup while keeping natural pores intact",
+      "Selective image sharpening and high-frequency noise reduction",
+      "Grain Merge / Grain Merge Legacy reconstruction with neutral gray (#808080) workflow",
+      "Built directly into GIMP 2.10, 3.0, and 3.2 — free, offline, zero download needed"
     ],
-    "note": "Open Filters → Enhance → Wavelet Decompose in GIMP. It comes bundled with the editor.",
+    "note": "Already included with GIMP 2.10, 3.0, and 3.2. Open an RGB image and go to Filters → Enhance → Wavelet Decompose… (disabled on Indexed color images — use Image → Mode → RGB first).",
     "builtIn": true,
     "sources": [
       {
-        "label": "GIMP 2.10 filter manual",
+        "label": "GIMP 3.2 Wavelet Decompose manual",
+        "url": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "GIMP 2.10 Wavelet Decompose manual",
         "url": "https://docs.gimp.org/2.10/en/plug-in-wavelet-decompose.html",
         "versions": [
           "2.10"
         ]
       },
       {
-        "label": "GIMP 3.2 filter manual",
-        "url": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html",
-        "versions": [
-          "3.x"
-        ]
+        "label": "Original Wavelet Decompose GitHub project",
+        "url": "https://github.com/mrossini-ethz/gimp-wavelet-decompose"
       }
     ],
     "related": [
       "resynthesizer",
-      "refocus-it"
-    ]
+      "gmic",
+      "openvino"
+    ],
+    "screenshot": {
+      "alt": "GIMP 3.2.8 Filters and Enhance menu showing the built-in Wavelet Decompose filter",
+      "width": 879,
+      "height": 505,
+      "caption": "Wavelet Decompose available directly under Filters → Enhance in GIMP 3.2.8 (original manual testing screenshot)."
+    }
   },
   {
     "id": "export-layers",
