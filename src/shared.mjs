@@ -182,6 +182,9 @@ export function installOptionsFor(p, osKey) {
   const rows = [];
   if (p.kind === 'GEGL' || p.geglFilter) {
     rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: p.geglPaths?.[osKey] || set.gegl });
+    if (osKey === 'windows' && !p.geglPaths?.windows) {
+      rows.push({ label: 'Expanded AppData path', path: 'C:\\Users\\%USERNAME%\\AppData\\Local\\gegl-0.4\\plug-ins\\' });
+    }
     if (osKey === 'linux') {
       rows.push({ label: 'GEGL operation (Flatpak with isolated data)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
     }

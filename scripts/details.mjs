@@ -77,7 +77,7 @@ export function installationHTML(p, install) {
   if (p.builtIn) return `<h2>Where to find ${esc(p.name)}</h2><p>${esc(p.note)} No separate installation is needed.</p>`;
   const winOptions = installOptionsFor(p, 'windows');
   const usesGimp32Plugins = winOptions.some(row => /\\GIMP\\3\.2\\plug-ins\\/i.test(row.path));
-  const winImage = install?.sections?.find(sec => sec.heading === 'Windows')?.image || (usesGimp32Plugins ? DEFAULT_WIN_PLUGINS_IMAGE : null);
+  const winImage = install?.sections?.find(sec => /^Windows\b/i.test(sec.heading))?.image || (usesGimp32Plugins ? DEFAULT_WIN_PLUGINS_IMAGE : null);
   const folders = (p.v.length ? p.os : []).map(os => {
     const key = platforms[os];
     const shotHTML = key === 'windows' && winImage ? windowsPathImageHTML(winImage) : '';

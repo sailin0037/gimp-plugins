@@ -23,6 +23,13 @@
     "sections": [
       {
         "heading": "Windows installation",
+        "image": {
+          "src": "/images/plugins/gegl-effects/windows-path.png",
+          "width": 1431,
+          "height": 175,
+          "alt": "Windows File Explorer address bar showing %LOCALAPPDATA%\\gegl-0.4\\plug-ins\\",
+          "caption": "Press Win + R or paste %LOCALAPPDATA%\\gegl-0.4\\plug-ins\\ into Windows File Explorer's address bar and press Enter to open your GEGL plug-ins folder."
+        },
         "paragraphs": [
           "Press Windows + R, paste %LOCALAPPDATA%\\gegl-0.4\\plug-ins\\ and press Enter. The full directory typically looks like C:\\Users\\YourUsername\\AppData\\Local\\gegl-0.4\\plug-ins\\. Create the plug-ins folder manually if it does not exist.",
           "Extract the downloaded Windows binary ZIP archive and copy all required .dll files directly into gegl-0.4\\plug-ins\\. Avoid installing only one file—missing supporting libraries (such as Bevel, Inner Glow, Glass Over Text, zzstrokebevelimage, or Port Load) can prevent GEGL Effects from working.",
