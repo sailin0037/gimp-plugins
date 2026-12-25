@@ -34,6 +34,29 @@ export function workflowHTML(record) {
     ${workflow ? `<section><h2>${esc(workflow.title)}</h2><ol>${workflow.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol><p><strong>Expected result.</strong> ${esc(workflow.result)}</p></section>` : ''}`;
 }
 
+export function faqHTML(record) {
+  const groups = record?.faq;
+  if (!groups?.length) return '';
+  return `<section id="faq"><h2>Frequently Asked Questions</h2>${groups.map(group =>
+    `<h3>${esc(group.group)}</h3>${group.items.map(item =>
+      `<details><summary><strong>${esc(item.q)}</strong></summary><p>${esc(item.a)}</p></details>`
+    ).join('')}`
+  ).join('')}</section>`;
+}
+
+export function faqSchema(record) {
+  const items = record?.faq?.flatMap(group => group.items || []) || [];
+  if (!items.length) return null;
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map(item => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a }
+    }))
+  };
+}
+
 export function installationHTML(p, install) {
   if (p.builtIn) return `<h2>Where to find ${esc(p.name)}</h2><p>${esc(p.note)} No separate installation is needed.</p>`;
   const folders = (p.v.length ? p.os : []).map(os => {

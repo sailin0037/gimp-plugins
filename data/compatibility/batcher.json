@@ -101,5 +101,105 @@
       "passed": true,
       "result": "me tested it manually confirmed working on gimp 3.2.8 windows — batcher is really usefull to convert imgs loacally and this has been working great teasted by kraven0037"
     }
+  ],
+  "faq": [
+    {
+      "group": "Installation and Setup",
+      "items": [
+        {
+          "q": "Does Batcher work with GIMP 3.2.8?",
+          "a": "Yes. We manually installed and tested Batcher on GIMP 3.2.8 for Windows. For GIMP 3.2 and newer versions, Batcher 1.2.2 or later is required."
+        },
+        {
+          "q": "How do I install Batcher in GIMP 3?",
+          "a": "Download and extract the Batcher ZIP file. Open GIMP and navigate to Edit → Preferences → Folders → Plug-Ins. Copy the extracted batcher folder into your personal plug-ins directory and restart GIMP."
+        },
+        {
+          "q": "Do I need to extract the ZIP file before installing Batcher?",
+          "a": "Yes. Extract the ZIP file and copy the entire batcher folder into your GIMP plug-ins directory. Keep all files and subfolders together."
+        },
+        {
+          "q": "Where can I find Batcher after installation?",
+          "a": "Open GIMP and navigate to File → Batch Convert. You can also find additional commands such as Export Layers, Edit Layers and Export Images under the File menu."
+        },
+        {
+          "q": "Why is Batcher not showing up in GIMP after installation?",
+          "a": "Make sure you extracted the ZIP file, copied the correct folder into your plug-ins directory and restarted GIMP. Check that the installation path ends with plug-ins/batcher/batcher.py. An extra nested folder can prevent GIMP from detecting the plugin."
+        },
+        {
+          "q": "Do I need to install Python separately?",
+          "a": "No, provided your GIMP installation includes Python plug-in support. The standard Windows installer enables this by default."
+        },
+        {
+          "q": "Does Batcher work with GIMP 2.10?",
+          "a": "No. Batcher requires GIMP 3.0 or newer. GIMP 2.10 users can use BIMP for batch image processing."
+        },
+        {
+          "q": "Is Batcher a good alternative to BIMP for GIMP 3?",
+          "a": "Yes. Batcher is a free, open-source alternative to BIMP that supports bulk resizing, cropping, renaming, watermarking, format conversion and layer exporting."
+        },
+        {
+          "q": "How do I uninstall Batcher?",
+          "a": "Close GIMP, remove the batcher folder from your plug-ins directory and restart GIMP."
+        }
+      ]
+    },
+    {
+      "group": "How to Use Batcher",
+      "items": [
+        {
+          "q": "How do I resize multiple images at once in GIMP?",
+          "a": "Go to File → Batch Convert, add your images or an entire folder, and add a scaling action. Set your preferred dimensions, preserve the aspect ratio, select an output folder and click Run."
+        },
+        {
+          "q": "How do I convert multiple PNG images to JPG or WebP?",
+          "a": "Open File → Batch Convert, add your PNG images and set the output extension to jpg or webp. Choose a destination folder and click Run."
+        },
+        {
+          "q": "Can I process an entire folder without opening each image?",
+          "a": "Yes. Batcher allows you to select an entire folder and process multiple images automatically without opening them individually."
+        },
+        {
+          "q": "Can I resize and convert images at the same time?",
+          "a": "Yes. You can combine multiple operations in a single batch. For example, you can resize 100 PNG images to 1200 pixels wide and export them as WebP files in one operation."
+        },
+        {
+          "q": "How do I add a watermark to multiple images in GIMP?",
+          "a": "Open Batch Convert, add your images and configure a watermarking action. Adjust the watermark placement, review the preview and run the batch."
+        },
+        {
+          "q": "How do I export all layers as separate images?",
+          "a": "Open your multilayer image in GIMP and select File → Export Layers. Choose your output folder, file format and naming preferences, then start the export."
+        },
+        {
+          "q": "Can I rename multiple images automatically?",
+          "a": "Yes. Batcher supports customizable filename patterns and sequential numbering, making it easy to organize large image collections."
+        },
+        {
+          "q": "Can I apply filters to multiple images at once?",
+          "a": "Yes. Batcher supports many built-in GIMP filters and compatible third-party plugins. You can combine several actions and apply them across multiple images."
+        },
+        {
+          "q": "Will Batcher overwrite my original images?",
+          "a": "This depends on your export settings. We recommend selecting a separate output folder to preserve your original images and avoid accidental overwriting."
+        },
+        {
+          "q": "Can I preview changes before processing all images?",
+          "a": "Yes. Batcher includes a preview feature that allows you to review your changes before running the entire batch."
+        },
+        {
+          "q": "Why is Batcher skipping some images or failing to export?",
+          "a": "Check your input files, output folder permissions, file format and active filtering conditions. Navigate to Settings → View Logs to identify processing errors."
+        },
+        {
+          "q": "Is there a limit to how many images I can process?",
+          "a": "The number of images you can process depends on your computer's available memory, processing power, image resolution and selected operations. We recommend testing a small batch before processing a large collection."
+        },
+        {
+          "q": "Is Batcher free to use?",
+          "a": "Yes. Batcher is a free, open-source GIMP plugin developed by Kamil Burda. It requires no subscription, activation key or paid license."
+        }
+      ]
+    }
   ]
 }

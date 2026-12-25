@@ -7,7 +7,7 @@ import {
   esc, I, pluginHref, catHref, hostOf, formatDate, PATHS, downloadAssets,
   supportsGimp3, downloadButtonsHTML, cardTagsHTML, listingViews, listingCreditHTML, guidePathsFor, installPathsHTML
 } from '../src/shared.mjs';
-import { compatibilityHTML, evidenceHTML, installationHTML, relatedHTML, workflowHTML } from './details.mjs';
+import { compatibilityHTML, evidenceHTML, faqHTML, faqSchema, installationHTML, relatedHTML, workflowHTML } from './details.mjs';
 import { disabledPluginHelp, englishLandingPages, installAnswer, installFAQ, installLinks, taskExtras } from './landing-pages.mjs';
 import { localizedRoutes, renderLocale } from './locales.mjs';
 import { renderSitemap } from './sitemap.mjs';
@@ -621,7 +621,7 @@ for (const p of plugins) {
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
     ${evidenceHTML(record)}
     ${installationHTML(p, record?.install)}
-    ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
+    ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${faqHTML(record)}${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}
     <div class="side-card"><h2>Details</h2><div class="side-row"><span class="l">Type</span><span class="v">${esc(kindLabel(p))}</span></div><div class="side-row"><span class="l">License</span><span class="v">${esc(p.lic)}</span></div><div class="side-row"><span class="l">Updated</span><span class="v">${esc(p.upd)}</span></div><div class="side-row"><span class="l">Host</span><span class="v">${esc(srcHost)}</span></div></div><div class="side-card"><h2>Links</h2><a class="side-link" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? 'Source project' : p.builtIn ? 'GIMP manual' : `${I('download')}Upstream downloads`} ${I('external')}</a><a class="side-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${I('globe')}Official homepage ${I('external')}</a><button type="button" class="side-link" data-action="report-open" data-name="${esc(p.name)}" style="width:100%;text-align:left">${I('flag')}Report Error / Request Removal</button></div>${sources.length ? `<section class="side-card"><h2>Compatibility sources</h2>${sources.map(({ label, url }) => `<a class="side-link" href="${esc(url)}">${esc(label)} ${I('external')}</a>`).join('')}</section>` : ''}<div class="side-card"><h2>Tags</h2><div class="tags">${cardTagsHTML(p, 8, false)}</div></div></aside></div>
     ${relatedHTML(p, byId, plugins)}
@@ -637,7 +637,7 @@ for (const p of plugins) {
     trail,
     schema: {
       '@type': 'WebPage',
-      citation: [...new Set([p.url, ...sources.map(({ url }) => url)])],
+      citation: [...new Set([p.url, ...sources.map(({ url }) => url)])], ...(faqSchema(record) ? { hasPart: faqSchema(record) } : {}),
       mainEntity: {
         '@type': software ? 'SoftwareApplication' : 'CreativeWork',
         name: p.name,

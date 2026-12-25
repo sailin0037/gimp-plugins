@@ -226,6 +226,11 @@ for (const file of fs.readdirSync(path.join(root, 'data/compatibility'))) {
     if (record.workflow && (!isText(record.workflow.title) || !isText(record.workflow.result) ||
       !isTextList(record.workflow.steps) || !record.workflow.steps.length)) throw new Error('invalid example workflow');
     if (record.knownIssues !== undefined && !isTextList(record.knownIssues)) throw new Error('invalid known issues');
+    if (record.faq !== undefined && (!Array.isArray(record.faq) || !record.faq.every(group =>
+      isText(group?.group) && Array.isArray(group.items) && group.items.length > 0 &&
+      group.items.every(item => isText(item?.q) && isText(item?.a))))) {
+      throw new Error('invalid faq section');
+    }
   } catch (err) {
     errors.push(`${file}: ${err.message}`);
   }
