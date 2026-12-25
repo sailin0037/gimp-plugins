@@ -1,0 +1,241 @@
+{
+  "slug": "gegl-effects",
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "Continual Edition (CE)",
+      "gimp": "2.10 / 3+",
+      "os": "Windows, Linux",
+      "result": "Developer documents compiled GEGL library downloads (.dll for Windows, .so for Linux) and supports GIMP 2.10 and GIMP 3. macOS precompiled binaries are not independently verified.",
+      "source": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects#readme"
+    }
+  ],
+  "install": {
+    "package": "Manual GEGL library ZIP (.dll / .so)",
+    "requirements": "No separate GEGL or Python installation is required—standard GIMP already includes GEGL. Choose the binary ZIP archive for your OS rather than the source code archive.",
+    "steps": [
+      "Download the binary ZIP archive from LinuxBeaver's official GitHub releases page and extract all files.",
+      "Open %LOCALAPPDATA%\\gegl-0.4\\plug-ins\\ on Windows (Press Win + R and paste the path) or ~/.local/share/gegl-0.4/plug-ins/ on Linux. Create the plug-ins folder if it does not exist.",
+      "Copy all matching .dll (Windows) or .so (Linux) files directly into the main gegl-0.4/plug-ins/ folder—not inside an extra nested subfolder.",
+      "Close GIMP completely and reopen it to load the new GEGL operations."
+    ],
+    "warning": "GEGL Effects uses the separate gegl-0.4/plug-ins/ directory, not the standard GIMP plug-ins folder. Copy the .dll/.so files directly into the main gegl-0.4/plug-ins/ folder (not inside a child subfolder), and install all matching supporting libraries from the same release.",
+    "sections": [
+      {
+        "heading": "Windows installation",
+        "paragraphs": [
+          "Press Windows + R, paste %LOCALAPPDATA%\\gegl-0.4\\plug-ins\\ and press Enter. The full directory typically looks like C:\\Users\\YourUsername\\AppData\\Local\\gegl-0.4\\plug-ins\\. Create the plug-ins folder manually if it does not exist.",
+          "Extract the downloaded Windows binary ZIP archive and copy all required .dll files directly into gegl-0.4\\plug-ins\\. Avoid installing only one file—missing supporting libraries (such as Bevel, Inner Glow, Glass Over Text, zzstrokebevelimage, or Port Load) can prevent GEGL Effects from working.",
+          "Restart GIMP completely."
+        ]
+      },
+      {
+        "heading": "Linux installation",
+        "paragraphs": [
+          "Extract the Linux binary ZIP archive and copy the included .so files into ~/.local/share/gegl-0.4/plug-ins/ (or ~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/ for Flatpak installs using isolated application data).",
+          "Restart GIMP and search for GEGL Effects Continual."
+        ]
+      },
+      {
+        "heading": "macOS installation",
+        "paragraphs": [
+          "The developer provides downloadable binaries for Windows and Linux. We have not independently verified a precompiled macOS version or macOS installation procedure."
+        ]
+      },
+      {
+        "heading": "Quick styling recipes",
+        "list": [
+          "Text outline: Select your text layer → open GEGL Effects Continual → enable Stroke/Outline → pick color and thickness (white text + thick black outline works great for thumbnails).",
+          "3D text: Bold font → enable Bevel (adjust lighting/depth) → add Drop Shadow (adjust offset and softness).",
+          "Neon glowing text: Dark background + bright text → enable Glow effects → match glow color and adjust intensity/softness.",
+          "White sticker outline: Transparent PNG layer → enable Stroke → pick white → add a subtle drop shadow → export as PNG.",
+          "Drop shadow: Select text layer → enable Drop Shadow → tune color, position, blur, and opacity.",
+          "Glass text: Bold text → open GEGL Effects or Glass Over Text → tweak lighting, reflections, and transparency against a contrasting background."
+        ]
+      }
+    ],
+    "check": "Create a new image, add text with the Text Tool, press Escape, press / to open GIMP's action search, and search for GEGL Effects Continual (or check Filters → Text Styling)."
+  },
+  "workflow": {
+    "title": "How to add an outline to text in GIMP",
+    "steps": [
+      "Create a new image, select the Text Tool, and enter your text. Press Escape when finished.",
+      "With the text layer selected, press / and open GEGL Effects Continual (or open Filters → Text Styling).",
+      "Enable the stroke or outline effect, choose your border color, and adjust the outline thickness.",
+      "Preview the result and click OK to apply."
+    ],
+    "result": "Your text gets a crisp, customizable border—ideal for YouTube thumbnails, posters, stickers, and promotional graphics."
+  },
+  "knownIssues": [
+    "GEGL Effects missing from GIMP: check that files are directly in gegl-0.4/plug-ins/ (not the regular GIMP plug-ins folder or an extra child folder) and restart GIMP.",
+    "Missing DLL error or unavailable effects: install all matching supporting libraries from the same release archive (don't mix older and newer builds).",
+    "Text outline or drop shadow getting clipped: expand layer boundaries or run Layer → Layer to Image Size (especially in GIMP 2.10).",
+    "Entire image receives an outline: remove the opaque background so the subject is surrounded by transparency.",
+    "Plugin or presets stopped working after updating: check for duplicate or incompatible older libraries in gegl-0.4/plug-ins/.",
+    "Filter cannot be located: press / and search for GEGL Effects Continual."
+  ],
+  "tested": [
+    {
+      "release": "Continual Edition",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-23",
+      "passed": true,
+      "result": "Working on GIMP 3.2.8 (Windows). It is not a single-click installer—you have to manually copy and paste the DLL files directly into the main gegl-0.4/plug-ins/ folder (not inside a subfolder). Everything works fine; tested on text layers. Verified by kraven0037."
+    }
+  ],
+  "faq": [
+    {
+      "group": "Installation and compatibility",
+      "items": [
+        {
+          "q": "Does GEGL Effects work with GIMP 3.2.8?",
+          "a": "Yes. We manually installed and tested GEGL Effects on GIMP 3.2.8 for Windows and confirmed that the plugin works."
+        },
+        {
+          "q": "How do I install GEGL Effects in GIMP 3?",
+          "a": "Download the Windows binary ZIP archive, extract the included DLL files and copy them directly into %LOCALAPPDATA%\\gegl-0.4\\plug-ins\\. Restart GIMP and search for GEGL Effects Continual."
+        },
+        {
+          "q": "Where can I download GEGL Effects for GIMP?",
+          "a": "You can download GEGL Effects directly from the developer's official GitHub release page using the download button above. We link to the original developer's distribution source."
+        },
+        {
+          "q": "Where is the GEGL plugin folder in Windows?",
+          "a": "The default user directory is %LOCALAPPDATA%\\gegl-0.4\\plug-ins\\. Press Windows + R and paste the path to open it directly."
+        },
+        {
+          "q": "What should I do if the GEGL plug-ins folder does not exist?",
+          "a": "Open %LOCALAPPDATA%\\gegl-0.4\\ and create a folder named plug-ins if it is missing. Copy the extracted DLL files into that folder and restart GIMP."
+        },
+        {
+          "q": "Why is there no EXE installer for GEGL Effects?",
+          "a": "GEGL Effects is distributed as compiled GEGL operations. Windows users install DLL files, while Linux users install SO files."
+        },
+        {
+          "q": "Do I need to extract the ZIP file before installing GEGL Effects?",
+          "a": "Yes. Extract the downloaded archive and copy the required libraries directly into the appropriate GEGL plug-ins directory."
+        },
+        {
+          "q": "Do I need to install GEGL separately?",
+          "a": "No. Standard GIMP installations already include GEGL. You generally only need to install the additional GEGL Effects libraries."
+        },
+        {
+          "q": "Do I need Python to install GEGL Effects?",
+          "a": "No. GEGL Effects uses compiled native libraries and does not require a separate Python installation."
+        },
+        {
+          "q": "Does GEGL Effects support GIMP 2.10?",
+          "a": "Yes. The developer documents GIMP 2.10 support. Select Layer → Layer to Image Size before opening GEGL Effects Continual through the GEGL Operation dialog."
+        },
+        {
+          "q": "Is GEGL Effects available for macOS?",
+          "a": "The developer provides downloadable Windows and Linux binaries. We have not independently verified a precompiled macOS package."
+        }
+      ]
+    },
+    {
+      "group": "Features and usage",
+      "items": [
+        {
+          "q": "Where can I find GEGL Effects after installation?",
+          "a": "Open an image in GIMP, press / and search for GEGL Effects Continual. You can also check Filters → Text Styling in supported GIMP versions."
+        },
+        {
+          "q": "Is GEGL Effects similar to Photoshop Layer Styles?",
+          "a": "Yes. GEGL Effects provides familiar styling capabilities such as strokes, bevels, shadows and glowing edges. Its interface and available controls differ from Photoshop, and Photoshop presets do not transfer directly."
+        },
+        {
+          "q": "Can I add a border around text in GIMP?",
+          "a": "Yes. Select your text layer, open GEGL Effects Continual and configure the stroke effect to control the border's color and thickness."
+        },
+        {
+          "q": "Can I create 3D text in GIMP using GEGL Effects?",
+          "a": "Yes. Combining bevels, highlights, shadows and outlines can create the appearance of three-dimensional text."
+        },
+        {
+          "q": "Can I create neon text using GEGL Effects?",
+          "a": "Yes. Combine bright lettering with glow effects against a dark background to create neon-style typography."
+        },
+        {
+          "q": "Can I use GEGL Effects for YouTube thumbnails?",
+          "a": "Yes. GEGL Effects is useful for creating bold thumbnail lettering with contrasting outlines, drop shadows and dimensional styling."
+        },
+        {
+          "q": "Can I apply GEGL Effects to images instead of text?",
+          "a": "Yes. You can apply effects to transparent PNG images, logos, shapes and other layers. Transparent edges are particularly useful when outlining individual objects."
+        },
+        {
+          "q": "Can I apply multiple effects at the same time?",
+          "a": "Yes. One of the main advantages of GEGL Effects is the ability to combine different layer styling operations within a single filter."
+        },
+        {
+          "q": "Can I use GEGL Effects offline?",
+          "a": "Yes. Once installed, GEGL Effects processes images locally without requiring an active internet connection."
+        },
+        {
+          "q": "What is the difference between GEGL and GEGL Effects?",
+          "a": "GEGL stands for Generic Graphics Library. It is the image-processing framework used by GIMP. GEGL Effects is a third-party plugin built on that framework to provide additional layer styling capabilities."
+        },
+        {
+          "q": "What is the difference between GEGL Effects and G'MIC?",
+          "a": "GEGL Effects focuses on typography, outlines, shadows and decorative layer effects. G'MIC-Qt offers a broader collection of 650+ filters for photo enhancement, artistic effects, noise reduction and image restoration. You can install both plugins in GIMP."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting and common problems",
+      "items": [
+        {
+          "q": "Why is GEGL Effects not showing up in GIMP after installation?",
+          "a": "The most common causes include installing the plugin in the regular GIMP plug-ins directory, copying the ZIP archive without extracting it, missing required supporting libraries, placing DLL files inside an unnecessary nested folder, installing incompatible library versions, or forgetting to restart GIMP. Check gegl-0.4/plug-ins/ and search for GEGL Effects Continual again."
+        },
+        {
+          "q": "Why is my text outline getting cut off in GIMP?",
+          "a": "The outline may extend beyond the boundaries of your text layer. Increase the layer dimensions or select Layer → Layer to Image Size before applying the effect, particularly in GIMP 2.10."
+        },
+        {
+          "q": "Why is my drop shadow getting clipped?",
+          "a": "The shadow may extend outside the available layer or canvas boundaries. Increase the available space around your text or object before applying the shadow."
+        },
+        {
+          "q": "Why does GEGL Effects outline the entire image instead of the subject?",
+          "a": "Your image may contain an opaque background. Remove the background and make sure the subject is surrounded by transparency before applying the outline."
+        },
+        {
+          "q": "Why are some GEGL Effects options missing?",
+          "a": "Make sure you installed all the supporting libraries included in the same release. Mixing older and newer components can cause compatibility problems."
+        },
+        {
+          "q": "Why is GEGL Effects running slowly?",
+          "a": "Large images, complex effects and extensive blur calculations can increase processing time. Try reducing the image resolution while experimenting with your settings."
+        },
+        {
+          "q": "How do I update GEGL Effects?",
+          "a": "Close GIMP, download the updated binary package from the developer's official release page and replace the previous matching plugin files with the updated versions. Back up your existing installation before replacing files."
+        },
+        {
+          "q": "How do I uninstall GEGL Effects?",
+          "a": "Close GIMP, open the GEGL plug-ins directory and remove the files installed with GEGL Effects. Check whether other plugins depend on the same supporting libraries before removing them."
+        }
+      ]
+    },
+    {
+      "group": "General questions",
+      "items": [
+        {
+          "q": "Is GEGL Effects free?",
+          "a": "Yes. GEGL Effects is a free, open-source GIMP plugin developed by LinuxBeaver under the GPL-3.0 license. It requires no subscription or activation key."
+        },
+        {
+          "q": "Is GEGL Effects worth installing?",
+          "a": "Yes. We recommend GEGL Effects for users who frequently create thumbnails, promotional graphics, typography, logos and decorative text. It provides convenient access to multiple styling effects within GIMP."
+        },
+        {
+          "q": "Has GIMPPlugins.com personally tested GEGL Effects?",
+          "a": "Yes. We manually installed and verified GEGL Effects (Continual Edition) on GIMP 3.2.8 for Windows on December 23, 2026. Our compatibility information distinguishes hands-on testing from developer-documented support."
+        }
+      ]
+    }
+  ]
+}

@@ -102,14 +102,19 @@
       "bevel",
       "glow"
     ],
-    "desc": "Add outlines, bevels and drop shadows to text and layers in GIMP.",
-    "about": "GEGL Effects combines outlines, shadows, bevels and fills on a single layer. Try it on text with transparent edges to see how the outline and shadow interact.",
+    "desc": "Download GEGL Effects for GIMP 3.2.8. Manually tested on Windows. Create text outlines, bevels, neon glow, drop shadows and Photoshop-style layer effects.",
+    "about": "GEGL Effects (GEGL Effects Continual Edition / CE) is a free, open-source layer styling plugin by LinuxBeaver. It brings Photoshop-style layer effects—text outlines, bevels, inner and outer glow, glass-style reflections, and drop shadows—into a single filter for text, logos, stickers, transparent PNGs, and thumbnails. We manually installed and tested GEGL Effects on GIMP 3.2.8 for Windows.",
     "feat": [
-      "Drop shadow, outer/inner glow, stroke and bevel",
-      "Compiled native GEGL operation (.dll / .so)",
-      "Works on text layers and alpha shapes"
+      "Customizable text outlines, borders, and white sticker outlines",
+      "Bevel, embossed, and 3D-style lettering effects",
+      "Inner glow, outer glow, and neon lighting effects",
+      "Drop shadows and glossy glass-style reflections",
+      "Works on text layers, logos, and transparent PNG images",
+      "Combines multiple layer effects inside a single interface",
+      "Compiled native GEGL operations (.dll / .so) — no Python required",
+      "Free and open source (GPL-3.0), processed locally offline"
     ],
-    "note": "Install the full set of matching GEGL libraries supplied by the author and restart GIMP. In GIMP 3, search for GEGL Effects Continual or check Filters ? Text Styling. In GIMP 2.10, use Layer to Image Size before selecting GEGL Effects Continual in GEGL Operation.",
+    "note": "Copy all matching GEGL library files (.dll on Windows, .so on Linux) directly into the main gegl-0.4/plug-ins/ folder—not inside an extra nested subfolder—and restart GIMP. In GIMP 3, press / and search for GEGL Effects Continual (or check Filters → Text Styling). In GIMP 2.10, run Layer → Layer to Image Size first.",
     "related": [
       "gmic",
       "smart-objects",
@@ -124,7 +129,16 @@
           "3.x"
         ]
       }
-    ]
+    ],
+    "pageTitle": "GEGL Effects for GIMP 3.2.8 – Download & Installation Guide",
+    "status3": "GIMP 3.2.8 for Windows, verified by us",
+    "updated": "2026-12-23",
+    "screenshot": {
+      "alt": "GIMP 3.2.8 GEGL Filter Browser after installing GEGL Effects",
+      "width": 927,
+      "height": 584,
+      "caption": "My GIMP 3.2.8 screenshot showing the GEGL Filter Browser after installing GEGL Effects."
+    }
   },
   {
     "id": "resynthesizer",
