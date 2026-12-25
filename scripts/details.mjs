@@ -37,11 +37,15 @@ export function workflowHTML(record) {
 export function faqHTML(record) {
   const groups = record?.faq;
   if (!groups?.length) return '';
-  return `<section id="faq"><h2>Frequently Asked Questions</h2>${groups.map(group =>
-    `<h3>${esc(group.group)}</h3>${group.items.map(item =>
-      `<details><summary><strong>${esc(item.q)}</strong></summary><p>${esc(item.a)}</p></details>`
-    ).join('')}`
-  ).join('')}</section>`;
+  return `<section class="faq-section" id="faq">
+    <h2>Frequently Asked Questions</h2>
+    ${groups.map(group => `<div class="faq-group">
+      <div class="faq-group-head"><h3>${esc(group.group)}</h3><span class="faq-cnt">${group.items.length}</span></div>
+      <div class="faq-list">${group.items.map(item =>
+        `<details class="faq-item"><summary><span>${esc(item.q)}</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-answer"><p>${esc(item.a)}</p></div></details>`
+      ).join('')}</div>
+    </div>`).join('')}
+  </section>`;
 }
 
 export function faqSchema(record) {
