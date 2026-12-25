@@ -61,7 +61,7 @@ export const installPages = Object.entries(PATHS).map(([os, { label }]) => {
       </ol>
       <p>Traditional <code>.scm</code> scripts go in <code>scripts/</code>. Standalone Script-Fu plug-ins use the GIMP 3 named subfolder layout. Install compiled GEGL filters in the separate GEGL path above.</p>
       ${os === 'linux' ? `<h2>Flatpak and Snap on Ubuntu and Linux</h2>
-      <p>Official Flathub GIMP 3.x uses the standard <code>~/.config/GIMP/</code> profile folder (reported directly in Preferences → Folders since GIMP 3.2). Snap uses its own sandbox path. Always confirm your active path in Preferences → Folders → Plug-ins before copying, and prefer a compatible Flatpak extension when available.</p>
+      <p>Official Flathub GIMP 3+ uses the standard <code>~/.config/GIMP/</code> profile folder (reported directly in Preferences → Folders since GIMP 3.2). Snap uses its own sandbox path. Always confirm your active path in Preferences → Folders → Plug-ins before copying, and prefer a compatible Flatpak extension when available.</p>
       ${installPathsHTML(Object.entries(packagePluginPaths).flatMap(([pkg, paths]) =>
         paths.map((path, index) => ({ label: `${pkg === 'flatpak' ? 'Flatpak' : 'Snap'} example for GIMP ${index === 0 ? '3.2' : '3.0'}`, path }))
       ))}` : ''}
@@ -105,7 +105,7 @@ sudo snap connect gimp:gimp-plugins openvino-ai-plugins-gimp:gimp-plugins</code>
         ${cards(['openvino', 'gimp-upscale', 'openfill'])}`
     },
     {
-      path: '/starter-pack/', title: 'Essential GIMP 3.x Starter Pack',
+      path: '/starter-pack/', title: 'Essential GIMP 3+ Starter Pack',
       description: 'Download five free GIMP 3 extensions from their authors, including G’MIC, Resynthesizer, PhotoGIMP, Batcher and OpenVINO.',
       content: `<p>Install these tools individually from their project links. For your first install, pick one tool, check your exact GIMP version and test it on a copy of a small image.</p>
         ${cards(['gmic', 'resynthesizer', 'photogimp', 'batcher', 'openvino'])}

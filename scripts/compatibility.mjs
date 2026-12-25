@@ -22,7 +22,7 @@ function status(plugin, version) {
   if (id === 'batcher') return version === '3.2' ? '1.2.2 or later' : 'Supported';
   if (version === '3.0' && v.includes('3.2+')) return 'Requires 3.2+';
   if (v.includes(version) || plugin.confirmedVersions?.includes(version) || (version === '3.2' && v.includes('3.2+'))) return 'Supported';
-  if (v.includes('3.x')) return plugin.status3 || '3.x listed';
+  if (v.includes('3.x')) return plugin.status3 || '3+ listed';
   return 'Unverified';
 }
 
@@ -50,7 +50,7 @@ function row(plugin) {
 export function trackerHTML(plugins) {
   const sorted = [...plugins].sort((a, b) => a.name.localeCompare(b.name, 'en'));
   return `<section id="tracker">
-    <p class="page-lead">Compare ${plugins.length} listings. “3.x listed” means the source names the GIMP 3 series. Version filters show entries with release-specific support. “Unverified” means the catalog has no confirmation for that version.</p>
+    <p class="page-lead">Compare ${plugins.length} listings. “3+ listed” means the source names the GIMP 3 series. Version filters show entries with release-specific support. “Unverified” means the catalog has no confirmation for that version.</p>
     <p>Review dates refer to published requirements. Check the author’s package for your operating system before installing.</p>
     <div class="tracker-controls" hidden>
       <label>Find a plugin<input type="search" name="plugin" placeholder="Search by name or task"></label>

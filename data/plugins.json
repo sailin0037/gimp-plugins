@@ -342,7 +342,7 @@
       "diffusion",
       "segmentation"
     ],
-    "desc": "Local AI tools for GIMP 3.x — Stable Diffusion, super-resolution and segmentation.",
+    "desc": "Local AI tools for GIMP 3+ — Stable Diffusion, super-resolution and segmentation.",
     "about": "Intel's OpenVINO tools run image models locally for tasks such as upscaling, inpainting and segmentation. Use a segmentation model to isolate a subject or an upscaler to enlarge a small crop.",
     "feat": [
       "Stable Diffusion txt2img / img2img / inpainting",

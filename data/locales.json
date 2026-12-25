@@ -14,14 +14,14 @@
       "Details auf Englisch"
     ],
     "home": [
-      "GIMP Plugins Sammlung — Kostenlose Erweiterungen & Filter (GIMP 3.x)",
+      "GIMP Plugins Sammlung — Kostenlose Erweiterungen & Filter (GIMP 3+)",
       "GIMP Plugins & Erweiterungen Verzeichnis",
-      "Kostenlose Filter, Skripte und Erweiterungen für GIMP 3.x finden. Prüfe vor dem Download, welche Version und welches Betriebssystem das Projekt unterstützt."
+      "Kostenlose Filter, Skripte und Erweiterungen für GIMP 3+ finden. Prüfe vor dem Download, welche Version und welches Betriebssystem das Projekt unterstützt."
     ],
     "install": [
       "plugins-installieren",
       "GIMP Plugin hinzufügen & installieren (Windows, Mac & Linux)",
-      "So installierst du GIMP Plugins (GIMP 3.x & 2.10 Anleitung)",
+      "So installierst du GIMP Plugins (GIMP 3+ & 2.10 Anleitung)",
       "Öffne in GIMP Einstellungen → Ordner → Plugins. Die dort eingetragenen Ordner sind maßgeblich, besonders bei Flatpak oder Snap."
     ],
     "ai": [
@@ -65,7 +65,7 @@
     ],
     "home": [
       "Plugins GIMP — Annuaire d’Extensions, Filtres & Scripts Gratuits",
-      "Meilleurs Plugins et Extensions pour GIMP 3.x",
+      "Meilleurs Plugins et Extensions pour GIMP 3+",
       "Comparez les extensions gratuites de GIMP pour la retouche, les filtres et le traitement par lots. Vérifiez la version de GIMP utilisée avant le téléchargement."
     ],
     "install": [
@@ -115,8 +115,8 @@
     ],
     "home": [
       "Plugins para GIMP — Directorio de Extensiones y Filtros Gratis",
-      "Los Mejores Plugins y Extensiones para GIMP 3.x",
-      "Encuentra filtros, scripts y extensiones gratuitas para GIMP 3.x. Consulta los requisitos de cada herramienta antes de descargarla."
+      "Los Mejores Plugins y Extensiones para GIMP 3+",
+      "Encuentra filtros, scripts y extensiones gratuitas para GIMP 3+. Consulta los requisitos de cada herramienta antes de descargarla."
     ],
     "install": [
       "instalar-plugins",
@@ -216,13 +216,13 @@
     ],
     "home": [
       "Plugin per GIMP — Raccolta di Estensioni e Filtri Gratuiti",
-      "I Migliori Plugin ed Estensioni per GIMP 3.x",
+      "I Migliori Plugin ed Estensioni per GIMP 3+",
       "Trova estensioni gratuite per ritoccare foto, applicare filtri ed esportare in serie. Controlla la compatibilità prima di scaricarle."
     ],
     "install": [
       "installare-plugin",
       "Come installare plugin su GIMP (Windows, Mac e Linux)",
-      "Guida all’installazione dei plugin su GIMP 3.x e 2.10",
+      "Guida all’installazione dei plugin su GIMP 3+ e 2.10",
       "Apri Preferenze → Cartelle → Plug-in per verificare la cartella attiva. Le installazioni tramite Flatpak o Snap possono usare percorsi diversi."
     ],
     "steps": [
@@ -259,7 +259,7 @@
     ],
     "home": [
       "GIMP Plugins — Gratis Extensies, Filters & Installatiegids",
-      "Beste GIMP Plugins & Handleiding voor Installeren (GIMP 3.x)",
+      "Beste GIMP Plugins & Handleiding voor Installeren (GIMP 3+)",
       "Vind gratis plug-ins voor fotobewerking, filters en het verwerken van meerdere bestanden. Controleer eerst welke versie van GIMP je hebt."
     ],
     "install": [
