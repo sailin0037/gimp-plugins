@@ -180,6 +180,21 @@ export function installOptionsFor(p, osKey) {
   const windows = osKey === 'windows';
   const separator = windows ? '\\' : '/';
   const rows = [];
+  const refPaths = {
+    windows: { '3.2': '%APPDATA%\\GIMP\\3.2\\plug-ins\\', '3.0': '%APPDATA%\\GIMP\\3.0\\plug-ins\\' },
+    linux: { '3.2': '~/.config/GIMP/3.2/plug-ins/', '3.0': '~/.config/GIMP/3.0/plug-ins/' },
+    mac: { '3.2': '~/Library/Application Support/GIMP/3.2/plug-ins/', '3.0': '~/Library/Application Support/GIMP/3.0/plug-ins/' }
+  };
+  const isRegularPlugin = p.kind !== 'Theme' && p.kind !== 'Brushes' && !(p.kind === 'Script-Fu' && p.type !== 'plugin');
+  const addRefPluginPaths = () => {
+    const ref = refPaths[osKey];
+    if (!ref || !isRegularPlugin) return;
+    for (const ver of ['3.2', '3.0']) {
+      if (!rows.some(r => r.path.includes(ref[ver]))) {
+        rows.push({ label: `GIMP ${ver} plug-ins folder (reference only)`, path: ref[ver] });
+      }
+    }
+  };
   if (p.kind === 'GEGL' || p.geglFilter) {
     rows.push({ label: p.geglFilter ? 'GEGL operation (optional)' : 'GEGL operation', path: p.geglPaths?.[osKey] || set.gegl });
     if (osKey === 'windows' && !p.geglPaths?.windows) {
@@ -189,10 +204,7 @@ export function installOptionsFor(p, osKey) {
       rows.push({ label: 'GEGL operation (Flatpak with isolated data)', path: '~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/' });
     }
     if (!p.pythonFolder) {
-      if (windows) {
-        rows.push({ label: 'GIMP 3.2 plug-ins folder (reference only)', path: '%APPDATA%\\GIMP\\3.2\\plug-ins\\' });
-        rows.push({ label: 'GIMP 3.0 plug-ins folder (reference only)', path: '%APPDATA%\\GIMP\\3.0\\plug-ins\\' });
-      }
+      addRefPluginPaths();
       return rows;
     }
   }
@@ -224,14 +236,7 @@ export function installOptionsFor(p, osKey) {
       }
     }
   }
-  if (windows && !p.builtIn && p.kind !== 'Theme' && p.kind !== 'Brushes' && !(p.kind === 'Script-Fu' && p.type !== 'plugin')) {
-    if (!rows.some(r => r.path.includes('GIMP\\3.2\\plug-ins\\'))) {
-      rows.push({ label: 'GIMP 3.2 plug-ins folder (reference only)', path: '%APPDATA%\\GIMP\\3.2\\plug-ins\\' });
-    }
-    if (!rows.some(r => r.path.includes('GIMP\\3.0\\plug-ins\\'))) {
-      rows.push({ label: 'GIMP 3.0 plug-ins folder (reference only)', path: '%APPDATA%\\GIMP\\3.0\\plug-ins\\' });
-    }
-  }
+  addRefPluginPaths();
   return rows;
 }
 
