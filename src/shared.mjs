@@ -215,7 +215,11 @@ export function installOptionsFor(p, osKey) {
       rows.push({ label: label + ' brushes', path: profile + 'brushes' + separator });
     } else {
       const subfolder = p.pythonFolder ? p.pythonFolder + separator : '';
-      rows.push({ label: label + (p.pythonFolder ? ' Python plug-in' : ' plug-ins'), path: profile + 'plug-ins' + separator + subfolder });
+      const winPath = profile + 'plug-ins' + separator + subfolder;
+      rows.push({ label: label + (p.pythonFolder ? ' Python plug-in' : ' plug-ins'), path: winPath });
+      if (windows && winPath.startsWith('%APPDATA%\\')) {
+        rows.push({ label: `Expanded AppData path (${version})`, path: winPath.replace('%APPDATA%\\', 'C:\\Users\\%USERNAME%\\AppData\\Roaming\\') });
+      }
     }
   }
   return rows;
