@@ -75,7 +75,9 @@
       "elsamuko",
       "mathmap"
     ],
-    "pageH1": "G'MIC for GIMP 3 – Download G'MIC-Qt and 650+ Filters"
+    "pageH1": "G'MIC for GIMP 3 – Download G'MIC-Qt and 650+ Filters",
+    "cardDescription": "Explore 650+ filters for photo enhancement, noise reduction, sharpening, film simulation and artistic effects.",
+    "cardActionLabel": "Download for Windows"
   },
   {
     "id": "gegl-effects",
@@ -166,7 +168,9 @@
         "label": "Download for Linux (.SO ZIP)",
         "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/download/Continual_July22_2023/gegl_effects_MAIN_PLUGIN_LinuxBinaries.zip"
       }
-    ]
+    ],
+    "cardDescription": "Create text outlines, neon glow, bevels, drop shadows and Photoshop-style layer effects.",
+    "cardActionLabel": "Choose Download"
   },
   {
     "id": "resynthesizer",
@@ -258,7 +262,10 @@
       "caption": "My GIMP 3.2.8 screenshot after manually installing Resynthesizer and running Heal Selection on a street photograph."
     },
     "pageH1": "Resynthesizer for GIMP 3 – Download and Remove Unwanted Objects",
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "cardDescription": "Remove unwanted objects and repair photographs using Heal Selection and surrounding image textures.",
+    "cardActionLabel": "View Downloads",
+    "cardActionHref": "/plugins/resynthesizer/"
   },
   {
     "id": "bimp",
@@ -426,7 +433,9 @@
       }
     ],
     "pageH1": "PhotoGIMP for GIMP 3 – Make GIMP Look Like Photoshop",
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "cardActionLabel": "View Compatibility",
+    "cardActionHref": "/plugins/photogimp/#testing"
   },
   {
     "id": "openvino",
@@ -505,7 +514,10 @@
       "caption": "OpenVINO AI Plugins running successfully on GIMP 3.2.8 for Windows—showing the generated 512 × 512 sports car layer and all four Layer → OpenVINO-AI-Plugins entries (FastSD, Semantic Segmentation, Stable Diffusion, Super Resolution)."
     },
     "pageH1": "OpenVINO AI Plugins for GIMP 3.2.8 – Stable Diffusion & AI Image Generation",
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "cardDescription": "Generate images, upscale photographs and run compatible AI models locally from GIMP.",
+    "cardActionLabel": "Installation Guide",
+    "cardActionHref": "/plugins/openvino/#installHelper"
   },
   {
     "id": "ofnuts",
@@ -635,7 +647,10 @@
       "caption": "Wavelet Decompose available directly under Filters → Enhance in GIMP 3.2.8 (original manual testing screenshot)."
     },
     "pageH1": "How to Use Wavelet Decompose in GIMP 3.2.8 for Frequency Separation",
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "cardDescription": "Separate fine texture from broader image details for portrait retouching and photograph restoration.",
+    "cardActionLabel": "View Tutorial",
+    "cardActionHref": "/plugins/wavelet-decompose/"
   },
   {
     "id": "export-layers",
@@ -695,7 +710,8 @@
         "label": "Download GIMP 2 ZIP",
         "url": "https://github.com/kamilburda/gimp-export-layers/releases/download/4.1/export_layers-4.1.zip"
       }
-    ]
+    ],
+    "cardActionLabel": "Download for GIMP 2.10"
   },
   {
     "id": "lensfun",
@@ -1084,7 +1100,9 @@
       "height": 732,
       "caption": "Our GIMP 3.2.8 screenshot showing Batcher 1.2.10's Batch Convert dialog converting an image to WebP on Windows."
     },
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "cardDescription": "Resize, convert and rename multiple images automatically. Process entire folders and export individual layers.",
+    "cardActionLabel": "Download ZIP"
   },
   {
     "id": "photoflow",
@@ -1535,7 +1553,8 @@
       "caption": "Smart Objects v2.0.0 running on GIMP 3.2.8 for Windows, showing the complete Layer → Smart Object submenu."
     },
     "pageH1": "Smart Objects for GIMP 3.2.8 – Non-Destructive Editing and Editable Mockups",
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "cardDescription": "Create editable image compositions and update linked artwork for reusable design workflows."
   },
   {
     "id": "puppet-warp",
@@ -1760,7 +1779,9 @@
       "caption": "Our GIMP 3.2.8 Windows test showing all 7 entries under Filters → OpenFill."
     },
     "pageH1": "OpenFill for GIMP 3.2 – Generative Fill & AI Object Removal",
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "cardDescription": "Remove objects, replace selected areas and expand images using AI-assisted inpainting.",
+    "cardActionLabel": "Download Beta"
   },
   {
     "id": "gimp-upscale",

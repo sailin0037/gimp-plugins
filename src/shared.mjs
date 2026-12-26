@@ -148,7 +148,7 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
       <small class="eyebrow">${esc(catName(p.cat))}</small>
       ${row ? `<div class="row-controls"><time datetime="${p.upd}">${dateLabel(p.upd)}</time>${saveButton(p, true)}</div>` : saveButton(p, false)}
       <h3><a href="${pluginHref(p)}">${esc(p.name)}</a></h3>
-      <p class="card-desc">${esc(p.desc)}</p>
+      <p class="card-desc">${esc(p.cardDescription || p.desc)}</p>
       <p class="card-credit">By ${esc(p.author)}<span>${esc(p.lic)}${p.v.length || p.legacy ? '' : ' &middot; Compatibility unverified'}</span></p>
       <div class="tags">
         ${status ? `<span class="tag ver">${esc(status)}</span>` : ''}
@@ -160,8 +160,15 @@ export function listingViews({ catName, saved = new Set(), dateLabel = formatDat
       <div class="card-foot">
         ${esc([...platforms, kindLabel(p)].join(' \u00b7 '))}
         <div class="card-actions">
-          ${downloads.length === 1 ? `<a data-event="download/${p.slug}" href="${esc(downloads[0].url)}" aria-label="${esc(downloads[0].label)} for ${esc(p.name)}">${p.kind === 'Source' ? 'Download source' : 'Download'}</a>` : ''}
-          ${downloads.length > 1 ? `<a href="${pluginHref(p)}#downloads">Downloads</a>` : ''}
+          ${p.cardActionHref
+            ? `<a href="${esc(p.cardActionHref)}">${esc(p.cardActionLabel || 'View Details')}</a>`
+            : downloads.length === 1
+              ? `<a data-event="download/${p.slug}" href="${esc(downloads[0].url)}" aria-label="${esc(downloads[0].label)} for ${esc(p.name)}">${esc(p.cardActionLabel || (p.kind === 'Source' ? 'Download source' : 'Download'))}</a>`
+              : downloads.length > 1
+                ? `<a href="${pluginHref(p)}#downloads">${esc(p.cardActionLabel || 'Downloads')}</a>`
+                : p.cardActionLabel
+                  ? `<a href="${pluginHref(p)}">${esc(p.cardActionLabel)}</a>`
+                  : ''}
           <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View project${row ? '' : ' <span aria-hidden="true">&nearr;</span>'}</a>
           <a class="report-link" href="${esc(reportURL(p))}" title="Report Error / Request Removal" aria-label="Report issue or request removal of ${esc(p.name)}" target="_blank" rel="noopener noreferrer">Report issue</a>
         </div>
