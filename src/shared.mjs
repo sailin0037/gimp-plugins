@@ -190,7 +190,9 @@ export function installOptionsFor(p, osKey) {
   const addRefPluginPaths = () => {
     const ref = refPaths[osKey];
     if (!ref || !isRegularPlugin || !supportsGimp3(p)) return;
-    for (const ver of ['3.2', '3.0']) {
+    const versionsToAdd = ['3.2'];
+    if (p.v.includes('3.x') || p.v.includes('3.0') || p.confirmedVersions?.includes('3.0')) versionsToAdd.push('3.0');
+    for (const ver of versionsToAdd) {
       if (!rows.some(r => r.path.includes(ref[ver]))) {
         rows.push({ label: `GIMP ${ver} plug-ins folder (reference only)`, path: ref[ver] });
       }

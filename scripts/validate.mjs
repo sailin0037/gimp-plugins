@@ -110,6 +110,7 @@ for (const p of plugins) {
   if (typeof p.legacy !== 'boolean') errors.push(`${label}: legacy must be a boolean`);
   if (p.dlLabel !== undefined && !isText(p.dlLabel)) errors.push(`${label}: invalid download label`);
   if (p.pageTitle !== undefined && !isText(p.pageTitle)) errors.push(`${label}: invalid page title`);
+  if (p.pageH1 !== undefined && !isText(p.pageH1)) errors.push(`${label}: invalid page H1`);
   if (p.binaryDownloadLabel !== undefined && (p.kind !== 'Binary' || !isText(p.binaryDownloadLabel))) {
     errors.push(`${label}: a direct download label requires a binary listing`);
   }

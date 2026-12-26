@@ -1644,7 +1644,7 @@
       "upscale"
     ],
     "desc": "Download OpenFill for GIMP 3.2.8. Use AI Generative Fill, remove objects, expand images and remove backgrounds with ComfyUI. Manually tested on Windows.",
-    "about": "OpenFill brings Photoshop-style Generative Fill to GIMP 3.2+ through local ComfyUI—erasing distractions with LaMa, replacing objects from a prompt, expanding canvas edges with Generative Expand, removing backgrounds with BiRefNet, generating illustrations, and upscaling 2× or 4× with Real-ESRGAN. We manually installed and tested OpenFill 2.0.0-beta.9 on GIMP 3.2.8 for Windows: it worked well with a few minor visual imperfections (inspect edges at 100% zoom). A dedicated compatible GPU is recommended for frequent local use; Remote GPU and cloud API options are documented for mid-range PCs.",
+    "about": "OpenFill is a free GIMP 3.2 plugin that adds Photoshop-style Generative Fill, AI object removal, background removal, image expansion and AI upscaling through ComfyUI. We manually tested OpenFill 2.0.0-beta.9 on GIMP 3.2.8 for Windows and confirmed that it works.",
     "feat": [
       "Generative Fill: prompt-based replacement and Remove mode (LaMa, DreamShaper 8, RealVisXL V5)",
       "Generative Expand: extend canvas edges or fit target aspect ratios",
@@ -1692,7 +1692,8 @@
       "width": 1336,
       "height": 952,
       "caption": "Our GIMP 3.2.8 Windows test showing all 7 entries under Filters → OpenFill."
-    }
+    },
+    "pageH1": "OpenFill for GIMP 3.2 – Generative Fill & AI Object Removal"
   },
   {
     "id": "gimp-upscale",

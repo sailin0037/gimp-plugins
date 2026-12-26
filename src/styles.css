@@ -758,6 +758,13 @@ footer{background:var(--sunken);border-top:1px solid var(--soft);margin-top:50px
 .install-check{margin:16px 0 8px;padding:12px 14px;background:var(--green-soft);border:1px solid rgba(76,195,138,.28);border-radius:8px;font-size:13.5px;color:var(--text)}
 .install-unix-note{font-size:13px;color:var(--text-3);margin:8px 0 0}
 .det-install-card .code-row pre{margin:0;width:100%;overflow-x:auto}
+.det-toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:20px 0}
+.det-toc h2{margin:0 0 10px;font-size:15px}
+.det-toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 16px;margin:0;padding-left:20px;font-size:13.5px}
+.det-toc a{color:var(--accent);text-decoration:none}
+.det-toc a:hover{text-decoration:underline}
+.det-article{margin-top:28px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+#installHelper,#workflow,#known-issues{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .det-install-card .code-row pre code{white-space:pre}
 @media(max-width:560px){
   .faq-item summary{padding:13px 14px;font-size:14px}
