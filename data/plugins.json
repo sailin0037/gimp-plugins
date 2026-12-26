@@ -3,7 +3,7 @@
     "id": "gmic",
     "slug": "gmic-plugin",
     "name": "G'MIC-Qt",
-    "pageTitle": "G'MIC and g++ mic for gimp 3.2.8 | How to install G mic in GIMP?",
+    "pageTitle": "G'MIC for GIMP 3 – Download G'MIC-Qt & 650+ Filters",
     "author": "GREYC / David Tschumperlé",
     "type": "plugin",
     "kind": "Binary",
@@ -24,15 +24,15 @@
     "lic": "GPL-3.0 (Qt plug-in) / CeCILL (core)",
     "url": "https://github.com/GreycLab/gmic-qt",
     "dlUrl": "https://gmic.eu/download.html",
-    "dlLabel": "Official downloads",
+    "dlLabel": "All official downloads",
     "tags": [
       "filters",
       "film",
       "inpaint",
       "denoise"
     ],
-    "desc": "G'MIC adds over 650 image-processing, artistic, repair, and color-grading filters to GIMP. The latest stable release is 4.1.1, released in December 2026.",
-    "about": "G'MIC-Qt (often searched as G'MIC or g++ mic) opens a searchable collection of filters inside GIMP. I tested G'MIC-Qt 4.1.1 on Windows with GIMP 3.2.8.",
+    "desc": "Download G'MIC-Qt for GIMP 3 and access 650+ free filters for photo editing, noise reduction, sharpening and artistic effects. Tested on GIMP 3.2.8 for Windows.",
+    "about": "G'MIC-Qt is a free, open-source image processing plugin that adds more than 650 filters and effects to GIMP. You can use G'MIC to reduce image noise, sharpen photographs, restore damaged images, apply cinematic color grading, simulate photographic film, create cartoon effects and transform photographs into digital artwork. Developed by GREYC, G'MIC provides a searchable filter browser with adjustable settings and image previews directly inside GIMP. We manually installed and tested G'MIC-Qt 4.1.1 on GIMP 3.2.8 for Windows. The filters we tested successfully processed images, although some computationally demanding effects displayed preview errors. G'MIC is available free of charge and supports local image processing.",
     "feat": [
       "Artistic effects and color grading",
       "Repair tools for denoising, deblurring, and inpainting",
@@ -53,6 +53,10 @@
         "url": "https://gmic.eu/"
       },
       {
+        "label": "G'MIC color presets (1,100+ CLUTs)",
+        "url": "https://gmic.eu/color_presets/"
+      },
+      {
         "label": "G'MIC-Qt source and license",
         "url": "https://github.com/GreycLab/gmic-qt"
       }
@@ -62,7 +66,7 @@
       "alt": "GIMP canvas showing a street photo with a colorful light effect applied using G'MIC-Qt",
       "width": 1645,
       "height": 956,
-      "caption": "My GIMP 3.2.8 screenshot after applying a G'MIC-Qt filter."
+      "caption": "Our GIMP 3.2.8 screenshot after applying a G'MIC-Qt filter."
     },
     "binaryUrl": "https://gmic.eu/get_file.php?file=windows%2Fgmic_4.1.1_gimp3.2_win64.exe",
     "binaryDownloadLabel": "Download G'MIC-Qt 4.1.1 for Windows",
@@ -70,7 +74,8 @@
       "gegl-effects",
       "elsamuko",
       "mathmap"
-    ]
+    ],
+    "pageH1": "G'MIC for GIMP 3 – Download G'MIC-Qt and 650+ Filters"
   },
   {
     "id": "gegl-effects",
