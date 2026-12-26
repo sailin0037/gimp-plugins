@@ -535,7 +535,7 @@
     "url": "https://gitlab.gnome.org/GNOME/gimp",
     "dlUrl": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html",
     "dlLabel": "Official GIMP documentation",
-    "pageTitle": "Wavelet Decompose in GIMP 3.2.8 – Frequency Separation & Skin Retouching",
+    "pageTitle": "GIMP Wavelet Decompose – Frequency Separation & Skin Retouching",
     "status3": "Built-in — GIMP 3.2.8 verified by us",
     "status210": "Built-in (GIMP 2.10)",
     "tags": [
@@ -545,7 +545,7 @@
       "sharpening",
       "denoise"
     ],
-    "desc": "Learn how to use Wavelet Decompose in GIMP 3.2.8 for frequency separation, skin retouching, sharpening and noise reduction. Built-in filter, no download needed.",
+    "desc": "Learn how to use GIMP Wavelet Decompose for frequency separation, skin smoothing, noise reduction and sharpening. Tested on GIMP 3.2.8. No download needed.",
     "about": "Wavelet Decompose is a built-in GIMP filter that separates an image into editable detail layers (scales) plus a Residual layer containing broad color and lighting. It powers multi-scale frequency separation for skin retouching, blemish cleanup, selective sharpening, noise reduction, and photo restoration—no plugin download, Python setup, or AI models needed. We manually verified Wavelet Decompose on GIMP 3.2.8.",
     "feat": [
       "Multi-scale frequency separation into adjustable detail layers (default: 5 scales) plus Residual layer",
@@ -587,7 +587,8 @@
       "width": 879,
       "height": 505,
       "caption": "Wavelet Decompose available directly under Filters → Enhance in GIMP 3.2.8 (original manual testing screenshot)."
-    }
+    },
+    "pageH1": "How to Use Wavelet Decompose in GIMP 3.2.8 for Frequency Separation"
   },
   {
     "id": "export-layers",

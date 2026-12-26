@@ -1,24 +1,184 @@
 {
   "slug": "wavelet-decompose",
+  "toc": [
+    { "id": "quick-answer", "label": "What does Wavelet Decompose do?" },
+    { "id": "compatibility-evidence", "label": "Testing & compatibility" },
+    { "id": "how-to-use", "label": "Where to find it" },
+    { "id": "layers", "label": "Scale 1–5 & Residual layers" },
+    { "id": "settings", "label": "Best settings" },
+    { "id": "workflow", "label": "Frequency separation & skin retouching" },
+    { "id": "sharpening", "label": "How to sharpen photos" },
+    { "id": "noise-reduction", "label": "How to reduce image noise" },
+    { "id": "neutral-gray", "label": "Neutral gray vs layer masks" },
+    { "id": "comparisons", "label": "vs High Pass, Blur & Denoise" },
+    { "id": "known-issues", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
   "evidence": [
     {
       "type": "upstream",
       "release": "Built-in filter",
       "gimp": "3.2 / 3.0 / 2.10",
       "os": "Windows, Linux, macOS",
-      "result": "Included with GIMP 2.10, 3.0, and 3.2. Default Scales = 5, supports optional layer grouping and per-scale masks, uses Grain Merge (Grain Merge Legacy for integer precision), and is disabled for Indexed color images.",
+      "result": "Included with GIMP 2.10, 3.0, and 3.2. Default Scales = 5 (generates 5 detail layers + 1 Residual layer), supports optional layer grouping and per-scale masks, uses Grain Merge (Grain Merge Legacy for integer precision), and is disabled for Indexed color images.",
       "source": "https://docs.gimp.org/3.2/en/plug-in-wavelet-decompose.html"
     }
   ],
+  "articles": [
+    {
+      "id": "quick-answer",
+      "heading": "What does Wavelet Decompose do in GIMP?",
+      "paragraphs": [
+        "Wavelet Decompose separates a photograph into multiple editable layers containing different levels of image detail. This lets you reduce skin imperfections, soften unwanted noise, enhance textures, and adjust local contrast independently. The filter is built directly into GIMP—no separate download required."
+      ],
+      "table": {
+        "headers": ["Quick information", "Details"],
+        "rows": [
+          ["Menu location", "Filters → Enhance → Wavelet Decompose…"],
+          ["Default scales", "5 (generates 5 detail layers + 1 Residual layer)"],
+          ["Recommended starting settings", "5 scales, layer group and masks enabled"],
+          ["Supported color modes", "RGB and Grayscale"],
+          ["Indexed images", "Convert to RGB first (Image → Mode → RGB)"],
+          ["Additional download / AI models", "None"],
+          ["Tested version", "GIMP 3.2.8 (Windows)"],
+          ["Last tested", "Dec 25, 2026 (sailin0037)"]
+        ]
+      }
+    },
+    {
+      "id": "layers",
+      "heading": "Wavelet Decompose layers explained (Scale 1–5 & Residual)",
+      "paragraphs": [
+        "When you select the default five scales, GIMP places six layers inside the decomposition group: five detail scales plus one Residual layer. Exact detail placement depends on your photo’s resolution and the size of the feature."
+      ],
+      "table": {
+        "headers": ["Layer", "What it contains", "What to edit"],
+        "rows": [
+          ["Scale 1", "Finest pixel-level details", "Fine noise and tiny textures"],
+          ["Scale 2", "Small surface details", "Fine imperfections"],
+          ["Scale 3", "Medium-sized textures", "Selected blemishes and irregularities"],
+          ["Scale 4", "Broader structural details", "Local contrast"],
+          ["Scale 5", "Larger tonal structures", "Broad texture and transitions"],
+          ["Residual", "Overall colors and lighting", "Broad tonal corrections"]
+        ]
+      }
+    },
+    {
+      "id": "settings",
+      "heading": "Best Wavelet Decompose settings for GIMP",
+      "paragraphs": [
+        "Wavelet Decompose provides three main configuration options. Higher scale counts separate broader structures and increase memory usage."
+      ],
+      "table": {
+        "headers": ["Setting", "Recommended starting value", "Purpose"],
+        "rows": [
+          ["Scales", "5", "Separates image details into five frequency levels"],
+          ["Create a layer group", "Enabled", "Organizes all generated layers"],
+          ["Add a layer mask to each scale", "Enabled", "Allows selective, reversible adjustments"]
+        ]
+      },
+      "list": [
+        "Basic frequency separation: 3–4 scales",
+        "General photo editing / selective sharpening / noise reduction: 4–5 scales",
+        "Portrait retouching & skin smoothing: 5–6 scales",
+        "Landscape photography: 5–6 scales",
+        "High-resolution photo restoration: 5–7 scales"
+      ]
+    },
+    {
+      "id": "sharpening",
+      "heading": "How to sharpen photos using Wavelet Decompose in GIMP",
+      "ordered": [
+        "Open a landscape, architectural, or product photograph in GIMP.",
+        "Run Filters → Enhance → Wavelet Decompose… with 5 scales and layer grouping enabled.",
+        "Zoom to 100% and toggle Scale 1, Scale 2, and Scale 3 to find the layer holding the exact detail size you want to boost.",
+        "Duplicate that scale layer (Ctrl + Shift + D).",
+        "Set the duplicated layer’s opacity to 20–30%, then raise it gradually until details look crisp.",
+        "Toggle the duplicate on/off at 100% zoom to check for halos, noise, or harsh high-contrast edges."
+      ],
+      "table": {
+        "headers": ["Photograph type", "Detail to inspect"],
+        "rows": [
+          ["Architecture", "Brickwork, windows, and roof textures"],
+          ["Landscape", "Grass, rocks, and distant vegetation"],
+          ["Product photography", "Fabric, surface materials, and fine edges"],
+          ["Portrait", "Eyes, eyebrows, and hair"],
+          ["Wildlife", "Feathers and fur"]
+        ]
+      }
+    },
+    {
+      "id": "noise-reduction",
+      "heading": "How to reduce image noise using Wavelet Decompose",
+      "ordered": [
+        "Duplicate your original image layer and run Wavelet Decompose (4–5 scales, masks enabled).",
+        "Zoom to 100% and inspect Scale 1 and Scale 2 for high-frequency sensor noise.",
+        "Lower the opacity of the noisy scale—or paint black softly on its layer mask to limit smoothing to noisy areas while keeping sharp edges intact.",
+        "Toggle the group visibility to compare against the original."
+      ],
+      "paragraphs": [
+        "For heavier low-light denoising, pair this workflow with dedicated denoising filters inside G'MIC-Qt."
+      ],
+      "links": [
+        { "label": "Advanced noise reduction filters (G'MIC-Qt)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Remove larger skin imperfections (Resynthesizer)", "url": "/plugins/resynthesizer/" },
+        { "label": "AI image enhancement (OpenVINO)", "url": "/plugins/openvino/" }
+      ]
+    },
+    {
+      "id": "neutral-gray",
+      "heading": "Why are Wavelet Decompose layers gray? (Neutral gray vs layer mask)",
+      "paragraphs": [
+        "Detail layers use Grain Merge blending (Grain Merge Legacy on integer-precision images, regular Grain Merge on floating-point precision). Neutral gray (#808080 / RGB 128,128,128 in 8-bit, 0% saturation, ~50% value) represents zero added detail.",
+        "Important: check which thumbnail is selected before painting. Painting black directly on a detail layer produces a completely different result from painting black on its layer mask."
+      ],
+      "table": {
+        "headers": ["Editing method", "Color", "Result"],
+        "rows": [
+          ["Paint directly on scale layer", "Neutral gray (#808080)", "Removes detail information"],
+          ["Paint on white layer mask", "Black", "Hides the selected detail"],
+          ["Paint on layer mask", "White", "Restores the scale’s visibility"],
+          ["Paint on layer mask", "Gray", "Partially reduces visibility"],
+          ["Adjust layer opacity", "—", "Reduces the entire scale"]
+        ]
+      }
+    },
+    {
+      "id": "comparisons",
+      "heading": "Wavelet Decompose vs High Pass, Gaussian Blur & Wavelet Denoise",
+      "table": {
+        "headers": ["Feature", "Wavelet Decompose", "High Pass", "Gaussian Blur"],
+        "rows": [
+          ["Frequency separation", "Multiple scales", "Selected detail range", "No separate detail layers"],
+          ["Skin retouching", "Excellent control", "Additional steps", "Basic smoothing"],
+          ["Sharpening", "Selective", "Common use", "No"],
+          ["Texture isolation", "Multiple levels", "Adjustable", "Limited"],
+          ["Noise reduction", "Selective", "Limited", "General smoothing"],
+          ["Automatic layer creation", "Yes", "No", "No"],
+          ["Built into GIMP", "Yes", "Yes", "Yes"],
+          ["Difficulty", "Intermediate", "Intermediate", "Beginner"]
+        ]
+      },
+      "paragraphs": [
+        "Wavelet Decompose vs Wavelet Denoise: people frequently confuse the two names. Wavelet Decompose separates an image into editable detail layers for frequency separation, skin retouching, and selective sharpening. Wavelet Denoise focuses specifically on automated noise reduction controls."
+      ],
+      "links": [
+        { "label": "Non-destructive layer editing (Smart Objects)", "url": "/plugins/smart-objects/" },
+        { "label": "AI object removal (OpenFill)", "url": "/plugins/openfill/" },
+        { "label": "Upscaling guide", "url": "/guides/upscale-images/" },
+        { "label": "Retouching category", "url": "/categories/retouch/" }
+      ]
+    }
+  ],
   "workflow": {
-    "title": "How to use Wavelet Decompose for frequency separation & skin retouching",
+    "title": "How to perform frequency separation & retouch skin without losing texture",
     "steps": [
       "Open your image in GIMP and check Image → Mode → RGB (Wavelet Decompose is disabled on Indexed images).",
       "Duplicate the original layer (Ctrl + Shift + D) so you can easily compare before and after.",
       "Open Filters → Enhance → Wavelet Decompose… (or press / and search Wavelet Decompose).",
-      "Start with Scales: 5, enable Create a layer group to store the decomposition, and enable Add a layer mask to each scale layer. Click OK.",
-      "Toggle individual scales (Scale 1 = finest pores/noise, Scale 2–3 = small blemishes/medium textures, Scale 4–5 = broader contrast, Residual = color & lighting).",
-      "Select a scale’s layer mask and paint softly with black at 10–20% opacity to reduce unwanted texture/blemishes without destroying natural pores—or duplicate a scale and tune opacity for selective sharpening.",
+      "Start with Scales: 5, enable Create a layer group, and enable Add a layer mask to each scale layer. Click OK.",
+      "Toggle individual scales at 100% zoom to locate uneven skin texture or small blemishes (often Scales 2–3).",
+      "Select that scale’s layer mask and paint softly with black at 10–20% opacity while keeping natural pores (Scale 1), eyes, eyebrows, and hair intact.",
       "Save as XCF to keep your editable layers and masks, then export JPG/PNG/WebP."
     ],
     "result": "Fine textures, blemishes, noise, and broad color/lighting sit on separate editable layers so you can retouch naturally while keeping your original intact."
@@ -91,6 +251,30 @@
           "a": "It separates an image into multiple detail layers (scales) plus a Residual layer so you can edit fine texture, blemishes, noise, sharpness, and broad color independently."
         },
         {
+          "q": "Why does Wavelet Decompose create six layers when I select five scales?",
+          "a": "Each scale produces one detail layer, and GIMP adds one Residual layer holding the remaining broad color and lighting—so 5 scales produce 6 layers total."
+        },
+        {
+          "q": "Should I edit the Residual layer or Scale 1?",
+          "a": "Edit the Residual layer for broad color and lighting adjustments. Edit Scale 1 for the finest textures, pores, and high-frequency sensor noise."
+        },
+        {
+          "q": "Can I use Wavelet Decompose on RAW photographs?",
+          "a": "Yes. Develop the RAW photo first in darktable or RawTherapee, open the developed image in GIMP, then run Wavelet Decompose."
+        },
+        {
+          "q": "Why does duplicating a wavelet scale sharpen an image?",
+          "a": "Duplicating a detail scale doubles its contribution to the Grain Merge reconstruction, boosting that exact texture or structural band."
+        },
+        {
+          "q": "Is Wavelet Decompose destructive?",
+          "a": "No—when you keep your original layer and adjust via layer masks, visibility, or opacity, every change remains reversible."
+        },
+        {
+          "q": "Why does Wavelet Decompose increase my XCF file size?",
+          "a": "It creates multiple full-resolution layers (and optional layer masks), each requiring additional storage inside the XCF project."
+        },
+        {
           "q": "Does GIMP have frequency separation?",
           "a": "Yes. Wavelet Decompose provides multi-scale frequency separation natively inside GIMP."
         },
@@ -157,7 +341,7 @@
         },
         {
           "q": "Why does nothing happen after applying Wavelet Decompose?",
-          "a": "That is expected—all generated scales add up back to the original image until you hide, mask, or modify individual layers."
+          "a": "The generated layers initially reconstruct the original photograph. You must adjust the individual scales to produce visible editing changes."
         },
         {
           "q": "Why are my Wavelet Decompose layers gray?",
@@ -165,7 +349,7 @@
         },
         {
           "q": "Can I delete an individual Wavelet Decompose layer?",
-          "a": "Yes, though hiding a layer or lowering opacity is safer while experimenting so you don’t permanently lose that frequency band."
+          "a": "Yes, but hiding a layer or lowering opacity is safer while experimenting so you don’t permanently lose that frequency band."
         },
         {
           "q": "Can I undo Wavelet Decompose?",
