@@ -281,6 +281,7 @@ ${locale ? `<footer><div class="wrap">
       </div>
       <div class="foot-col">
         <h2>Community</h2>
+        <a href="https://www.reddit.com/r/gimp_plugins/" target="_blank" rel="noopener noreferrer">r/gimp_plugins ↗</a>
         <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer">gimp.org ↗</a>
         <a href="https://discuss.pixls.us" target="_blank" rel="noopener noreferrer">pixls.us forum ↗</a>
         <a href="https://gitlab.gnome.org/GNOME/gimp" target="_blank" rel="noopener noreferrer">GIMP source ↗</a>
