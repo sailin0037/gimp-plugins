@@ -140,7 +140,8 @@
     "Convert to Layers (Unpack) loses outer transforms: expected limitation—layers restore at their original internal size; a notice lets you Ctrl + Z.",
     "Smart Object shows MISSING status: use Relink to File... to point it at the moved file.",
     "Old standalone smart-filter-mask/ folder present: remove it to avoid duplicate PDB command registration.",
-    "Cleanup Unused Files on unsaved images: unsaved projects share the global gimp-smart-objects/ folder—run Cleanup on saved projects only."
+    "Cleanup Unused Files on unsaved images: unsaved projects share the global gimp-smart-objects/ folder—run Cleanup on saved projects only.",
+    "Advanced debugging: open Windows → Dockable Dialogs → Error Console (or launch GIMP from a terminal to inspect [smart-objects] logs)."
   ],
   "tested": [
     {
@@ -211,7 +212,15 @@
         },
         {
           "q": "Can I use Smart Objects for product and website mockups?",
-          "a": "Yes. Place placeholder screens or labels as Smart Objects, then use Replace Contents… to swap in new artwork while keeping every transform, mask, and shadow intact."
+          "a": "Yes. Place placeholder screens, labels, or YouTube thumbnail templates as Smart Objects, then use Replace Contents… to swap in new artwork while keeping every transform, mask, and shadow intact."
+        },
+        {
+          "q": "Why is Edit Contents not working?",
+          "a": "Make sure the selected layer is a converted Smart Object (not a regular pixel layer) and, for Linked mode, that the external source file still exists."
+        },
+        {
+          "q": "How do I safely uninstall Smart Objects without losing work?",
+          "a": "Back up projects containing Smart Objects and run Export Contents… on important embedded layers before deleting smart-objects/, smart-filter-mask-guard/, and any optional smart-fx-* libraries."
         },
         {
           "q": "How do I update a logo across multiple compositions?",
