@@ -1406,7 +1406,7 @@
     "url": "https://github.com/hexsian/smart-objects-gimp3.2",
     "dlUrl": "https://github.com/hexsian/smart-objects-gimp3.2/releases/tag/v2.0.0",
     "dlLabel": "GIMP release v2.0.0",
-    "pageTitle": "Smart Objects for GIMP 3.2+ – Download, Install & Full Guide",
+    "pageTitle": "Smart Objects for GIMP 3.2 – Download & Photoshop-Style Editing",
     "status3": "GIMP 3.2.8 for Windows, verified by us",
     "status210": "Requires GIMP 3.2+ (LinkLayer API)",
     "tags": [
@@ -1417,8 +1417,8 @@
       "mockups",
       "filter-mask"
     ],
-    "desc": "Download Smart Objects for GIMP 3.2+. Resize layers without losing quality, edit contents in a separate tab and replace artwork in mockups. Free, open source.",
-    "about": "Smart Objects brings the first complete Photoshop-style Smart Object workflow to GIMP 3.2 and newer. Built on GIMP’s native Gimp.LinkLayer API, persistent XCF parasites (Base64-wrapped zlib with SHA-256 verification and atomic I/O), and the automatic smart-object-watcher sync service, it lets you resize layers without losing quality, edit embedded or linked .xcf contents in a separate tab, swap artwork instantly in mockups with Replace Contents, and control multiple live filters with one paintable Filter Mask. We manually installed and verified v2.0.0 on GIMP 3.2.8 for Windows.",
+    "desc": "Download Smart Objects for GIMP 3.2.8. Convert layers into Smart Objects, replace mockup images and edit linked artwork without losing original detail.",
+    "about": "Smart Objects is a free GIMP plugin that brings Photoshop-style Smart Object editing to GIMP 3.2 and newer versions. Convert regular layers into editable Smart Objects, resize artwork while preserving its original source, replace images inside mockups, and update multiple linked copies simultaneously. For example, if a product ad contains a company logo in five locations, edit the shared logo once and update all five instances. We manually installed and tested Smart Objects v2.0.0 on GIMP 3.2.8 for Windows and confirmed that the plugin works.",
     "feat": [
       "Non-destructive scale and rotate while preserving editable .xcf contents",
       "Embedded mode (portable compressed parasite) and Linked mode (live file + backup copy)",
@@ -1469,7 +1469,8 @@
       "width": 961,
       "height": 937,
       "caption": "Smart Objects v2.0.0 running on GIMP 3.2.8 for Windows, showing the complete Layer → Smart Object submenu."
-    }
+    },
+    "pageH1": "Smart Objects for GIMP 3.2.8 – Non-Destructive Editing and Editable Mockups"
   },
   {
     "id": "puppet-warp",
