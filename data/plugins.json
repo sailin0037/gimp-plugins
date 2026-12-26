@@ -90,11 +90,11 @@
     ],
     "legacy": false,
     "featured": 2,
-    "upd": "2026-10-18",
+    "upd": "2025-05-31",
     "lic": "GPL-3.0",
     "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects",
     "dlUrl": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest",
-    "dlLabel": "Direct release",
+    "dlLabel": "Official GEGL Effects releases",
     "tags": [
       "layers",
       "text",
@@ -102,8 +102,8 @@
       "bevel",
       "glow"
     ],
-    "desc": "Download GEGL Effects for GIMP 3.2.8. Manually tested on Windows. Create text outlines, bevels, neon glow, drop shadows and Photoshop-style layer effects.",
-    "about": "GEGL Effects (GEGL Effects Continual Edition / CE) is a free, open-source layer styling plugin by LinuxBeaver. It brings Photoshop-style layer effects—text outlines, bevels, inner and outer glow, glass-style reflections, and drop shadows—into a single filter for text, logos, stickers, transparent PNGs, and thumbnails. We manually installed and tested GEGL Effects on GIMP 3.2.8 for Windows.",
+    "desc": "Download GEGL Effects for GIMP 3 to create text outlines, neon glow, bevels, drop shadows and Photoshop-style layer effects. Tested on GIMP 3.2.8 for Windows.",
+    "about": "GEGL Effects is a free, open-source GIMP plugin that adds advanced Photoshop-style layer effects to text, logos, transparent images and graphic designs. Developed by LinuxBeaver, GEGL Effects Continual Edition combines text outlines, bevels, inner glow, outer glow, drop shadows, glass reflections and other styling options inside a customizable filter. You can use it to create YouTube thumbnails, 3D text, neon lettering, sticker outlines, gaming graphics and professional-looking typography directly in GIMP. GIMP 3 includes built-in text styling tools, while GEGL Effects offers additional controls for creating more elaborate designs. We manually installed and tested GEGL Effects on GIMP 3.2.8 for Windows and confirmed that it works on text layers.",
     "feat": [
       "Customizable text outlines, borders, and white sticker outlines",
       "Bevel, embossed, and 3D-style lettering effects",
@@ -128,17 +128,40 @@
           "2.10",
           "3.x"
         ]
+      },
+      {
+        "label": "Official GEGL Effects tutorial PDF",
+        "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/blob/ContinualEdition/Help_Documents_for_GEGL_Effects_here/GEGL_Effects_guide_final.pdf"
+      },
+      {
+        "label": "GIMP 3.2 built-in Text Styling docs",
+        "url": "https://docs.gimp.org/3.2/en/gegl-styles.html"
+      },
+      {
+        "label": "Official GitHub releases",
+        "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/latest"
       }
     ],
-    "pageTitle": "GEGL Effects for GIMP 3.2.8 – Download & Installation Guide",
+    "pageTitle": "GEGL Effects for GIMP 3 – Download & Photoshop Layer Styles",
     "status3": "GIMP 3.2.8 for Windows, verified by us",
     "updated": "2026-12-23",
     "screenshot": {
       "alt": "GIMP 3.2.8 GEGL Filter Browser after installing GEGL Effects",
       "width": 927,
       "height": 584,
-      "caption": "My GIMP 3.2.8 screenshot showing the GEGL Filter Browser after installing GEGL Effects."
-    }
+      "caption": "Our GIMP 3.2.8 screenshot showing the GEGL Filter Browser after installing GEGL Effects."
+    },
+    "pageH1": "GEGL Effects for GIMP 3 – Photoshop-Style Layer Effects",
+    "releaseAssets": [
+      {
+        "label": "Download for Windows (.DLL ZIP)",
+        "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/download/Continual_July22_2023/gegl_effects_MAIN_PLUGIN_WindowsBinaries.zip"
+      },
+      {
+        "label": "Download for Linux (.SO ZIP)",
+        "url": "https://github.com/LinuxBeaver/Gimp_Layer_Effects_Text_Styler_Plugin_GEGL_Effects/releases/download/Continual_July22_2023/gegl_effects_MAIN_PLUGIN_LinuxBinaries.zip"
+      }
+    ]
   },
   {
     "id": "resynthesizer",
