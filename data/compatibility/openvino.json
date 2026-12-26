@@ -1,78 +1,186 @@
 {
   "slug": "openvino",
+  "toc": [
+    { "id": "downloads", "label": "Download OpenVINO 3.3.0" },
+    { "id": "hardware", "label": "CPU, GPU & NPU compatibility" },
+    { "id": "compatibility-evidence", "label": "Testing & review" },
+    { "id": "installHelper", "label": "Windows installation" },
+    { "id": "linux-snap", "label": "Linux installation (Snap & script)" },
+    { "id": "model-manager", "label": "How to download AI models" },
+    { "id": "models", "label": "Which AI model to choose" },
+    { "id": "workflow", "label": "Stable Diffusion tutorial" },
+    { "id": "tutorials", "label": "Inpainting, Upscale & Segmentation" },
+    { "id": "comparison", "label": "OpenVINO vs OpenFill" },
+    { "id": "known-issues", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
   "evidence": [
     {
       "type": "upstream",
       "release": "3.3.0",
       "gimp": "3+",
       "os": "Windows, Linux",
-      "result": "Intel release 3.3.0 requires Python 3.10+ (Windows guide lists 3.10–3.14) and OpenVINO 2026.2+. Supports compatible Intel CPUs, GPUs, and NPUs (16 GB RAM minimum for documented Windows NPU setup). Intel tested Linux on Ubuntu 24.04 and lists Flatpak as unsupported.",
+      "result": "Intel release 3.3.0 requires Python 3.10+ (Windows guide lists 3.10–3.14) and OpenVINO 2026.2+. Supports compatible Intel CPUs, GPUs, and NPUs (16 GB RAM minimum for documented Windows NPU setup). Intel documents Linux Snap and manual Ubuntu 24.04 installs; Flatpak is unsupported.",
       "source": "https://github.com/intel/openvino-ai-plugins-gimp/releases/tag/3.3.0"
     }
   ],
   "install": {
-    "package": "Official GitHub repository + install script (install.bat / install.sh)",
-    "requirements": "GIMP 3+, Python 3.10+ (Windows guide lists 3.10–3.14), Git, and Microsoft Visual C++ Redistributable on Windows. AI models download separately. Intel specifies Intel hardware (CPU, GPU, NPU)—NVIDIA and AMD GPUs should not be assumed supported for acceleration.",
-    "downloadNote": "We manually installed and tested OpenVINO AI Plugins on GIMP 3.2.8 for Windows and successfully generated a 512 × 512 image using Stable Diffusion.",
+    "package": "Official GitHub repository + install script (install.bat) — AI models download separately",
+    "requirements": "GIMP 3+, Python 3.10–3.14 (add to PATH on Windows), Git for Windows, and Microsoft Visual C++ Redistributable (x64). Hardware support focuses on Intel CPU, GPU, and NPU.",
+    "downloadNote": "We manually installed and tested OpenVINO AI Plugins on GIMP 3.2.8 for Windows and generated a 512 × 512 image using Stable Diffusion.",
     "steps": [
-      "Install GIMP 3 (we tested on 3.2.8 for Windows), launch it once, then close it completely.",
-      "Install Python 3.10–3.14 (add Python to PATH), Git for Windows, and Microsoft Visual C++ Redistributable (x64).",
+      "Install GIMP 3 (tested on 3.2.8 Windows), launch it once, then close it completely.",
+      "Install Python 3.10–3.14 (check Add Python to PATH), Git for Windows, and Microsoft Visual C++ Redistributable (x64).",
       "Open Command Prompt, clone https://github.com/intel/openvino-ai-plugins-gimp.git, and run openvino-ai-plugins-gimp\\install.bat.",
-      "Download your chosen AI models (some FastSD models download on first run), restart GIMP, and open Layer → OpenVINO-AI-Plugins."
+      "Restart GIMP, open Layer → OpenVINO-AI-Plugins → Stable Diffusion, and install a model via the Model Manager (steps below)."
     ],
-    "warning": "Running local Stable Diffusion models can be heavy on RAM and CPU/GPU—during heavy Stable Diffusion model runs, your PC may slow down. A compatible dedicated Intel GPU is recommended for demanding workloads, though compatible Intel CPUs and NPUs also work.",
+    "warning": "During heavy Stable Diffusion model runs, your PC may slow down—start with 512 × 512 or FastSD and close background apps on mid-range hardware.",
     "sections": [
       {
-        "heading": "Windows installation (GIMP 3.2.8)",
-        "paragraphs": [
-          "Prerequisites: Python 3.10–3.14 (check Add Python to PATH), Git for Windows, and Microsoft Visual C++ Redistributable (https://aka.ms/vs/17/release/vc_redist.x64.exe).",
-          "Open Command Prompt and run the commands below. After install.bat finishes, restart GIMP and check Layer → OpenVINO-AI-Plugins for FastSD, Semantic Segmentation, Stable Diffusion, and Super Resolution."
-        ],
-        "tree": "cd /d \"%USERPROFILE%\"\nmkdir GIMP-AI\ncd GIMP-AI\ngit clone https://github.com/intel/openvino-ai-plugins-gimp.git\nopenvino-ai-plugins-gimp\\install.bat"
-      },
-      {
-        "heading": "Linux installation",
-        "paragraphs": [
-          "Intel tested Linux on Ubuntu 24.04 and lists Flatpak as unsupported. After completing Intel's prerequisites, clone the repository, run chmod +x openvino-ai-plugins-gimp/install.sh, then ./openvino-ai-plugins-gimp/install.sh.",
-          "Restart GIMP and check Layer → OpenVINO-AI-Plugins. macOS installation is not documented or verified for this collection."
-        ]
-      },
-      {
-        "heading": "Hardware & local AI vs cloud GPU",
-        "list": [
-          "Supported devices: compatible Intel CPUs (basic experimentation), integrated/dedicated Intel GPUs (accelerated workloads), and Intel Core Ultra NPUs (16 GB RAM minimum per Intel's Windows NPU guide).",
-          "Recommended for heavy AI workflows: 32 GB RAM, SSD storage, modern Intel processor, current Intel graphics/NPU drivers.",
-          "NVIDIA / AMD GPUs: not documented as supported acceleration devices in Intel's GIMP plugin guide.",
-          "Low-end / mid-range PCs: start with FastSD or smaller models at 512 × 512, close background apps, and generate one image at a time.",
-          "Cloud GPU rental: can handle demanding workloads separately, though the standard OpenVINO GIMP plugin does not automatically connect to rented cloud GPUs."
-        ]
-      },
-      {
-        "heading": "Included AI tools (Layer → OpenVINO-AI-Plugins)",
-        "list": [
-          "Stable Diffusion: text-to-image, image-to-image, inpainting, and ControlNet (depending on installed models).",
-          "FastSD: accelerated diffusion (LCM / ADD) for quicker experimentation on consumer hardware.",
-          "Super Resolution: AI upscaling for low-resolution photos and crops (results are estimated detail).",
-          "Semantic Segmentation: identifies people, vehicles, roads, and regions to assist masking and background separation."
-        ]
-      },
-      {
-        "heading": "OpenVINO vs alternatives",
-        "list": [
-          "vs G'MIC-Qt: OpenVINO focuses on local AI generation and upscaling; G'MIC-Qt adds 650+ traditional filters for restoration, denoising, and color grading—install both.",
-          "vs Resynthesizer: OpenVINO uses generative AI inpainting with text prompts and model downloads; Resynthesizer uses lightweight offline texture synthesis with no model downloads.",
-          "vs Photoshop Generative Fill: OpenVINO runs locally offline without a cloud subscription; Photoshop Generative Fill uses cloud workflows."
+        "heading": "Windows Command Prompt commands",
+        "tree": "cd /d \"%USERPROFILE%\"\nmkdir GIMP-AI\ncd GIMP-AI\ngit clone https://github.com/intel/openvino-ai-plugins-gimp.git\nopenvino-ai-plugins-gimp\\install.bat",
+        "links": [
+          { "label": "Official Windows installation guide", "url": "https://github.com/intel/openvino-ai-plugins-gimp/blob/main/Docs/user_guide_for_windows_users.md" },
+          { "label": "Download VC++ Redistributable (x64)", "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe" }
         ]
       }
     ],
-    "check": "Create or open an image in GIMP and check Layer → OpenVINO-AI-Plugins for FastSD, Semantic Segmentation, Stable Diffusion, and Super Resolution. Load a model and generate a 512 × 512 test image."
+    "check": "Create or open an image in GIMP and check Layer → OpenVINO-AI-Plugins for FastSD, Semantic Segmentation, Stable Diffusion, and Super Resolution. Load an installed model and generate a 512 × 512 test image."
   },
+  "articles": [
+    {
+      "id": "hardware",
+      "heading": "OpenVINO GIMP hardware compatibility (Intel CPU, GPU & NPU)",
+      "paragraphs": [
+        "Intel’s official GIMP plugin documentation targets Intel devices and lists non-Intel GPUs and NPUs as unsupported acceleration devices. If you have an NVIDIA or AMD GPU, consider OpenFill for GPU-accelerated local generative fill instead."
+      ],
+      "table": {
+        "headers": ["Hardware", "Support status"],
+        "rows": [
+          ["Compatible Intel CPU", "Supported (slower for large models)"],
+          ["Compatible Intel integrated graphics", "Supported"],
+          ["Compatible Intel Arc GPU", "Supported with current drivers & models"],
+          ["Intel Core Ultra NPU", "Supported (16 GB RAM min per Intel docs)"],
+          ["NVIDIA GeForce GPU", "Unsupported as an acceleration device"],
+          ["AMD Radeon GPU", "Unsupported as an acceleration device"],
+          ["Apple Silicon (macOS)", "No verified native support"]
+        ]
+      },
+      "links": [
+        { "label": "Have an NVIDIA or AMD GPU? Try OpenFill for GIMP", "url": "/plugins/openfill/" },
+        { "label": "Intel Windows hardware docs", "url": "https://github.com/intel/openvino-ai-plugins-gimp/blob/main/Docs/user_guide_for_windows_users.md" }
+      ]
+    },
+    {
+      "id": "linux-snap",
+      "heading": "How to install OpenVINO AI Plugins on Linux (Snap & manual script)",
+      "paragraphs": [
+        "For Ubuntu and Snap-enabled Linux systems, Intel documents a simplified Snap installation. For native (non-Snap) Ubuntu 24.04 builds, clone the repo and run install.sh instead. Intel lists Flatpak as unsupported."
+      ],
+      "tree": "# Snap installation (recommended on Ubuntu)\nsudo snap install gimp\nsudo snap install openvino-ai-plugins-gimp\nsudo snap connect gimp:gimp-plugins openvino-ai-plugins-gimp:gimp-plugins\n# Optional Intel NPU driver:\nsudo snap install intel-npu-driver\n\n# Manual script installation (native Linux)\ngit clone https://github.com/intel/openvino-ai-plugins-gimp.git\nchmod +x openvino-ai-plugins-gimp/install.sh\n./openvino-ai-plugins-gimp/install.sh",
+      "links": [
+        { "label": "Official Intel Linux installation guide", "url": "https://github.com/intel/openvino-ai-plugins-gimp/blob/main/Docs/linux_install_guide.md" }
+      ]
+    },
+    {
+      "id": "model-manager",
+      "heading": "How to download and install Stable Diffusion models (Model Manager)",
+      "paragraphs": [
+        "Installing the OpenVINO plugin is only step one—you must also install at least one AI model inside Intel’s built-in Model Manager before generating images. On Windows, Intel’s usage docs list downloaded model weights at C:\\Users\\YourUsername\\openvino-ai-plugins-gimp\\weights\\ (exact path may vary by release)."
+      ],
+      "ordered": [
+        "Launch GIMP and create a new 512 × 512 pixel canvas.",
+        "Open Layer → OpenVINO-AI-Plugins → Stable Diffusion.",
+        "Click the model button in the upper-left corner of the Stable Diffusion window to open the Model Manager.",
+        "For beginners, pick SD-1.5 Square (512 × 512), used in Intel’s official setup example.",
+        "Click Install next to the model and wait for the download to complete (you can queue multiple models).",
+        "Confirm the model’s status changes to Installed, then pick it from the dropdown in Stable Diffusion.",
+        "Choose a compatible processing device (CPU, Intel GPU, or NPU) and click Load Models before generating."
+      ],
+      "links": [
+        { "label": "Intel Stable Diffusion usage guide", "url": "https://github.com/intel/openvino-ai-plugins-gimp/blob/main/Docs/GIMP_StableDiffusion_Usage.md" }
+      ]
+    },
+    {
+      "id": "models",
+      "heading": "Which AI model should you choose? (+ INT8 / FP16 / INT8A16)",
+      "table": {
+        "headers": ["Model or workflow", "Best suited for", "Difficulty"],
+        "rows": [
+          ["Stable Diffusion 1.5 Square", "General text-to-image (512 × 512)", "Beginner"],
+          ["Stable Diffusion Inpainting", "Replacing selected image regions", "Intermediate"],
+          ["FastSD", "Rapid prompt experimentation", "Beginner"],
+          ["ControlNet Canny", "Preserving outlines and structure", "Intermediate"],
+          ["ControlNet Scribble", "Artwork from sketches", "Intermediate"],
+          ["ControlNet OpenPose", "Guiding subject poses", "Advanced"],
+          ["Super Resolution", "Enlarging low-resolution photos", "Beginner"],
+          ["Semantic Segmentation", "Identifying image regions for masking", "Intermediate"]
+        ]
+      },
+      "tableNote": "",
+      "list": [
+        "INT8 (8-bit integer): often reduces model memory requirements.",
+        "FP16 (16-bit floating-point): can retain greater numerical precision.",
+        "INT8A16 (8-bit weights, 16-bit activations): mixed-precision inference.",
+        "Start with a supported configuration recommended inside the Model Manager—speed and quality depend on your Intel device."
+      ]
+    },
+    {
+      "id": "tutorials",
+      "heading": "AI Inpainting, Super Resolution & Semantic Segmentation tutorials",
+      "paragraphs": [
+        "AI Inpainting (Generative Fill): duplicate your layer, select the area to replace, add a layer mask initialized from the selection, open Layer → OpenVINO-AI-Plugins → Stable Diffusion, pick an installed inpainting model, load it, enter your prompt, and generate. If inpainting models don’t appear, confirm both the model and layer mask exist.",
+        "Super Resolution (AI upscaling): open a low-res photo, duplicate the layer, open Layer → OpenVINO-AI-Plugins → Super Resolution, pick a model and device, run, and inspect faces, small text, and textures at 100% zoom.",
+        "Semantic Segmentation: open a photo with a clear subject, open Layer → OpenVINO-AI-Plugins → Semantic Segmentation, pick a model and device, run, and use the region map to build masks (refine hair and complex edges manually)."
+      ],
+      "callout": "Example inpainting prompt: A clean cobblestone street, natural evening lighting, matching the surrounding perspective, realistic shadows, consistent pavement texture.",
+      "links": [
+        { "label": "Complete GIMP image upscaling guide", "url": "/guides/upscale-images/" },
+        { "label": "How to remove backgrounds in GIMP", "url": "/remove-background/" }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "OpenVINO vs OpenFill — which GIMP AI plugin should you install?",
+      "paragraphs": [
+        "We manually tested both OpenVINO and OpenFill on GIMP 3.2.8 for Windows. They serve different hardware and workflows:"
+      ],
+      "table": {
+        "headers": ["Feature", "OpenVINO", "OpenFill"],
+        "rows": [
+          ["Developer", "Intel", "Beckett Harriman"],
+          ["GIMP 3.2.8 tested by us", "Yes (Windows)", "Yes (Windows)"],
+          ["Text-to-image generation", "Yes", "Yes"],
+          ["AI inpainting", "Yes", "Yes"],
+          ["Object removal", "Via inpainting", "Dedicated Remove mode (LaMa)"],
+          ["Generative Expand", "No dedicated equivalent", "Yes"],
+          ["AI upscaling", "Yes (Super Resolution)", "Yes (Real-ESRGAN 2× / 4×)"],
+          ["Background removal", "Segmentation-assisted", "Dedicated BiRefNet mask"],
+          ["Intel CPU / NPU acceleration", "Supported", "Backend-dependent"],
+          ["NVIDIA / AMD GPU acceleration", "No", "Supported configurations"],
+          ["ComfyUI required", "No", "Yes (for local mode)"],
+          ["Remote GPU workflow", "Separate setup", "Documented (Tailscale / SSH)"],
+          ["Free & open source", "Yes (Apache-2.0)", "Yes (Apache-2.0)"]
+        ]
+      },
+      "list": [
+        "Intel hardware / Core Ultra NPU / no ComfyUI: choose OpenVINO.",
+        "NVIDIA/AMD GPU, promptless object removal, or Generative Expand: choose OpenFill.",
+        "No AI model downloads: use Resynthesizer (texture healing) or G'MIC-Qt (650+ filters)."
+      ],
+      "links": [
+        { "label": "OpenFill for GIMP 3.2.8", "url": "/plugins/openfill/" },
+        { "label": "G'MIC-Qt", "url": "/plugins/gmic-plugin/" },
+        { "label": "Resynthesizer", "url": "/plugins/resynthesizer/" }
+      ]
+    }
+  ],
   "workflow": {
     "title": "How to generate AI images in GIMP using Stable Diffusion",
     "steps": [
       "Create a new 512 × 512 image in GIMP for your first test run.",
       "Open Layer → OpenVINO-AI-Plugins → Stable Diffusion.",
-      "Choose an installed Stable Diffusion model and select a supported processing device (CPU, Intel GPU, or NPU).",
+      "Choose an installed Stable Diffusion model (such as SD-1.5 Square) and select a supported processing device (CPU, Intel GPU, or NPU).",
       "Click Load Models and wait for OpenVINO to compile/prepare the model (first load takes longer).",
       "Enter a prompt (for example: \"A metallic orange sports car parked on an empty asphalt road beneath a spectacular star-filled night sky, visible Milky Way galaxy, distant mountains, cinematic automotive photography\").",
       "Click Generate / Run Inference and wait for processing to finish—avoid heavy multitasking while running large models.",
@@ -83,11 +191,11 @@
   "knownIssues": [
     "Slow PC or high resource usage: during heavy Stable Diffusion model runs, your PC may slow down—start with 512 × 512 or FastSD and close background apps.",
     "OpenVINO missing from Filters menu: expected—look under Layer → OpenVINO-AI-Plugins instead.",
-    "Empty model list or loading errors: verify model files finished downloading, check available RAM/SSD space, or test CPU mode and smaller models.",
-    "GPU / NPU not detected: Intel's GIMP plugin targets Intel devices—update Intel drivers; NVIDIA and AMD GPUs are not documented as supported acceleration devices.",
+    "Empty model list or loading errors: install models via the Model Manager (upper-left button in Stable Diffusion), verify downloads finished, check RAM/SSD space, or try CPU mode.",
+    "GPU / NPU not detected: Intel's GIMP plugin targets Intel devices—update Intel drivers; NVIDIA and AMD GPUs are unsupported for acceleration.",
     "Python or Git not recognized on Windows: verify Python (3.10–3.14) was added to PATH, install Git for Windows, and reopen Command Prompt.",
     "Inpainting model missing: confirm an inpainting model is installed and the active layer has a layer mask.",
-    "Linux Flatpak: Intel lists Flatpak as unsupported for the Linux setup."
+    "Linux Flatpak: Intel lists Flatpak as unsupported—use Snap or native Ubuntu 24.04 instead."
   ],
   "tested": [
     {
@@ -113,7 +221,7 @@
         },
         {
           "q": "Where can I download OpenVINO AI Plugins for GIMP?",
-          "a": "Use the download button above to access Intel's official GitHub releases page directly."
+          "a": "Use the Download OpenVINO 3.3.0 button above to visit Intel's official GitHub release page directly."
         },
         {
           "q": "Does OpenVINO work with GIMP 3?",
@@ -125,7 +233,7 @@
         },
         {
           "q": "How do I install AI plugins in GIMP 3?",
-          "a": "Install Python (3.10–3.14 on Windows, added to PATH), Git, and Visual C++ Redistributable, clone Intel's GitHub repo, run install.bat (or install.sh on Linux), download models, and restart GIMP."
+          "a": "Install Python (3.10–3.14 on Windows, added to PATH), Git, and Visual C++ Redistributable, clone Intel's GitHub repo, run install.bat (or Snap / install.sh on Linux), install models in Model Manager, and restart GIMP."
         },
         {
           "q": "Where can I find OpenVINO after installing it?",
@@ -141,17 +249,41 @@
         },
         {
           "q": "Is OpenVINO available for Linux?",
-          "a": "Yes. Intel provides Linux documentation (tested on Ubuntu 24.04), though Flatpak is listed as unsupported."
+          "a": "Yes—Intel documents both Snap (sudo snap install openvino-ai-plugins-gimp) and native Ubuntu 24.04 script installation. Flatpak is unsupported."
         },
         {
           "q": "Does OpenVINO support macOS?",
           "a": "No macOS installation guide is documented or verified for Intel's GIMP plugin collection."
+        },
+        {
+          "q": "Does OpenVINO support ComfyUI?",
+          "a": "No—Intel’s integration uses OpenVINO directly and does not require ComfyUI. If you want ComfyUI inside GIMP, use OpenFill."
+        },
+        {
+          "q": "Can I use OpenVINO and OpenFill together?",
+          "a": "Yes. Both plugins can be installed in GIMP using their separate environments and hardware backends."
         }
       ]
     },
     {
-      "group": "Hardware and performance",
+      "group": "Models, hardware and performance",
       "items": [
+        {
+          "q": "Why is OpenVINO showing no installed models?",
+          "a": "Plugin installation and model downloads are separate steps. Open Stable Diffusion, click the Model Manager button in the upper-left corner, and install a compatible model until its status reads Installed."
+        },
+        {
+          "q": "Where are Stable Diffusion models stored in GIMP OpenVINO?",
+          "a": "Intel’s docs list C:\\Users\\YourUsername\\openvino-ai-plugins-gimp\\weights\\ on Windows (exact path may vary by release and setup)."
+        },
+        {
+          "q": "Why does the OpenVINO menu appear but image generation fails?",
+          "a": "The menu confirms GIMP registered the plugin. Generating images also requires an installed compatible model, working dependencies, and a supported Intel processing device."
+        },
+        {
+          "q": "What is the difference between loading a model and generating an image?",
+          "a": "Loading compiles and initializes the model on your selected device; generating runs inference for your prompt. Keeping the same loaded model avoids repeating initialization on every image."
+        },
         {
           "q": "Do I need a dedicated GPU for OpenVINO?",
           "a": "No. Compatible models can run on supported Intel CPUs, integrated/dedicated Intel GPUs, or Intel NPUs—though accelerated hardware is much faster for heavy generation."
@@ -162,11 +294,11 @@
         },
         {
           "q": "Does OpenVINO support NVIDIA GPUs?",
-          "a": "Intel's official GIMP plugin documentation does not list NVIDIA GPUs as supported acceleration devices."
+          "a": "No—Intel’s official GIMP plugin documentation lists NVIDIA GPUs as unsupported acceleration devices. Try OpenFill for NVIDIA-accelerated editing."
         },
         {
           "q": "Does OpenVINO support AMD GPUs?",
-          "a": "Intel's GIMP integration focuses on Intel hardware; AMD GPU acceleration is not documented as supported."
+          "a": "No—Intel’s integration targets Intel hardware; AMD GPUs are unsupported for acceleration."
         },
         {
           "q": "Does OpenVINO support Intel Arc graphics?",
@@ -181,49 +313,21 @@
           "a": "Intel specifies a minimum of 16 GB RAM for its documented Windows NPU setup; 32 GB is recommended for heavier generative AI workflows."
         },
         {
-          "q": "Can I run OpenVINO with 8 GB RAM?",
-          "a": "8 GB is very tight for local generative AI and we have not verified an 8 GB setup. Try smaller models or FastSD if testing."
-        },
-        {
-          "q": "Can I use OpenVINO on a low-end laptop?",
-          "a": "Stick to FastSD or smaller models at 512 × 512 and close other apps, as heavy Stable Diffusion runs can slow your PC down."
-        },
-        {
           "q": "Can I use a cloud GPU with GIMP?",
           "a": "Only through a separately configured remote workflow. The standard OpenVINO GIMP plugin does not automatically connect to rented cloud GPUs."
-        },
-        {
-          "q": "Why is Stable Diffusion slow in GIMP?",
-          "a": "Speed depends on your model, hardware device (CPU vs Intel GPU/NPU), available RAM, resolution, and step count."
         }
       ]
     },
     {
-      "group": "AI image generation",
+      "group": "AI generation, editing and troubleshooting",
       "items": [
         {
-          "q": "Can GIMP generate AI images?",
-          "a": "Yes. OpenVINO AI Plugins add local Stable Diffusion and FastSD text-to-image generation directly inside GIMP."
-        },
-        {
-          "q": "Does GIMP have a Stable Diffusion plugin?",
-          "a": "Yes. Intel's OpenVINO AI Plugins include Stable Diffusion integration for GIMP 3+."
-        },
-        {
-          "q": "Can GIMP generate images from text?",
-          "a": "Yes. Open Stable Diffusion, load an installed model, type a text prompt, and run inference."
-        },
-        {
-          "q": "Can I generate AI images offline in GIMP?",
-          "a": "Yes. After installing dependencies and downloading model files, supported local models run offline."
+          "q": "Can GIMP generate AI images offline?",
+          "a": "Yes. After installing dependencies and downloading model files in the Model Manager, supported local models run offline."
         },
         {
           "q": "Does OpenVINO require an API key?",
-          "a": "No paid cloud inference API key is required for local runs. Some third-party model downloads may require an account or license acceptance."
-        },
-        {
-          "q": "Can I generate unlimited AI images in GIMP?",
-          "a": "There is no cloud-service quota on local generation; practical limits are your hardware, storage, time, and model license terms."
+          "a": "No paid cloud inference API key is required for local runs. Some third-party model downloads may require license acceptance."
         },
         {
           "q": "What is FastSD in GIMP?",
@@ -232,64 +336,18 @@
         {
           "q": "Can I use AI-generated images commercially?",
           "a": "Check the specific license of the AI model you downloaded—commercial terms vary by model."
-        }
-      ]
-    },
-    {
-      "group": "AI editing and upscaling",
-      "items": [
-        {
-          "q": "Does GIMP have AI upscaling?",
-          "a": "Yes. OpenVINO includes a Super Resolution plugin that uses machine learning models to enlarge images."
         },
         {
-          "q": "Can GIMP upscale an image without losing quality?",
-          "a": "AI super-resolution estimates additional detail to improve perceived sharpness, though it cannot guarantee exact recovery of missing original detail."
+          "q": "Does GIMP have AI upscaling?",
+          "a": "Yes. OpenVINO includes a Super Resolution plugin that enlarges low-resolution photos using ML models."
         },
         {
           "q": "Does GIMP have Generative Fill?",
-          "a": "OpenVINO supports compatible Stable Diffusion inpainting models for generative replacements, though the workflow differs from Photoshop's Generative Fill."
-        },
-        {
-          "q": "Can OpenVINO remove unwanted objects?",
-          "a": "Yes, via compatible AI inpainting models. For simpler textures like grass or walls, Resynthesizer is much lighter and faster."
-        },
-        {
-          "q": "Can OpenVINO remove image backgrounds?",
-          "a": "Semantic Segmentation helps identify subject regions and assist masking, though hair and complex edges may still need manual cleanup."
-        },
-        {
-          "q": "Can I enhance old photographs using OpenVINO?",
-          "a": "Super Resolution and compatible inpainting models can help restore certain details, depending on the photo and model."
+          "a": "OpenVINO supports compatible Stable Diffusion inpainting models (with a layer mask). For a dedicated Generative Fill / Remove workflow, see OpenFill."
         },
         {
           "q": "Can OpenVINO replace G'MIC?",
-          "a": "No—they complement each other. OpenVINO focuses on AI workflows, while G'MIC-Qt offers 650+ traditional image-processing filters."
-        }
-      ]
-    },
-    {
-      "group": "Troubleshooting",
-      "items": [
-        {
-          "q": "Why is OpenVINO not showing up in GIMP?",
-          "a": "Check Layer → OpenVINO-AI-Plugins (not Filters), verify install.bat/install.sh completed cleanly, confirm Python dependencies are installed, and restart GIMP."
-        },
-        {
-          "q": "Why is the Stable Diffusion model list empty?",
-          "a": "Required model files may be missing or incomplete. Download or finish installing the models for your chosen workflow."
-        },
-        {
-          "q": "Why is OpenVINO taking so long to load models?",
-          "a": "Initial loading compiles and prepares models for your selected CPU/GPU/NPU device. Subsequent runs are typically faster."
-        },
-        {
-          "q": "Why is the OpenVINO NPU option missing?",
-          "a": "Your CPU may not include a supported NPU, the NPU drivers may be missing, or the selected model may not support NPU execution."
-        },
-        {
-          "q": "Why is AI inpainting unavailable?",
-          "a": "Make sure an inpainting model is installed and the active layer has a layer mask defining the area to edit."
+          "a": "No—they complement each other. OpenVINO focuses on AI workflows, while G'MIC-Qt offers 650+ traditional filters."
         },
         {
           "q": "Has GIMPPlugins.com personally tested OpenVINO?",

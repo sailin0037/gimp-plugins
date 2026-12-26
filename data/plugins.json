@@ -404,8 +404,8 @@
     "upd": "2026-10-21",
     "lic": "Apache-2.0",
     "url": "https://github.com/intel/openvino-ai-plugins-gimp",
-    "dlUrl": "https://github.com/intel/openvino-ai-plugins-gimp/releases/latest",
-    "dlLabel": "Direct release",
+    "dlUrl": "https://github.com/intel/openvino-ai-plugins-gimp/releases/tag/3.3.0",
+    "dlLabel": "Download OpenVINO 3.3.0",
     "pageTitle": "OpenVINO AI Plugins for GIMP 3.2.8 – Download & Stable Diffusion",
     "tags": [
       "ai",
@@ -414,8 +414,8 @@
       "segmentation",
       "inpainting"
     ],
-    "desc": "Download OpenVINO AI plugins for GIMP 3.2.8. Generate AI images, upscale photos and use Stable Diffusion locally. Manually tested on Windows.",
-    "about": "OpenVINO AI Plugins for GIMP is a free, open-source collection of AI tools by Intel that brings Stable Diffusion, FastSD, Super Resolution, Semantic Segmentation, and AI inpainting directly into GIMP. Models run locally on compatible Intel CPUs, GPUs, and NPUs. We manually installed and tested OpenVINO AI Plugins on GIMP 3.2.8 for Windows and successfully generated a 512 × 512 image with Stable Diffusion—note that during heavy Stable Diffusion model runs, your PC may slow down.",
+    "desc": "Download OpenVINO AI plugins for GIMP 3.2.8. Generate images with Stable Diffusion, upscale photos and run local AI models. Tested on Windows.",
+    "about": "OpenVINO AI Plugins is a free collection of AI-powered image editing tools developed by Intel for GIMP 3+. Generate images from text prompts, upscale low-resolution photographs, modify selected areas with AI inpainting, and run semantic segmentation locally inside GIMP. We manually installed and tested OpenVINO AI Plugins on GIMP 3.2.8 for Windows and successfully generated a 512 × 512 image using Stable Diffusion—compatible local models run without a paid generation subscription.",
     "feat": [
       "Stable Diffusion text-to-image, image-to-image, and AI inpainting",
       "FastSD: accelerated diffusion for faster local experimentation",
@@ -459,7 +459,8 @@
       "width": 1280,
       "height": 718,
       "caption": "OpenVINO AI Plugins running successfully on GIMP 3.2.8 for Windows—showing the generated 512 × 512 sports car layer and all four Layer → OpenVINO-AI-Plugins entries (FastSD, Semantic Segmentation, Stable Diffusion, Super Resolution)."
-    }
+    },
+    "pageH1": "OpenVINO AI Plugins for GIMP 3.2.8 – Stable Diffusion & AI Image Generation"
   },
   {
     "id": "ofnuts",
