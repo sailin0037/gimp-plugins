@@ -96,8 +96,12 @@ export function installationHTML(p, install) {
       ${install.steps?.length ? `<ol>${install.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}
       ${install.sections?.length ? install.sections.map(sec => `<h3>${esc(sec.heading)}</h3>
         ${(sec.paragraphs || []).map(txt => `<p>${esc(txt)}</p>`).join('')}
+        ${sec.callout ? `<div class="callout">${esc(sec.callout)}</div>` : ''}
+        ${sec.table ? `<div style="overflow-x:auto"><table class="workflow-table"><thead><tr>${sec.table.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sec.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+        ${sec.ordered?.length ? `<ol>${sec.ordered.map(item => `<li>${esc(item)}</li>`).join('')}</ol>` : ''}
         ${sec.list?.length ? `<ul>${sec.list.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
-        ${sec.tree ? `<div class="code-row"><pre><code>${esc(sec.tree)}</code></pre></div>` : ''}`).join('') : ''}
+        ${sec.tree ? `<div class="code-row"><pre><code>${esc(sec.tree)}</code></pre></div>` : ''}
+        ${sec.links?.length ? `<p>${sec.links.map(l => `<a class="link" href="${esc(l.url)}"${/^https?:\/\//.test(l.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)}</a>`).join(' · ')}</p>` : ''}`).join('') : ''}
       ${install.warning ? `<div class="callout">${esc(install.warning)}</div>` : ''}
       ${install.check ? `<p><strong>Check the installation.</strong> ${esc(install.check)}</p>` : ''}` : `<p>${esc(p.note)}</p>`}
     ${p.kind === 'Source' && !install ? '<p>Follow the upstream build steps first. Only use these folders for compiled plug-ins that support manual installation.</p>' : ''}

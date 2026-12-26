@@ -6,113 +6,239 @@
       "release": "v2.0.0-beta.9",
       "gimp": "3.2+",
       "os": "Windows, Linux, macOS (Apple silicon)",
-      "result": "OpenFill beta.9 targets GIMP 3.2+ via local ComfyUI (NVIDIA and AMD RX 7000+ on Windows/Linux, Apple silicon Macs). Remove Background requires ComfyUI 0.39+ and BiRefNet (424 MB). Developer notes MAT, FLUX.1 Fill, and FLUX.2 [klein] 9B as non-commercial.",
+      "result": "OpenFill beta.9 targets GIMP 3.2+ via local ComfyUI (NVIDIA and AMD Radeon RX 7000+ on Windows and Linux, plus Apple silicon Macs). Remove Background requires ComfyUI 0.39 or newer and BiRefNet (424 MB). Beta.9 docs flag MAT, FLUX.1 Fill, and FLUX.2 [klein] 9B as non-commercial.",
       "source": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.9"
     }
   ],
   "install": {
-    "package": "openfill-2.0.0-beta.9.zip (GIMP edition — separate from PhotoCraft builds)",
-    "requirements": "Requires GIMP 3.2 or newer plus ComfyUI and at least one model for local generation (the plugin ZIP contains neither). On Windows, OpenFill can download ComfyUI automatically (~2 GB download, ~7 GB unpacked before models).",
-    "downloadNote": "We manually installed and tested OpenFill 2.0.0-beta.9 on GIMP 3.2.8 for Windows. OpenFill worked well with a few minor visual imperfections in generated results—always inspect edited edges at 100% zoom.",
+    "package": "openfill-2.0.0-beta.9.zip (GIMP edition — separate from PhotoCraft packages)",
+    "requirements": "Before downloading: you need GIMP 3.2 or newer. For local editing, you also need ComfyUI and at least one model. The small plugin ZIP contains neither. On Windows, OpenFill can download ComfyUI for you.",
+    "downloadNote": "Already installed? Open an image and go to Filters → OpenFill → Generative Fill. The Models tab is where you get your first model.",
     "steps": [
-      "Open GIMP 3.2+ once to create your profile, then close it. Download and extract openfill-2.0.0-beta.9.zip (do NOT grab the openfill-photocraft ZIP).",
-      "On Windows, run Install OpenFill.cmd (or manually copy the entire gimp-openfill folder into %APPDATA%\\GIMP\\3.2\\plug-ins\\). On Linux/Flatpak, run sh install.sh --comfy-dir ~/ComfyUI.",
-      "Restart GIMP, open a photo, and go to Filters → OpenFill → Generative Fill.",
-      "Choose Download ComfyUI (Windows) or point to your existing ComfyUI folder (for portable Windows builds, select the folder containing python_embeded).",
-      "Open the Models tab and download LaMa (2 GB VRAM, object removal) and/or DreamShaper 8 Inpainting (4 GB VRAM, prompt-based fill). Test Remove on a small distraction."
+      "Open GIMP 3.2+ once to create your user profile, then close it. Extract openfill-2.0.0-beta.9.zip (if you see openfill-photocraft, return to the GIMP release — the two editors have separate packages).",
+      "Run Install OpenFill.cmd on Windows (or manually copy the entire gimp-openfill folder into %APPDATA%\\GIMP\\3.2\\plug-ins\\). On Linux/Flatpak, run sh install.sh --comfy-dir ~/ComfyUI.",
+      "Restart GIMP, open a photo and choose Filters → OpenFill → Generative Fill. Connect ComfyUI (Download ComfyUI on Windows, or select your existing folder containing python_embeded).",
+      "Open the Models tab and download LaMa (object removal) and/or DreamShaper 8 Inpainting (prompt-based fill).",
+      "Test Remove on a small distraction surrounded by grass, pavement or sky — allow time for the first startup."
     ],
-    "warning": "OpenFill requires GIMP 3.2 or newer and a separate ComfyUI backend with downloaded AI models. Avoid the openfill-photocraft ZIP on the shared GitHub releases page—download openfill-2.0.0-beta.9.zip for GIMP.",
+    "warning": "You need GIMP 3.2 or newer and a separate ComfyUI backend with at least one model for local generation. If you see a filename beginning with openfill-photocraft on the shared GitHub releases page, download openfill-2.0.0-beta.9.zip for GIMP instead.",
     "sections": [
       {
-        "heading": "Which OpenFill tool should I use?",
-        "list": [
-          "Erase a person or distraction: Generative Fill → switch to Remove (leave prompt empty, start with LaMa).",
-          "Replace part of a photo: Generative Fill → describe the replacement in a prompt (DreamShaper 8 or RealVisXL V5).",
-          "Turn a photo into a wider banner: Generative Expand → extend canvas sides or pick a ratio.",
-          "Keep the subject & remove surroundings: Remove Background (requires ComfyUI 0.39+ and BiRefNet, 424 MB).",
-          "Generate a new illustration: Text to Image (selection sets output size).",
-          "Enlarge a finished image: Upscale (Real-ESRGAN default; 2× or 4×).",
-          "Change ComfyUI path or shut down backend: Generative Fill Settings / Stop AI Backend."
-        ]
-      },
-      {
-        "heading": "Windows installation (GIMP 3.2.8)",
+        "heading": "Our OpenFill review on GIMP 3.2.8",
         "paragraphs": [
-          "Extract openfill-2.0.0-beta.9.zip and run Install OpenFill.cmd. For manual setup, copy the entire gimp-openfill folder into %APPDATA%\\GIMP\\3.2\\plug-ins\\ so the script lands at %APPDATA%\\GIMP\\3.2\\plug-ins\\gimp-openfill\\gimp-openfill.py, keeping supporting files beside it.",
-          "Restart GIMP, open an image, and select Filters → OpenFill → Generative Fill. Pick Download ComfyUI (first time) or I already have ComfyUI (select the folder containing python_embeded for portable builds)."
-        ]
-      },
-      {
-        "heading": "Linux, Flatpak & macOS installation",
-        "paragraphs": [
-          "Linux / Flatpak: start GIMP once, close it, extract the GIMP release, and run sh install.sh --comfy-dir ~/ComfyUI from the extracted directory (adjust the path if ComfyUI lives elsewhere).",
-          "Apple silicon Macs: the Windows Download ComfyUI button is unavailable on macOS—set up ComfyUI first, then follow upstream Mac instructions (Intel Macs are not established by our Windows test)."
-        ]
-      },
-      {
-        "heading": "GPU, VRAM & developer reference speeds",
-        "paragraphs": [
-          "These are the developer's beta.9 reference figures (separate from our compatibility test). First startup, model loading, and resolution change wait times:"
+          "OpenFill worked well in our Windows test. We noticed a few minor imperfections in the generated result, so we recommend checking the edited area at 100% zoom before exporting. Look especially at the edges where new pixels meet the original photo.",
+          "For regular local generation, we recommend a dedicated GPU. If you use a laptop with limited graphics memory, start with object removal. You can try a smaller model before committing disk space to a larger one.",
+          "The Windows test covers installation and a working generation workflow. The model recommendations and other platform instructions below come from the developer's beta.9 documentation."
         ],
-        "list": [
-          "LaMa (object removal): 2 GB VRAM · ~5 s on developer's RTX 4070 Laptop",
-          "DreamShaper 8 Inpainting (prompt fill): 4 GB VRAM · ~9 s on developer's RTX 4070 Laptop",
-          "RealVisXL V5 + Fooocus inpaint patch (higher detail): 8 GB VRAM · 20–45 s on developer's RTX 4070 Laptop",
-          "Supported GPUs per beta.9 docs: NVIDIA and AMD Radeon RX 7000+ (Windows/Linux), plus Apple silicon Macs. An 8 GB card can still be slow with FLUX."
+        "table": {
+          "headers": ["Test record", "Details"],
+          "rows": [
+            ["Tested by", "sailin0037, GIMPPlugins.com"],
+            ["GIMP version", "3.2.8"],
+            ["Windows package", "openfill-2.0.0-beta.9.zip"],
+            ["Result", "Working, with minor visual imperfections"],
+            ["Developer", "Beckett Harriman"],
+            ["Plugin license", "Apache 2.0. Individual models have their own licenses."]
+          ]
+        }
+      },
+      {
+        "heading": "Which OpenFill tool should I use?",
+        "paragraphs": [
+          "Open Filters → OpenFill and choose the command that matches your edit."
+        ],
+        "table": {
+          "headers": ["What you want to do", "Command", "What to do next"],
+          "rows": [
+            ["Erase a person or distracting object", "Generative Fill", "Select the distraction and choose Remove. Leave the prompt empty."],
+            ["Replace part of a photo", "Generative Fill", "Select the area and describe the replacement."],
+            ["Turn a landscape photo into a wider banner", "Generative Expand", "Extend the canvas and generate the missing edges."],
+            ["Keep the subject and remove its surroundings", "Remove Background", "Choose a new cutout layer or an editable mask."],
+            ["Generate a new illustration", "Text to Image", "Enter a prompt. A selection can define the output size."],
+            ["Enlarge a finished image", "Upscale", "Choose 2× or 4× and inspect the new image."],
+            ["Change the ComfyUI location", "Generative Fill Settings", "Select the installed backend."],
+            ["Shut down the AI process after editing", "Stop AI Backend", "Finish active jobs first."]
+          ]
+        }
+      },
+      {
+        "heading": "How to install OpenFill on Windows 10 or 11",
+        "paragraphs": [
+          "1. Download the GIMP edition — Open GIMP once to create your user profile, then close it. Extract openfill-2.0.0-beta.9.zip. If you see a filename beginning with openfill-photocraft, return to the GIMP release. The two editors have separate packages.",
+          "2. Install the plugin — Run Install OpenFill.cmd from the extracted folder. The GIMP edition uses the Python environment that comes with GIMP. ComfyUI has its own environment. For manual installation, press Windows + R, enter %APPDATA%\\GIMP\\3.2\\plug-ins\\, and copy the entire gimp-openfill folder there. Keep the supporting files beside the script. If you use a custom profile, check Edit → Preferences → Folders → Plug-Ins for your active folder.",
+          "3. Connect ComfyUI — Restart GIMP, open a photo and choose Filters → OpenFill → Generative Fill. First time using ComfyUI? Choose Download ComfyUI on Windows (the developer estimates around 2 GB to download and 7 GB unpacked, before adding models). Already using ComfyUI? Choose I already have ComfyUI — for the portable Windows build, select the folder containing python_embeded. You can change this later in Generative Fill Settings.",
+          "4. Download your first model — Open the Models tab. Choose LaMa if you want to erase objects. Add DreamShaper 8 Inpainting if you want to generate replacements from a prompt. You can leave the larger downloads until you need them.",
+          "5. Check that generation works — Select a small distraction surrounded by grass, pavement or sky. Open Generative Fill and choose Remove. Allow time for the first startup. A returned edit confirms that GIMP, ComfyUI and the selected model can complete a job together."
+        ],
+        "tree": "%APPDATA%\\GIMP\\3.2\\plug-ins\\gimp-openfill\\gimp-openfill.py"
+      },
+      {
+        "heading": "Linux, Flatpak and macOS installation",
+        "paragraphs": [
+          "Linux and Flatpak. Start GIMP once, close it and extract the GIMP release. If your ComfyUI installation is in ~/ComfyUI with its own virtual environment, run this from the extracted OpenFill directory (change the path if ComfyUI lives elsewhere). The installer looks for the GIMP profile, including Flatpak installations.",
+          "Apple silicon Macs. The Windows download button for ComfyUI is unavailable on macOS. Set up ComfyUI first, then follow the Mac installation instructions. Our Windows test does not establish compatibility with Intel Macs."
+        ],
+        "tree": "sh install.sh --comfy-dir ~/ComfyUI",
+        "links": [
+          { "label": "Linux and Flatpak instructions", "url": "https://github.com/beckettharriman/openfill/blob/v2.0.0-beta.9/docs/install.md#linux-and-flatpak" },
+          { "label": "Mac installation instructions", "url": "https://github.com/beckettharriman/openfill/blob/v2.0.0-beta.9/docs/install.md" }
         ]
       },
       {
-        "heading": "Low-end laptop, Remote GPU & privacy",
-        "list": [
-          "Remote GPU: keep GIMP on your laptop while running ComfyUI on a stronger desktop (paired via Tailscale or SSH per upstream docs/remote-gpu.md).",
-          "Cloud services: you can plug in your own API key for a supported cloud image service, or separately set up ComfyUI on a rented GPU (watch compute, storage, and idle charges).",
-          "Privacy: local mode keeps images on your device; Remote GPU sends images to your paired PC; cloud services receive the edit data."
+        "heading": "How much VRAM does OpenFill need?",
+        "paragraphs": [
+          "Choose the model for the job. Graphics memory, or VRAM, is separate from the system RAM shown in your computer's general specifications.",
+          "These are the developer's reference figures, separate from our compatibility test. First startup, model loading and image size can change the wait. An 8 GB card can still be slow with FLUX.",
+          "Supported hardware. The beta.9 guide lists NVIDIA graphics and AMD Radeon RX 7000 or newer on Windows and Linux, plus Apple silicon Macs. Check the hardware instructions before downloading large models. VRAM alone does not establish GPU compatibility."
+        ],
+        "table": {
+          "headers": ["Job", "Model", "Developer's VRAM guide", "Developer's RTX 4070 Laptop example"],
+          "rows": [
+            ["Remove an object", "LaMa", "2 GB", "About 5 seconds"],
+            ["Quick prompt-based fill", "DreamShaper 8 Inpainting", "4 GB", "About 9 seconds"],
+            ["Higher-detail fill", "RealVisXL V5 with Fooocus inpaint patch", "8 GB", "20–45 seconds"]
+          ]
+        },
+        "links": [
+          { "label": "Developer's reference figures", "url": "https://github.com/beckettharriman/openfill/tree/v2.0.0-beta.9" },
+          { "label": "Hardware instructions", "url": "https://github.com/beckettharriman/openfill/blob/v2.0.0-beta.9/docs/install.md" }
         ]
       },
       {
-        "heading": "Tutorials: Generative Fill, Expand, Remove Background & Upscale",
-        "list": [
-          "Generative Fill (prompt replacement): select a patch with room for the object's base and shadow, pick a prompt-capable model, describe lighting & contact shadow (e.g. 'A small terracotta planter with green lavender leaves on the cobblestones, warm light from the shop window on the right, soft contact shadow under the pot').",
-          "Generative Expand: for a 1,200 × 900 photo to fit 16:9 at the same height (1,600 px), add 400 px on one side or 200 px per side; start with an empty prompt for simple continuations.",
-          "Remove Background (editable mask): pick a mask or new cutout layer, drop a contrasting color layer underneath to check hair/halos, paint black/white on the mask, hide helper layers before exporting PNG (requires ComfyUI 0.39+ and BiRefNet 424 MB).",
-          "Upscale (2× / 4×): Real-ESRGAN default; 1,200 × 800 → 2,400 × 1,600 (2×) or 4,800 × 3,200 (4×). Always check small text, eyes, and repeating patterns at 100%."
+        "heading": "Can I use OpenFill on a low-end laptop?",
+        "paragraphs": [
+          "If you already have a more powerful computer, try Remote GPU. GIMP stays on your laptop while ComfyUI runs on the other computer. The developer documents pairing over Tailscale or SSH in the Remote GPU guide.",
+          "You can also configure a supported cloud image service with your own API key. A rented GPU running ComfyUI requires separate setup. Check compute, storage and idle charges before renting. Faster hardware can shorten waits. The model, selection and prompt still determine much of the visual result.",
+          "Where does my photo go? Local generation runs on your computer. Remote GPU sends image data to the paired machine. A cloud service receives the data needed for the edit. Choose local processing for private photos you want to keep on your device."
+        ],
+        "links": [
+          { "label": "Remote GPU guide", "url": "https://github.com/beckettharriman/openfill/blob/v2.0.0-beta.9/docs/remote-gpu.md" }
         ]
       },
       {
-        "heading": "OpenFill vs Resynthesizer vs OpenVINO vs Liquid Rescale",
-        "list": [
-          "Remove a distraction without a prompt: OpenFill + LaMa (dedicated AI removal model).",
-          "Replace an object or expand canvas edges: OpenFill (Generative Fill & Expand in one plugin).",
-          "Small grass/wall repair with zero AI downloads: Resynthesizer (lightweight texture synthesis).",
-          "Local AI generation on Intel CPU/GPU/NPU: OpenVINO AI Plugins.",
-          "Change aspect ratio using existing pixels only: Liquid Rescale (seam carving)."
+        "heading": "How to use Generative Fill in GIMP",
+        "paragraphs": [
+          "Use a prompt when you want to add or replace something. For example, select a clear patch of pavement near a storefront. Give the new object room for its base and shadow, then open Generative Fill and choose a prompt-capable model.",
+          "Inspect the result on its new layer. If the object looks pasted on, check the contact shadow first. If it looks too large, reduce the selection. If a small selection produces almost no change with an SD 1.5 model, try a slightly wider selection or an SDXL model that fits your hardware."
+        ],
+        "callout": "Example prompt: A small terracotta planter with green lavender leaves on the cobblestones, warm light from the shop window on the right, soft contact shadow under the pot."
+      },
+      {
+        "heading": "How to expand a photo without stretching it",
+        "paragraphs": [
+          "Use Filters → OpenFill → Generative Expand to make room for a banner headline or extend a cropped edge. Choose a ratio or pull the canvas boundary out on the side that needs more space.",
+          "For a 1,200 × 900 photo, a 16:9 banner at the same height needs a width of 1,600 pixels. Add 400 pixels on one side for a headline, or 200 pixels on each side to keep the subject centered.",
+          "Start with an empty prompt for a simple continuation. For a busier scene, describe what should continue, such as \"empty cobblestone square, same evening light.\" Inspect rooflines, windows and the horizon at the original image boundary."
+        ]
+      },
+      {
+        "heading": "How to remove a background and keep an editable mask",
+        "ordered": [
+          "Select the subject layer and open Filters → OpenFill → Remove Background.",
+          "Choose a cutout on a new layer for a quick export, or a layer mask if the edges need refinement.",
+          "Place a contrasting color below the cutout to reveal missing hair, halos or leftover background.",
+          "On the mask, paint black to hide unwanted pixels and white to restore missing parts.",
+          "Hide the test background before exporting a transparent PNG. Save an XCF copy to keep the mask editable."
+        ],
+        "paragraphs": [
+          "For beta.9, this tool runs only on ComfyUI 0.39 or newer. Install BiRefNet (424 MB) from the model manager."
+        ],
+        "links": [
+          { "label": "GIMP background removal guide", "url": "/remove-background/" }
+        ]
+      },
+      {
+        "heading": "How to upscale an image without overwriting the original",
+        "paragraphs": [
+          "Open Filters → OpenFill → Upscale. Start with 2× and compare the new image with the original at 100% zoom. A 1,200 × 800 image becomes 2,400 × 1,600 at 2× or 4,800 × 3,200 at 4×.",
+          "Real-ESRGAN is the default option in the tested release. Look closely at small lettering, eyes and repeating textures. Inferred detail can look plausible even when it differs from the source."
+        ],
+        "links": [
+          { "label": "More ways to upscale in GIMP", "url": "/guides/upscale-images/" }
+        ]
+      },
+      {
+        "heading": "OpenFill vs Resynthesizer vs OpenVINO",
+        "table": {
+          "headers": ["If your goal is…", "Start with", "Why"],
+          "rows": [
+            ["Remove a distraction without typing a prompt", "OpenFill with LaMa", "Reconstructs the selection with a dedicated removal model"],
+            ["Replace an object or extend the scene", "OpenFill", "Prompt-based fill and canvas expansion share the same plugin"],
+            ["Repair a small patch of grass without AI model downloads", "Resynthesizer", "Heal Selection samples nearby texture"],
+            ["Generate images on compatible Intel hardware", "OpenVINO", "Offers Intel-oriented inference options inside GIMP"],
+            ["Change proportions using existing pixels", "Liquid Rescale", "Seam carving adjusts the image without generating a new scene"]
+          ]
+        },
+        "links": [
+          { "label": "Resynthesizer", "url": "/plugins/resynthesizer/" },
+          { "label": "OpenVINO", "url": "/plugins/openvino/" },
+          { "label": "Liquid Rescale", "url": "/plugins/liquid-rescale/" },
+          { "label": "How to remove objects in GIMP", "url": "/remove-objects/" }
+        ]
+      },
+      {
+        "heading": "OpenFill not working in GIMP? Start with the symptom",
+        "table": {
+          "headers": ["Symptom", "First thing to check"],
+          "rows": [
+            ["No OpenFill menu", "Verify the GIMP edition, GIMP 3.2 or newer, and the folder path above. Restart GIMP."],
+            ["Installer mentions PhotoCraft", "Download the GIMP beta ZIP. The projects share a releases page."],
+            ["Menu appears but nothing generates", "Check ComfyUI and the model for the selected task. Menu registration only confirms the plugin loaded."],
+            ["Remove Background fails", "Check the ComfyUI version and install BiRefNet in Models."],
+            ["Can’t find Remove Object", "Choose Generative Fill, then Remove. Remove Background keeps the subject instead."],
+            ["ComfyUI isn't detected", "In Generative Fill Settings, select the portable folder containing python_embeded or the configured ComfyUI checkout."],
+            ["First request seems stuck", "The first engine startup can take around two minutes. Check whether the model drive is asleep or disconnected."],
+            ["Port 8188 is busy", "OpenFill can try another port. Check the progress message before closing an existing ComfyUI session."],
+            ["GPU runs out of memory", "Close other GPU-heavy applications and select a smaller compatible model."],
+            ["A small selection ignores the prompt", "Try a larger selection or a supported SDXL inpainting model."],
+            ["New edges look softer than the original", "Some models generate around 1,024 pixels and scale the result up. Check the seam at 100% and compare a narrower expansion."],
+            ["A transparent PNG exports with a background", "Hide the original background and any temporary contrast layers before exporting."]
+          ]
+        },
+        "paragraphs": [
+          "If a failure repeats, enable Verbose log in Settings, reproduce it once and review the log for private paths or credentials before sharing it. Include your GIMP version, OpenFill release, operating system, GPU, model and exact error in a developer issue."
+        ],
+        "links": [
+          { "label": "Open developer issue on GitHub", "url": "https://github.com/beckettharriman/openfill/issues" }
+        ]
+      },
+      {
+        "heading": "Resources",
+        "links": [
+          { "label": "OpenFill project and source code", "url": "https://github.com/beckettharriman/openfill" },
+          { "label": "GIMP beta.9 release and downloads", "url": "https://github.com/beckettharriman/openfill/releases/tag/v2.0.0-beta.9" },
+          { "label": "All releases for GIMP and PhotoCraft", "url": "https://github.com/beckettharriman/openfill/releases" },
+          { "label": "Compare AI plugins for GIMP", "url": "/ai-plugins/" },
+          { "label": "Check GIMP plugin compatibility", "url": "/compatibility/" }
         ]
       }
     ],
-    "check": "Restart GIMP, open a photo, and check Filters → OpenFill lists Generative Expand, Generative Fill Settings, Generative Fill, Remove Background, Stop AI Backend, Text to Image, and Upscale. Test Remove on a small patch to confirm ComfyUI and your model connect cleanly."
+    "check": "Select a small distraction surrounded by grass, pavement or sky. Open Filters → OpenFill → Generative Fill and choose Remove. A returned edit confirms that GIMP, ComfyUI and the selected model can complete a job together."
   },
   "workflow": {
-    "title": "How to remove a person from a photo in GIMP with OpenFill",
+    "title": "How to remove a person from a photo in GIMP",
     "steps": [
-      "Save an XCF copy and zoom in until the person's shoes and shadow are clearly visible.",
-      "Use Free Select to trace the person with a narrow margin including their shadow (leave nearby people outside the selection).",
-      "Open Filters → OpenFill → Generative Fill, switch to Remove, select LaMa, and leave the prompt empty.",
-      "Inspect the reconstructed pavement/background lines at 100% zoom where the feet and edges meet.",
-      "If a faint edge remains, undo and slightly widen the selection there; fix tiny bent straight lines with GIMP's Clone Tool."
+      "Save an XCF copy. Zoom in until you can see the subject's shoes and shadow.",
+      "Use Free Select to trace the person. Include a narrow margin and the shadow you want removed. Keep nearby people outside the selection.",
+      "Choose Filters → OpenFill → Generative Fill and switch to Remove. Start with LaMa. You don't need a prompt.",
+      "Inspect the paving stones where the feet were. Check that their lines continue across the repaired area.",
+      "If a faint edge remains, undo and widen the selection just around that edge. If a straight line bends, repair the small section with GIMP's Clone Tool."
     ],
     "result": "The person is erased using local AI inpainting with no subscription or cloud upload."
   },
   "knownIssues": [
-    "No OpenFill menu: confirm you installed the GIMP edition (not openfill-photocraft) on GIMP 3.2+ and restarted GIMP.",
-    "Menu appears but nothing generates: menu registration only verifies the plugin loaded—connect ComfyUI and download a model for that task.",
-    "Remove Background fails: requires ComfyUI 0.39 or newer plus the BiRefNet model (424 MB) from OpenFill's model manager.",
-    "Can't find Remove Object: open Generative Fill and switch to Remove (Remove Background keeps the subject instead).",
-    "ComfyUI not detected: in Generative Fill Settings, select the portable folder containing python_embeded or your ComfyUI checkout.",
-    "First request seems stuck: initial engine startup can take ~2 minutes—check if the model drive is asleep.",
-    "Port 8188 busy or out of VRAM: OpenFill can try another port; close GPU-heavy apps or pick a smaller model (LaMa / DreamShaper 8).",
-    "Small selection ignores prompt or edges look softer: widen the selection or try SDXL; some models generate near 1,024 px and upscale.",
-    "Minor visual imperfections on generated areas: inspect seams at 100% zoom and touch up tiny flaws with Clone/Heal.",
-    "Debugging: enable Verbose log in Settings, reproduce once, scrub private paths/credentials, and share GIMP/OpenFill/OS/GPU/model info on GitHub issues."
+    "No OpenFill menu: verify the GIMP edition, GIMP 3.2 or newer, and the folder path above. Restart GIMP.",
+    "Installer mentions PhotoCraft: download the GIMP beta ZIP (openfill-2.0.0-beta.9.zip) — the projects share a releases page.",
+    "Menu appears but nothing generates: check ComfyUI and the model for the selected task. Menu registration only confirms the plugin loaded.",
+    "Remove Background fails: requires ComfyUI 0.39 or newer and BiRefNet (424 MB) in Models.",
+    "Can’t find Remove Object: choose Generative Fill, then Remove. Remove Background keeps the subject instead.",
+    "ComfyUI isn't detected: in Generative Fill Settings, select the portable folder containing python_embeded or your ComfyUI checkout.",
+    "First request seems stuck: the first engine startup can take around two minutes — check whether the model drive is asleep or disconnected.",
+    "Port 8188 is busy: OpenFill can try another port — check the progress message before closing an existing ComfyUI session.",
+    "GPU runs out of memory: close other GPU-heavy applications and select a smaller compatible model.",
+    "A small selection ignores the prompt: try a larger selection or a supported SDXL inpainting model.",
+    "New edges look softer than the original: some models generate around 1,024 pixels and scale the result up — check the seam at 100% and compare a narrower expansion.",
+    "A transparent PNG exports with a background: hide the original background and any temporary contrast layers before exporting."
   ],
   "tested": [
     {
@@ -121,7 +247,7 @@
       "os": "Windows",
       "date": "2026-12-26",
       "passed": true,
-      "result": "Manually installed and tested OpenFill 2.0.0-beta.9 on GIMP 3.2.8 for Windows. All 7 Filters → OpenFill menu entries loaded cleanly and generation worked, with a few minor visual imperfections—inspect edges at 100% zoom. Requires ComfyUI and a dedicated compatible GPU is recommended for frequent local use (smaller models or Remote GPU / cloud options work for mid-range PCs). Verified by sailin0037."
+      "result": "OpenFill worked well in our Windows test on GIMP 3.2.8 (openfill-2.0.0-beta.9.zip). We noticed a few minor imperfections in the generated result, so inspect edited edges at 100% zoom before exporting. For regular local generation, we recommend a dedicated compatible GPU (smaller models, Remote GPU or cloud options work for mid-range PCs). Tested by sailin0037."
     }
   ],
   "faq": [
@@ -130,27 +256,27 @@
       "items": [
         {
           "q": "Does GIMP 3.2.8 have Generative Fill?",
-          "a": "Yes via OpenFill. We manually tested OpenFill 2.0.0-beta.9 on GIMP 3.2.8 for Windows; after installing, open Filters → OpenFill → Generative Fill."
+          "a": "OpenFill adds it as a separate plugin. We tested beta.9 on GIMP 3.2.8 for Windows. Once installed, open Filters → OpenFill → Generative Fill."
         },
         {
           "q": "Is OpenFill free?",
-          "a": "Yes—the plugin is free and open source under Apache-2.0 with no per-image fee for local runs. Cloud services charge separately, and individual AI models have their own licenses."
+          "a": "The plugin is free and open source under Apache 2.0. Local generation has no per-image service fee. Cloud services can charge separately, and each model has its own license."
         },
         {
           "q": "Do I need ComfyUI if I only want to remove objects?",
-          "a": "Yes for the local LaMa workflow (you can reuse an existing ComfyUI install). You do not need to build a node graph for default object removal."
+          "a": "For the local LaMa workflow, yes. You can use an existing ComfyUI installation. You don't need to build a node graph for the default removal workflow."
         },
         {
           "q": "Why is the OpenFill ZIP so small?",
-          "a": "It only contains the GIMP plugin and setup scripts. ComfyUI (~2 GB download, ~7 GB unpacked) and AI models download separately."
+          "a": "It contains the plugin and setup files. ComfyUI and the AI models are separate downloads. The ZIP size does not represent the space required for a working local installation."
+        },
+        {
+          "q": "Does it work with GIMP 2.10 or 3.0?",
+          "a": "The tested beta.9 package requires GIMP 3.2 or newer. Copying it into an older profile won't supply the required GIMP support."
         },
         {
           "q": "Which OpenFill ZIP should I download for GIMP?",
           "a": "Download openfill-2.0.0-beta.9.zip. Avoid files starting with openfill-photocraft on the shared GitHub releases page."
-        },
-        {
-          "q": "Does OpenFill work with GIMP 2.10 or 3.0?",
-          "a": "No. OpenFill 2.0.0-beta.9 requires GIMP 3.2 or newer."
         },
         {
           "q": "Can I install OpenFill on Linux, Flatpak, or macOS?",
@@ -159,52 +285,52 @@
       ]
     },
     {
-      "group": "Usage, models and hardware",
+      "group": "Usage, models and privacy",
       "items": [
         {
           "q": "Can OpenFill run offline?",
-          "a": "Yes. Once ComfyUI, dependencies, and your chosen models are installed locally, generation runs offline."
+          "a": "Once ComfyUI, dependencies and the required models are available locally, local generation can work offline. Model searches, new downloads and cloud processing require connectivity."
         },
         {
           "q": "Can I use OpenFill as a Photoshop Generative Fill alternative?",
-          "a": "Yes, for replacing objects, removing distractions, and expanding canvases—though results vary by model and prompt compared with Adobe's cloud tools."
+          "a": "Yes, for common tasks such as replacing a selected object or extending a scene. OpenFill uses its own models and settings. Results will vary from Adobe's tools."
+        },
+        {
+          "q": "Can I use the output for client projects?",
+          "a": "Check the exact model license first. The beta.9 documentation flags MAT, FLUX.1 Fill and FLUX.2 [klein] 9B as non-commercial. Review docs/models.md before choosing a model for paid work."
         },
         {
           "q": "How much VRAM does OpenFill need?",
-          "a": "Developer beta.9 guidance: LaMa uses ~2 GB VRAM (object removal), DreamShaper 8 Inpainting ~4 GB, and RealVisXL V5 + Fooocus inpaint ~8 GB."
+          "a": "Developer beta.9 reference: LaMa uses 2 GB VRAM (~5 s on RTX 4070 Laptop), DreamShaper 8 Inpainting uses 4 GB (~9 s), and RealVisXL V5 with Fooocus inpaint patch uses 8 GB (20–45 s)."
         },
         {
           "q": "Can I use OpenFill on a low-end laptop?",
-          "a": "Start with LaMa or smaller models, or use Remote GPU to run ComfyUI on a stronger PC on your network (via Tailscale or SSH)."
+          "a": "Start with LaMa or smaller models, or use Remote GPU to keep GIMP on your laptop while ComfyUI runs on a stronger computer (paired over Tailscale or SSH)."
         },
         {
-          "q": "Where do my photos go when using OpenFill?",
-          "a": "Local mode keeps images on your computer; Remote GPU sends them to your paired machine; optional cloud APIs send edit data to that provider."
-        },
-        {
-          "q": "Can I use OpenFill output for client or commercial projects?",
-          "a": "Check each model's license first. Beta.9 docs flag MAT, FLUX.1 Fill, and FLUX.2 [klein] 9B as non-commercial—review docs/models.md before commercial work."
-        },
-        {
-          "q": "How do I uninstall OpenFill without deleting my models?",
-          "a": "Close GIMP and move the gimp-openfill folder out of your plug-ins directory (or follow upstream docs/install.md#uninstall). ComfyUI and models live separately."
+          "q": "Where does my photo go when using OpenFill?",
+          "a": "Local generation runs on your computer. Remote GPU sends image data to the paired machine. A cloud service receives the data needed for the edit."
         }
       ]
     },
     {
-      "group": "Verification and troubleshooting",
+      "group": "Uninstall and troubleshooting",
       "items": [
         {
+          "q": "How do I uninstall OpenFill without deleting my models?",
+          "a": "Close GIMP. For a manual install, move the gimp-openfill folder outside the active plug-ins directory and restart GIMP. For an installer-managed setup, follow the upstream GIMP uninstall instructions (docs/install.md#uninstall). ComfyUI and downloaded models occupy separate storage and may be shared with other applications."
+        },
+        {
           "q": "Why does Remove Background fail in OpenFill?",
-          "a": "Beta.9 requires ComfyUI 0.39 or newer and the BiRefNet model (424 MB) installed through OpenFill's model manager."
+          "a": "Beta.9 requires ComfyUI 0.39 or newer and BiRefNet (424 MB) installed from the model manager."
         },
         {
           "q": "Why is ComfyUI not detected?",
-          "a": "Open Filters → OpenFill → Generative Fill Settings and point directly to the portable folder containing python_embeded (or your ComfyUI checkout)."
+          "a": "In Generative Fill Settings, select the portable folder containing python_embeded or your configured ComfyUI checkout."
         },
         {
           "q": "Has GIMPPlugins.com manually tested OpenFill?",
-          "a": "Yes. OpenFill 2.0.0-beta.9 was manually tested by sailin0037 on GIMP 3.2.8 for Windows on December 26, 2026. It worked with minor visual imperfections—screenshot shown above."
+          "a": "Yes. OpenFill 2.0.0-beta.9 was manually tested by sailin0037 on GIMP 3.2.8 for Windows on December 26, 2026. It worked well with a few minor visual imperfections—screenshot shown above."
         }
       ]
     }
