@@ -167,7 +167,7 @@
     "url": "https://github.com/bootchk/resynthesizer",
     "dlUrl": "https://github.com/bootchk/resynthesizer/releases/tag/v3.0.1",
     "dlLabel": "Official releases",
-    "pageTitle": "Resynthesizer for GIMP 3.2.8 – Download & Install | Heal Selection",
+    "pageTitle": "GIMP Resynthesizer – Download, Install & Remove Objects",
     "status3": "GIMP 3.2.8 for Windows, verified by us",
     "tags": [
       "heal",
@@ -176,8 +176,8 @@
       "object-removal",
       "restoration"
     ],
-    "desc": "Download and install Resynthesizer for GIMP 3.2.8 on Windows. Remove unwanted objects using Heal Selection, repair photos, and fill backgrounds with surrounding textures.",
-    "about": "Resynthesizer is a free, open-source texture synthesis plugin for GIMP, originally developed by Paul Harrison and maintained by Lloyd Konneker and contributors. Its popular Heal Selection feature acts as a free, offline alternative to Photoshop Content-Aware Fill—automatically removing unwanted objects, people, power lines, scratches, and blemishes by sampling surrounding textures. Official GitHub releases provide source code for GIMP 3; we also link an independently compiled Windows x64 community build from gimp-forum.net that we manually verified on GIMP 3.2.8.",
+    "desc": "Download Resynthesizer for GIMP 3. Learn how to install Heal Selection, remove unwanted objects and repair photos. Manually tested on GIMP 3.2.8 for Windows.",
+    "about": "Resynthesizer is a free, open-source GIMP plugin that removes unwanted objects, repairs damaged photographs, and fills selected areas using textures sampled from the surrounding image. Its most popular feature, Heal Selection, provides a content-aware fill workflow similar to Photoshop’s Content-Aware Fill. We manually tested the community Windows build (resynthesizer.zip, aid=13634) on GIMP 3.2.8 and confirmed that Heal Selection works—all locally with no cloud account, AI model download, or dedicated GPU required.",
     "feat": [
       "Heal Selection: remove unwanted objects, people, and distractions using surrounding texture",
       "Heal Transparency: fill transparent regions using nearby image content",
@@ -212,13 +212,13 @@
     ],
     "releaseAssets": [
       {
-        "label": "Download source ZIP",
+        "label": "Download Source Code (GitHub)",
         "url": "https://github.com/bootchk/resynthesizer/archive/refs/tags/v3.0.1.zip"
       }
     ],
     "communityDownloads": [
       {
-        "label": "Download Windows build (community)",
+        "label": "Download for Windows (64-bit)",
         "url": "https://www.gimp-forum.net/attachment.php?aid=13634",
         "source": "https://www.gimp-forum.net/Thread-Resynthesizer-for-Windows-Gimp-3"
       }
@@ -228,7 +228,8 @@
       "width": 1280,
       "height": 746,
       "caption": "My GIMP 3.2.8 screenshot after manually installing Resynthesizer and running Heal Selection on a street photograph."
-    }
+    },
+    "pageH1": "Resynthesizer for GIMP 3 – Download and Remove Unwanted Objects"
   },
   {
     "id": "bimp",
