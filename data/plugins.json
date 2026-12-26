@@ -1055,7 +1055,13 @@
       }
     ],
     "pageTitle": "Batcher for GIMP 3 – Batch Resize, Convert & Export Images",
-    "pageH1": "Batcher for GIMP 3 – Batch Image Processing Plugin"
+    "pageH1": "Batcher for GIMP 3 – Batch Image Processing Plugin",
+    "screenshot": {
+      "alt": "Batcher 1.2.10 Batch Convert dialog running in GIMP 3.2.8 on Windows",
+      "width": 977,
+      "height": 732,
+      "caption": "Our GIMP 3.2.8 screenshot showing Batcher 1.2.10's Batch Convert dialog converting an image to WebP on Windows."
+    }
   },
   {
     "id": "photoflow",
