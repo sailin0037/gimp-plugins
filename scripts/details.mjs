@@ -35,6 +35,7 @@ function renderSectionBody(sec) {
         ${sec.ordered?.length ? `<ol>${sec.ordered.map(item => `<li>${esc(item)}</li>`).join('')}</ol>` : ''}
         ${sec.list?.length ? `<ul>${sec.list.map(item => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
         ${sec.tree ? `<div class="code-row"><pre><code>${esc(sec.tree)}</code></pre></div>` : ''}
+        ${sec.subsections?.length ? sec.subsections.map(sub => `<h3${sub.id ? ` id="${esc(sub.id)}"` : ''}>${esc(sub.heading)}</h3>${renderSectionBody(sub)}`).join('') : ''}
         ${sec.links?.length ? `<p>${sec.links.map(l => `<a class="link" href="${esc(l.url)}"${/^https?:\/\//.test(l.url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label)}</a>`).join(' · ')}</p>` : ''}`;
 }
 
