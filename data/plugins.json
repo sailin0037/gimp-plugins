@@ -378,8 +378,8 @@
       "splash",
       "ui"
     ],
-    "desc": "Download PhotoGIMP for Windows and learn how to make GIMP look like Photoshop. Includes installation steps, shortcuts, and GIMP 3.2.8 compatibility issues.",
-    "about": "PhotoGIMP is a free, open-source configuration patch by Diolinux that modifies GIMP’s default interface, tool ordering, keyboard shortcuts, panel positions, and preferences to resemble Adobe Photoshop. During our manual testing on GIMP 3.2.8 for Windows, the expected Photoshop-style layout did not work correctly, and several keyboard shortcuts—including B (Brush Tool) and V (Move Tool)—failed to behave as expected. Always back up your GIMP profile before installing.",
+    "desc": "Download PhotoGIMP to make GIMP look like Photoshop. Learn how to install it, customize shortcuts and fix layout issues discovered during our GIMP 3.2.8 tests.",
+    "about": "PhotoGIMP is a free, open-source customization patch by Diolinux and contributors that reorganizes GIMP’s toolbox, keyboard shortcuts, panel placement and startup screen to feel more familiar to Adobe Photoshop users. We manually tested PhotoGIMP 3.1 on GIMP 3.2.8 for Windows and encountered compatibility issues with the workspace layout and several keyboard shortcuts, including B for Paintbrush and V for Move. Read our compatibility findings and official GIMP 3.2 milestone notes, and back up your existing GIMP profile before installing.",
     "feat": [
       "Photoshop-inspired toolbox arrangement and panel positions",
       "Preconfigured Photoshop-style keyboard shortcuts (shortcutsrc)",
@@ -399,6 +399,18 @@
       {
         "url": "https://github.com/Diolinux/PhotoGIMP/releases/tag/3.1",
         "label": "PhotoGIMP 3.1 release (GitHub)"
+      },
+      {
+        "url": "https://github.com/Diolinux/PhotoGIMP/milestone/1",
+        "label": "PhotoGIMP 3.2 compatibility milestone (GitHub)"
+      },
+      {
+        "url": "https://docs.gimp.org/3.2/en/gimp-concepts-shortcuts.html",
+        "label": "GIMP 3.2 keyboard shortcuts documentation"
+      },
+      {
+        "url": "https://docs.gimp.org/3.2/en/gimp-tool-path.html",
+        "label": "GIMP 3.2 Paths tool documentation (default B)"
       }
     ],
     "related": [
@@ -408,10 +420,11 @@
     ],
     "releaseAssets": [
       {
-        "label": "Download PhotoGIMP for Windows (.ZIP)",
+        "label": "Download PhotoGIMP 3.1 for Windows (.ZIP)",
         "url": "https://github.com/Diolinux/PhotoGIMP/releases/download/3.1/PhotoGIMP.zip"
       }
-    ]
+    ],
+    "pageH1": "PhotoGIMP for GIMP 3 – Make GIMP Look Like Photoshop"
   },
   {
     "id": "openvino",
