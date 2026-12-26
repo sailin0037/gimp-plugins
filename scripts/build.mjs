@@ -160,9 +160,20 @@ function layout({ title, description, canonicalPath, nav = '', body, schema = nu
     graph.push({
       '@type': 'Organization',
       '@id': PUBLISHER_ID,
-      name: 'gimpplugins',
+      name: 'GIMPPlugins.com',
+      alternateName: 'GIMP Plugins',
       url: canonical,
       logo: { '@type': 'ImageObject', ...SITE_LOGO }
+    });
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}/#webpage`,
+      url: canonical,
+      name: 'Free GIMP Plugins, Extensions & Scripts',
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      publisher: { '@id': PUBLISHER_ID }
     });
   }
   if (trail) graph.push(breadcrumbsSchema(trail));
@@ -179,18 +190,20 @@ function layout({ title, description, canonicalPath, nav = '', body, schema = nu
 <link rel="stylesheet" href="${cssFile}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eace6e18" />\n' : ''}${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
+${canonicalPath === '/' ? '<meta name="yandex-verification" content="1652c874eace6e18" />\n' : ''}${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="${esc(canonical)}">`}
 ${alternateTags}
 <meta name="theme-color" content="#1a1a1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${locale?.og || 'en_US'}">
-<meta property="og:site_name" content="gimpplugins">
+<meta property="og:site_name" content="GIMPPlugins.com">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(ogImage.url)}">
 <meta property="og:image:alt" content="${esc(locale ? title : ogImage.alt)}">${dimensions}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
 <link rel="icon" type="image/png" sizes="96x96" href="/images/brand/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/brand/apple-touch-icon.png">
 ${locale ? '' : '<link rel="manifest" href="/site.webmanifest">'}
@@ -350,37 +363,133 @@ const counts = {};
 plugins.forEach((p) => { counts[p.cat] = (counts[p.cat] || 0) + 1; });
 const tc = {};
 plugins.forEach((p) => { tc[p.type] = (tc[p.type] || 0) + 1; });
-const feat = plugins.filter((p) => p.type === 'plugin').sort((a, b) => a.featured - b.featured).slice(0, 4);
-const scripts = plugins.filter((p) => p.type === 'script').sort((a, b) => a.featured - b.featured).slice(0, 4);
-const v3 = plugins.filter((p) => supportsGimp3(p))
-  .sort((a, b) => Number(Boolean(b.verified)) - Number(Boolean(a.verified)) || a.featured - b.featured).slice(0, 4);
+const byId = (id) => plugins.find((p) => p.id === id);
+const pickByIds = (ids) => ids.map(byId).filter(Boolean);
+const featuredCards = pickByIds(['gmic', 'resynthesizer', 'batcher', 'gegl-effects']);
+const moreV3Cards = pickByIds(['openvino', 'openfill', 'smart-objects', 'wavelet-decompose']);
+const legacyCards = pickByIds(['bimp', 'export-layers', 'fx-foundry', 'elsamuko']);
 const recent = plugins.slice().sort((a, b) => (b.upd > a.upd ? 1 : -1)).slice(0, 5);
 const v3n = plugins.filter((p) => supportsGimp3(p)).length;
-const geglN = plugins.filter((p) => p.kind === 'GEGL').length;
-const byId = (id) => plugins.find((p) => p.id === id);
+const testedRows = plugins
+  .map((p) => {
+    const rec = compatibilityRecords.get(p.slug);
+    const t = rec?.tested?.[0];
+    if (!t) return null;
+    const status = p.builtIn
+      ? 'Built in'
+      : t.passed === false
+        ? 'Issues detected'
+        : /preview error/i.test(t.result || '')
+          ? 'Working with preview issues'
+          : 'Working';
+    return { p, t, status };
+  })
+  .filter(Boolean)
+  .sort((a, b) => (b.t.date || '').localeCompare(a.t.date || ''));
+const testedCount = testedRows.length;
 const guideHref = guide => Object.hasOwn(taskExtras, guide.slug) ? `/${guide.slug}/` : `/guides/${guide.slug}/`;
 const guideLinks = guides.slice(0, 3).map(g => `<a class="pop-chip" href="${guideHref(g)}">${esc(g.label)}</a>`).join('')
   + '<a class="pop-chip" href="/guides/">All tutorials</a>';
-const homeVersionHelp = `<section class="section collection-intro">
-  <h2>Find extensions for your GIMP version</h2>
-  <p>Open <strong>Help → About GIMP</strong> to check which version you have. Start with the <a href="${versionPath('3.x')}">GIMP 3+ directory</a> or the <a href="${versionPath('2.10')}">GIMP 2.10 directory</a>, then check the listing for builds for your operating system. The <a href="/install/">installation guide</a> shows where to put plug-ins, scripts, filters, and brushes.</p>
-  <p>Start with the <a href="/starter-pack/">essential free plugins for beginners</a>, then find tools for <a href="/guides/photography-plugins/">photography</a>, <a href="/filters/">graphic design</a> and <a href="/guides/digital-painting/">digital painting</a>.</p>
-</section>`;
+const homeTasks = [
+  ['Remove unwanted objects', 'Resynthesizer', '/plugins/resynthesizer/'],
+  ['Remove image backgrounds', 'Background removal guide', '/remove-background/'],
+  ['Resize multiple images', 'Batcher', '/plugins/batcher/'],
+  ['Apply artistic photo filters', "G'MIC-Qt", '/plugins/gmic-plugin/'],
+  ['Add Photoshop-style layer effects', 'GEGL Effects', '/plugins/gegl-effects/'],
+  ['Generate images using AI', 'OpenVINO AI Plugins', '/plugins/openvino/'],
+  ['Use generative fill', 'OpenFill', '/plugins/openfill/'],
+  ['Upscale low-resolution photos', 'Image upscaling guide', '/guides/upscale-images/'],
+  ['Retouch portraits', 'Wavelet Decompose', '/plugins/wavelet-decompose/'],
+  ['Export layers as separate images', 'Export Layers', '/plugins/export-layers/'],
+  ['Open RAW photographs', 'RAW image guide', '/guides/open-raw-images/'],
+  ['Make GIMP look like Photoshop', 'Photoshop migration guide', '/photoshop-to-gimp/']
+];
+const homeFaqs = [
+  ['Where can I download free GIMP plugins?', 'Find free GIMP plugins right here on GIMPPlugins.com alongside direct links to original developer websites and open-source repositories. Every listing includes downloads, compatibility details and installation instructions.'],
+  ['What are the best plugins for GIMP 3?', "Popular GIMP 3 plugins include G'MIC-Qt for 650+ image filters, Batcher for batch processing, Resynthesizer for object removal, GEGL Effects for layer styling and OpenVINO for local AI workflows."],
+  ['Do GIMP 2.10 plugins work with GIMP 3?', 'Many GIMP 2.10 plugins require updated builds or community ports before running in GIMP 3. Check our plugin compatibility tracker or individual listings before installing.'],
+  ['How do I install plugins in GIMP?', 'Download the package matching your GIMP version and OS, extract it if it is a ZIP archive, and copy the files into the matching plug-ins, scripts or gegl-0.4/plug-ins directory. Restart GIMP afterward.'],
+  ['Where is the GIMP plugins folder?', 'Open GIMP and go to Edit → Preferences → Folders → Plug-Ins to see the exact directories configured on your system.'],
+  ['Are GIMP plugins free?', 'Most plugins listed here are free and open source. Check each listing for its license, hardware requirements and any optional external backend requirements.'],
+  ['Does GIMP support AI plugins?', 'Yes. Third-party tools such as OpenVINO AI Plugins and OpenFill bring local AI image generation, upscaling and inpainting to compatible GIMP installations.'],
+  ['Why is my GIMP plugin not showing up?', 'Common causes include GIMP version mismatches, copying into the wrong folder, extra nested subfolders, missing dependencies or missing executable permissions on Linux and macOS.'],
+  ['What is the difference between a GIMP plugin and a script?', 'A plugin adds compiled, Python or GEGL operations that extend GIMP directly. A script automates existing GIMP commands using Script-Fu (Scheme).'],
+  ['Is GIMPPlugins.com an official GIMP website?', 'No. GIMPPlugins.com is an independent community directory. The official GIMP application website is gimp.org.']
+];
+const homeFaqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map(([name, text]) => ({
+    '@type': 'Question',
+    name,
+    acceptedAnswer: { '@type': 'Answer', text }
+  }))
+};
 
-const homeTitle = 'GIMP Plugins, Extensions, Scripts & Add-ons';
-const homeHeading = 'GIMP Plugins, Extensions & Scripts';
-const homeIntro = "Extend GIMP with Plugins: G'MIC, Resynthesizer, BIMP and More. Plugins transform GIMP from a capable editor into a professional powerhouse.";
-const homeBody = `<section class="hero"><div class="wrap"><h1>${esc(homeHeading)}</h1><p class="sub">${esc(homeIntro)}</p><form class="hero-search" id="heroSearch" role="search">${I('search')}<input id="heroQ" type="text" placeholder="Search by plugin or task…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse extensions</a><a class="btn btn-secondary btn-lg" href="/compatibility/">Check compatibility</a><a class="btn btn-secondary btn-lg" href="/install/">Install guide</a></div><div class="hero-stats"><div><b>${plugins.length}</b>extensions</div><div><b>${v3n}</b>for GIMP 3+</div><div><b>${geglN}</b>GEGL filter${geglN === 1 ? '' : 's'}</div></div><div class="hero-pop"><span>How to</span>${guideLinks}</div></div></section><div class="home-sections"><section class="section" id="featured"><div class="sec-head"><div><h2>Featured plugins</h2><p class="sub">BIMP is broken on GIMP 3+. Use <a class="link" href="/plugins/batcher/">Batcher</a> instead. Batcher is working on GIMP 3.2.8. Verified by us.</p><p class="sub"><a class="link" href="/plugins/stroke-arrows/#plugin-screenshot">Working screenshot from a community member</a> · <a class="link" href="/plugins/photogimp/">PhotoGIMP for Photoshop users</a></p></div><a class="see-all" href="/extensions/?type=plugin">See all ${I('arrowR')}</a></div><div class="grid4">${feat.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>GIMP 3+ plugins</h2><p class="sub"><a class="link" href="/extensions/gimp-3-2/">See GIMP 3.2 plugins and upgrade notes</a></p></div><a class="see-all" href="${versionPath('3.x')}">See all ${I('arrowR')}</a></div><div class="grid4">${v3.map(cardHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Scripts</h2><p class="sub">Script-Fu scripts for repeatable edits. Python plug-ins are listed under Plugins.</p></div><a class="see-all" href="/extensions/?type=script">See all ${I('arrowR')}</a></div><div class="grid4">${scripts.map(cardHTML).join('')}</div></section><section class="section" id="recent"><div class="sec-head"><div><h2>What&#8217;s new in GIMP plugins</h2><p class="sub">Recent releases in the directory. <a class="link" href="/extensions/gimp-3-2/">Explore GIMP 3.2 changes</a></p></div><a class="see-all" href="/extensions/?sort=updated">See all</a></div><div class="rows">${recent.map(rowHTML).join('')}</div></section><section class="section"><div class="sec-head"><div><h2>Browse by category</h2></div></div><div class="cat-grid">${cats.map((c) => `<a class="cat-tile" href="${catHref(c.id)}">${I(c.icon)}<b>${esc(c.name)}</b><span>${counts[c.id] || 0}</span></a>`).join('')}</div></section>${homeVersionHelp}<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div><a class="btn btn-primary" href="/submit/">${I('upload')}Submit an extension</a></section></div>`;
+const homeTitle = 'GIMP Plugins – Free Downloads, Extensions & Scripts';
+const homeHeading = 'Free GIMP Plugins, Extensions & Scripts';
+const homeIntro = 'Discover free GIMP plugins for photo editing, AI image generation, object removal, batch processing and graphic design. Check compatibility with GIMP 3 and GIMP 2.10, explore our hands-on testing results and download plugins from their original developers.';
+const homeMetaDesc = 'Find free GIMP plugins, extensions, scripts and filters. Check GIMP 3 compatibility, download from original sources and follow step-by-step installation guides.';
+const homeBody = `<section class="hero"><div class="wrap"><h1>${esc(homeHeading)}</h1><p class="sub">${esc(homeIntro)}</p><form class="hero-search" id="heroSearch" role="search">${I('search')}<input id="heroQ" type="text" placeholder="Search plugins or tasks, e.g. remove objects, batch resize, G'MIC…" autocomplete="off" aria-label="Search extensions"><button class="btn btn-primary btn-sm" type="submit">Search</button></form><div class="hero-actions"><a class="btn btn-contrast btn-lg" href="/extensions/">Browse All Plugins</a><a class="btn btn-secondary btn-lg" href="/extensions/gimp-3/">GIMP 3 Plugins</a><a class="btn btn-secondary btn-lg" href="/compatibility/">Check Compatibility</a></div><p class="sub" style="margin-top:12px"><a class="link" href="/install/">How to Install GIMP Plugins &rarr;</a></p><div class="hero-stats"><div><b>${plugins.length}</b>GIMP Extensions</div><div><b>${v3n}</b>for GIMP 3</div><div><b>${testedCount}</b>manually tested</div></div><div class="hero-trust"><span>Free and open source</span><span>Original developer downloads</span><span>Independent compatibility testing</span><span>Installation guides included</span></div><div class="hero-pop"><span>How to</span>${guideLinks}</div></div></section>
+<div class="home-sections">
+<section class="section" id="featured"><div class="sec-head"><div><h2>Featured GIMP Plugins</h2><p class="sub">Popular, manually tested tools for GIMP 3.2.8 on Windows.</p></div><a class="see-all" href="/extensions/?type=plugin">See all ${I('arrowR')}</a></div><div class="grid4">${featuredCards.map(cardHTML).join('')}</div></section>
+<section class="section" id="tasks"><div class="sec-head"><div><h2>Find a GIMP Plugin for Your Task</h2><p class="sub">Pick what you want to do and jump straight to the right plugin, built-in tool or guide.</p></div></div><div class="task-grid">${homeTasks.map(([task, target, href]) => `<a class="task-card" href="${href}"><b>${esc(task)}</b><span>${esc(target)} &rarr;</span></a>`).join('')}</div></section>
+<section class="section" id="compatibility-summary"><div class="sec-head"><div><h2>GIMP Plugin Compatibility</h2><p class="sub">We check developer docs and manually test selected plugins so you know what works before installing.</p></div><a class="see-all" href="/compatibility/">View all reports ${I('arrowR')}</a></div><div class="home-table-wrap"><table class="workflow-table"><thead><tr><th>Plugin</th><th>GIMP version</th><th>Platform</th><th>Tested</th><th>Result</th></tr></thead><tbody>${testedRows.map(({ p, t, status }) => `<tr><td><a class="link" href="${pluginHref(p)}">${esc(p.name)}</a></td><td>${esc(t.gimp)}</td><td>${esc(t.os)}</td><td>${esc(t.date)}</td><td>${esc(status)}</td></tr>`).join('')}</tbody></table></div>
+<div class="compat-alerts">
+  <div class="compat-alert"><b>PhotoGIMP — Compatibility issues</b>Layout and B/V shortcut issues observed on GIMP 3.2.8 Windows. <a href="/plugins/photogimp/">Read test report &rarr;</a></div>
+  <div class="compat-alert"><b>BIMP — GIMP 2.10 only</b>Original build is incompatible with GIMP 3. Use <a href="/plugins/batcher/">Batcher</a> instead (verified on GIMP 3.2.8).</div>
+  <div class="compat-alert"><b>Liquid Rescale — Linux port</b>Original 0.7.1 is incompatible with GIMP 3. A community port exists for native Linux 3.2. <a href="/plugins/liquid-rescale/">Details &rarr;</a></div>
+</div>
+<details class="home-badge-legend"><summary>Compatibility badge definitions</summary><div class="home-table-wrap"><table class="workflow-table"><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Verified by us</td><td>Manually tested on the specified GIMP version and OS</td></tr>
+<tr><td>Developer supported</td><td>Compatibility documented by the upstream developer</td></tr>
+<tr><td>Community reported</td><td>Compatibility reported by another user</td></tr>
+<tr><td>Built in</td><td>Included directly inside GIMP — no download needed</td></tr>
+<tr><td>Known issues</td><td>Problems identified during testing</td></tr>
+<tr><td>Incompatible</td><td>Specific version or build confirmed incompatible</td></tr>
+<tr><td>Unverified</td><td>Insufficient compatibility evidence yet</td></tr>
+</tbody></table></div></details></section>
+<section class="section"><div class="sec-head"><div><h2>More Plugins for GIMP 3</h2><p class="sub">AI generation, generative fill, editable Smart Objects and built-in frequency separation.</p></div><a class="see-all" href="${versionPath('3.x')}">See all ${I('arrowR')}</a></div><div class="grid4">${moreV3Cards.map(cardHTML).join('')}</div></section>
+<section class="section"><div class="sec-head"><div><h2>Browse Plugins by Category</h2></div></div><div class="cat-grid">${cats.map((c) => `<a class="cat-tile" href="${catHref(c.id)}">${I(c.icon)}<b>${esc(c.name)}</b><span>${counts[c.id] || 0}</span></a>`).join('')}</div></section>
+<section class="section" id="versions"><div class="sec-head"><div><h2>Find Plugins for Your GIMP Version</h2><p class="sub">Check <strong>Help &rarr; About GIMP</strong> first, then browse builds compatible with your release.</p></div></div><div class="ver-grid">
+<a class="ver-card" href="/extensions/gimp-3-2/"><h3>GIMP 3.2 Plugins</h3><p>Explore plugins, extensions and GEGL filters for GIMP 3.2, including manually tested downloads and known issues.</p><span class="ver-cta">Browse GIMP 3.2 plugins &rarr;</span></a>
+<a class="ver-card" href="/extensions/gimp-3/"><h3>GIMP 3 Plugins</h3><p>Discover AI tools, filters, batch utilities and design extensions developed or updated for GIMP 3.</p><span class="ver-cta">Browse GIMP 3 plugins &rarr;</span></a>
+<a class="ver-card" href="/extensions/gimp-2-10/"><h3>GIMP 2.10 Plugins</h3><p>Find legacy plugins, Python extensions and Script-Fu collections built for GIMP 2.10 installations.</p><span class="ver-cta">Browse GIMP 2.10 plugins &rarr;</span></a>
+</div></section>
+<section class="section"><div class="sec-head"><div><h2>GIMP 2.10 Plugins &amp; Legacy Scripts</h2><p class="sub">Classic extensions and Script-Fu collections for GIMP 2.10 setups.</p></div><a class="see-all" href="/extensions/?type=script">See scripts ${I('arrowR')}</a></div><div class="grid4">${legacyCards.map(cardHTML).join('')}</div></section>
+<section class="section" id="recent"><div class="sec-head"><div><h2>Recently Updated GIMP Plugins</h2><p class="sub">Latest upstream releases in the directory. <a class="link" href="/extensions/gimp-3-2/">Explore GIMP 3.2 changes</a></p></div><a class="see-all" href="/extensions/?sort=updated">See all</a></div><div class="rows">${recent.map(rowHTML).join('')}</div></section>
+<section class="section" id="install-overview"><div class="sec-head"><div><h2>How to Install GIMP Plugins</h2><p class="sub">Installation depends on plugin type, operating system and GIMP version. <a class="link" href="/guides/missing-plugins/">Fix missing plugins &rarr;</a></p></div></div><div class="ver-grid">
+<a class="ver-card" href="/install/windows/"><h3>Windows</h3><p>Open Edit &rarr; Preferences &rarr; Folders &rarr; Plug-Ins to find your active directory, copy extracted files and restart GIMP.</p><span class="ver-cta">Windows installation guide &rarr;</span></a>
+<a class="ver-card" href="/install/linux/"><h3>Linux</h3><p>Use distribution packages, Flatpak extensions or manual plug-ins folders matching how GIMP is installed.</p><span class="ver-cta">Linux installation guide &rarr;</span></a>
+<a class="ver-card" href="/install/mac/"><h3>macOS</h3><p>Check for compatible macOS builds and follow instructions matching your GIMP version and Apple Silicon or Intel chip.</p><span class="ver-cta">macOS installation guide &rarr;</span></a>
+</div></section>
+<section class="section"><div class="sec-head"><div><h2>Popular GIMP Tutorials</h2></div><a class="see-all" href="/guides/">All tutorials ${I('arrowR')}</a></div><div class="task-grid"><a class="task-card" href="/remove-objects/"><b>Object removal</b><span>Read guide &rarr;</span></a><a class="task-card" href="/guides/batch-resize-images/"><b>Batch resizing</b><span>Read guide &rarr;</span></a><a class="task-card" href="/guides/upscale-images/"><b>Image upscaling</b><span>Read guide &rarr;</span></a><a class="task-card" href="/remove-background/"><b>Background removal</b><span>Read guide &rarr;</span></a></div></section>
+<section class="section collection-intro"><h2>What Are GIMP Plugins?</h2><p>GIMP plugins extend the GNU Image Manipulation Program with extra filters, automated batch workflows, new format support and specialized photo-editing tools. Popular examples include G&#39;MIC-Qt for image filters, Resynthesizer for object removal, Batcher for bulk conversion and GEGL Effects for layer styles.</p><div class="home-table-wrap"><table class="workflow-table"><thead><tr><th>Extension type</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Plugins</td><td>Add image editing tools and specialized functionality</td></tr>
+<tr><td>Script-Fu scripts</td><td>Automate editing operations using Scheme</td></tr>
+<tr><td>Python plugins</td><td>Add custom tools and automated workflows</td></tr>
+<tr><td>GEGL operations</td><td>Introduce image processing filters and visual effects</td></tr>
+<tr><td>Brushes</td><td>Add painting and drawing resources</td></tr>
+<tr><td>Gradients</td><td>Create reusable color transitions</td></tr>
+<tr><td>Palettes</td><td>Organize reusable color collections</td></tr>
+<tr><td>Themes</td><td>Customize the appearance and layout of GIMP</td></tr>
+</tbody></table></div></section>
+<section class="section collection-intro" id="how-we-test"><h2>How We Test GIMP Plugins</h2><p>GIMPPlugins.com is an independent directory — not affiliated with gimp.org. We review official developer documentation, verify upstream release downloads and manually install and test selected plugins on real GIMP versions (currently ${testedCount} manually tested listings on GIMP 3.2.8 for Windows).</p><p>Each tested listing records the plugin version, GIMP version, operating system, test date and honest findings — including failed layouts or preview errors when they occur. Listings we have not personally tested are clearly marked as developer-documented, community-reported or unverified. Every download links directly to the original developer source.</p></section>
+<section class="faq-section" id="home-faq"><h2>Frequently Asked Questions</h2><div class="faq-list">${homeFaqs.map(([q, a]) => `<details class="faq-item"><summary><span>${esc(q)}</span><span class="faq-chev" aria-hidden="true"></span></summary><div class="faq-answer"><p>${esc(a)}</p></div></details>`).join('')}</div></section>
+<section class="cta"><div><h3>Built something for GIMP?</h3><p>Submit it to the directory. Every listing links directly to your official upstream source.</p></div><a class="btn btn-primary" href="/submit/">${I('upload')}Submit an extension</a></section></div>`;
 writeFile('index.html', layout({
   title: homeTitle,
-  description: homeIntro,
+  description: homeMetaDesc,
   canonicalPath: '/',
   body: homeBody,
   schema: {
     '@type': 'WebSite',
-    name: 'gimpplugins',
+    '@id': `${SITE_URL}/#website`,
+    name: 'GIMPPlugins.com',
+    alternateName: 'GIMP Plugins',
+    description: 'An independent directory of free GIMP plugins, extensions, scripts, installation guides and compatibility reports.',
     inLanguage: 'en',
-    publisher: { '@id': PUBLISHER_ID }
+    publisher: { '@id': PUBLISHER_ID },
+    hasPart: homeFaqSchema
   }
 }));
 addUrl('/');

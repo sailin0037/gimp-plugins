@@ -61,7 +61,7 @@
         "url": "https://github.com/GreycLab/gmic-qt"
       }
     ],
-    "updated": "2026-12-24",
+    "updated": "2026-12-26",
     "screenshot": {
       "alt": "GIMP canvas showing a street photo with a colorful light effect applied using G'MIC-Qt",
       "width": 1645,
@@ -149,7 +149,7 @@
     ],
     "pageTitle": "GEGL Effects for GIMP 3 – Download & Photoshop Layer Styles",
     "status3": "GIMP 3.2.8 for Windows, verified by us",
-    "updated": "2026-12-23",
+    "updated": "2026-12-26",
     "screenshot": {
       "alt": "GIMP 3.2.8 GEGL Filter Browser after installing GEGL Effects",
       "width": 927,
@@ -257,7 +257,8 @@
       "height": 746,
       "caption": "My GIMP 3.2.8 screenshot after manually installing Resynthesizer and running Heal Selection on a street photograph."
     },
-    "pageH1": "Resynthesizer for GIMP 3 – Download and Remove Unwanted Objects"
+    "pageH1": "Resynthesizer for GIMP 3 – Download and Remove Unwanted Objects",
+    "updated": "2026-12-26"
   },
   {
     "id": "bimp",
@@ -424,7 +425,8 @@
         "url": "https://github.com/Diolinux/PhotoGIMP/releases/download/3.1/PhotoGIMP.zip"
       }
     ],
-    "pageH1": "PhotoGIMP for GIMP 3 – Make GIMP Look Like Photoshop"
+    "pageH1": "PhotoGIMP for GIMP 3 – Make GIMP Look Like Photoshop",
+    "updated": "2026-12-26"
   },
   {
     "id": "openvino",
@@ -502,7 +504,8 @@
       "height": 718,
       "caption": "OpenVINO AI Plugins running successfully on GIMP 3.2.8 for Windows—showing the generated 512 × 512 sports car layer and all four Layer → OpenVINO-AI-Plugins entries (FastSD, Semantic Segmentation, Stable Diffusion, Super Resolution)."
     },
-    "pageH1": "OpenVINO AI Plugins for GIMP 3.2.8 – Stable Diffusion & AI Image Generation"
+    "pageH1": "OpenVINO AI Plugins for GIMP 3.2.8 – Stable Diffusion & AI Image Generation",
+    "updated": "2026-12-26"
   },
   {
     "id": "ofnuts",
@@ -631,7 +634,8 @@
       "height": 505,
       "caption": "Wavelet Decompose available directly under Filters → Enhance in GIMP 3.2.8 (original manual testing screenshot)."
     },
-    "pageH1": "How to Use Wavelet Decompose in GIMP 3.2.8 for Frequency Separation"
+    "pageH1": "How to Use Wavelet Decompose in GIMP 3.2.8 for Frequency Separation",
+    "updated": "2026-12-26"
   },
   {
     "id": "export-layers",
@@ -1079,7 +1083,8 @@
       "width": 977,
       "height": 732,
       "caption": "Our GIMP 3.2.8 screenshot showing Batcher 1.2.10's Batch Convert dialog converting an image to WebP on Windows."
-    }
+    },
+    "updated": "2026-12-26"
   },
   {
     "id": "photoflow",
@@ -1529,7 +1534,8 @@
       "height": 937,
       "caption": "Smart Objects v2.0.0 running on GIMP 3.2.8 for Windows, showing the complete Layer → Smart Object submenu."
     },
-    "pageH1": "Smart Objects for GIMP 3.2.8 – Non-Destructive Editing and Editable Mockups"
+    "pageH1": "Smart Objects for GIMP 3.2.8 – Non-Destructive Editing and Editable Mockups",
+    "updated": "2026-12-26"
   },
   {
     "id": "puppet-warp",
@@ -1753,7 +1759,8 @@
       "height": 952,
       "caption": "Our GIMP 3.2.8 Windows test showing all 7 entries under Filters → OpenFill."
     },
-    "pageH1": "OpenFill for GIMP 3.2 – Generative Fill & AI Object Removal"
+    "pageH1": "OpenFill for GIMP 3.2 – Generative Fill & AI Object Removal",
+    "updated": "2026-12-26"
   },
   {
     "id": "gimp-upscale",
