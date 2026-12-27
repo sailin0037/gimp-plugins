@@ -1621,26 +1621,40 @@
     "tags": [
       "deblur",
       "sharpen",
-      "deconvolution"
+      "deconvolution",
+      "motion-blur"
     ],
-    "desc": "Iterative refocusing deconvolution to rescue motion blur and soft focus.",
-    "about": "Refocus-it uses iterative deconvolution to sharpen a blurred photograph. Test a small crop with high-contrast edges and stop when halos or amplified noise begin to appear.",
+    "desc": "Legacy Refocus-it 2.0.0 iterative deconvolution plug-in (GIMP 2.0, Hopfield network) for defocus & motion blur. Incompatible with GIMP 3 — see G'MIC-Qt & built-in alternatives.",
+    "about": "Refocus-it by Lukas Kunc is a classic GPL-licensed GIMP 2.0 plug-in (version 2.0.0, released July 20, 2004) that reverses camera defocus, Gaussian blur and motion blur using iterative deconvolution via a Hopfield neural network. It includes adaptive/static area smoothing to reduce ringing halos and noise, plus a PNM command-line batch tool. It is incompatible with GIMP 3 — for GIMP 3.2.8, use G'MIC-Qt (verified by us), built-in Unsharp Mask / High Pass, Wavelet Decompose or GIMP Upscale.",
     "feat": [
-      "Iterative deconvolution deblurring",
-      "Targets motion blur and soft focus",
-      "Deterministic offline sharpening"
+      "Hopfield neural network iterative deconvolution for defocus, Gaussian and motion blur",
+      "Adaptive/static area smoothing, noise damping and mirror/periodical boundaries",
+      "Legacy 2.0.0 release (GIMP 2.0, 2004) — incompatible with GIMP 3"
     ],
-    "note": "The upstream archive contains legacy releases. Refocus-it 2.0.0 was released for GIMP 2.0. Check the package requirements before installing. Current GIMP compatibility is unverified.",
+    "note": "Refocus-it 2.0.0 was released on July 20, 2004 for GIMP 2.0 (with an accompanying PNM CLI tool). Official documentation warns of high CPU and memory usage and provides no GIMP 3 port. On GIMP 3.2.8, use G'MIC-Qt, built-in Filters → Enhance tools (Unsharp Mask, High Pass), Wavelet Decompose, or GIMP Upscale.",
     "related": [
+      "gmic",
       "wavelet-decompose",
-      "gmic"
+      "gimp-upscale"
     ],
     "sources": [
       {
-        "label": "Author documentation",
+        "label": "Author documentation & parameter examples",
         "url": "https://refocus-it.sourceforge.net/"
+      },
+      {
+        "label": "GIMP 3.2 Enhance filters docs",
+        "url": "https://docs.gimp.org/3.2/en/filters-enhance.html"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Incompatible — use G'MIC-Qt or built-in Enhance filters",
+    "status210": "Legacy 2.0 source (unverified on current 2.10)",
+    "pageTitle": "Refocus-it GIMP Plugin – Deblur Guide, GIMP 3 Status & Modern Alternatives",
+    "pageH1": "Refocus-it for GIMP – Legacy Deconvolution Guide & GIMP 3 Alternatives",
+    "cardDescription": "Legacy GIMP 2.0 deconvolution plug-in (2.0.0) for defocus & motion blur. Incompatible with GIMP 3 — see verified G'MIC-Qt & built-in alternatives.",
+    "cardActionLabel": "View Guide & Alternatives",
+    "cardActionHref": "/plugins/refocus-it/"
   },
   {
     "id": "pandora",

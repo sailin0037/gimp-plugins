@@ -1,0 +1,183 @@
+{
+  "slug": "refocus-it",
+  "toc": [
+    { "id": "downloads", "label": "Official Refocus-it archive" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "Does Refocus-it work in GIMP 3 or 2.10?" },
+    { "id": "parameters", "label": "Verified parameters & official examples" },
+    { "id": "installHelper", "label": "Legacy source archive notes" },
+    { "id": "alternatives", "label": "Modern sharpening & deblur alternatives (GIMP 3.2.8)" },
+    { "id": "comparison", "label": "Refocus-it vs G'MIC-Qt vs Unsharp Mask vs GIMP Upscale" },
+    { "id": "troubleshooting", "label": "Troubleshooting blur, halos & noise" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "2.0.0",
+      "gimp": "2.0",
+      "os": "Source archive (Linux / Unix / PNM CLI)",
+      "result": "Official refocus-it.sourceforge.net page lists version 2.0.0 released 2004-07-20 for GIMP 2.0, using Hopfield neural network iterative deconvolution with adaptive/static area smoothing and a PNM CLI batch tool. No GIMP 3 port exists.",
+      "source": "https://refocus-it.sourceforge.net/"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & upstream details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plug-in name", "Refocus-it"],
+          ["Author", "Lukas Kunc"],
+          ["Latest official release", "2.0.0 (released July 20, 2004)"],
+          ["First public release", "1.0.2"],
+          ["Target GIMP version", "GIMP 2.0 (legacy API)"],
+          ["GIMP 3 / 3.2 compatibility", "Incompatible — no GIMP 3 port exists"],
+          ["Algorithm", "Iterative deconvolution (Hopfield neural network)"],
+          ["Extra tool", "Standalone CLI utility for batch PNM files"],
+          ["License", "GPL-2.0"],
+          ["Independent test status", "Not manually tested on GIMP 3.2.8 (legacy 2004 plugin)"]
+        ]
+      },
+      "callout": "If you are using GIMP 3.2.8 to sharpen blurry or soft photos, skip Refocus-it 2.0.0 and use G'MIC-Qt (verified on GIMP 3.2.8), built-in Unsharp Mask / High Pass, or Wavelet Decompose.",
+      "links": [
+        { "label": "Official Refocus-it homepage", "url": "https://refocus-it.sourceforge.net/" },
+        { "label": "Color & Correction category", "url": "/categories/correct/" },
+        { "label": "How we test plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "Does Refocus-it work with GIMP 3 or GIMP 2.10?",
+      "paragraphs": [
+        "No — Refocus-it 2.0.0 was released on July 20, 2004 for GIMP 2.0. Its legacy C code and old GIMP/GTK APIs cannot build against or run inside GIMP 3.2.",
+        "On GIMP 2.10, unmodified 2004 SourceForge archives fail to build on modern toolchains without community patches. Rather than wrestling with 2004 C code, use actively maintained tools below."
+      ],
+      "table": {
+        "headers": ["GIMP version", "Refocus-it 2.0.0 status", "Recommended tool"],
+        "rows": [
+          ["GIMP 3.2 / 3.0", "Incompatible (2004 GIMP 2.0 API)", "G'MIC-Qt, built-in Unsharp Mask / High Pass, Wavelet Decompose"],
+          ["GIMP 2.10", "Unverified legacy source (needs patches)", "G'MIC-Qt for GIMP 2.10 or built-in Enhance filters"],
+          ["GIMP 2.0", "Original target version", "Refocus-it 2.0.0 SourceForge archive"]
+        ]
+      }
+    },
+    {
+      "id": "parameters",
+      "heading": "How Refocus-it works & verified parameter examples",
+      "paragraphs": [
+        "Unlike simple edge-contrast sharpening, Refocus-it models optical defocus, Gaussian blur and motion blur, then minimizes an error function using a Hopfield neural network. Its official homepage warns that CPU and memory usage are high and illustrates three progressive parameter sets on a defocused document photo:"
+      ],
+      "table": {
+        "headers": ["Parameter", "What it controls", "Official adaptive-smoothing example"],
+        "rows": [
+          ["Radius", "Defocus blur radius (found by trial & error)", "6.50"],
+          ["Gauss", "Gaussian blur component", "0.00"],
+          ["Motion size / angle", "Linear motion-blur length & direction", "0.00 / 0.00"],
+          ["Noise", "Damps amplified noise during restoration", "1000.00 (vs 0.00 simple)"],
+          ["Iterations", "Deconvolution passes", "200"],
+          ["Boundary", "Edge handling (mirror or periodical)", "mirror"],
+          ["Smoothness / Area size", "Ringing & flat-area noise suppression", "100.0 / 3"],
+          ["Adaptive smoothing", "Removes noise mainly from smooth regions", "yes"]
+        ]
+      }
+    },
+    {
+      "id": "alternatives",
+      "heading": "Best modern alternatives for sharpening & deblurring in GIMP 3.2.8",
+      "table": {
+        "headers": ["Tool", "GIMP 3.2.8 status", "Best use case"],
+        "rows": [
+          ["G'MIC-Qt", "Verified by us (Windows)", "Deconvolution, RL sharpening, detail recovery and denoise filters across 650+ tools"],
+          ["Unsharp Mask (built-in)", "Built into GIMP 3.2", "Fast, reliable general sharpening with non-destructive layer filters"],
+          ["High Pass (built-in)", "Built into GIMP 3.2", "Selective edge sharpening using Overlay/Soft Light blend modes"],
+          ["Wavelet Decompose (built-in)", "Verified by us (3.2.8)", "Sharpen fine detail scales independently without amplifying blotches"],
+          ["GIMP Upscale (Real-ESRGAN)", "Verified by us (Windows)", "Local AI texture & edge enhancement when enlarging soft, low-res images"]
+        ]
+      },
+      "links": [
+        { "label": "G'MIC-Qt (verified on 3.2.8)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Wavelet Decompose (built in, verified)", "url": "/plugins/wavelet-decompose/" },
+        { "label": "GIMP Upscale (Real-ESRGAN, verified)", "url": "/plugins/gimp-upscale/" },
+        { "label": "GIMP 3.2 Unsharp Mask docs", "url": "https://docs.gimp.org/3.2/en/gimp-filter-unsharp-mask.html" },
+        { "label": "GIMP 3.2 High Pass docs", "url": "https://docs.gimp.org/3.2/en/gimp-filter-high-pass.html" },
+        { "label": "GIMP 3.2 Noise Reduction docs", "url": "https://docs.gimp.org/3.2/en/gimp-filter-noise-reduction.html" },
+        { "label": "GIMP 3.2 Enhance filters overview", "url": "https://docs.gimp.org/3.2/en/filters-enhance.html" }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "Refocus-it vs G'MIC-Qt vs Unsharp Mask vs GIMP Upscale",
+      "table": {
+        "headers": ["Feature", "Refocus-it 2.0.0", "G'MIC-Qt", "Unsharp Mask (built in)", "GIMP Upscale (AI)"],
+        "rows": [
+          ["GIMP 3.2.8 support", "No (2004 plug-in)", "Verified by us", "Built in", "Verified by us"],
+          ["Active maintenance", "Stalled (2004)", "Active", "Active (GIMP core)", "Community release"],
+          ["Approach", "Hopfield deconvolution", "Deconvolution & filters", "Local edge contrast", "Real-ESRGAN neural net"],
+          ["Motion / defocus model", "Yes (explicit params)", "Filter dependent", "No", "Implicit learned priors"],
+          ["Risk of halos / ringing", "High without smoothing", "Moderate", "Moderate at high Amount", "Can invent textures"]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting halos, noise & compatibility",
+      "table": {
+        "headers": ["Issue", "Cause", "Fix"],
+        "rows": [
+          ["Missing from GIMP 3 menus", "Legacy 2004 GIMP 2.0 plug-in", "Use G'MIC-Qt or built-in Filters → Enhance tools"],
+          ["Bright halos / ringing around edges", "Aggressive deconvolution / sharpening", "Enable adaptive smoothing (legacy) or reduce Radius/Amount and mask high-contrast edges"],
+          ["Heavy grain amplification", "Noise boosted by iterative sharpening", "Increase Noise damping, run Noise Reduction first, or sharpen only fine scales with Wavelet Decompose"],
+          ["Very slow / high memory use", "Official Refocus-it caveat", "Always test parameters on a small cropped region first"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP 3 plugins directory", "url": "/extensions/gimp-3/" },
+        { "label": "GIMP 2.10 plugins directory", "url": "/extensions/gimp-2-10/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "Compatibility database", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "Refocus-it 2.0.0 legacy source archive (SourceForge, 2004)",
+    "requirements": "Targets GIMP 2.0 on legacy Unix/Linux environments. Not compatible with GIMP 3.2.",
+    "downloadNote": "No official binary exists for GIMP 3.2.8. Install G'MIC-Qt or use GIMP 3.2's built-in Filters → Enhance filters instead.",
+    "prerequisite": {
+      "label": "Official Refocus-it SourceForge documentation",
+      "url": "https://refocus-it.sourceforge.net/"
+    },
+    "steps": [
+      "Confirm which GIMP version you run — on GIMP 3.2.8, install G'MIC-Qt or use Filters → Enhance → Unsharp Mask / High Pass instead.",
+      "For historical GIMP 2.0 environments only: download the 2.0.0 source archive from SourceForge.",
+      "Compile in a matching legacy GIMP 2.0 development environment (also provides the standalone PNM batch CLI)."
+    ],
+    "warning": "Do not extract the 2004 Refocus-it source archive into your GIMP 3.2 or 3.0 plug-ins directory — GIMP cannot run uncompiled C source or GIMP 2.0 plug-ins.",
+    "check": "On GIMP 3.2.8, open Filters → Enhance → Sharpen (Unsharp Mask)… or Filters → G'MIC-Qt… for working sharpening tools."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & downloads",
+      "items": [
+        { "q": "Does Refocus-it work in GIMP 3 or GIMP 3.2.8?", "a": "No. Refocus-it 2.0.0 was released in July 2004 for GIMP 2.0 and is incompatible with GIMP 3." },
+        { "q": "What is the best GIMP 3.2.8 replacement for Refocus-it?", "a": "G'MIC-Qt (verified on GIMP 3.2.8) offers modern sharpening and deconvolution filters, while built-in Unsharp Mask, High Pass and Wavelet Decompose cover everyday sharpening." },
+        { "q": "Who created Refocus-it and when was 2.0.0 released?", "a": "Lukas Kunc released Refocus-it 2.0.0 on July 20, 2004 under the GPL license." },
+        { "q": "Does Refocus-it include a command-line tool?", "a": "Yes — version 2.0.0 added a standalone CLI tool for batch-processing PNM files." },
+        { "q": "Has GIMPPlugins.com manually tested Refocus-it on GIMP 3.2.8?", "a": "No — Refocus-it 2.0.0 is an incompatible legacy GIMP 2.0 plug-in." }
+      ]
+    },
+    {
+      "group": "Deconvolution & sharpening tips",
+      "items": [
+        { "q": "How is deconvolution different from Unsharp Mask?", "a": "Unsharp Mask increases contrast along existing edges. Deconvolution models the blur itself (defocus, Gaussian or motion blur) and attempts to invert it iteratively." },
+        { "q": "Why does Refocus-it create ringing halos and noise?", "a": "Iterative deconvolution amplifies high-frequency noise and sharp edge transitions. Increasing the Noise damping value and enabling adaptive area smoothing reduces these artifacts." },
+        { "q": "Can Refocus-it or AI rescue severely blurred photos?", "a": "No algorithm can perfectly recover lost optical information. Test mild sharpening or Real-ESRGAN (GIMP Upscale) on a small crop and inspect faces and text at 100% zoom." },
+        { "q": "What built-in GIMP 3.2 sharpening filters work best?", "a": "Start with Filters → Enhance → Sharpen (Unsharp Mask)…, High Pass, or Wavelet Decompose for fine-detail frequency sharpening." },
+        { "q": "What boundary modes does Refocus-it support?", "a": "Its official homepage documents mirror and periodical boundary conditions." }
+      ]
+    }
+  ]
+}
