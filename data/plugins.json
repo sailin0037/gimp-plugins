@@ -1122,37 +1122,52 @@
     "tags": [
       "brushes",
       "painting",
-      "presets"
+      "presets",
+      "mypaint",
+      "abr"
     ],
-    "desc": "Ramon Miranda's GIMP 2.8 painting pack bundles natural-media brushes and tool presets. Learn how to load individual .gbr/.gih brushes in GIMP 2.10 and 3.2.",
-    "about": "GIMP Paint Studio (GPS) by Spanish illustrator Ramon Miranda is a classic GPL-2.0 painting resource pack originally built for GIMP 2.8. It bundles natural-media brush tips (.gbr, .gih) alongside legacy tool presets and configuration files. Because GIMP 2.10 and 3.2 changed tool preset formats, only the individual brush files are recommended for copying into newer profiles — or consider Krita for active painting presets maintained by Ramon Miranda.",
+    "desc": "Download GIMP Paint Studio (GPS 2.0) by Ramon Miranda — 102 brushes, 78 presets, 64 dynamics. Full GIMP 3.2 & 2.10 brush install guide, .abr/.myb formats & alternatives.",
+    "about": "GIMP Paint Studio (GPS 2.0) by Spanish illustrator Ramon Miranda is the classic open-source digital painting kit originally built for GIMP 2.8, bundling 102 brushes, 78 tool presets across 7 categories, 64 painting dynamics, 16 gradients, 28 patterns, 12 palettes and a painter-focused sessionrc layout. Because GIMP 2.10 and 3.2 changed tool preset schemas and configs, copy only individual .gbr/.gih brush tips into modern profiles — and pair them with MyPaint brushes (such as SenlinOS/MyPaintBrushes-GIMP, updated for GIMP 3) or Krita.",
     "feat": [
-      "Natural-media brush tips (.gbr / .gih) for sketching, inking and painting",
-      "Designed for GIMP 2.8 (legacy all-in-one config and tool presets)",
-      "Individual brushes remain usable manually in GIMP 2.10 and GIMP 3"
+      "Complete GPS 2.0 bundle: 102 brushes, 78 tool presets, 64 dynamics, 16 gradients, 28 patterns, 12 palettes",
+      "Full GIMP 3.2 & 2.10 brush installation guide (.gbr, .gih, .vbr, .myb, .abr) across Win/Linux/Flatpak/macOS",
+      "Covers GNOME/gimp issue #2057, SenlinOS MyPaint brushes for GIMP 3 & Krita comparison"
     ],
-    "note": "The artist identifies GIMP Paint Studio as a GIMP 2.8 resource. To try individual brushes in GIMP 2.10 or 3.2, extract the archive and copy only the .gbr or .gih files into the writable folder listed under Edit → Preferences → Folders → Brushes, then refresh Brushes. Keep legacy tool presets and config files separate from your modern GIMP profile.",
+    "note": "Ramon Miranda identifies GPS as a GIMP 2.8 resource (updating for 2.10 stalled on GNOME/gimp issue #2057). To use individual brushes safely in GIMP 3.2 or 2.10, extract ONLY .gbr/.gih files into your writable Brushes folder (Edit → Preferences → Folders → Brushes), then click Refresh Brushes. Do NOT overwrite modern GIMP configs or tool presets with GIMP 2.8 files.",
     "sources": [
       {
-        "label": "Artist version requirements",
+        "label": "Ramon Miranda brushes & GPS status",
         "url": "https://www.ramonmiranda.com/pinceles-recursos/",
         "versions": [
           "2.8"
         ]
+      },
+      {
+        "label": "GPS Google Code Archive",
+        "url": "https://code.google.com/archive/p/gps-gimp-paint-studio/"
+      },
+      {
+        "label": "GIMP 3.2 Brushes documentation",
+        "url": "https://docs.gimp.org/3.2/en/gimp-concepts-brushes.html"
+      },
+      {
+        "label": "SenlinOS MyPaintBrushes-GIMP (GIMP 3 updated)",
+        "url": "https://github.com/SenlinOS/MyPaintBrushes-GIMP"
       }
     ],
     "related": [
       "photogimp",
-      "gegl-effects",
-      "mesh-warp"
+      "mesh-warp",
+      "puppet-warp",
+      "gegl-effects"
     ],
     "updated": "2026-12-27",
-    "status3": "Legacy 2.8 pack (extract .gbr/.gih brushes only)",
-    "status210": "Legacy 2.8 pack (extract .gbr/.gih brushes only)",
-    "pageTitle": "GIMP Paint Studio (GPS) – Brushes Download & GIMP 3 / 2.10 Install Guide",
-    "pageH1": "GIMP Paint Studio (GPS) – Classic Painting Brushes & GIMP 3 Guide",
-    "cardDescription": "Ramon Miranda's classic GIMP 2.8 painting brush pack. Learn how to extract .gbr/.gih brushes safely into GIMP 2.10 and 3.2.",
-    "cardActionLabel": "View Brush Guide",
+    "status3": "Legacy 2.8 pack (extract .gbr/.gih brush tips only; see GIMP 3 alternatives)",
+    "status210": "Legacy 2.8 pack (extract .gbr/.gih brush tips only; stalled on issue #2057)",
+    "pageTitle": "GIMP Paint Studio (GPS) – Download Brushes, GIMP 3 & 2.10 Install Guide",
+    "pageH1": "GIMP Paint Studio (GPS) – Brushes, Tool Presets & GIMP 3 Painting Guide",
+    "cardDescription": "Complete GPS 2.0 guide (102 brushes, 78 presets, 64 dynamics), safe .gbr/.gih/.abr/.myb install paths for GIMP 3.2 & 2.10, and modern MyPaint/Krita alternatives.",
+    "cardActionLabel": "View Complete Guide",
     "cardActionHref": "/plugins/paint-studio/"
   },
   {
