@@ -1704,14 +1704,14 @@
       "pose",
       "deform"
     ],
-    "desc": "Pin parts of a layer in place and drag other pins to change a pose or bend an object.",
-    "about": "Open Filters > Deform > Puppet Warp (ARAP) on a layer. Place pins around the areas you want to anchor, then move or rotate a pin to reshape the surrounding pixels. The deformation stays editable as a layer filter.",
+    "desc": "Download Puppet Warp for GIMP 3 to bend images, reposition objects and change poses using interactive pins. Manually tested on GIMP 3.2.8 for Windows.",
+    "about": "Puppet Warp (ARAP) by Hexsian is a free, open-source GIMP 3.2 plugin that brings Photoshop-style pin deformation to GIMP. Anchor parts of a layer with pins, then drag, rotate, scale or taper other pins to bend objects, adjust fabric or change character poses non-destructively via an editable GEGL layer filter. Equipped with five deformation modes (including Hybrid ARAP), pin depth ordering, A/B/C snapshots and a C 1:1 viewport compositor. Manually verified working on GIMP 3.2.8 for Windows.",
     "feat": [
-      "Choose from five deformation modes for rigid or flexible shapes",
-      "Adjust pin depth to control which parts overlap",
-      "Reopen the filter to refine the pose"
+      "Five ARAP deformation modes: Normal, Rigid, Distort, Organic and Hybrid ARAP",
+      "Per-pin rotation, scaling, taper, custom pivot and depth overlap order ([ / ])",
+      "Non-destructive GEGL layer filter with A/B/C snapshots, Export A-C and JSON presets"
     ],
-    "note": "For release v1.4.1, extract the Windows x64 or Linux x86_64 ZIP and run its install.bat or install.sh. Linux requires glibc 2.38 or newer. The manual setup uses the puppet-warp Python folder and matching GEGL library. Open Filters ? Deform ? Puppet Warp (ARAP), then restart if prompted to register GEGL. The author reports success on a GIMP 3.3 development build.",
+    "note": "For release v.1.4.1 (2026-12-13), extract the Windows x64 (128 KB, SHA-256 matched) or Linux x86_64 (131 KB, glibc 2.38+) ZIP and run install.bat or install.sh. Keep all Python files and puppet-warp.dll/.so together. Open Filters → Deform → Puppet Warp (ARAP)… or Tools → Transform Tools → Puppet Warp (ARAP)…, then restart if prompted to register GEGL.",
     "slug": "puppet-warp",
     "type": "plugin",
     "legacy": false,
@@ -1728,24 +1728,38 @@
         ]
       },
       {
-        "label": "GIMP release v.1.4.1",
+        "label": "GIMP release v.1.4.1 & SHA-256 checksums",
         "url": "https://github.com/hexsian/puppet-warp-gimp/releases/tag/v.1.4.1"
       }
     ],
     "related": [
       "mesh-warp",
-      "liquid-rescale"
+      "liquid-rescale",
+      "gegl-effects"
     ],
     "releaseAssets": [
       {
-        "label": "Download Windows ZIP",
+        "label": "Download Windows ZIP (128 KB)",
         "url": "https://github.com/hexsian/puppet-warp-gimp/releases/download/v.1.4.1/puppet-warp-windows.zip"
       },
       {
-        "label": "Download Linux ZIP",
+        "label": "Download Linux ZIP (131 KB)",
         "url": "https://github.com/hexsian/puppet-warp-gimp/releases/download/v.1.4.1/puppet-warp-linux.zip"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Verified by us — GIMP 3.2.8 (Windows)",
+    "pageTitle": "Puppet Warp for GIMP 3 – Download & Photoshop-Style Warping",
+    "pageH1": "Puppet Warp for GIMP 3 – Photoshop-Style Image Deformation",
+    "cardDescription": "Bend objects, reposition limbs and reshape images using interactive pins and editable ARAP mesh deformation. Verified on GIMP 3.2.8.",
+    "cardActionLabel": "View Downloads",
+    "cardActionHref": "/plugins/puppet-warp/",
+    "screenshot": {
+      "alt": "Puppet Warp v.1.4.1 working on GIMP 3.2.8 for Windows showing a 24x16 deformation grid, Normal — Balanced mode, active green control pin and orange rotation/scale ring",
+      "width": 1919,
+      "height": 1029,
+      "caption": "Our hands-on test of Puppet Warp (ARAP) v.1.4.1 on GIMP 3.2.8 for Windows (24 × 16 grid, Normal — Balanced mode, pin scaled to 90%, θ=0° s=0.90). Tested by sailin0037."
+    }
   },
   {
     "id": "mesh-warp",

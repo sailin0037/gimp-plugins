@@ -1,0 +1,461 @@
+{
+  "slug": "puppet-warp",
+  "toc": [
+    { "id": "downloads", "label": "Download Puppet Warp v1.4.1" },
+    { "id": "quick-info", "label": "Quick information & checksums" },
+    { "id": "compatibility-evidence", "label": "Does Puppet Warp work with GIMP 3.2.8?" },
+    { "id": "what-is-it", "label": "What is Puppet Warp (ARAP)?" },
+    { "id": "installHelper", "label": "How to install (Windows & Linux)" },
+    { "id": "how-to-use", "label": "How to use Puppet Warp" },
+    { "id": "controls", "label": "Interface controls & snapshots" },
+    { "id": "modes", "label": "Deformation modes" },
+    { "id": "shortcuts", "label": "Keyboard shortcuts" },
+    { "id": "tutorials", "label": "Practical tutorials" },
+    { "id": "comparisons", "label": "Comparisons (GIMP, Photoshop & Mesh Warp)" },
+    { "id": "non-destructive", "label": "Non-destructive editing & watcher" },
+    { "id": "troubleshooting", "label": "Troubleshooting & env vars" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [
+    {
+      "release": "v.1.4.1",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-27",
+      "passed": true,
+      "result": "Manually installed and tested Puppet Warp v.1.4.1 (puppet-warp-windows.zip, SHA-256 matched official GitHub release) on GIMP 3.2.8 for Windows. The included installer worked cleanly, and the interactive deformation interface, grid, pins, rotation and scaling controls loaded and operated as expected. Tested by sailin0037."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v.1.4.1",
+      "gimp": "3.2",
+      "os": "Windows x64, Linux x86_64",
+      "result": "Official release v.1.4.1 (2026-12-13) provides compiled Windows x64 (UCRT, 128 KB) and Linux x86_64 (glibc 2.38+, 131 KB) archives with install.bat and install.sh scripts. Re-editing existing Puppet Warp filters fix included.",
+      "source": "https://github.com/hexsian/puppet-warp-gimp/releases/tag/v.1.4.1"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick information & official checksums",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "Puppet Warp (ARAP)"],
+          ["Developer", "Hexsian"],
+          ["Release reviewed", "v.1.4.1 (December 13, 2026)"],
+          ["Minimum documented GIMP version", "3.2"],
+          ["Tested GIMP version", "3.2.8 (Windows)"],
+          ["Supported platforms (upstream)", "Windows x64 (Windows 10+, UCRT) · Linux x86_64 (glibc 2.38+)"],
+          ["macOS binary", "No official binary published"],
+          ["Plugin type", "Python + native GEGL C operation (OpenMP + AVX2/FMA)"],
+          ["Optional acceleration", "NumPy (recommended for alpha stiffness & vector bounds)"],
+          ["Internet / API key required", "No (runs 100% locally)"],
+          ["Price / License", "Free & Open Source · GPL-3.0"],
+          ["Menu locations", "Filters → Deform → Puppet Warp (ARAP)… and Tools → Transform Tools → Puppet Warp (ARAP)…"],
+          ["Verification status", "Verified by us — GIMP 3.2.8 · Windows (sailin0037)"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Official v.1.4.1 release files & SHA-256 checksums",
+          "table": {
+            "headers": ["Platform", "File", "Size", "Published SHA-256"],
+            "rows": [
+              ["Windows x64", "puppet-warp-windows.zip", "128 KB (130,731 bytes)", "32a505c25acf186cc1d2d8435c39550b29cccf1e2c6cb35f6bc4bb30720bf301"],
+              ["Linux x86_64", "puppet-warp-linux.zip", "131 KB", "275a07a2ba2a4159b75111e407895e181b17ea33fedcedbcb2726ed4938b0d67"]
+            ]
+          },
+          "callout": "We independently downloaded puppet-warp-windows.zip from GitHub release v.1.4.1 and verified its SHA-256 checksum matches 32a505c25acf186cc1d2d8435c39550b29cccf1e2c6cb35f6bc4bb30720bf301 exactly."
+        }
+      ],
+      "links": [
+        { "label": "Download Puppet Warp v.1.4.1 (GitHub Releases)", "url": "https://github.com/hexsian/puppet-warp-gimp/releases/tag/v.1.4.1" },
+        { "label": "Official GitHub repository & README", "url": "https://github.com/hexsian/puppet-warp-gimp" },
+        { "label": "GIMP 3.2 compatible plugins", "url": "/extensions/gimp-3-2/" },
+        { "label": "How we test GIMP plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "testing-summary",
+      "heading": "Manual testing results (GIMP 3.2.8 on Windows)",
+      "paragraphs": [
+        "We manually installed and tested Puppet Warp v.1.4.1 on GIMP 3.2.8 for Windows on December 27, 2026 (tested by sailin0037). The Windows ZIP archive extracted cleanly, the included install.bat installer set up the Python plug-in and native GEGL component, and the interactive Puppet Warp dialog opened with its deformation mesh, control pins, rotation and scaling controls.",
+        "In our verification screenshot above, Puppet Warp is shown running on a street photograph using a 24 × 16 Cells mesh, Normal — Balanced mode, Layers Below set to Nearest, and an active control pin scaled to 90% (θ=0° s=0.90) with the orange rotation/scale ring visible. The dialog's bottom shortcut hint bar confirms \\ for Before/After, Ctrl+; for Guides, and [ / ] for pin depth.",
+        "Our experience was positive: the bundled installer makes Windows setup straightforward, and the interactive canvas gives direct access to pins, deformation modes and alignment overlays. Start with a few well-placed anchor pins and make gradual movements before tackling complex bends."
+      ],
+      "table": {
+        "headers": ["Check", "Result"],
+        "rows": [
+          ["Plugin release tested", "v.1.4.1"],
+          ["GIMP version", "3.2.8"],
+          ["Operating system", "Windows"],
+          ["Official archive SHA-256", "Exact match (32a505c2…20bf301)"],
+          ["Included Windows installer (install.bat)", "Working"],
+          ["Interactive dialog & deformation grid", "Working"],
+          ["Pin placement, rotation & scaling controls", "Working"],
+          ["Linux x86_64", "Developer documented (not independently tested by us)"],
+          ["macOS", "No official binary published"]
+        ]
+      },
+      "callout": "Linux and macOS are not claimed as independently tested. Our hands-on verification covers GIMP 3.2.8 on Windows only."
+    },
+    {
+      "id": "what-is-it",
+      "heading": "What is Puppet Warp (and what does ARAP mean)?",
+      "paragraphs": [
+        "Puppet Warp is an interactive, pin-based image deformation plugin that lets you anchor parts of a layer in place while dragging, rotating, scaling or tapering other pins to reshape the image. It brings a workflow familiar from Adobe Photoshop's Puppet Warp directly into GIMP 3.2.",
+        "ARAP stands for As-Rigid-As-Possible. Instead of stretching pixels uniformly like a simple skew or scale, the banded Cholesky ARAP solver computes how nearby mesh triangles move while minimizing unnecessary local distortion and tearing. A fast C 1:1 viewport compositor with OpenMP, AVX2/FMA acceleration and mipmap pyramids keeps previews smooth even on high-resolution canvases."
+      ],
+      "table": {
+        "headers": ["Editing task", "Example workflow"],
+        "rows": [
+          ["Character poses", "Reposition arms, legs, hands or head tilt on an isolated character layer"],
+          ["Bend flexible objects", "Curve straps, cables, foliage, props or product components"],
+          ["Adjust clothing & fabric", "Smoothly reshape capes, sleeves or folds using Organic mode"],
+          ["Edit illustrations", "Fine-tune silhouettes and character posture after line art or painting"],
+          ["Typography & logos", "Bend rasterized lettering or decorative emblem shapes"],
+          ["Animation prep", "Create separate pose variations and export snapshots as layers"],
+          ["Creative photo manipulation", "Warp isolated subjects without distorting the background"]
+        ]
+      },
+      "links": [
+        { "label": "Transform & warp plugins", "url": "/categories/transform/" },
+        { "label": "How to remove backgrounds in GIMP", "url": "/remove-background/" },
+        { "label": "Digital painting guide for GIMP", "url": "/guides/digital-painting/" }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "heading": "How to use Puppet Warp in GIMP 3.2",
+      "paragraphs": [
+        "Puppet Warp deforms the entire active layer, so isolate any subject you want to pose onto a transparent layer first for clean results."
+      ],
+      "ordered": [
+        "Open your image in GIMP and select the target layer (duplicate it with Ctrl + Shift + D to keep an untouched backup).",
+        "If posing a character or object, isolate it onto its own transparent layer so the background does not bend with it.",
+        "Launch the filter from Filters → Deform → Puppet Warp (ARAP)… or Tools → Transform Tools → Puppet Warp (ARAP)….",
+        "Click on areas that should stay stationary (for example, shoulders and torso) to place anchor pins.",
+        "Click on the part you want to move and drag slowly — use Shift while dragging to snap movement to an axis.",
+        "Adjust rotation (drag the dot on the orange ring or Alt + wheel), scaling (drag the ring body or Ctrl + wheel over a pin), taper (T), or depth (D / [ and ]).",
+        "Switch Mode if a bend looks too stiff or pinched (for example, try Organic for fabric or Hybrid ARAP for extreme pulls).",
+        "Press \\ (backslash) or click Orig to compare before and after, then press Enter or click OK to apply as an editable layer filter.",
+        "Save your project as .xcf to preserve the non-destructive Puppet Warp filter and parameters."
+      ],
+      "links": [
+        { "label": "Remove backgrounds before warping", "url": "/remove-background/" },
+        { "label": "GEGL Effects for text outlines & styles", "url": "/plugins/gegl-effects/" }
+      ]
+    },
+    {
+      "id": "controls",
+      "heading": "Puppet Warp interface controls & A/B/C snapshots",
+      "paragraphs": [
+        "Beyond pin placement, the Puppet Warp window includes mesh overlays, alignment guides, context layer previews and three snapshot slots for comparing alternate poses."
+      ],
+      "table": {
+        "headers": ["Control", "Purpose"],
+        "rows": [
+          ["Grid", "Sets deformation mesh resolution (independent of the alignment grid)"],
+          ["Mode", "Switches between the 5 ARAP deformation modes"],
+          ["Mesh / Cells / Triangles / Both / Off", "Controls mesh overlay display and custom line color"],
+          ["Opacity", "Real-time 0–100% preview opacity for aligning against layers underneath"],
+          ["Layers Below / Layers Above", "Shows Off, Nearest visible layer, or full visible Composite stack"],
+          ["Pin Edge", "Locks the outer mesh border at its rest position"],
+          ["Extend Image", "Grows layer bounds (and layer mask) if pixels warp outside original edges"],
+          ["Guides / Snap / Align Grid (Step px)", "Cyan GIMP guides, draggable magenta local guides and smart pin snapping"],
+          ["R / S / T / D", "Per-pin Rotation, Scale, Taper (influence reach) and Depth (overlap order)"],
+          ["Pivot X / Pivot Y", "Custom rotation/scaling pivot position (or Ctrl + drag on canvas)"],
+          ["Maximize / Fit / Reset / Clear", "Resize editor, auto-fit view, reset warps (keep pins), or clear all pins"],
+          ["Snapshots A, B, C & A⇄B⇄C", "Save/load up to 3 pose variations and cycle Live → A → B → C → Live"],
+          ["Export A-C", "On OK, creates separate non-destructive layers ([Warp A], [Warp B], [Warp C])"],
+          ["Orig / Apply & merge", "Before/after comparison toggle, or bake filter directly into the layer"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "How Pin Depth works for overlapping areas",
+          "ordered": [
+            "Select a pin in the region that should cross in front or behind another part of the layer.",
+            "Press ] to bring it forward (e.g. d=+1) or [ to send it backward (e.g. d=-2), or type into the D field.",
+            "Triangle depth interpolates to the maximum depth of its vertices and is resolved back-to-front in both the C viewport compositor and the final GEGL filter."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "heading": "The 5 Puppet Warp deformation modes",
+      "table": {
+        "headers": ["Mode", "How the solver behaves", "Best use case"],
+        "rows": [
+          ["Normal — Balanced", "Standard ARAP balancing rigidity and flexibility (default)", "General warping, illustrations and moderate pose edits"],
+          ["Rigid — Preserve", "Pure rigid local rotations with reinforced diagonal shear resistance and weighted rotation smoothing", "Straight edges, architecture, props and mechanical parts"],
+          ["Distort — Flexible", "Allows strong local scaling with relaxed diagonal shear stiffness", "Elastic stretching, squashing and stylized artwork"],
+          ["Organic", "Weighted rotation smoothing with nonlinear tanh scale saturation", "Fabric, clothing, tissue-like bends and smooth curves"],
+          ["Hybrid ARAP", "Adaptively blends rigid ARAP (low stress) with similarity ASAP (high stretch)", "Extreme pulls that would otherwise pinch or collapse triangles"]
+        ]
+      }
+    },
+    {
+      "id": "shortcuts",
+      "heading": "Puppet Warp keyboard shortcuts & mouse controls",
+      "paragraphs": [
+        "Verified directly against Hexsian's official Puppet Warp README. Note that before/after comparison uses backslash (\\) or the Orig button, and backtick (`) cycles saved snapshots."
+      ],
+      "table": {
+        "headers": ["Action", "Shortcut / Control"],
+        "rows": [
+          ["Add pin", "Click empty canvas"],
+          ["Move pin (constrain axis)", "Drag pin (Shift + drag snaps to axis)"],
+          ["Multi-select pins", "Shift + click to toggle, then drag any selected pin"],
+          ["Select all / Clear selection", "Ctrl + A / Alt + Esc"],
+          ["Nudge selected pins", "Arrow keys (Shift = 10 px)"],
+          ["Delete pin", "Right-click, Alt + click, or Delete"],
+          ["Reset pin to rest", "Double-click the pin"],
+          ["Rotate around pin", "Drag dot on orange ring, or Alt + wheel (Shift = 15° steps)"],
+          ["Scale around pin", "Drag orange ring body, or Ctrl + wheel over pin (Shift = 10% steps)"],
+          ["Clear rotate / scale", "Double-click the orange ring"],
+          ["Move pin pivot", "Ctrl + drag on canvas"],
+          ["Adjust taper (influence)", "Ctrl + Alt + wheel over pin, or T spinbox"],
+          ["Pin depth (overlap)", "[ send back / ] bring front, or D spinbox"],
+          ["Cycle snapshots (A → B → C → Live)", "` (backtick), → button, or Right-click A⇄B⇄C"],
+          ["Before / After toggle", "\\ (backslash) or Orig button"],
+          ["Guides toggle", "Ctrl + ; or Guides button (drag edge tabs to add/move; right-click tab to remove)"],
+          ["Zoom / Pan", "Ctrl + wheel (empty canvas) / Wheel, Shift + wheel, or Middle-drag"],
+          ["Undo / Redo inside dialog", "Ctrl + Z / Ctrl + Shift + Z (or Ctrl + Y)"],
+          ["Apply / Cancel", "Enter (OK) / Esc (Cancel)"]
+        ]
+      }
+    },
+    {
+      "id": "tutorials",
+      "heading": "Practical Puppet Warp tutorials",
+      "subsections": [
+        {
+          "heading": "Change a character's pose",
+          "table": {
+            "headers": ["Pin location", "Role"],
+            "rows": [
+              ["Head / Chest / Hip", "Stabilize torso and core silhouette"],
+              ["Shoulder", "Anchor the upper arm before dragging"],
+              ["Elbow / Knee", "Guide joint bend direction"],
+              ["Wrist / Ankle", "Reposition hand or foot gradually"]
+            ]
+          },
+          "ordered": [
+            "Isolate the character on a transparent layer.",
+            "Open Puppet Warp and place anchor pins on the torso, head and hips.",
+            "Place joint pins at the shoulder, elbow and wrist (or hip, knee and ankle).",
+            "Drag the wrist or ankle slowly and refine the elbow or knee bend.",
+            "Switch to Organic or Hybrid ARAP if the shoulder or joint begins to pinch, and use [ or ] to fix overlapping limbs."
+          ]
+        },
+        {
+          "heading": "Bend an object or strap",
+          "ordered": [
+            "Isolate the object onto its own layer.",
+            "Add anchor pins at both ends and a movement pin in the middle.",
+            "Drag the center pin to arc the shape; adjust Taper (T) to widen or tighten the curve.",
+            "Try Rigid — Preserve if straight edges deform too much, then press Enter to apply."
+          ]
+        },
+        {
+          "heading": "Curve rasterized text",
+          "ordered": [
+            "Duplicate your editable text layer first so you keep the live font layer.",
+            "Convert or merge the duplicate onto a standard image layer if needed.",
+            "Open Puppet Warp, pin both ends of the lettering, and place one or more pins in the middle.",
+            "Drag carefully to form an arc and combine with GEGL Effects for outlines, bevels or shadows."
+          ],
+          "links": [
+            { "label": "GEGL Effects for text styling", "url": "/plugins/gegl-effects/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparisons",
+      "heading": "Puppet Warp vs built-in GIMP tools, Photoshop & Mesh Warp",
+      "subsections": [
+        {
+          "heading": "Puppet Warp vs Warp Transform vs Cage Transform",
+          "table": {
+            "headers": ["Feature", "Puppet Warp (plugin)", "Warp Transform (built-in)", "Cage Transform (built-in)"],
+            "rows": [
+              ["Included with GIMP", "No (free install)", "Yes", "Yes"],
+              ["Editing model", "Interactive ARAP pins", "Brush strokes (liquify-style)", "Enclosed polygon cage"],
+              ["Per-pin rotation & scale", "Yes", "Swirl/grow brushes", "No"],
+              ["Pin depth (overlap order)", "Yes", "No", "No"],
+              ["JSON presets & A/B/C snapshots", "Yes", "No", "No"],
+              ["Best for", "Poses, joints & articulated bends", "Organic pushing & retouching", "Enclosed region reshaping"]
+            ]
+          }
+        },
+        {
+          "heading": "GIMP Puppet Warp vs Adobe Photoshop Puppet Warp",
+          "table": {
+            "headers": ["Feature", "GIMP Puppet Warp (Hexsian)", "Photoshop Puppet Warp"],
+            "rows": [
+              ["Price", "Free & GPL-3.0 open source", "Paid Adobe subscription"],
+              ["Pin-based mesh deformation", "Yes (5 modes incl. Hybrid ARAP)", "Yes (Rigid, Normal, Distort)"],
+              ["Pin rotation & depth order", "Yes", "Yes"],
+              ["Multi-select pins", "Yes", "Yes"],
+              ["Non-destructive workflow", "Editable GEGL layer filter", "Smart Object / Smart Filter"],
+              ["Snapshots & layer export", "Yes (A/B/C + Export A-C)", "Manual layer duplicates"],
+              ["JSON preset save/load", "Yes", "No native JSON preset"],
+              ["Windows / Linux / macOS", "Win x64 · Linux x86_64 · macOS unverified", "Win · macOS (no native Linux)"]
+            ]
+          },
+          "links": [
+            { "label": "Switch from Photoshop to GIMP", "url": "/photoshop-to-gimp/" },
+            { "label": "PhotoGIMP layout customization", "url": "/plugins/photogimp/" },
+            { "label": "Smart Objects for GIMP 3.2", "url": "/plugins/smart-objects/" }
+          ]
+        },
+        {
+          "heading": "Puppet Warp vs Mesh Warp",
+          "table": {
+            "headers": ["Use case", "Choose Puppet Warp", "Choose Mesh Warp"],
+            "rows": [
+              ["Control method", "Individual free-placed pins", "Grid intersections / curves"],
+              ["Character posing & limbs", "Best choice", "Slower / harder"],
+              ["Curved packaging & mockups", "Possible", "Best choice"],
+              ["Overlapping depth control", "Yes ([ / ])", "No"]
+            ]
+          },
+          "links": [
+            { "label": "Mesh Warp for GIMP", "url": "/plugins/mesh-warp/" },
+            { "label": "Liquid Rescale (content-aware scaling)", "url": "/plugins/liquid-rescale/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "non-destructive",
+      "heading": "Non-destructive editing & the fx filter-dialog watcher",
+      "paragraphs": [
+        "When you click OK without checking Apply & merge, Puppet Warp stores its pin coordinates, mode, taper, depth and options inside a standard GIMP 3 GEGL layer filter. Save as .xcf to keep the deformation fully editable.",
+        "Because GIMP 3 cannot natively launch a plug-in's custom GUI from the layer fx popover, Puppet Warp includes an optional filter-dialog watcher (plug-in-puppet-warp-watcher, enabled by default in GTK-enabled builds). Clicking the Puppet Warp entry in the fx list hides GIMP's generic read-only JSON dialog and opens the full Puppet Warp editor for that exact image tab and layer.",
+        "You can also re-edit any time by selecting the layer and running Filters → Deform → Puppet Warp (ARAP)… again, or by binding a shortcut to plug-in-puppet-warp under Edit → Keyboard Shortcuts. Update the native library (.dll / .so) and Python files together so image-window matching stays in sync."
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting & environment variables",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["Missing from Filters / Tools menu", "Incomplete install or GIMP not restarted", "Run install.bat / install.sh, keep all 5 Python/DLL files together, and restart GIMP"],
+          ["GEGL operation unavailable", "First-time DLL/SO registration incomplete", "Follow the restart prompt so GEGL loads custom:puppet-warp"],
+          ["Linux shared library / glibc error", "glibc older than 2.38", "Check ldd --version; older distros need a source build"],
+          ["Entire background bends", "Subject is merged with background", "Isolate the subject on its own transparent layer and add anchor pins"],
+          ["Pinching or collapsed triangles", "Extreme drag distance", "Add intermediate pins or switch to Hybrid ARAP mode"],
+          ["Warped pixels clipped at edge", "Layer bounds too small", "Enable Extend Image before clicking OK"],
+          ["fx clicks wrong image/layer", "Mismatched DLL/SO and Python versions", "Update all files together, restart GIMP, and inspect target: lines with PW_DEBUG=1"],
+          ["Slow preview on large 4K/8K layers", "Missing NumPy or heavy canvas", "Install optional NumPy or set PW_PREVIEW_SCALE=0.5"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Upstream environment variables for debugging & tuning",
+          "table": {
+            "headers": ["Variable", "Effect"],
+            "rows": [
+              ["PW_DEBUG=1", "Logs solver iterations, mode, C viewport timings and watcher target matching"],
+              ["PW_WATCH=0 / PW_WATCH=2", "Disables the fx filter-dialog watcher (2 = dry-run log only)"],
+              ["PW_WATCH_PREWARM=0", "Skips pre-loading native op and GTK at startup to save memory"],
+              ["PW_APPLY_BICUBIC=1", "Uses Catmull-Rom Bicubic resampling on final apply (default is faster Bilinear)"],
+              ["PW_NO_C_PREVIEW=1", "Falls back to the slower Python/Cairo preview renderer"],
+              ["PW_NO_BG=1", "Disables background layer compositing inside the editor"],
+              ["PW_PREVIEW_SCALE=0.5", "Clamps viewport preview scale (0.25–1.0) on huge images"],
+              ["PW_NO_MASK_EXTEND=1", "Pads layer bounds without extending the layer mask"],
+              ["PW_THREADS=4", "Caps OpenMP worker threads used by the C solver and renderer"]
+            ]
+          }
+        }
+      ],
+      "links": [
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "puppet-warp-windows.zip (128 KB) or puppet-warp-linux.zip (131 KB) — release v.1.4.1",
+    "requirements": "Requires GIMP 3.2 or newer (Python plug-ins enabled by default). Windows x64 (Windows 10+, UCRT) or Linux x86_64 (glibc 2.38+). NumPy is optional but recommended.",
+    "downloadNote": "Download the compiled platform archive (not the source code ZIP). Do not copy only puppet-warp.py — keep all plugin files together so native GEGL loading and helper modules work.",
+    "prerequisite": {
+      "label": "Official Puppet Warp v.1.4.1 release notes & SHA-256 checksums",
+      "url": "https://github.com/hexsian/puppet-warp-gimp/releases/tag/v.1.4.1"
+    },
+    "steps": [
+      "Close GIMP completely before installing.",
+      "Download puppet-warp-windows.zip (128 KB) or puppet-warp-linux.zip (131 KB) from release v.1.4.1 and extract the full puppet-warp/ folder.",
+      "On Windows: double-click install.bat inside the extracted folder. On Linux: run chmod +x install.sh && ./install.sh from the extracted folder.",
+      "Launch GIMP, open an image, and select Filters → Deform → Puppet Warp (ARAP)… (or Tools → Transform Tools → Puppet Warp (ARAP)…).",
+      "If prompted after first-time GEGL library registration, close and restart GIMP once more."
+    ],
+    "sections": [
+      {
+        "heading": "Windows x64 archive contents (verified in v.1.4.1)",
+        "tree": "puppet-warp/\n├── install.bat            (Windows installer launcher)\n├── install.ps1            (PowerShell installation script)\n├── puppet-warp.dll        (Compiled native GEGL operation + C compositor)\n├── puppet-warp.py         (Main Python plug-in)\n├── puppet_warp_extras.py  (Supporting UI & snapshot modules)\n├── puppet_warp_native.py  (Native solver bridge)\n└── puppet_warp_resize.py  (Layer bounds & mask extension)"
+      },
+      {
+        "heading": "Linux x86_64 glibc compatibility (developer documented)",
+        "paragraphs": [
+          "Check your system glibc version with ldd --version. The prebuilt Linux binary targets glibc 2.38 or newer."
+        ],
+        "table": {
+          "headers": ["Distribution", "Upstream status"],
+          "rows": [
+            ["Ubuntu 24.04+", "Meets glibc 2.38+ baseline"],
+            ["Fedora 39+", "Meets glibc 2.38+ baseline"],
+            ["Debian 13+", "Meets glibc 2.38+ baseline"],
+            ["Arch Linux", "Meets baseline when kept updated"],
+            ["Older distros", "Requires compiling from source (puppet-warp.c + arap_grid.c)"]
+          ]
+        }
+      }
+    ],
+    "warning": "MacOS has no official prebuilt binary in v.1.4.1. On Linux and Windows, always update the compiled DLL/SO and Python files together when upgrading.",
+    "check": "Open an image, select a layer, launch Filters → Deform → Puppet Warp (ARAP)…, click inside the preview to place a pin, and confirm the deformation grid and orange rotation/scale ring appear."
+  },
+  "faq": [
+    {
+      "group": "Installation & compatibility",
+      "items": [
+        { "q": "Does GIMP have a Puppet Warp tool?", "a": "Not built in as a pin-based ARAP tool, though GIMP includes Warp Transform and Cage Transform. Installing Hexsian's free Puppet Warp (ARAP) plugin adds Photoshop-style pin warping to GIMP 3.2." },
+        { "q": "Does Puppet Warp work with GIMP 3.2.8?", "a": "Yes. We manually installed and tested Puppet Warp v.1.4.1 on GIMP 3.2.8 for Windows (December 27, 2026) and verified the official archive SHA-256 checksum matches GitHub exactly." },
+        { "q": "Does Puppet Warp work with GIMP 2.10?", "a": "No. Release v.1.4.1 targets GIMP 3.2 and uses GIMP 3's Python and non-destructive GEGL layer filter APIs." },
+        { "q": "Is Puppet Warp free and open source?", "a": "Yes. It is free under the GPL-3.0 license and runs completely locally without an account, internet connection or API key." },
+        { "q": "Where is Puppet Warp located in GIMP after installing?", "a": "It appears in two menus: Filters → Deform → Puppet Warp (ARAP)… and Tools → Transform Tools → Puppet Warp (ARAP)…." },
+        { "q": "Does Puppet Warp work on Linux or macOS?", "a": "Upstream provides a Linux x86_64 archive requiring glibc 2.38+ (Ubuntu 24.04+, Fedora 39+, Debian 13+, Arch). We have not independently tested Linux. There is no official macOS binary in v.1.4.1." },
+        { "q": "Is NumPy required?", "a": "No, NumPy is optional, though strongly recommended by the developer for faster alpha-based stiffness mesh and bounding-box calculations." }
+      ]
+    },
+    {
+      "group": "Usage & features",
+      "items": [
+        { "q": "How do I stop part of an image from moving?", "a": "Isolate your subject on a transparent layer and place extra anchor pins around regions you want to keep still. Leave those pins untouched while dragging other control points." },
+        { "q": "How do I rotate or scale around a pin?", "a": "Drag the dot on the orange ring (or Alt + wheel) to rotate, and drag the ring body (or Ctrl + wheel over the pin) to scale. Hold Shift for 15° rotation or 10% scale steps. Double-click the ring to clear rotation and scale." },
+        { "q": "How do I toggle before and after inside Puppet Warp?", "a": "Press backslash (\\) or click the Orig button. To cycle saved A, B and C pose snapshots, press backtick (`) or click →." },
+        { "q": "Can I control which arm or leg renders in front when overlapping?", "a": "Yes. Select a pin and press ] to bring it forward or [ to send it backward (or edit the D field)." },
+        { "q": "Is Puppet Warp non-destructive?", "a": "Yes. By default it saves pins, mode, depth and taper inside an editable GIMP 3 GEGL layer filter (preserved in .xcf files). You can reopen it from the layer fx list (with the filter-dialog watcher) or via Filters → Deform → Puppet Warp (ARAP)…." },
+        { "q": "Can I bend text or save presets?", "a": "Yes. Duplicate your text layer, convert the duplicate to a raster layer if needed, and warp it with pins. Full setups (pins, mode, depth, taper, guides and options) can be saved and loaded as JSON presets." },
+        { "q": "What are Snapshots A, B, C and Export A-C?", "a": "Slots A, B and C store alternate warp setups so you can compare variations non-destructively. Enabling Export A-C before clicking OK exports each saved snapshot as its own editable layer above the active layer." },
+        { "q": "Does Puppet Warp use AI?", "a": "No. It uses mathematical As-Rigid-As-Possible (ARAP) mesh deformation and a native C compositor directly on your existing pixels." }
+      ]
+    },
+    {
+      "group": "Troubleshooting",
+      "items": [
+        { "q": "Why is Puppet Warp missing from the Filters menu?", "a": "Make sure you ran install.bat (Windows) or install.sh (Linux), kept all Python files and the DLL/SO together in the plugin folder, and restarted GIMP after first-time GEGL registration." },
+        { "q": "Why is the image pinching or tearing during a big bend?", "a": "Add extra intermediate pins and switch Mode to Hybrid ARAP or Organic to reduce triangle stress." },
+        { "q": "Why is the preview slow on large images?", "a": "Install optional NumPy for faster stiffness calculations, lower the Grid resolution while positioning pins, or launch GIMP with PW_PREVIEW_SCALE=0.5." }
+      ]
+    }
+  ]
+}
