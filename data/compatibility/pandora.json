@@ -2,11 +2,13 @@
   "slug": "pandora",
   "toc": [
     { "id": "downloads", "label": "Official Pandora files" },
-    { "id": "quick-info", "label": "Quick status & metadata" },
-    { "id": "compatibility", "label": "GIMP 3 vs GIMP 2 compatibility" },
-    { "id": "how-to-use", "label": "How to stitch a panorama with Pandora" },
+    { "id": "quick-info", "label": "Quick status & verified metadata" },
+    { "id": "compatibility", "label": "GIMP 3 vs GIMP 2 & FX-Foundry conflict" },
+    { "id": "how-to-use", "label": "Step-by-step panorama tutorial" },
+    { "id": "pro-tips", "label": "Official alignment & sky-blending tips" },
     { "id": "installHelper", "label": "How to install (GIMP 3 & GIMP 2)" },
-    { "id": "comparison", "label": "Pandora vs Hugin (auto-stitching)" },
+    { "id": "changelog", "label": "Verified version history (2003–2025)" },
+    { "id": "comparison", "label": "Pandora vs Hugin (manual vs auto)" },
     { "id": "troubleshooting", "label": "Troubleshooting" },
     { "id": "faq", "label": "Frequently asked questions" }
   ],
@@ -14,10 +16,10 @@
   "evidence": [
     {
       "type": "upstream",
-      "release": "pandora.py (2025 port)",
+      "release": "pandora.py (2025-03-18)",
       "gimp": "3.0 API",
       "os": "Windows, Linux, macOS (Python 3)",
-      "result": "Official shallowsky.com/software/pandora/ and gimp3/pandora.py document Python 3 port registering Filters → Combine → Pandora panorama... with overlap (0–100%, default 50%), right_on_top and use_masks options. GIMP 2 uses pandora-combine-0.9.3.scm.",
+      "result": "Official shallowsky.com/software/pandora/ changelog and gimp3/pandora.py confirm the Python 3 port released March 18, 2025 registering Filters → Combine → Pandora panorama... with overlap (0–100%, default 50%), right_on_top and use_masks options. GIMP 2 uses pandora-combine-0.9.3.scm (September 3, 2007).",
       "source": "https://www.shallowsky.com/software/pandora/"
     }
   ],
@@ -30,17 +32,19 @@
         "rows": [
           ["Plugin name", "Pandora (Pandora panorama)"],
           ["Author", "Akkana Peck (Shallowsky)"],
-          ["GIMP 3 file", "pandora.py (Python 3, 2025 port)"],
-          ["GIMP 2 file", "pandora-combine-0.9.3.scm (Script-Fu)"],
+          ["GIMP 3 file", "pandora.py (Python 3, released March 18, 2025)"],
+          ["GIMP 2 file", "pandora-combine-0.9.3.scm (Script-Fu, September 3, 2007)"],
+          ["Older C archive", "pandora-0.7.1.tar.gz (unmaintained legacy)"],
           ["Menu location (GIMP 3)", "Filters → Combine → Pandora panorama..."],
+          ["FX-Foundry menu (bundled copy)", "FX-Foundry → Multi-Layer Tools → Spread out layers"],
           ["Supported image types", "RGB*, GRAY* (multiple non-floating layers)"],
+          ["Automatic feature matching", "No (manual Move Tool alignment + generated fading masks)"],
           ["License", "GPL-2.0-or-later"],
-          ["Auto feature matching", "No (manual alignment + generated fading masks)"],
           ["Independent test status", "Pending GIMP 3.2.8 testing"]
         ]
       },
       "links": [
-        { "label": "Official Pandora page (Shallowsky)", "url": "https://www.shallowsky.com/software/pandora/" },
+        { "label": "Official Pandora guide (Shallowsky)", "url": "https://www.shallowsky.com/software/pandora/" },
         { "label": "GIMP 3 Python source (pandora.py)", "url": "https://github.com/akkana/gimp-plugins/blob/master/gimp3/pandora.py" },
         { "label": "All of Akkana's GIMP scripts", "url": "/plugins/akkana/" },
         { "label": "How we test plugins", "url": "/how-we-test/" }
@@ -48,38 +52,74 @@
     },
     {
       "id": "compatibility",
-      "heading": "GIMP 3 vs GIMP 2 versions",
+      "heading": "GIMP 3 vs GIMP 2 & FX-Foundry conflict warning",
       "table": {
         "headers": ["GIMP version", "File to install", "Folder", "Status"],
         "rows": [
-          ["GIMP 3+", "pandora.py (Python 3)", "plug-ins/pandora/pandora.py", "Ported upstream (3.2.8 testing pending)"],
-          ["GIMP 2", "pandora-combine-0.9.3.scm", "scripts/", "Legacy Script-Fu edition"]
+          ["GIMP 3+", "pandora.py (Python 3, 2025-03-18)", "plug-ins/pandora/pandora.py", "Ported upstream (3.2.8 testing pending)"],
+          ["GIMP 2", "pandora-combine-0.9.3.scm", "scripts/", "Legacy Script-Fu edition (2007-09-03)"],
+          ["GIMP 1.2 / 2.0", "pandora-0.7.1.tar.gz", "Source build (gimptool)", "Unmaintained historical C version"]
         ]
-      }
+      },
+      "callout": "FX-Foundry conflict warning (GIMP 2): If you already have FX-Foundry installed, it bundles an older copy of Pandora under FX-Foundry → Multi-Layer Tools → Spread out layers. Installing pandora-combine-0.9.3.scm alongside FX-Foundry triggers errors from competing duplicate functions.",
+      "links": [
+        { "label": "FX Foundry collection guide", "url": "/plugins/fx-foundry/" }
+      ]
     },
     {
       "id": "how-to-use",
-      "heading": "How to stitch a panorama with Pandora in GIMP 3",
+      "heading": "Step-by-step guide: stitch a panorama with Pandora",
       "paragraphs": [
-        "Pandora automates the tedious layout step — resizing the canvas to fit your shots, spacing overlapping layers evenly and creating gradient layer masks so adjacent photos fade together. You then nudge layers manually and paint masks for clean seams."
+        "Pandora automates the tedious setup of panorama stitching — expanding the canvas, spacing overlapping photos as separate layers and creating fading layer masks — so you can focus on fine-tuning alignment and seams by hand."
       ],
       "ordered": [
-        "Open GIMP and load your overlapping photos using File → Open as Layers (all photos should match the base layer dimensions).",
-        "Arrange the layer stack in left-to-right shooting order.",
-        "Run Filters → Combine → Pandora panorama….",
-        "Set Overlap % (0–100, default 50%), Rightmost layer on top? (default On), and Use layer masks (default On).",
-        "Drag individual layers slightly with the Move Tool to line up horizons and landmarks.",
-        "Paint black or white on the layer masks to refine joins, then crop and export your finished panorama."
+        "Create a new image (size does not matter), then run File → Open as Layers… and select all overlapping panorama photos (Shift-click or Ctrl-click).",
+        "Delete the empty Background layer so only your panorama images remain in the Layers dialog (press Ctrl+L if the Layers dock is hidden).",
+        "Check layer order (left-to-right or right-to-left) and run Filters → Combine → Pandora panorama….",
+        "Set Overlap % (0–100, default 50%), Rightmost layer on top? (default True), and keep Use layer masks checked (default True). Click OK.",
+        "Hide every layer except the bottom two. Select the Move Tool — make sure the layer preview thumbnail (not the black-and-white mask thumbnail) has the white selection border — and drag the second layer to match the first.",
+        "Reveal each next layer in turn and align it using the Move Tool (use Arrow keys for 1-pixel nudges).",
+        "Select each layer's black-and-white mask thumbnail, pick the Paintbrush tool with black (to hide ghosting/mismatches) or white (to reveal), and refine every seam.",
+        "Save your editable working copy as .xcf first, then crop uneven edges and export a flattened JPEG/PNG/WebP copy."
       ],
       "table": {
-        "headers": ["Dialog option (from pandora.py)", "Range / default", "Purpose"],
+        "headers": ["Dialog option (verified in pandora.py)", "Range / default", "Purpose"],
         "rows": [
           ["Overlap (%)", "0–100 (default 50)", "Initial horizontal overlap between consecutive layers"],
           ["Rightmost layer on top?", "Boolean (default True)", "Controls layer stacking order across seams"],
           ["Use layer masks", "Boolean (default True)", "Adds fading layer masks between neighboring images"]
         ]
       },
-      "callout": "Source-code note: pandora.py currently assumes all layers match the dimensions of the bottom layer when calculating initial canvas width (pan_img_h = layer_height × 1.5)."
+      "callout": "Source-code note: pandora.py calculates initial canvas width assuming all layers match the bottom layer's dimensions, and sets initial canvas height to layer_height × 1.5."
+    },
+    {
+      "id": "pro-tips",
+      "heading": "Official Shallowsky tips for cleaner seams & skies",
+      "list": [
+        "Toggle selection/layer boundaries off with View → Toggle Selection (Ctrl+T) so dashed outlines do not distract your eye while matching edges.",
+        "Use the Layers dialog eye icon to flip overlapping shots on and off, and Ctrl-click a layer mask thumbnail to temporarily disable the mask and inspect the sharp edge.",
+        "Dial down layer opacity (with the mask disabled) to see both photos overlaid simultaneously for quick alignment.",
+        "Chain aligned groups (e.g. layers 1–4 or 5–9) with the link icon next to the eye icon when shifting half a wide panorama together.",
+        "Use Arrow keys with the Move Tool active for exact 1-pixel nudges once dragging gets you close.",
+        "Clear blue sky shortcut: match the landscape first, select the sky with Fuzzy Select (adjust Threshold), pick deep zenith blue as background and paler horizon blue as foreground, and fill with a vertical gradient instead of smudging seams for hours.",
+        "Save an .xcf project after matching each seam so all layers and masks stay editable."
+      ]
+    },
+    {
+      "id": "changelog",
+      "heading": "Verified Pandora release history (2003–2025)",
+      "table": {
+        "headers": ["Date", "Version", "Key change (from official changelog)"],
+        "rows": [
+          ["2025-03-18", "pandora.py", "Ported Pandora to Python 3 for GIMP 3.0 API"],
+          ["2007-09-03", "pandora-combine-0.9.3.scm", "Added leading 0 on decimals (e.g. 0.3) for GIMP 2.4 compatibility"],
+          ["2007-02-03", "pandora-combine-0.9.2.scm", "Stopped failing on layers that already have a layer mask"],
+          ["2006-06-13", "pandora-combine-0.9.1.scm", "Tiny-Fu updates for GIMP 2.3"],
+          ["2006-05-27", "pandora-combine-0.9.scm", "Added option to reverse layers"],
+          ["2006-03-19", "pandora-combine-0.8.scm", "Rewrote Pandora in Script-Fu (no C compiler needed)"],
+          ["2003-01-29", "0.1 (C)", "First public release (later archived at 0.7.1)"]
+        ]
+      }
     },
     {
       "id": "comparison",
@@ -90,11 +130,12 @@
           ["Automatic feature matching", "No (manual Move Tool)", "Yes (control-point detection)"],
           ["Lens distortion / projection warping", "No (flat layer shift)", "Yes (equirectangular, cylindrical, spherical)"],
           ["Runs inside GIMP", "Yes (Filters → Combine)", "Standalone app"],
+          ["Multi-layer mask editing", "Native GIMP layers & masks", "Outputs blended panorama (or stacks)"],
           ["Best for", "Quick 2–4 flat shots with manual control", "Wide, handheld, tilted or 360° panoramas"]
         ]
       },
       "links": [
-        { "label": "Hugin official site", "url": "https://hugin.sourceforge.io/" },
+        { "label": "Hugin official website", "url": "https://hugin.sourceforge.io/" },
         { "label": "GimpLensfun (lens distortion info)", "url": "/plugins/lensfun/" },
         { "label": "Mesh Warp for manual seam bending", "url": "/plugins/mesh-warp/" },
         { "label": "Transform category", "url": "/categories/transform/" }
@@ -102,55 +143,69 @@
     },
     {
       "id": "troubleshooting",
-      "heading": "Troubleshooting Pandora in GIMP 3",
+      "heading": "Troubleshooting Pandora in GIMP 3 & GIMP 2",
       "table": {
         "headers": ["Problem", "Cause", "Fix"],
         "rows": [
           ["Pandora missing from Filters → Combine", "Not inside plug-ins/pandora/ subfolder or missing +x", "Move pandora.py to plug-ins/pandora/pandora.py and run chmod +x on Linux/macOS"],
+          ["Move Tool moves the mask instead of the photo", "Layer mask thumbnail selected", "Click the left layer thumbnail so the white border surrounds the image, not the mask"],
+          ["Duplicate-function errors in GIMP 2", "FX-Foundry already includes Pandora", "Use FX-Foundry → Multi-Layer Tools → Spread out layers or remove the duplicate copy"],
           ["Canvas spacing looks off", "Mismatched photo sizes", "Match layer dimensions to the bottom layer before running Pandora"],
-          ["Seams or tilted horizon won't align", "Perspective/lens distortion", "Use Hugin for automatic spherical/cylindrical stitching, then finish in GIMP"]
+          ["Menu option disabled", "Indexed color mode or single layer", "Convert to RGB/GRAY and open multiple overlapping layers first"],
+          ["Seams or tilted horizon won't align", "Perspective / lens distortion", "Use Hugin for automatic spherical/cylindrical stitching, then finish in GIMP"]
         ]
       },
       "links": [
         { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
-        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" }
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "Akkana's Scripts collection", "url": "/plugins/akkana/" }
       ]
     }
   ],
   "install": {
-    "package": "pandora.py (GIMP 3) or pandora-combine-0.9.3.scm (GIMP 2)",
-    "requirements": "Python 3 bundled with GIMP 3. Requires plug-ins/pandora/ subfolder and executable bit on Linux/macOS.",
-    "downloadNote": "Grab the raw pandora.py file from GitHub (do not save the HTML viewer page).",
+    "package": "pandora.py (GIMP 3, Python 3) or pandora-combine-0.9.3.scm (GIMP 2, Script-Fu)",
+    "requirements": "Python 3 bundled with GIMP 3. Requires a dedicated plug-ins/pandora/ subfolder and executable permissions on Linux/macOS.",
+    "downloadNote": "Download the raw pandora.py file from GitHub (do not save the GitHub HTML viewer page). On GIMP 2, skip installing Pandora if FX-Foundry is already installed.",
     "prerequisite": {
-      "label": "Official Pandora instructions (Shallowsky)",
+      "label": "Official Pandora documentation (Shallowsky)",
       "url": "https://www.shallowsky.com/software/pandora/"
     },
     "steps": [
       "Download raw pandora.py from https://github.com/akkana/gimp-plugins/blob/master/gimp3/pandora.py.",
-      "Find your GIMP 3 plug-ins folder via Edit → Preferences → Folders → Plug-ins.",
-      "Create a pandora/ subfolder inside plug-ins/ and place pandora.py inside it.",
+      "Find your GIMP 3 plug-ins directory via Edit → Preferences → Folders → Plug-ins.",
+      "Create a pandora/ subfolder inside plug-ins/ and copy pandora.py into it.",
       "On Linux and macOS, run: chmod +x pandora.py",
-      "Restart GIMP and open Filters → Combine → Pandora panorama…."
+      "Restart GIMP, open overlapping photos as layers (delete empty Background), and launch Filters → Combine → Pandora panorama…."
     ],
-    "warning": "Independent GIMP 3.2.8 testing is pending. Pandora does not auto-align features — for handheld tilted shots use Hugin.",
-    "check": "Open at least two RGB or grayscale layers and confirm Filters → Combine → Pandora panorama… appears and is enabled."
+    "sections": [
+      {
+        "heading": "Correct GIMP 3 folder layout",
+        "tree": "plug-ins/\n└── pandora/\n    └── pandora.py   (chmod +x on Linux / macOS)"
+      }
+    ],
+    "warning": "Independent GIMP 3.2.8 testing is pending. Pandora does not perform automatic feature matching — for handheld or wide-angle curved shots, use Hugin.",
+    "check": "Load at least two RGB or grayscale layers and confirm Filters → Combine → Pandora panorama… appears and is enabled."
   },
   "faq": [
     {
       "group": "Compatibility & installation",
       "items": [
-        { "q": "Does Pandora work with GIMP 3?", "a": "Yes, Akkana Peck ported Pandora to Python 3 in 2025 (pandora.py inside gimp3/). Independent GIMP 3.2.8 testing is pending." },
+        { "q": "Does Pandora work with GIMP 3?", "a": "Yes — Akkana Peck ported Pandora to Python 3 on March 18, 2025 (gimp3/pandora.py). Independent GIMP 3.2.8 testing is pending." },
         { "q": "Where does Pandora appear in GIMP 3?", "a": "Under Filters → Combine → Pandora panorama…." },
-        { "q": "Which file should GIMP 2 users install?", "a": "Use pandora-combine-0.9.3.scm inside the GIMP 2 scripts/ directory." },
-        { "q": "Should pandora.py go in plug-ins/ or plug-ins/pandora/?", "a": "In GIMP 3 it must live inside plug-ins/pandora/pandora.py (and be executable on Linux/macOS)." }
+        { "q": "Which file should GIMP 2 users install?", "a": "Download pandora-combine-0.9.3.scm and place it in your GIMP 2 scripts/ folder (not plug-ins/)." },
+        { "q": "Should pandora.py go in plug-ins/ or plug-ins/pandora/?", "a": "In GIMP 3 it must live inside plug-ins/pandora/pandora.py, with chmod +x on Linux and macOS." },
+        { "q": "Why do I get duplicate-function errors with FX-Foundry?", "a": "FX-Foundry already includes an older copy of Pandora under FX-Foundry → Multi-Layer Tools → Spread out layers. Remove one copy to eliminate the conflict." },
+        { "q": "Is Pandora free and open source?", "a": "Yes — GPL-2.0-or-later." }
       ]
     },
     {
-      "group": "Panorama workflow",
+      "group": "Panorama workflow & tips",
       "items": [
-        { "q": "Does Pandora automatically align and stitch photos?", "a": "No. It expands the canvas, spaces layers by your overlap percentage and adds fading masks so you can align and blend manually." },
-        { "q": "What should I use for automatic panorama stitching?", "a": "Hugin (free and open source) detects control points, fixes lens distortion and warps curved panoramas automatically." },
-        { "q": "Why are my image sizes misaligned inside Pandora?", "a": "pandora.py calculates canvas size assuming every layer matches the bottom layer's dimensions." },
+        { "q": "Does Pandora automatically align and stitch photos?", "a": "No. It expands the canvas, spaces layers by your overlap percentage and adds fading layer masks so you can align and blend manually." },
+        { "q": "Why does the Move Tool move only the mask fade instead of my photo?", "a": "Your layer mask thumbnail is selected in the Layers dialog. Click the left image preview thumbnail so the white border surrounds the layer itself before dragging." },
+        { "q": "How do I shift multiple already-aligned panorama layers together?", "a": "Click the empty space next to the eye icon on each layer to enable the chain-link icon, then move them together as a group." },
+        { "q": "What should I use for automatic panorama stitching?", "a": "Hugin (free and open source) detects control points, corrects lens distortion and handles cylindrical/spherical projections automatically." },
+        { "q": "Why is canvas spacing wrong when my photos have different sizes?", "a": "pandora.py calculates initial canvas dimensions from the bottom layer's width and height — match your layer sizes first." },
         { "q": "Does Pandora work on indexed images?", "a": "No — pandora.py registers for RGB* and GRAY* image types only. Convert indexed images to RGB first." }
       ]
     }
