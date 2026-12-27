@@ -1297,8 +1297,8 @@
       "textures",
       "game-dev"
     ],
-    "desc": "GIMP includes DDS import and export starting with 2.10.10. GIMP 3.2 adds BC7 export for textures and game assets.",
-    "about": "Open DDS textures directly in GIMP, then use Export As and a .dds filename to save a texture. Select compression and mipmap options supported by your target application.",
+    "desc": "Open, edit and export DDS files in GIMP without installing a separate plugin. Convert DDS to PNG, create game textures and configure BC7, DXT5 and mipmaps.",
+    "about": "GIMP includes built-in support for DDS (DirectDraw Surface) files, allowing you to open, edit and export game textures without installing a separate DDS plugin. Integrated DDS support arrived in GIMP 2.10.10, BC7 import arrived in GIMP 3.0, and BC7 export arrived in GIMP 3.2. Convert DDS to PNG, PNG to DDS, edit normal maps and configure mipmaps offline on Windows, Linux and macOS.",
     "feat": [
       "Open and export DirectDraw Surface textures",
       "Choose DDS compression and mipmap options",
@@ -1308,14 +1308,22 @@
     "builtIn": true,
     "sources": [
       {
-        "label": "GIMP 2.10.10 release notes",
+        "label": "GIMP 3.2 DDS export documentation",
+        "url": "https://docs.gimp.org/3.2/en/file-dds-export.html"
+      },
+      {
+        "label": "GIMP 2.10.10 release notes (built-in DDS)",
         "url": "https://www.gimp.org/news/2019/04/07/gimp-2-10-10-released/",
         "versions": [
           "2.10"
         ]
       },
       {
-        "label": "GIMP 3.2 release announcement",
+        "label": "GIMP 3.0 release notes (BC7 import)",
+        "url": "https://www.gimp.org/release-notes/gimp-3.0.html"
+      },
+      {
+        "label": "GIMP 3.2 release announcement (BC7 export)",
         "url": "https://www.gimp.org/news/2026/03/14/gimp-3-2-released/",
         "versions": [
           "3.x"
@@ -1327,7 +1335,13 @@
       "batcher",
       "tilemap-gb"
     ],
-    "status210": "Since 2.10.10"
+    "status210": "Since 2.10.10",
+    "pageTitle": "GIMP DDS Plugin – Open, Edit & Export DDS Files in GIMP",
+    "pageH1": "GIMP DDS Plugin – How to Open, Edit and Export DDS Files",
+    "updated": "2026-12-27",
+    "cardDescription": "Open, edit and export DDS game textures with built-in GIMP support. Configure BC7, DXT compression, transparency and mipmaps.",
+    "cardActionLabel": "View Guide",
+    "cardActionHref": "/plugins/dds/"
   },
   {
     "id": "dbp",

@@ -528,6 +528,51 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     updateFinder();
   }
 
+  const ddsCalc = $('#ddsCalc');
+  if (ddsCalc) {
+    const wEl = $('#dcWidth');
+    const hEl = $('#dcHeight');
+    const fmtEl = $('#dcFmt');
+    const mipEl = $('#dcMip');
+    const outEl = $('#dcOut');
+    const fmtBytes = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(2)} MiB` : `${(b / 1024).toFixed(1)} KiB`;
+    const levelSize = (w, h, fmt) => {
+      if (fmt === 'rgb8') return w * h * 3;
+      if (fmt === 'rgba8') return w * h * 4;
+      const bpb = (fmt === 'bc1' || fmt === 'bc4') ? 8 : 16;
+      return Math.max(1, Math.ceil(w / 4)) * Math.max(1, Math.ceil(h / 4)) * bpb;
+    };
+    const updateDds = () => {
+      let w = Math.max(1, Math.min(16384, parseInt(wEl.value, 10) || 1024));
+      let h = Math.max(1, Math.min(16384, parseInt(hEl.value, 10) || 1024));
+      const fmt = fmtEl.value;
+      const base = levelSize(w, h, fmt);
+      const rgbaBase = w * h * 4;
+      let total = base;
+      let levels = 1;
+      if (mipEl.checked) {
+        let mw = w;
+        let mh = h;
+        while (mw > 1 || mh > 1) {
+          mw = Math.max(1, Math.floor(mw / 2));
+          mh = Math.max(1, Math.floor(mh / 2));
+          total += levelSize(mw, mh, fmt);
+          levels++;
+        }
+      }
+      const savedPct = Math.round((1 - base / rgbaBase) * 1000) / 10;
+      $('#dcBase').textContent = fmtBytes(base);
+      $('#dcTotal').textContent = fmtBytes(total);
+      $('#dcLevels').textContent = String(levels);
+      $('#dcRgba').textContent = fmtBytes(rgbaBase);
+      $('#dcSavings').textContent = fmt === 'rgba8' ? '0% (baseline)' : `${savedPct}%`;
+      outEl.hidden = false;
+    };
+    [wEl, hEl, fmtEl, mipEl].forEach(el => el.addEventListener('input', updateDds));
+    [fmtEl, mipEl].forEach(el => el.addEventListener('change', updateDds));
+    updateDds();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

@@ -1,0 +1,339 @@
+{
+  "slug": "dds",
+  "toc": [
+    { "id": "how-to-use", "label": "Do I need to download a DDS plugin?" },
+    { "id": "quick-info", "label": "Quick information & compatibility" },
+    { "id": "what-is", "label": "What is a DDS file?" },
+    { "id": "open-export", "label": "How to open & export DDS files" },
+    { "id": "convert", "label": "Convert DDS to PNG & PNG to DDS" },
+    { "id": "compression", "label": "Best DDS export settings & BC7" },
+    { "id": "dds-calculator", "label": "DDS Texture Size Calculator" },
+    { "id": "sizes", "label": "Calculated DDS file size comparison" },
+    { "id": "mipmaps", "label": "Mipmaps & normal maps" },
+    { "id": "game-textures", "label": "Edit game textures & advanced options" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "Built-in (GIMP 2.10.10+ / 3.2)",
+      "gimp": "2.10.10+ / 3.0 / 3.2",
+      "os": "Windows, Linux, macOS",
+      "result": "Built-in DDS support added in GIMP 2.10.10. GIMP 3.0 added BC7 texture import. GIMP 3.2 added BC7 export alongside BC1–BC5, uncompressed formats, mipmaps, cube maps and texture arrays.",
+      "source": "https://docs.gimp.org/3.2/en/file-dds-export.html"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Do I need to download a DDS plugin for GIMP?",
+      "callout": "No separate DDS plugin is required for GIMP 2.10.10 or newer. DDS support is built directly into GIMP — use File → Open to load .dds files and File → Export As to save them. Older tutorials mentioning a separate gimp-dds download apply only to GIMP 2.8 and earlier.",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Feature", "DDS Support (DirectDraw Surface, .dds)"],
+          ["Original contributors", "Shawn Kirst, Arne Reuter & GIMP contributors"],
+          ["Plugin type", "Built-in file format plugin (no separate download)"],
+          ["Built-in since", "GIMP 2.10.10 (April 2019)"],
+          ["BC7 import", "GIMP 3.0+"],
+          ["BC7 export", "GIMP 3.2+ (incl. 3.2.8)"],
+          ["Platforms", "Windows, Linux, macOS"],
+          ["Transparency / Mipmaps", "Supported (format-dependent)"],
+          ["Cube maps & texture arrays", "Supported in applicable layer setups"],
+          ["Internet required / Price", "No (offline) · Free (GPL-2.0-or-later)"]
+        ]
+      },
+      "links": [
+        { "label": "Official GIMP 3.2 DDS export docs", "url": "https://docs.gimp.org/3.2/en/file-dds-export.html" },
+        { "label": "GIMP 2.10.10 release notes", "url": "https://www.gimp.org/news/2019/04/07/gimp-2-10-10-released/" },
+        { "label": "GIMP 3.0 release notes (BC7 import)", "url": "https://www.gimp.org/release-notes/gimp-3.0.html" },
+        { "label": "GIMP 3.2 release notes (BC7 export)", "url": "https://www.gimp.org/release-notes/gimp-3.2.html" }
+      ],
+      "subsections": [
+        {
+          "id": "version-matrix",
+          "heading": "GIMP DDS compatibility milestones",
+          "table": {
+            "headers": ["GIMP version", "DDS compatibility"],
+            "rows": [
+              ["GIMP 2.8", "Legacy external gimp-dds plugin required"],
+              ["GIMP 2.10.0–2.10.8", "Before integrated DDS support"],
+              ["GIMP 2.10.10+", "Built-in DDS import & export introduced"],
+              ["GIMP 3.0", "Added BC7 texture importing"],
+              ["GIMP 3.2 (incl. 3.2.8)", "Added BC7 texture exporting"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "what-is",
+      "heading": "What is a DDS file?",
+      "paragraphs": [
+        "DDS (DirectDraw Surface) is a GPU-friendly texture container used in video games, 3D modeling and real-time rendering. Unlike PNG or JPEG, DDS stores block-compressed pixel data, alpha channels, mipmap chains, cube maps and texture arrays designed for fast GPU loading and lower VRAM usage."
+      ],
+      "table": {
+        "headers": ["Application", "Purpose"],
+        "rows": [
+          ["Video game development", "Character and environment textures"],
+          ["Game modding", "Editing and replacing supported game assets"],
+          ["3D modeling", "Supplying real-time surface textures"],
+          ["Environment maps", "Cube maps / skyboxes and reflections"],
+          ["Normal maps", "Simulating surface detail without extra geometry"],
+          ["Material masks", "Roughness, metallic and AO grayscale channels"],
+          ["Texture arrays", "Storing multiple compatible textures together"]
+        ]
+      }
+    },
+    {
+      "id": "open-export",
+      "heading": "How to open & export DDS files in GIMP",
+      "subsections": [
+        {
+          "id": "open-dds",
+          "heading": "How to open DDS files in GIMP",
+          "ordered": [
+            "Launch GIMP (use GIMP 3.0+ for BC7 textures).",
+            "Go to File → Open (Ctrl + O) and pick your .dds file.",
+            "Review any import options — skip loading mipmaps if you only need to edit the highest-resolution level.",
+            "Edit the texture on a duplicate layer and keep a backup of the original .dds file.",
+            "Save an editable XCF copy before exporting your final .dds texture."
+          ]
+        },
+        {
+          "id": "export-dds",
+          "heading": "How to save or export DDS files in GIMP",
+          "ordered": [
+            "Open your texture and save an editable XCF backup.",
+            "Go to File → Export As (NOT Save As — Save As is only for .xcf files).",
+            "Enter a filename ending in .dds, pick a destination folder and click Export.",
+            "Choose the compression format (BC1, BC3, BC5, BC7, etc.), save type (Selected layer, Visible layers, Cube map, Texture array) and mipmap option.",
+            "Click Export, then reopen the .dds file to inspect it before using it in your engine or mod."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convert",
+      "heading": "How to convert DDS to PNG & PNG to DDS",
+      "subsections": [
+        {
+          "id": "dds-to-png",
+          "heading": "Convert DDS to PNG in GIMP (offline)",
+          "ordered": [
+            "Open your .dds file in GIMP via File → Open.",
+            "Select the texture layer you want to convert.",
+            "Go to File → Export As, change the extension from .dds to .png, pick a folder and click Export."
+          ],
+          "paragraphs": [
+            "PNG preserves decoded pixels and transparency without uploading files online, but drops DDS-specific compression, mipmaps and cube-map metadata."
+          ]
+        },
+        {
+          "id": "png-to-dds",
+          "heading": "Convert PNG to DDS in GIMP",
+          "ordered": [
+            "Open your PNG, verify dimensions and transparency, then go to File → Export As.",
+            "Change the extension to .dds and click Export.",
+            "Pick a compression format matching your PNG content (table below) and configure mipmaps if needed."
+          ],
+          "table": {
+            "headers": ["PNG content", "Suggested DDS format"],
+            "rows": [
+              ["Opaque color texture", "BC1 / DXT1"],
+              ["Smooth transparency", "BC3 / DXT5"],
+              ["High-quality modern color texture", "BC7 (GIMP 3.2+)"],
+              ["Two-channel normal map", "BC5"],
+              ["Grayscale material mask", "BC4"],
+              ["Uncompressed pixels required", "Uncompressed RGBA8 / RGB8"]
+            ]
+          },
+          "links": [
+            { "label": "Batch convert images with Batcher", "url": "/plugins/batcher/" },
+            { "label": "Remove image backgrounds", "url": "/remove-background/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compression",
+      "heading": "Best DDS export settings & compression formats",
+      "paragraphs": [
+        "Always match your target game engine's texture specification. Below is how BC1 (DXT1), BC2 (DXT3), BC3 (DXT5), BC4, BC5 and BC7 compare."
+      ],
+      "table": {
+        "headers": ["Format", "Old name", "Best for", "Alpha", "Bits / pixel", "GIMP 3.2 export"],
+        "rows": [
+          ["BC1", "DXT1", "Opaque color textures (walls, terrain)", "Optional 1-bit", "4 bpp", "Yes"],
+          ["BC2", "DXT3", "Explicit / sharp 4-bit alpha", "4-bit explicit", "8 bpp", "Yes"],
+          ["BC3", "DXT5", "Smooth transparency (foliage, decals, UI)", "Smooth 8-bit", "8 bpp", "Yes"],
+          ["BC4", "ATI1", "Single-channel grayscale masks", "Single channel", "4 bpp", "Yes"],
+          ["BC5", "ATI2", "Two-channel tangent-space normal maps", "Two channels", "8 bpp", "Yes"],
+          ["BC7", "BPTC", "High-quality modern RGB/RGBA textures", "Yes", "8 bpp", "Yes (3.2+)"]
+        ]
+      },
+      "callout": "BC7 uses the exact same 8 bits/pixel storage as DXT5 (BC3) while preserving significantly cleaner color detail and gradients — available for export starting in GIMP 3.2.",
+      "links": [
+        { "label": "Official GIMP 3.2 DDS export options", "url": "https://docs.gimp.org/3.2/en/file-dds-export.html" },
+        { "label": "GIMP 3.2 extensions", "url": "/extensions/gimp-3-2/" }
+      ]
+    },
+    {
+      "id": "sizes",
+      "heading": "Calculated DDS file size comparison",
+      "paragraphs": [
+        "Calculated mathematically from standard block compression rates (excludes DDS headers and mipmaps). At 4096 × 4096, BC1 saves 87.5% vs uncompressed RGBA8, and BC3 / BC7 save 75%. A full 2D mipmap chain adds roughly one-third more storage."
+      ],
+      "table": {
+        "headers": ["Resolution", "BC1 / DXT1", "BC3 / DXT5", "BC7", "Uncompressed RGBA8"],
+        "rows": [
+          ["256 × 256", "32 KiB", "64 KiB", "64 KiB", "256 KiB"],
+          ["512 × 512", "128 KiB", "256 KiB", "256 KiB", "1 MiB"],
+          ["1024 × 1024", "512 KiB", "1 MiB", "1 MiB", "4 MiB"],
+          ["2048 × 2048", "2 MiB", "4 MiB", "4 MiB", "16 MiB"],
+          ["4096 × 4096", "8 MiB", "16 MiB", "16 MiB", "64 MiB"],
+          ["8192 × 8192", "32 MiB", "64 MiB", "64 MiB", "256 MiB"]
+        ]
+      }
+    },
+    {
+      "id": "mipmaps",
+      "heading": "DDS mipmaps & normal maps explained",
+      "subsections": [
+        {
+          "id": "mipmap-guide",
+          "heading": "Should you generate mipmaps?",
+          "paragraphs": [
+            "Mipmaps store progressively halved versions of a texture (2048 → 1024 → 512 → ... → 1 × 1) so GPUs avoid shimmering at a distance, adding ~33% extra storage."
+          ],
+          "table": {
+            "headers": ["Texture use", "Recommended mipmap setting"],
+            "rows": [
+              ["3D environments, terrain & characters", "Usually generate mipmaps"],
+              ["Distant surfaces", "Usually generate mipmaps"],
+              ["UI icons & pixel art", "Depends on scaling / engine filtering"],
+              ["Game mod replacements", "Match the original DDS file's mipmaps"],
+              ["Engine-generated pipelines", "Follow engine import docs"]
+            ]
+          }
+        },
+        {
+          "id": "normal-maps",
+          "heading": "How to export DDS normal maps in GIMP",
+          "ordered": [
+            "Open the normal map (its purple/blue color encodes surface direction — do NOT color-correct it).",
+            "Avoid sharpening, artistic filters or unnecessary color shifts.",
+            "Export as .dds using BC5 if your engine expects two-channel normal maps, and match DirectX vs OpenGL green-channel convention (invert green only if lighting looks inverted)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game-textures",
+      "heading": "Editing game textures & advanced DDS export options",
+      "table": {
+        "headers": ["Export option", "Purpose"],
+        "rows": [
+          ["Selected layer", "Exports only the active layer"],
+          ["All visible layers", "Merges visible layers before exporting"],
+          ["Cube map", "Stores six directional environment faces (skyboxes / reflections)"],
+          ["Volume map", "Stores a 3D texture"],
+          ["Texture array", "Stores multiple same-size textures in one resource"],
+          ["Mipmaps", "Includes halved-resolution levels"],
+          ["Flip vertically", "Matches engines expecting inverted vertical UV origin"]
+        ]
+      },
+      "links": [
+        { "label": "Export individual layers", "url": "/plugins/export-layers/" },
+        { "label": "Pixel Art Scalers", "url": "/plugins/pixel-art-scalers/" },
+        { "label": "Tilemap GB", "url": "/plugins/tilemap-gb/" },
+        { "label": "Animation plugins", "url": "/categories/anim/" },
+        { "label": "Upscale textures guide", "url": "/guides/upscale-images/" },
+        { "label": "G'MIC-Qt filters", "url": "/plugins/gmic-plugin/" },
+        { "label": "Export plugins category", "url": "/categories/export/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "DDS files not working in GIMP?",
+      "table": {
+        "headers": ["Problem", "Possible cause", "Solution"],
+        "rows": [
+          ["DDS missing from Save As", "Wrong dialog used", "Use File → Export As and end filename with .dds"],
+          ["BC7 missing from export", "GIMP 3.0 or older", "Upgrade to GIMP 3.2+ for BC7 export"],
+          ["BC7 file will not open", "GIMP 2.10 or older", "Upgrade to GIMP 3.0+ for BC7 import"],
+          ["Cannot open DDS at all", "Unsupported compression or corrupt file", "Verify format & GIMP version"],
+          ["Texture appears black", "Channel / format mismatch", "Inspect channels & compression"],
+          ["Transparency disappears", "Incompatible format (e.g. BC1 opaque)", "Use BC3 (DXT5) or BC7"],
+          ["Texture looks purple", "Tangent-space normal map", "Expected — do not color-correct"],
+          ["Texture upside down", "UV orientation difference", "Toggle Flip vertically on export"],
+          ["Multiple layers on import", "Mipmap levels loaded", "Disable mipmap loading if editing base only"],
+          ["Cube map / array disabled", "Layer count or size mismatch", "Match required face count & dimensions"],
+          ["Flickering at distance", "Missing mipmaps", "Enable mipmap generation on export"]
+        ]
+      }
+    }
+  ],
+  "tested": [],
+  "faq": [
+    {
+      "group": "Installation and Compatibility",
+      "items": [
+        {
+          "q": "Does GIMP support DDS files without a plugin?",
+          "a": "Yes. Built-in DDS import and export have been included in GIMP since version 2.10.10 (Windows, Linux and macOS)."
+        },
+        {
+          "q": "Do I need to download a DDS plugin for GIMP 3 or 3.2.8?",
+          "a": "No. GIMP 3 and GIMP 3.2.8 include DDS support natively, including BC7 importing (3.0+) and BC7 exporting (3.2+)."
+        },
+        {
+          "q": "Why can't I export BC7 in GIMP 3.0?",
+          "a": "GIMP 3.0 added BC7 importing only. BC7 exporting was introduced in GIMP 3.2."
+        },
+        {
+          "q": "Why is DDS missing from Save As in GIMP?",
+          "a": "Save As only saves .xcf projects. Use File → Export As and enter a filename ending in .dds."
+        },
+        {
+          "q": "Is GIMP DDS support free and offline?",
+          "a": "Yes — built right into GIMP, completely free and works offline."
+        }
+      ]
+    },
+    {
+      "group": "Conversion, Compression and Mipmaps",
+      "items": [
+        {
+          "q": "How do I convert DDS to PNG (or PNG to DDS) in GIMP?",
+          "a": "Open the source file with File → Open, then use File → Export As and switch the extension to .png or .dds (choosing the appropriate compression format for .dds)."
+        },
+        {
+          "q": "Can I convert DDS files to JPG or batch convert DDS to PNG?",
+          "a": "Yes — export as .jpg for opaque copies. For batch conversion on GIMP 3, Batcher can automate conversions; test sample files first if mipmaps are present."
+        },
+        {
+          "q": "Is DXT5 the same as BC3, and DXT1 the same as BC1?",
+          "a": "Yes. BC1 is the modern name for DXT1 (opaque/1-bit alpha, 4 bpp), and BC3 is the modern name for DXT5 (smooth 8-bit alpha, 8 bpp)."
+        },
+        {
+          "q": "Does BC7 produce smaller files than DXT5?",
+          "a": "No — both use 8 bits per pixel. BC7 generally preserves noticeably higher visual quality at the same storage size."
+        },
+        {
+          "q": "Should I generate mipmaps when exporting DDS?",
+          "a": "Usually yes for 3D environment, terrain and character textures (+~33% size). For UI icons, pixel art or game mods, match the original asset or engine requirements."
+        },
+        {
+          "q": "Why does GIMP open a DDS file as multiple layers?",
+          "a": "The DDS file contains mipmap levels, cube-map faces or texture arrays loaded as separate layers."
+        },
+        {
+          "q": "Why is my DDS texture upside down or not working in a game?",
+          "a": "Check vertical flipping, required compression format (BC1/BC3/BC5/BC7), dimensions, alpha channel and mipmap requirements of the target engine."
+        }
+      ]
+    }
+  ]
+}

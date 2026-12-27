@@ -827,12 +827,39 @@ for (const p of plugins) {
       : p.id === 'export-layers' ? '<p><a class="link" href="/plugins/batcher/">Use Batcher for batch processing in GIMP 3</a>.</p>' : '';
   const canon = pluginHref(p);
   const trail = [HOME, { name: catName(p.cat), path: catHref(p.cat) }, { name: p.name, path: canon }];
+  const ddsCalcSection = p.slug === 'dds' ? `<section class="det-article" id="dds-calculator"><h2>DDS Texture Size Calculator</h2>
+    <p>Estimate raw DDS pixel storage right in your browser (client-side, no uploads). Excludes DDS headers — actual exported file sizes may differ slightly.</p>
+    <div class="finder-card" id="ddsCalc">
+      <div class="finder-controls">
+        <label>Width (px)<input id="dcWidth" type="number" min="1" max="16384" value="4096"></label>
+        <label>Height (px)<input id="dcHeight" type="number" min="1" max="16384" value="4096"></label>
+        <label>Format<select id="dcFmt">
+          <option value="bc1">BC1 / DXT1 (4 bpp, 8 B/block)</option>
+          <option value="bc2">BC2 / DXT3 (8 bpp, 16 B/block)</option>
+          <option value="bc3">BC3 / DXT5 (8 bpp, 16 B/block)</option>
+          <option value="bc4">BC4 / ATI1 (4 bpp, 8 B/block)</option>
+          <option value="bc5">BC5 / ATI2 (8 bpp, 16 B/block)</option>
+          <option value="bc7" selected>BC7 / BPTC (8 bpp, 16 B/block)</option>
+          <option value="rgb8">Uncompressed RGB8 (24 bpp)</option>
+          <option value="rgba8">Uncompressed RGBA8 (32 bpp)</option>
+        </select></label>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px"><input id="dcMip" type="checkbox" checked> Include full mipmap chain</label>
+      <div class="home-table-wrap" id="dcOut"><table class="workflow-table"><tbody>
+        <tr><td>Base texture size</td><td><strong id="dcBase">16.00 MiB</strong></td></tr>
+        <tr><td>With selected mipmaps</td><td><strong id="dcTotal">21.33 MiB</strong></td></tr>
+        <tr><td>Mipmap levels</td><td id="dcLevels">13</td></tr>
+        <tr><td>Uncompressed RGBA8 base</td><td id="dcRgba">64.00 MiB</td></tr>
+        <tr><td>Base storage reduction vs RGBA8</td><td id="dcSavings">75%</td></tr>
+      </tbody></table></div>
+    </div></section>` : '';
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.pageH1 || p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(gimpVersionLabel(v))}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by us · ${esc(p.verified.os)}</span>` : ''}${p.verifiedIssue ? `<span class="chip warn">&#9888; GIMP ${esc(p.verifiedIssue.gimp)} · Tested by us · Compatibility issues</span>` : ''}</div></div><div class="det-actions" id="downloads">${communityButtonsHTML}${upstreamButtonsHTML}${p.builtIn ? `<a class="btn btn-primary btn-lg" href="#how-to-use">How to Use ${esc(p.name)}</a><a class="btn btn-secondary" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('external')}Official GIMP documentation</a>` : `<a class="btn ${downloads.length || communityDownloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : (p.dlLabel || 'Get extension')}`}</a>`}${communityTrustHTML}<span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
     ${tocHTML(record)}
     ${evidenceHTML(record)}
     ${installationHTML(p, record?.install)}
+    ${ddsCalcSection}
     ${articlesHTML(record)}
     ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${faqHTML(record)}${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}
