@@ -1,0 +1,144 @@
+{
+  "slug": "pixel-art-scalers",
+  "toc": [
+    { "id": "downloads", "label": "Download v1.1 binaries" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "GIMP 2 vs GIMP 3 compatibility" },
+    { "id": "algorithms", "label": "All 9 scaling algorithms (HQX, xBR, ScaleX)" },
+    { "id": "installHelper", "label": "How to install (Win, Linux & macOS)" },
+    { "id": "gimp3-tip", "label": "How to upscale pixel art crisply in GIMP 3" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v1.1",
+      "gimp": "2.10.12+ (Win 32-bit) / 2.8+ (Linux x64)",
+      "os": "Windows 32-bit, Linux x64, macOS Homebrew",
+      "result": "Official bbbbbr/gimp-plugin-pixel-art-scalers README and v1.1 release provide HQX (2x/3x/4x), xBR (2x/3x/4x) and ScaleX (2x/3x/4x) binaries for GIMP 2. Not ported to GIMP 3.",
+      "source": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/tag/v1.1"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & release details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "Pixel Art Scalers"],
+          ["Developer", "bbbbbr"],
+          ["Latest release", "v1.1 (catalog date December 14, 2019)"],
+          ["Menu location (GIMP 2)", "Filters → Render → Pixel Art Scalers"],
+          ["Supported image modes", "RGB and RGBA only"],
+          ["Windows binary", "Windows_plugin-pixel-art-scalers.exe (481 KB, 32-bit, GIMP 2.10.12+)"],
+          ["Linux binary", "Linux_plugin-pixel-art-scalers (318 KB, x64, GIMP 2.8+)"],
+          ["macOS option", "Homebrew formula: brew install ryan-robeson/gimp/pixel-art-scalers"],
+          ["GIMP 3 compatibility", "Incompatible (GIMP 2 compiled binary)"],
+          ["License", "GPL-3.0"],
+          ["Independent test status", "Not manually tested by us (legacy GIMP 2 binary)"]
+        ]
+      },
+      "links": [
+        { "label": "Release v1.1 (GitHub)", "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/tag/v1.1" },
+        { "label": "Upstream README & source", "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers" },
+        { "label": "GIMP image upscaling guide", "url": "/guides/upscale-images/" },
+        { "label": "Tilemap GB (same author)", "url": "/plugins/tilemap-gb/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "GIMP 2 vs GIMP 3 compatibility",
+      "table": {
+        "headers": ["GIMP version", "Status", "Recommended approach"],
+        "rows": [
+          ["GIMP 2.10.12+", "Supported upstream (Win 32-bit / Linux x64)", "Download v1.1 binary into plug-ins/"],
+          ["GIMP 2.8", "Linux x64 documented upstream", "Download Linux binary"],
+          ["GIMP 3 / 3.2.8", "Incompatible (GIMP 2 binary)", "Use Image → Scale Image (Interpolation: None) or GIMP Upscale (AI)"]
+        ]
+      }
+    },
+    {
+      "id": "algorithms",
+      "heading": "Supported algorithms & options (verified in README)",
+      "table": {
+        "headers": ["Family", "Scale factors", "Character"],
+        "rows": [
+          ["HQX", "hq2x, hq3x, hq4x", "Classic emulator-style smoothing preserving sharp color boundaries"],
+          ["xBR", "xbr2x, xbr3x, xbr4x", "Clean diagonal edge rounding with sharp sprite corners"],
+          ["ScaleX", "scale2x, scale3x, scale4x", "Lightweight pixel-doubling/tripling smoothing without extra colors"]
+        ]
+      },
+      "list": [
+        "Force semi-transparent pixels to fully opaque / transparent (edge aliasing control).",
+        "Suppress colors from alpha-hidden pixels (helps prevent edge discoloration).",
+        "Tiled and transparent temporary border options for seamless tiles and sprite edges.",
+        "Resizable dialog for a larger live preview window."
+      ]
+    },
+    {
+      "id": "gimp3-tip",
+      "heading": "Scaling pixel art crisply in GIMP 3.2 (built-in)",
+      "paragraphs": [
+        "If you just want razor-sharp nearest-neighbor enlargement (keeping every pixel square with zero smoothing) in GIMP 3.2, you don't need any plugin:"
+      ],
+      "ordered": [
+        "Open your sprite in GIMP 3.2 and go to Image → Scale Image….",
+        "Set exact integer multiples (200%, 300%, 400%) for crisp pixel geometry.",
+        "Set Interpolation to None (nearest neighbor) and click Scale."
+      ],
+      "links": [
+        { "label": "GIMP Upscale (Real-ESRGAN AI upscaler, verified on 3.2.8)", "url": "/plugins/gimp-upscale/" },
+        { "label": "GIMP upscaling guide", "url": "/guides/upscale-images/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting Pixel Art Scalers",
+      "table": {
+        "headers": ["Issue", "Cause", "Fix"],
+        "rows": [
+          ["Filter greyed out", "Indexed color mode", "Convert image to RGB (Image → Mode → RGB) — plugin requires RGB/RGBA"],
+          ["Missing in GIMP 3", "Compiled GIMP 2 binary", "Use GIMP 2.10 or built-in Image → Scale Image with Interpolation: None"],
+          ["Discolored halos around transparent sprites", "Hidden RGB values in transparent pixels", "Enable 'Suppress colors from alpha-hidden pixels' option"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "Windows_plugin-pixel-art-scalers.exe (481 KB) or Linux_plugin-pixel-art-scalers (318 KB)",
+    "requirements": "GIMP 2.10.12+ (Windows 32-bit binary) or GIMP 2.8+ (Linux x64 binary). RGB/RGBA images only. Incompatible with GIMP 3.",
+    "downloadNote": "On macOS, upstream documents Homebrew: brew install ryan-robeson/gimp/pixel-art-scalers (then add the installed folder in GIMP preferences).",
+    "prerequisite": {
+      "label": "Download v1.1 binaries from GitHub Releases",
+      "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/tag/v1.1"
+    },
+    "steps": [
+      "Download the matching GIMP 2 binary for Windows or Linux from release v1.1.",
+      "Copy the binary directly into your GIMP 2 plug-ins directory (%APPDATA%\\GIMP\\2.10\\plug-ins\\ on Windows or ~/.config/GIMP/2.10/plug-ins/ on Linux).",
+      "On Linux, mark the binary executable: chmod +x Linux_plugin-pixel-art-scalers",
+      "Restart GIMP 2, ensure your sprite is RGB/RGBA, and launch Filters → Render → Pixel Art Scalers."
+    ],
+    "warning": "Do not install these GIMP 2 binaries into GIMP 3.2 — they target the legacy GIMP 2 plug-in API.",
+    "check": "In GIMP 2.10, open an RGB sprite and look for Filters → Render → Pixel Art Scalers."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & usage",
+      "items": [
+        { "q": "Does Pixel Art Scalers work in GIMP 3?", "a": "No — v1.1 ships compiled GIMP 2 binaries only. On GIMP 3.2, use Image → Scale Image with Interpolation: None for crisp pixel scaling, or GIMP Upscale for AI upscaling." },
+        { "q": "Which scaling algorithms are included?", "a": "HQX (hq2x, hq3x, hq4x), xBR (xbr2x, xbr3x, xbr4x) and ScaleX (scale2x, scale3x, scale4x)." },
+        { "q": "Why is Pixel Art Scalers disabled on my sprite?", "a": "The plugin only works on RGB and RGBA images. Convert indexed images via Image → Mode → RGB first." },
+        { "q": "Where is Pixel Art Scalers in the GIMP menu?", "a": "Filters → Render → Pixel Art Scalers." },
+        { "q": "Is there a macOS install option?", "a": "Upstream README documents Homebrew: brew install ryan-robeson/gimp/pixel-art-scalers." },
+        { "q": "How do I avoid dark fringes on transparent sprites?", "a": "Enable the option to suppress colors from alpha-hidden pixels, and use tiled/transparent temporary borders for seamless edges." }
+      ]
+    }
+  ]
+}

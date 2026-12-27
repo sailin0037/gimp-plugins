@@ -1,0 +1,135 @@
+{
+  "slug": "tilemap-gb",
+  "toc": [
+    { "id": "downloads", "label": "Download v1.3.3 & png2gbtiles CLI" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "formats", "label": "Supported formats & DMG/CGB features" },
+    { "id": "compatibility", "label": "GIMP 2 plugin vs standalone CLI" },
+    { "id": "installHelper", "label": "Installation & palette rules" },
+    { "id": "limitations", "label": "Known upstream limitations" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v1.3.3",
+      "gimp": "2.10.12+ (Win) / 2.8+ (Linux)",
+      "os": "Linux, Windows (GIMP 2 plugin + standalone png2gbtiles CLI)",
+      "result": "Official bbbbbr/gimp-tilemap-gb README and v1.3.3 release provide gimp-file-tilemap.zip (48.8 KB) plus standalone png2gbtiles CLI archives for Windows (395 KB) and Linux (65.9 KB). Supports GBR/GBM import-export and GBDK/ZGB C output.",
+      "source": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & release details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Tool name", "Tilemap GB (+ png2gbtiles standalone CLI)"],
+          ["Developer", "bbbbbr"],
+          ["Latest release", "v1.3.3 (catalog date April 16, 2024)"],
+          ["Target GIMP version", "GIMP 2.10 / 2.8 (plugin incompatible with GIMP 3)"],
+          ["GIMP 3 workflow", "Export PNG from GIMP 3 and run standalone png2gbtiles CLI"],
+          ["Supported tile sizes", "8×8, 8×16, 16×16, 32×32"],
+          ["Supported modes", "GB 2bpp (DMG, 4 colors) & CGB Color (32 colors, 8×4 sub-palettes)"],
+          ["License", "GPL-3.0"],
+          ["Independent test status", "Not manually tested by us (legacy GIMP 2 binary)"]
+        ]
+      },
+      "links": [
+        { "label": "Release v1.3.3 (GitHub)", "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3" },
+        { "label": "Upstream README & source", "url": "https://github.com/bbbbbr/gimp-tilemap-gb" },
+        { "label": "Pixel Art Scalers (same author)", "url": "/plugins/pixel-art-scalers/" },
+        { "label": "DDS texture guide", "url": "/plugins/dds/" }
+      ]
+    },
+    {
+      "id": "formats",
+      "heading": "Supported formats & DMG / CGB features (verified in README)",
+      "table": {
+        "headers": ["Category", "Formats / capabilities"],
+        "rows": [
+          ["Tile Map export", "GBM (Game Boy Map Builder) · C Source (GBDK / ZGB)"],
+          ["Tile Set export", "GBR (Game Boy Tile Designer) · C Source (GBDK / ZGB)"],
+          ["Import", "GBR tilesets and GBM tilemaps"],
+          ["DMG & CGB features", "Tile deduplication · Optional palette remapping / repair"],
+          ["CGB-only features", "Flipped X/Y tile deduplication · Alternate palette deduplication"],
+          ["Settings persistence", "Stored inside native GIMP XCF images as a Parasite"]
+        ]
+      }
+    },
+    {
+      "id": "compatibility",
+      "heading": "GIMP 2 plugin vs standalone png2gbtiles CLI",
+      "table": {
+        "headers": ["Package (v1.3.3)", "Size", "Works with GIMP 3?"],
+        "rows": [
+          ["gimp-file-tilemap.zip", "48.8 KB", "No (GIMP 2 Linux plugin binary)"],
+          ["png2gbtiles-windows.zip", "395 KB", "Yes — standalone CLI (export PNG from GIMP 3)"],
+          ["png2gbtiles-linux.zip", "65.9 KB", "Yes — standalone CLI (export PNG from GIMP 3)"]
+        ]
+      },
+      "callout": "Upstream explicitly notes this plugin is 'functional, but not polished'. On GIMP 3.2, export your indexed map as PNG and convert it via the standalone png2gbtiles CLI."
+    },
+    {
+      "id": "limitations",
+      "heading": "Usage rules & known upstream limitations",
+      "list": [
+        "Image must be Indexed color (max 4 colors for DMG, or 32 colors across 8 consecutive 4-color sub-palettes for CGB) unless palette repair/ignore flags are enabled.",
+        "Work on an 8×8 grid with image dimensions evenly divisible by the chosen tile size (8×8, 8×16, 16×16, or 32×32).",
+        "GBMB Export only populates the Export Location Format if it was present on an earlier Import.",
+        "Unused tiles from an imported GBTD/GBMB map are discarded on re-export.",
+        "Tileset ordering can shift on re-export (based on first encounter scanning left-to-right, top-to-bottom)."
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting Tilemap GB",
+      "table": {
+        "headers": ["Problem", "Cause", "Fix"],
+        "rows": [
+          ["Export fails with palette error", "RGB image or >4 colors inside one CGB tile", "Convert to Indexed mode (4 colors DMG / 8×4 sub-palettes CGB) or enable Ignore/Repair Palette Errors"],
+          ["Linux plugin does not load", "Missing executable flag", "Run chmod +x file-tilemap inside your GIMP 2 plug-ins folder"],
+          ["Plugin won't load in GIMP 3", "Legacy GIMP 2 binary", "Export PNG from GIMP 3 and run png2gbtiles standalone CLI"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Export & formats category", "url": "/categories/export/" },
+        { "label": "Export Layers guide", "url": "/plugins/export-layers/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "gimp-file-tilemap.zip (48.8 KB) or standalone png2gbtiles CLI (v1.3.3)",
+    "requirements": "GIMP 2.10.12+ (Win) / GIMP 2.8+ (Linux) for the plugin. Standalone png2gbtiles CLI runs independently of GIMP version.",
+    "downloadNote": "For GIMP 3.2 workflows, download png2gbtiles-windows.zip (395 KB) or png2gbtiles-linux.zip (65.9 KB) and feed it PNG exports.",
+    "prerequisite": {
+      "label": "Tilemap GB v1.3.3 release page (GitHub)",
+      "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3"
+    },
+    "steps": [
+      "On GIMP 2 Linux: download gimp-file-tilemap.zip, extract file-tilemap into ~/.config/GIMP/2.10/plug-ins/, and run chmod +x file-tilemap.",
+      "On GIMP 2 Windows: check the Windows binary link in the upstream README (targets GIMP 2.10.12+).",
+      "On GIMP 3 (any OS): skip the plugin binary, export indexed PNG maps, and run png2gbtiles from the command line."
+    ],
+    "warning": "Source images must be Indexed color and evenly divisible by your chosen tile size (8×8, 8×16, 16×16, or 32×32).",
+    "check": "In GIMP 2, open an indexed map and import/export a .gbr or .gbm file — export settings persist inside saved .xcf files as a Parasite."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & usage",
+      "items": [
+        { "q": "Does Tilemap GB work in GIMP 3?", "a": "The GIMP plugin binary targets GIMP 2 only. For GIMP 3, export your indexed map as PNG and use the standalone png2gbtiles CLI tool from the same v1.3.3 release." },
+        { "q": "What formats can Tilemap GB import and export?", "a": "Imports GBR (GBTD) and GBM (GBMB); exports GBR, GBM and C source files for GBDK / ZGB." },
+        { "q": "Does it support Game Boy Color (CGB)?", "a": "Yes — including 32-color palettes (8 consecutive 4-color sub-palettes), flipped X/Y tile deduplication and alternate-palette deduplication." },
+        { "q": "What tile sizes are supported?", "a": "8×8, 8×16, 16×16 and 32×32 pixels." },
+        { "q": "Why does export fail on my tilemap image?", "a": "The image must be Indexed color (not RGB), evenly divisible by the tile size, and stay within 4 colors per tile (unless Ignore/Repair Palette Errors is enabled)." },
+        { "q": "Does it remember export settings between sessions?", "a": "Yes — Tile & Map Export settings are stored inside saved native GIMP XCF files as a Parasite." }
+      ]
+    }
+  ]
+}

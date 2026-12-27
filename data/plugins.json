@@ -844,35 +844,53 @@
     "lic": "GPL-2.0-or-later",
     "url": "https://github.com/akkana/gimp-plugins",
     "dlUrl": "https://www.shallowsky.com/software/gimp/",
-    "dlLabel": "Direct official file",
+    "dlLabel": "Browse official scripts",
     "tags": [
       "scripts",
       "arrows",
-      "automation"
+      "automation",
+      "panorama",
+      "saver"
     ],
-    "desc": "Practical scripts for arrows, labels, layer tricks and workflow automation — actively maintained.",
-    "about": "Akkana Peck's collection includes utilities for drawing arrows, labeling images and manipulating layers. Each tool runs independently, so you can install just the one you need.",
+    "desc": "Download Akkana Peck's free GIMP 3 plugins, including Arrow Designer, Saver, Pandora, Wallpaper and BlobiPy. Learn Python plug-in folder setup and troubleshooting.",
+    "about": "Akkana's GIMP Scripts is a free, open-source collection of Python plug-ins and Script-Fu utilities by Akkana Peck (author of Beginning GIMP). Five Python plug-ins are ported to the GIMP 3 API under gimp3/ — Arrow Designer, Saver, Pandora, Wallpaper and BlobiPy — while older Python 2 and Script-Fu (.scm) utilities remain under gimp2/. Each plug-in installs independently so you only copy the ones you need.",
     "feat": [
-      "Practical arrows, labels and layer tricks",
-      "Readable code you can learn from",
-      "Several scripts already on Python 3"
+      "5 GIMP 3 Python ports: Arrow Designer, Saver, Pandora, Wallpaper and BlobiPy",
+      "Legacy gimp2/ archive includes Arc Layer, Change Font, Export Scaled, gimplabels and more",
+      "Independent single-file installs with exact menu paths documented from source"
     ],
-    "note": "Use the gimp3 directory for ported Python tools and gimp2 for the classic API. Check the individual script before installing it. For GIMP 3, put each entry point in a folder with the same base name.",
+    "note": "Use gimp3/ for the 5 GIMP 3 Python ports (arrowdesigner.py, saver.py, pandora.py, wallpaper.py, blobi.py). Each must live inside its own matching subfolder (e.g. plug-ins/arrowdesigner/arrowdesigner.py), and Linux/macOS users must run chmod +x on the .py file. Older gimp2/ scripts use Python 2 or untested Script-Fu. Independent GIMP 3.2.8 testing is pending.",
     "related": [
       "ofnuts",
-      "pandora"
+      "pandora",
+      "stroke-arrows",
+      "gegl-effects"
     ],
     "sources": [
       {
-        "label": "Author installation and version notes",
+        "label": "Author installation and version notes (README)",
         "url": "https://github.com/akkana/gimp-plugins#readme",
         "versions": [
           "3.x"
         ]
+      },
+      {
+        "label": "GIMP 3 ported plug-ins directory (gimp3/)",
+        "url": "https://github.com/akkana/gimp-plugins/tree/master/gimp3"
+      },
+      {
+        "label": "Shallowsky GIMP software guide",
+        "url": "https://www.shallowsky.com/software/gimp/"
       }
     ],
-    "status3": "Ported scripts only",
-    "status210": "Check each GIMP 2 script"
+    "updated": "2026-12-27",
+    "status3": "Selected GIMP 3 ports (5 plug-ins; 3.2.8 testing pending)",
+    "status210": "Legacy Python 2 & Script-Fu in gimp2/",
+    "pageTitle": "Akkana's GIMP Plugins – Download Free Scripts for GIMP 3",
+    "pageH1": "Akkana's GIMP Scripts and Python Plugins",
+    "cardDescription": "Five GIMP 3 Python ports (Arrow Designer, Saver, Pandora, Wallpaper, BlobiPy) plus legacy gimp2/ utilities by Akkana Peck.",
+    "cardActionLabel": "Browse Scripts & Guide",
+    "cardActionHref": "/plugins/akkana/"
   },
   {
     "id": "fx-foundry",
@@ -1106,14 +1124,14 @@
       "painting",
       "presets"
     ],
-    "desc": "Ramon Miranda’s GIMP 2.8 painting pack bundles brushes and tool presets. Learn how to try individual brushes in newer GIMP releases.",
-    "about": "GIMP Paint Studio bundles brushes and presets for digital illustration. Try a textured brush for a pencil sketch, then switch presets to build up color with a different stroke.",
+    "desc": "Ramon Miranda's GIMP 2.8 painting pack bundles natural-media brushes and tool presets. Learn how to load individual .gbr/.gih brushes in GIMP 2.10 and 3.2.",
+    "about": "GIMP Paint Studio (GPS) by Spanish illustrator Ramon Miranda is a classic GPL-2.0 painting resource pack originally built for GIMP 2.8. It bundles natural-media brush tips (.gbr, .gih) alongside legacy tool presets and configuration files. Because GIMP 2.10 and 3.2 changed tool preset formats, only the individual brush files are recommended for copying into newer profiles — or consider Krita for active painting presets maintained by Ramon Miranda.",
     "feat": [
-      "Brushes, presets and configs for painters",
-      "Natural-media brush shapes and textures",
-      "Manual install into GIMP user folders"
+      "Natural-media brush tips (.gbr / .gih) for sketching, inking and painting",
+      "Designed for GIMP 2.8 (legacy all-in-one config and tool presets)",
+      "Individual brushes remain usable manually in GIMP 2.10 and GIMP 3"
     ],
-    "note": "The artist identifies this pack as a GIMP 2.8 resource. To try individual brushes in GIMP 2.10 or 3, unpack the archive and copy the .gbr or .gih files to the writable folder in Preferences → Folders → Brushes. Open Windows → Dockable Dialogs → Brushes and select Refresh Brushes. Keep the archive’s tool presets and configuration files separate from your current profile. For a GIMP 2.8 profile, confirm its brush directory under Preferences before copying files.",
+    "note": "The artist identifies GIMP Paint Studio as a GIMP 2.8 resource. To try individual brushes in GIMP 2.10 or 3.2, extract the archive and copy only the .gbr or .gih files into the writable folder listed under Edit → Preferences → Folders → Brushes, then refresh Brushes. Keep legacy tool presets and config files separate from your modern GIMP profile.",
     "sources": [
       {
         "label": "Artist version requirements",
@@ -1125,8 +1143,17 @@
     ],
     "related": [
       "photogimp",
-      "gegl-effects"
-    ]
+      "gegl-effects",
+      "mesh-warp"
+    ],
+    "updated": "2026-12-27",
+    "status3": "Legacy 2.8 pack (extract .gbr/.gih brushes only)",
+    "status210": "Legacy 2.8 pack (extract .gbr/.gih brushes only)",
+    "pageTitle": "GIMP Paint Studio (GPS) – Brushes Download & GIMP 3 / 2.10 Install Guide",
+    "pageH1": "GIMP Paint Studio (GPS) – Classic Painting Brushes & GIMP 3 Guide",
+    "cardDescription": "Ramon Miranda's classic GIMP 2.8 painting brush pack. Learn how to extract .gbr/.gih brushes safely into GIMP 2.10 and 3.2.",
+    "cardActionLabel": "View Brush Guide",
+    "cardActionHref": "/plugins/paint-studio/"
   },
   {
     "id": "batcher",
@@ -1678,18 +1705,21 @@
     "lic": "GPL-2.0-or-later",
     "url": "https://github.com/akkana/gimp-plugins/blob/master/gimp3/pandora.py",
     "dlUrl": "https://www.shallowsky.com/software/pandora/",
-    "dlLabel": "Direct official file",
+    "dlLabel": "Official Pandora guide",
     "tags": [
       "panorama",
-      "stitching"
+      "stitching",
+      "layers",
+      "masks"
     ],
-    "desc": "Arrange overlapping photos as layers for manual panorama stitching.",
-    "about": "Pandora arranges overlapping photographs on a larger canvas and adds masks along the seams. Align the layers by hand, then paint on the masks to blend visible joins.",
+    "desc": "Stitch overlapping photos into panoramas inside GIMP 3 using layers and fading masks. Ported to Python 3 by Akkana Peck (separate Script-Fu for GIMP 2).",
+    "about": "Pandora by Akkana Peck arranges overlapping photographs (opened as layers) onto a wider canvas with configurable overlap percent (0–100%, default 50%), stacking order and optional fading layer masks. It automates initial panorama layout and seam masks so you can align layers by hand and touch up masks — without automatic feature matching. A Python 3 port (pandora.py) lives in gimp3/; GIMP 2 uses pandora-combine-0.9.3.scm.",
     "feat": [
-      "Layer positioning",
-      "Overlap and layer masks"
+      "Python 3 port for GIMP 3 (Filters → Combine → Pandora panorama...)",
+      "Configurable overlap %, rightmost-on-top order and fading layer masks",
+      "Separate legacy pandora-combine-0.9.3.scm Script-Fu for GIMP 2"
     ],
-    "note": "For GIMP 3, put pandora.py inside plug-ins/pandora/ and make the file executable on Linux or macOS. Restart GIMP, then choose Filters ? Combine ? Pandora panorama. The separate GIMP 2 edition uses pandora-combine-0.9.3.scm in the scripts folder.",
+    "note": "For GIMP 3, put pandora.py inside plug-ins/pandora/ and run chmod +x pandora.py on Linux or macOS. Restart GIMP, then open Filters → Combine → Pandora panorama…. For GIMP 2, place pandora-combine-0.9.3.scm in your scripts/ folder. Independent GIMP 3.2.8 testing is pending.",
     "sources": [
       {
         "url": "https://www.shallowsky.com/software/pandora/",
@@ -1697,14 +1727,26 @@
         "versions": [
           "3.x"
         ]
+      },
+      {
+        "url": "https://github.com/akkana/gimp-plugins/blob/master/gimp3/pandora.py",
+        "label": "GIMP 3 Python source (pandora.py)"
       }
     ],
     "related": [
+      "akkana",
       "lensfun",
-      "akkana"
+      "mesh-warp"
     ],
     "pythonFolder": "pandora",
-    "status210": "Unverified for 2.10"
+    "updated": "2026-12-27",
+    "status3": "Ported to Python 3 (3.2.8 testing pending)",
+    "status210": "Legacy Script-Fu (pandora-combine-0.9.3.scm)",
+    "pageTitle": "Pandora GIMP Plugin – Panorama Stitching Guide for GIMP 3 & 2",
+    "pageH1": "Pandora for GIMP – Manual Panorama Stitching with Layers & Masks",
+    "cardDescription": "Arrange overlapping photos as layers with fading masks for manual panorama stitching. Python 3 port for GIMP 3; Script-Fu for GIMP 2.",
+    "cardActionLabel": "View Panorama Guide",
+    "cardActionHref": "/plugins/pandora/"
   },
   {
     "id": "smart-objects",
@@ -2156,16 +2198,20 @@
     "tags": [
       "pixel-art",
       "scaling",
-      "sprites"
+      "sprites",
+      "hqx",
+      "xbr"
     ],
-    "desc": "Enlarge pixel art using hqx, xBR and ScaleX algorithms.",
-    "about": "This plug-in adds scaling algorithms designed for hard edges and limited palettes. Try several on a small sprite and compare corners and outlines.",
+    "desc": "Enlarge pixel art and game sprites in GIMP 2 using HQX, xBR and ScaleX (2x/3x/4x) without blurring. Includes v1.1 downloads and GIMP 3 alternatives.",
+    "about": "Pixel Art Scalers by bbbbbr is a native GIMP 2 plugin implementing HQX (hq2x/3x/4x), xBR (xbr2x/3x/4x) and ScaleX (scale2x/3x/4x) algorithms designed to preserve sharp sprite edges and limited palettes. It operates on RGB and RGBA images with alpha/edge-aliasing and tiled border options. Release v1.1 provides Linux x64 and Windows 32-bit binaries targeting GIMP 2.10 / 2.8 (incompatible with GIMP 3).",
     "feat": [
-      "Pixel-aware scaling algorithms",
-      "Native GIMP filter"
+      "9 algorithms: HQX (2x/3x/4x), xBR (2x/3x/4x) and ScaleX (2x/3x/4x)",
+      "Alpha edge-aliasing, hidden-color suppression and tiled border options",
+      "Prebuilt Linux x64 (318 KB) and Windows 32-bit (481 KB) GIMP 2 binaries"
     ],
-    "note": "Copy the binary to the GIMP 2 plug-ins folder and restart. The packaged Windows build is 32-bit and targets GIMP 2.10.12 or newer. Linux has an x64 build and the README describes an optional Homebrew build for macOS. Look under Filters > Render > Pixel Art Scalers.",
+    "note": "Copy plugin-pixel-art-scalers (or .exe) to your GIMP 2 plug-ins folder and restart GIMP, then open Filters → Render → Pixel Art Scalers. The Windows v1.1 build is 32-bit targeting GIMP 2.10.12+; Linux is x64 for GIMP 2.8+. macOS uses a Homebrew formula (brew install ryan-robeson/gimp/pixel-art-scalers). Incompatible with GIMP 3.",
     "related": [
+      "tilemap-gb",
       "gimp-upscale",
       "mesh-warp"
     ],
@@ -2179,21 +2225,29 @@
         ]
       },
       {
-        "label": "Release files",
+        "label": "Release v1.1 binaries",
         "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/tag/v1.1"
       }
     ],
     "binaryUrl": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/download/v1.1/Windows_plugin-pixel-art-scalers.exe",
     "releaseAssets": [
       {
-        "label": "Download Windows executable",
+        "label": "Download Windows 32-bit EXE (481 KB)",
         "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/download/v1.1/Windows_plugin-pixel-art-scalers.exe"
       },
       {
-        "label": "Download Linux executable",
+        "label": "Download Linux x64 binary (318 KB)",
         "url": "https://github.com/bbbbbr/gimp-plugin-pixel-art-scalers/releases/download/v1.1/Linux_plugin-pixel-art-scalers"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Incompatible — GIMP 2 binary (use Nearest Neighbor or AI Upscale)",
+    "status210": "Documented upstream (v1.1 binary)",
+    "pageTitle": "GIMP Pixel Art Scalers – HQX, xBR & ScaleX Download (GIMP 2 & 3 Guide)",
+    "pageH1": "Pixel Art Scalers for GIMP – HQX, xBR & ScaleX Sprite Scaling",
+    "cardDescription": "Upscale retro sprites and pixel art using HQX, xBR and ScaleX (2x/3x/4x) in GIMP 2, plus crisp Nearest Neighbor scaling tips for GIMP 3.",
+    "cardActionLabel": "View Downloads & Guide",
+    "cardActionHref": "/plugins/pixel-art-scalers/"
   },
   {
     "id": "tilemap-gb",
@@ -2221,18 +2275,22 @@
     "tags": [
       "game-boy",
       "tilemaps",
-      "tilesets"
+      "tilesets",
+      "gbdk",
+      "sprites"
     ],
-    "desc": "Import and export Game Boy tilemaps and tilesets from GIMP.",
-    "about": "Tilemap GB lets you lay out a Game Boy map as an image and export assets for a game project. Use it to exchange maps and tilesets with Game Boy Map Builder tools or to produce C data for GBDK.",
+    "desc": "Import and export Game Boy / Game Boy Color tilemaps & tilesets (.gbr, .gbm, GBDK C) from GIMP 2. Includes v1.3.3 downloads and png2gbtiles CLI info.",
+    "about": "Tilemap GB by bbbbbr is a GIMP 2 plugin and companion CLI tool (png2gbtiles) for Game Boy (DMG) and Game Boy Color (CGB) homebrew development. It imports and exports GBTD (.gbr) tilesets, GBMB (.gbm) tilemaps and GBDK/ZGB C source files, with tile deduplication, CGB flipped-tile and alternate-palette dedup, and persistent XCF parasite export settings. Release v1.3.3 targets GIMP 2.10 / 2.8 (incompatible with GIMP 3).",
     "feat": [
-      "GBM tilemap and GBR tileset support",
-      "GBDK C export"
+      "Import/export .gbr (GBTD), .gbm (GBMB) and GBDK/ZGB C source files",
+      "DMG & CGB tile deduplication (incl. flipped X/Y & alternate palettes)",
+      "Companion standalone png2gbtiles CLI works independently of GIMP version"
     ],
-    "note": "For Linux, extract the file-tilemap binary from the ZIP into the GIMP 2 plug-ins folder and make it executable. For Windows, use the separate upstream build linked in the README for GIMP 2.10.12 or newer. The png2gbtiles downloads are standalone tools.",
+    "note": "For Linux, extract file-tilemap from gimp-file-tilemap.zip (48.8 KB) into your GIMP 2 plug-ins folder and mark it executable. Windows binaries in the README target GIMP 2.10.12+. Images must be indexed color (4 colors DMG / 32 colors CGB across 8 sub-palettes) on 8×8, 8×16, 16×16 or 32×32 grids. On GIMP 3, use the standalone png2gbtiles CLI.",
     "related": [
+      "pixel-art-scalers",
       "dds",
-      "pixel-art-scalers"
+      "export-layers"
     ],
     "sources": [
       {
@@ -2244,17 +2302,33 @@
         ]
       },
       {
-        "label": "Release files",
+        "label": "Release v1.3.3 assets",
         "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3"
       }
     ],
     "releaseAssets": [
       {
-        "label": "Download Linux ZIP",
+        "label": "Download GIMP 2 Linux ZIP (48.8 KB)",
         "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip"
+      },
+      {
+        "label": "Download png2gbtiles CLI Windows (395 KB)",
+        "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/png2gbtiles-windows.zip"
+      },
+      {
+        "label": "Download png2gbtiles CLI Linux (65.9 KB)",
+        "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/png2gbtiles-linux.zip"
       }
     ],
-    "binaryUrl": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip"
+    "binaryUrl": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip",
+    "updated": "2026-12-27",
+    "status3": "Incompatible — use standalone png2gbtiles CLI",
+    "status210": "Documented upstream (v1.3.3)",
+    "pageTitle": "Tilemap GB for GIMP – Game Boy Tileset & Tilemap Exporter (GBDK / GBMB)",
+    "pageH1": "Tilemap GB – Game Boy & CGB Tilemap Exporter for GIMP 2 (+ CLI for GIMP 3)",
+    "cardDescription": "Export Game Boy / CGB tilemaps & tilesets (.gbr, .gbm, GBDK C) from GIMP 2, or use standalone png2gbtiles CLI alongside GIMP 3.",
+    "cardActionLabel": "View Downloads & Guide",
+    "cardActionHref": "/plugins/tilemap-gb/"
   },
   {
     "id": "gimp-ml",

@@ -1,0 +1,265 @@
+{
+  "slug": "akkana",
+  "toc": [
+    { "id": "downloads", "label": "Download Akkana's GIMP plugins" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "Which Akkana plugins work with GIMP 3?" },
+    { "id": "gimp3-plugins", "label": "The 5 GIMP 3 Python plugins (menu paths & details)" },
+    { "id": "wallpaper-presets", "label": "Wallpaper.py resolution presets (verified)" },
+    { "id": "legacy-scripts", "label": "Legacy gimp2/ Python 2 & Script-Fu files" },
+    { "id": "installHelper", "label": "How to install in GIMP 3" },
+    { "id": "python-vs-scriptfu", "label": "Python plugins vs Script-Fu" },
+    { "id": "troubleshooting", "label": "Troubleshooting missing plugins" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "master branch (gimp3/)",
+      "gimp": "3.0 / 2.99 API",
+      "os": "Windows, Linux, macOS (Python 3)",
+      "result": "Official akkana/gimp-plugins README and gimp3/ directory list 5 ported Python 3 plug-ins (arrowdesigner.py, blobi.py, pandora.py, saver.py, wallpaper.py). Each requires its own matching plug-ins/<name>/ subfolder and chmod +x on Unix. Independent GIMP 3.2.8 testing is pending.",
+      "source": "https://github.com/akkana/gimp-plugins/tree/master/gimp3"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & collection overview",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Developer", "Akkana Peck (author of Beginning GIMP)"],
+          ["Price / License", "Free & Open Source · GPL-2.0-or-later (blobi.py header notes GPL-3.0-or-later)"],
+          ["Plugin formats", "Python (.py) and Script-Fu (.scm)"],
+          ["GIMP 3 ported plug-ins", "5 (Arrow Designer, Saver, Pandora, Wallpaper, BlobiPy)"],
+          ["GIMP 3.2.8 verification", "Pending independent testing (upstream gimp3/ README targets 2.99/3.0 API)"],
+          ["Legacy collection", "Separate gimp2/ folder (Python 2 + untested .scm scripts)"],
+          ["Installation method", "Manual subfolder copy per plug-in"],
+          ["Internet / account required", "No (runs locally after download)"],
+          ["Repository", "github.com/akkana/gimp-plugins"]
+        ]
+      },
+      "callout": "Always grab individual plug-ins from the gimp3/ folder for GIMP 3. Legacy Python 2 scripts in gimp2/ will fail to load in GIMP 3.",
+      "links": [
+        { "label": "Browse GIMP 3 plug-ins (gimp3/)", "url": "https://github.com/akkana/gimp-plugins/tree/master/gimp3" },
+        { "label": "Browse legacy plug-ins (gimp2/)", "url": "https://github.com/akkana/gimp-plugins/tree/master/gimp2" },
+        { "label": "Download full repository ZIP (master)", "url": "https://github.com/akkana/gimp-plugins/archive/refs/heads/master.zip" },
+        { "label": "Developer's GIMP software page", "url": "https://www.shallowsky.com/software/gimp/" },
+        { "label": "Report an issue on GitHub", "url": "https://github.com/akkana/gimp-plugins/issues" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "Which Akkana plugins work with GIMP 3?",
+      "paragraphs": [
+        "Per the official akkana/gimp-plugins README, five Python plug-ins have been migrated to the GIMP 3 API inside gimp3/. All remaining Python 2 scripts and Script-Fu (.scm) files live in gimp2/ and have not been ported or verified for GIMP 3."
+      ],
+      "table": {
+        "headers": ["Plugin", "File", "GIMP 3 status", "Exact GIMP 3 menu location"],
+        "rows": [
+          ["Arrow Designer", "arrowdesigner.py", "Ported (gimp3/)", "Filters → Render → Arrow Designer"],
+          ["Saver", "saver.py", "Ported (gimp3/)", "File → Saver and File → Saver As"],
+          ["Pandora", "pandora.py", "Ported (gimp3/)", "Filters → Combine → Pandora panorama..."],
+          ["Wallpaper", "wallpaper.py", "Ported (gimp3/)", "Image → Selection to Wallpaper"],
+          ["BlobiPy (Blobi)", "blobi.py", "Ported (gimp3/)", "Filters → Light and Shadow → BlobiPy..."],
+          ["Arc Layer", "arclayer.py / .scm", "Legacy (gimp2/)", "Unported Python 2 / Script-Fu"],
+          ["Change Font", "changefont.py", "Legacy (gimp2/)", "Unported Python 2"],
+          ["Export Scaled", "export-scaled.py", "Legacy (gimp2/)", "Unported Python 2"],
+          ["Export All", "export-all.py", "Legacy (gimp2/)", "Unported Python 2 skeleton"]
+        ]
+      }
+    },
+    {
+      "id": "gimp3-plugins",
+      "heading": "The 5 GIMP 3 Python plugins explained",
+      "subsections": [
+        {
+          "heading": "Arrow Designer (arrowdesigner.py) — draw arrows on a new layer",
+          "paragraphs": [
+            "Menu: Filters → Render → Arrow Designer. Creates an arrow on a separate layer using a rectangular selection as its guide, ideal for annotated screenshots, tutorials and documentation. Also compare with Stroke Arrows in our directory."
+          ],
+          "ordered": [
+            "Open an image or screenshot and draw a Rectangle Select region where you want the arrow.",
+            "Run Filters → Render → Arrow Designer.",
+            "Adjust the arrow options, confirm, and move the generated arrow layer if needed."
+          ],
+          "links": [
+            { "label": "Stroke Arrows for GIMP", "url": "/plugins/stroke-arrows/" }
+          ]
+        },
+        {
+          "heading": "Saver (saver.py) — save XCF and export scaled copies together",
+          "paragraphs": [
+            "Menu: File → Saver and File → Saver As (placed inside File → [Save]). Designed to let you bind Ctrl+S / Ctrl+Shift+S to one plug-in that saves XCF projects, exports alternate formats automatically, and remembers scaled-copy settings."
+          ],
+          "links": [
+            { "label": "Official Saver documentation (Shallowsky)", "url": "https://www.shallowsky.com/software/gimp-save/" }
+          ]
+        },
+        {
+          "heading": "Pandora (pandora.py) — manual panorama layout & seam masks",
+          "paragraphs": [
+            "Menu: Filters → Combine → Pandora panorama.... Loads overlapping photos (already opened as layers) onto a wider canvas with configurable overlap (0–100%, default 50%), layer order and optional fading layer masks. Pandora does not auto-detect matching features — you align layers manually and refine masks."
+          ],
+          "links": [
+            { "label": "Complete Pandora panorama guide", "url": "/plugins/pandora/" }
+          ]
+        },
+        {
+          "heading": "Wallpaper (wallpaper.py) — crop & scale selections to screen presets",
+          "paragraphs": [
+            "Menu: Image → Selection to Wallpaper. Copies your selection into a new image, scales it to the closest aspect-ratio preset, and saves it to ~/Images/Backgrounds/<width>/ (editable inside the script)."
+          ]
+        },
+        {
+          "heading": "BlobiPy / Blobi (blobi.py) — raised 3D text & shape effect",
+          "paragraphs": [
+            "Menu: Filters → Light and Shadow → BlobiPy.... Creates a rounded, blobby 3D drop-shadow/bevel look using Blur (0–50, default 7.0) and Shadow color (default black). For richer layered outlines, bevels and glows, also check GEGL Effects."
+          ],
+          "links": [
+            { "label": "GEGL Effects (verified on GIMP 3.2.8)", "url": "/plugins/gegl-effects/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wallpaper-presets",
+      "heading": "Wallpaper.py resolution presets (verified from source)",
+      "paragraphs": [
+        "Inspecting gimp3/wallpaper.py directly shows 4 presets enabled by default in common_resolutions and 7 additional sizes commented out so you can toggle the ones matching your screens:"
+      ],
+      "table": {
+        "headers": ["Resolution", "Aspect ratio", "Default status in gimp3/wallpaper.py"],
+        "rows": [
+          ["1920 × 1200", "16:10", "Enabled by default"],
+          ["1920 × 1080", "16:9", "Enabled by default"],
+          ["1680 × 1050", "16:10", "Enabled by default"],
+          ["1080 × 2400", "9:20 (Pixel 6a)", "Enabled by default"],
+          ["1366 × 768", "~16:9", "Commented out (edit script to enable)"],
+          ["1600 × 1200", "4:3", "Commented out"],
+          ["1280 × 1024", "5:4", "Commented out"],
+          ["1024 × 768", "4:3", "Commented out"],
+          ["1039 × 697", "~3:2", "Commented out"],
+          ["1080 × 1920", "9:16 (Galaxy S5)", "Commented out"],
+          ["1080 × 2220", "~9:18.5 (Pixel 3a)", "Commented out"]
+        ]
+      }
+    },
+    {
+      "id": "legacy-scripts",
+      "heading": "Legacy gimp2/ Python 2 & Script-Fu files (unported)",
+      "paragraphs": [
+        "None of the older Python 2 plug-ins or Script-Fu (.scm) files in gimp2/ have been ported to GIMP 3 yet. Note that gimp3/ also includes a helper file gimphelpers.py, while the five ported plug-ins run standalone without importing it."
+      ],
+      "table": {
+        "headers": ["File", "Type", "Purpose"],
+        "rows": [
+          ["arclayer.py / arclayer.scm", "Python 2 / Script-Fu", "Bend a layer (e.g. text) into a circular arc"],
+          ["changefont.py", "Python 2", "Change font face and size across all text layers"],
+          ["export-scaled.py", "Python 2", "Export a scaled copy remembering name & scale"],
+          ["export-all.py", "Python 2", "Skeleton dialog to export all open images"],
+          ["fibonacci.scm", "Script-Fu", "Draw a Fibonacci golden-ratio spiral and boxes"],
+          ["gimplabels/", "Script-Fu", "Label and business-card page templates (from gLabels)"],
+          ["pandora-combine.scm", "Script-Fu", "Legacy GIMP 2 version of Pandora panorama"],
+          ["stack.scm", "Script-Fu", "Average-blend all layers with 1/N opacity"],
+          ["life.py", "Python 2", "Conway's Game of Life demo animation"],
+          ["migrate-gimp-presets.py", "Python 2", "Migrate GIMP 2.6 tool presets to 2.8"],
+          ["pyui.py / sf-helloworld.scm", "Python 2 / Script-Fu", "Developer UI and Script-Fu demo scripts"]
+        ]
+      },
+      "links": [
+        { "label": "Arc Layer documentation (Shallowsky)", "url": "https://www.shallowsky.com/software/arclayer/" },
+        { "label": "gimplabels documentation (Shallowsky)", "url": "https://www.shallowsky.com/software/gimplabels/" },
+        { "label": "Batcher for GIMP 3 (batch export alternative)", "url": "/plugins/batcher/" },
+        { "label": "Export Layers guide", "url": "/plugins/export-layers/" }
+      ]
+    },
+    {
+      "id": "python-vs-scriptfu",
+      "heading": "Python plugins vs Script-Fu in GIMP 3",
+      "table": {
+        "headers": ["Feature", "Python plug-ins (.py)", "Script-Fu (.scm)"],
+        "rows": [
+          ["Language", "Python 3 (PyGObject / GI bindings)", "Scheme (Script-Fu)"],
+          ["Folder location", "plug-ins/<name>/<name>.py", "scripts/ (traditional) or plug-ins/ (v3 scripts)"],
+          ["Unix execute bit", "Required (chmod +x filename.py)", "Depends on installation mode"],
+          ["Status in akkana/gimp-plugins", "5 ported in gimp3/", "None tested/ported for GIMP 3 yet"]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting missing Akkana plugins in GIMP 3",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["Plug-in missing after restart", "Wrong folder depth or gimp2/ copy", "Put the gimp3/ file inside plug-ins/<name>/<name>.py (one folder per plug-in)"],
+          ["No 'Akkana' menu found", "Each plug-in registers separately", "Check File, Image and Filters menus, or press / to search by plug-in name"],
+          ["Saved as .py.txt or HTML page", "GitHub web page saved instead of raw file", "Download raw .py from GitHub or extract from the master ZIP"],
+          ["Permission denied on Linux/macOS", "Missing executable flag", "Run chmod +x <name>.py inside its plug-ins/<name>/ subfolder"],
+          ["Python syntax / import error", "Downloaded legacy Python 2 script from gimp2/", "Only use scripts from gimp3/ in GIMP 3"],
+          ["Arrow Designer disabled / greyed out", "No active image or selection", "Open an image and draw a rectangular selection first"],
+          ["API mismatch in newer GIMP 3.2", "gimp3/ README notes 2.99/3.0 API target", "Report issues at github.com/akkana/gimp-plugins/issues"]
+        ]
+      },
+      "links": [
+        { "label": "How to fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "GIMP installation guides", "url": "/install/" },
+        { "label": "Ofnuts Python plug-in collection", "url": "/plugins/ofnuts/" },
+        { "label": "Scripting & automation category", "url": "/categories/script/" },
+        { "label": "How we test plugins", "url": "/how-we-test/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "Individual .py files from github.com/akkana/gimp-plugins/tree/master/gimp3",
+    "requirements": "Python 3 (bundled with standard GIMP 3 installers). Requires matching subfolder per plug-in and executable permission on Linux/macOS.",
+    "downloadNote": "Do NOT download the GitHub HTML viewer page — download raw .py files or extract from master.zip. Pick gimp3/ for GIMP 3 and gimp2/ for GIMP 2.10.",
+    "prerequisite": {
+      "label": "Browse official gimp3/ plug-ins on GitHub",
+      "url": "https://github.com/akkana/gimp-plugins/tree/master/gimp3"
+    },
+    "steps": [
+      "Open https://github.com/akkana/gimp-plugins/tree/master/gimp3 and download the raw .py file for the plug-in(s) you want (or extract master.zip).",
+      "Locate your active plug-ins folder in GIMP via Edit → Preferences → Folders → Plug-ins.",
+      "Create one subfolder per plug-in matching the filename without .py (e.g. arrowdesigner/arrowdesigner.py).",
+      "On Linux and macOS only, mark each .py file executable: chmod +x arrowdesigner.py",
+      "Restart GIMP completely, open an image, and find each command in its menu (or press / to search)."
+    ],
+    "sections": [
+      {
+        "heading": "Correct GIMP 3 folder layout (one folder per plug-in)",
+        "tree": "plug-ins/\n├── arrowdesigner/\n│   └── arrowdesigner.py   (Filters → Render → Arrow Designer)\n├── saver/\n│   └── saver.py           (File → Saver / Saver As)\n├── pandora/\n│   └── pandora.py         (Filters → Combine → Pandora panorama...)\n├── wallpaper/\n│   └── wallpaper.py       (Image → Selection to Wallpaper)\n└── blobi/\n    └── blobi.py           (Filters → Light and Shadow → BlobiPy...)"
+      }
+    ],
+    "warning": "Independent GIMP 3.2.8 testing is pending. The upstream gimp3/ README notes these ports were written against the GIMP 2.99/3.0 API and could lag behind newer releases.",
+    "check": "After restarting GIMP, open an image and press / to search for Arrow Designer, Saver, Pandora, Selection to Wallpaper, or BlobiPy."
+  },
+  "faq": [
+    {
+      "group": "Installation & compatibility",
+      "items": [
+        { "q": "Are Akkana's GIMP plugins free and open source?", "a": "Yes. The repository README licenses the collection under GPL-2.0-or-later (note: blobi.py's header lists GPL-3.0-or-later)." },
+        { "q": "Which Akkana plugins are ported to GIMP 3?", "a": "Five Python 3 plug-ins inside gimp3/: Arrow Designer, Saver, Pandora, Wallpaper and BlobiPy." },
+        { "q": "Are Akkana's plugins verified on GIMP 3.2.8?", "a": "Not yet — independent GIMP 3.2.8 testing is pending. Upstream's gimp3/ README notes the ports were created against the GIMP 2.99/3.0 API." },
+        { "q": "Do I need to install all five plugins together?", "a": "No. Each plug-in works standalone (they do not import gimphelpers.py), so you can install only the ones you want." },
+        { "q": "Should I put Akkana's .py files in scripts/ or plug-ins/?", "a": "Put .py files in plug-ins/<name>/<name>.py. The scripts/ folder is for traditional Script-Fu (.scm) files." },
+        { "q": "Do GIMP 2.10 scripts in gimp2/ work in GIMP 3?", "a": "No. Python 2 plug-ins in gimp2/ will fail in GIMP 3, and upstream notes none of the .scm files have been tested or ported for GIMP 3 yet." }
+      ]
+    },
+    {
+      "group": "Using individual plugins & troubleshooting",
+      "items": [
+        { "q": "How do I draw an arrow in GIMP 3 with Arrow Designer?", "a": "Draw a Rectangle Select region where you want the arrow, then run Filters → Render → Arrow Designer to create it on a new layer." },
+        { "q": "Where is Blobi / BlobiPy located in GIMP?", "a": "Verified directly in blobi.py: Filters → Light and Shadow → BlobiPy... (with Blur and Shadow color controls)." },
+        { "q": "Which Wallpaper presets are enabled by default?", "a": "Four sizes in gimp3/wallpaper.py: 1920×1200, 1920×1080, 1680×1050 and 1080×2400. Seven others (including 1366×768 and 1024×768) are commented out in the file." },
+        { "q": "Does Pandora automatically stitch panorama photos?", "a": "No. Pandora arranges layers with initial overlap and optional fading masks; you manually drag layers to align and paint masks to blend seams." },
+        { "q": "Why is there no 'Akkana' menu in GIMP?", "a": "Each plug-in registers in its own natural menu (File, Image, Filters → Render, Filters → Combine, Filters → Light and Shadow). Press / in GIMP to search by name." },
+        { "q": "How does Akkana's collection differ from Ofnuts?", "a": "Akkana focuses on everyday utilities (arrows, Saver, Pandora, Wallpaper, BlobiPy). Ofnuts is a separate collection centered on paths, layers, selections and advanced editing helpers." }
+      ]
+    }
+  ]
+}

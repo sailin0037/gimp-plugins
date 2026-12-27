@@ -1,0 +1,123 @@
+{
+  "slug": "paint-studio",
+  "toc": [
+    { "id": "downloads", "label": "Artist resource page" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "GIMP 2.8 vs 2.10 vs GIMP 3" },
+    { "id": "installHelper", "label": "How to extract brushes safely" },
+    { "id": "alternatives", "label": "Modern digital painting options" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "GPS (GIMP 2.8 pack)",
+      "gimp": "2.8",
+      "os": "Windows, Linux, macOS (brush files)",
+      "result": "Artist website ramonmiranda.com/pinceles-recursos/ identifies GIMP Paint Studio as a GIMP 2.8 resource pack bundling brushes (.gbr/.gih), tool presets and configs.",
+      "source": "https://www.ramonmiranda.com/pinceles-recursos/"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & resource overview",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Pack name", "GIMP Paint Studio (GPS)"],
+          ["Artist / Creator", "Ramon Miranda"],
+          ["Asset type", "Brushes (.gbr, .gih) + legacy GIMP 2.8 tool presets & configs"],
+          ["Original target GIMP", "GIMP 2.8"],
+          ["GIMP 2.10 / 3.2 status", "Copy .gbr/.gih brush tips only — keep legacy configs out of modern profiles"],
+          ["Catalog release date", "July 15, 2015"],
+          ["License", "GPL-2.0"],
+          ["Independent test status", "Not manually tested on GIMP 3.2.8 (legacy 2.8 resource pack)"]
+        ]
+      },
+      "links": [
+        { "label": "Ramon Miranda brush resources", "url": "https://www.ramonmiranda.com/pinceles-recursos/" },
+        { "label": "Digital painting guide for GIMP", "url": "/guides/digital-painting/" },
+        { "label": "Painting & brushes category", "url": "/categories/paint/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "What works in GIMP 2.8 vs GIMP 2.10 vs GIMP 3.2",
+      "table": {
+        "headers": ["Asset inside GPS archive", "GIMP 2.8", "GIMP 2.10 / 3.2"],
+        "rows": [
+          ["Brush tips (.gbr / .gih)", "Supported", "Usually loadable via user brushes/ folder"],
+          ["Legacy tool presets", "Supported", "Keep separate — internal preset schema changed"],
+          ["Profile config files", "GIMP 2.8 only", "Do NOT overwrite modern GIMP 2.10 or 3.2 configs"]
+        ]
+      },
+      "callout": "Important: never drop legacy GIMP 2.8 toolrc / gimprc config files straight into a GIMP 3.2 profile. Copy only the .gbr and .gih brush files and rebuild any favorite presets inside GIMP 3."
+    },
+    {
+      "id": "alternatives",
+      "heading": "Modern digital painting workflows",
+      "table": {
+        "headers": ["Option", "Why consider it"],
+        "rows": [
+          ["GIMP 3.2 MyPaint / native brushes", "Built-in modern brush engine without overwriting configs"],
+          ["Krita (free & open source)", "Dedicated digital painting studio where Ramon Miranda actively contributes brushes and tutorials"],
+          ["PhotoGIMP", "Optional Photoshop-style layout tweak (note: our GIMP 3.2.8 test found shortcut issues)"],
+          ["GEGL Effects", "Verified on GIMP 3.2.8 for finishing strokes, outlines and glows"]
+        ]
+      },
+      "links": [
+        { "label": "Krita official site", "url": "https://krita.org/" },
+        { "label": "PhotoGIMP compatibility notes", "url": "/plugins/photogimp/" },
+        { "label": "GEGL Effects (verified on 3.2.8)", "url": "/plugins/gegl-effects/" },
+        { "label": "Mesh Warp (verified on 3.2.8)", "url": "/plugins/mesh-warp/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting GPS brushes",
+      "table": {
+        "headers": ["Problem", "Cause", "Fix"],
+        "rows": [
+          ["Brushes don't show after copying", "Brushes panel not refreshed or wrong folder", "Check Edit → Preferences → Folders → Brushes, then click Refresh Brushes"],
+          ["Weird UI or broken tools", "Copied GIMP 2.8 config/preset files", "Remove legacy config files from your GIMP 2.10 / 3.2 profile; keep only .gbr/.gih"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugin & Resource Folder Finder", "url": "/plugin-folder/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "GIMP Paint Studio (GPS) archive — artist resource page",
+    "requirements": "Originally built for GIMP 2.8. On GIMP 2.10 or 3.2, install only individual .gbr / .gih brush files.",
+    "downloadNote": "Do not overwrite your modern GIMP 2.10 or 3.2 profile configuration files with GIMP 2.8 GPS configs.",
+    "prerequisite": {
+      "label": "Ramon Miranda's official resources page",
+      "url": "https://www.ramonmiranda.com/pinceles-recursos/"
+    },
+    "steps": [
+      "Download the GPS archive from Ramon Miranda's official resource page and extract it to a temporary folder.",
+      "Find your writable brushes folder via Edit → Preferences → Folders → Brushes.",
+      "Copy only the .gbr and .gih brush files into that brushes/ folder (leave legacy presets and config files aside).",
+      "Open Windows → Dockable Dialogs → Brushes and click Refresh Brushes."
+    ],
+    "warning": "Back up your GIMP profile before copying any resource pack. Legacy GIMP 2.8 presets/configs are incompatible with GIMP 3.2.",
+    "check": "Open the Brushes dockable dialog and search/filter for your newly copied GPS brush tips."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & installation",
+      "items": [
+        { "q": "Does GIMP Paint Studio work in GIMP 3 or GIMP 2.10?", "a": "The full GPS preset/config pack targets GIMP 2.8. However, you can extract individual .gbr and .gih brush files into your modern GIMP brushes/ folder and refresh Brushes." },
+        { "q": "Where do I put .gbr and .gih brush files?", "a": "Check Edit → Preferences → Folders → Brushes in GIMP for your active user brushes directory, copy the files there, then click Refresh Brushes." },
+        { "q": "Should I copy GPS tool presets into GIMP 3.2?", "a": "No — legacy GIMP 2.8 tool presets and configuration files can conflict with newer GIMP 2.10/3.2 profiles. Copy only brush tips." },
+        { "q": "Who created GIMP Paint Studio?", "a": "Digital illustrator Ramon Miranda (ramonmiranda.com)." },
+        { "q": "What is the best actively maintained painting alternative today?", "a": "Krita is free, open source, built specifically for digital painting, and features active brush packs and training by Ramon Miranda." },
+        { "q": "Has GIMPPlugins.com manually tested GPS on GIMP 3.2.8?", "a": "No — GPS is a legacy GIMP 2.8 resource pack." }
+      ]
+    }
+  ]
+}
