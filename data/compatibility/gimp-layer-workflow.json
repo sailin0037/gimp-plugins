@@ -11,6 +11,1028 @@
     ]
   },
   "tested": [],
-  "knownIssues": [],
-  "lastVerified": null
+  "lastVerified": null,
+  "toc": [
+    {
+      "id": "compatibility-evidence",
+      "label": "Compatibility evidence"
+    },
+    {
+      "id": "installHelper",
+      "label": "Installation guide & folder mismatch fix"
+    },
+    {
+      "id": "layer-sim",
+      "label": "Interactive layer workflow simulator"
+    },
+    {
+      "id": "quick-answer",
+      "label": "Quick answer & key facts"
+    },
+    {
+      "id": "testing-results",
+      "label": "Our manual GIMP 3.2.8 test"
+    },
+    {
+      "id": "commands",
+      "label": "The 3 plugin commands explained"
+    },
+    {
+      "id": "source-audit",
+      "label": "Release ZIP audit, SHA-256 & code details"
+    },
+    {
+      "id": "selecting-layers",
+      "label": "How to select multiple layers in GIMP 3"
+    },
+    {
+      "id": "tutorials",
+      "label": "Step-by-step tutorials (Group, Ungroup, Merge)"
+    },
+    {
+      "id": "group-vs-merge",
+      "label": "Group vs Merge vs Merge Visible vs Flatten"
+    },
+    {
+      "id": "shortcuts",
+      "label": "Photoshop-style keyboard shortcuts & conflicts"
+    },
+    {
+      "id": "plugin-comparison",
+      "label": "Layer Workflow vs PhotoGIMP vs Smart Objects"
+    },
+    {
+      "id": "troubleshooting",
+      "label": "Troubleshooting & uninstalling"
+    },
+    {
+      "id": "known-issues",
+      "label": "Known issues & caveats"
+    },
+    {
+      "id": "workflow",
+      "label": "Example multi-layer mockup workflow"
+    },
+    {
+      "id": "faq",
+      "label": "Frequently asked questions (26)"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "Ver1.0",
+      "gimp": "3.0 / 3.2",
+      "os": "Linux Mint, Windows 10/11",
+      "date": "2026-03-15",
+      "result": "Developer documents and tests all three Python plugins on GIMP 3.0 and 3.2 across Linux Mint and Windows 10/11. Official Ver1.0 ZIP (5,853 bytes, 81 GitHub downloads as of December 2026) ships group_layers, multi_merge, and ungroup_layers. Author discloses writing and refining the scripts with AI assistance (Google Gemini).",
+      "source": "https://github.com/yousei3/gimp-photoshop-layer-workflow/releases/tag/Ver1.0"
+    }
+  ],
+  "install": {
+    "package": "GIMP_PhotoshopStyleLayerWorkflow.zip (5,853 bytes — Ver1.0 release)",
+    "requirements": "Requires GIMP 3.0 or newer (including GIMP 3.2.8). Uses GIMP's built-in Python 3 GI bindings — no extra Python packages, pip installs, or external libraries needed. No one-click installer is included; manual folder copy is required.",
+    "downloadNote": "Important folder-name fix: The upstream README mentions a src/ directory and folder names group_selected_layers/ and merge_selected_layers/, which do NOT exist in the repository or Ver1.0 ZIP. Copy the actual extracted folders (group_layers/, multi_merge/, and ungroup_layers/) directly as-is so each folder name matches the .py filename inside it.",
+    "prerequisite": {
+      "label": "Official Ver1.0 Release — GIMP_PhotoshopStyleLayerWorkflow.zip",
+      "url": "https://github.com/yousei3/gimp-photoshop-layer-workflow/releases/tag/Ver1.0"
+    },
+    "steps": [
+      "Close GIMP completely before copying plugin files.",
+      "Download GIMP_PhotoshopStyleLayerWorkflow.zip from the official Ver1.0 GitHub release and extract it to a temporary folder.",
+      "Open your active GIMP user plug-ins folder (verify the exact directory inside GIMP via Edit → Preferences → Folders → Plug-ins).",
+      "Copy all three folders — group_layers, multi_merge, and ungroup_layers — directly into plug-ins/. Do NOT rename a folder without renaming its matching .py file inside.",
+      "On Linux (and macOS if testing), mark all three Python files as executable with chmod +x so GIMP registers them on startup.",
+      "Launch GIMP, open any image, and open Layer → (or right-click inside the Layers dock) to confirm Group Selected Layers, Merge Selected Layers, and Ungroup Selected Layers appear.",
+      "Optional: assign custom keyboard shortcuts under Edit → Keyboard Shortcuts (for example, Ctrl+Shift+G for Ungroup Selected Layers)."
+    ],
+    "sections": [
+      {
+        "heading": "Verified Ver1.0 folder structure (copy these exact folders)",
+        "paragraphs": [
+          "In GIMP 3, every Python plugin must sit inside a subfolder whose name matches the entry .py filename (without the .py extension). Do not dump bare .py files directly into plug-ins/, and do not wrap them inside an extra GIMP_PhotoshopStyleLayerWorkflow/ parent folder."
+        ],
+        "tree": "plug-ins/\n├── group_layers/\n│   └── group_layers.py          # Menu label: Group Selected Layers\n├── multi_merge/\n│   └── multi_merge.py           # Menu label: Merge Selected Layers\n└── ungroup_layers/\n    └── ungroup_layers.py        # Menu label: Ungroup Selected Layers"
+      },
+      {
+        "heading": "Windows manual installation",
+        "paragraphs": [
+          "On Windows, press Win+R or click the File Explorer address bar, paste your GIMP version's plug-ins path below, and press Enter. For GIMP 3.2, use the 3.2 folder; for GIMP 3.0, use the 3.0 folder. Notice that you do not need to install Python separately or run chmod on Windows."
+        ],
+        "table": {
+          "headers": [
+            "GIMP version",
+            "Default Windows plug-ins path"
+          ],
+          "rows": [
+            [
+              "GIMP 3.2 (including 3.2.8)",
+              "%APPDATA%\\GIMP\\3.2\\plug-ins\\"
+            ],
+            [
+              "GIMP 3.0",
+              "%APPDATA%\\GIMP\\3.0\\plug-ins\\"
+            ]
+          ]
+        },
+        "list": [
+          "Extract group_layers, multi_merge, and ungroup_layers directly inside %APPDATA%\\GIMP\\3.2\\plug-ins\\.",
+          "If Microsoft Store / MSIX builds use a redirected profile folder, check Edit → Preferences → Folders → Plug-ins inside GIMP to locate the active directory.",
+          "Verify you did not accidentally nest plug-ins\\group_layers\\group_layers\\group_layers.py (a single nested folder level causes GIMP to ignore the script)."
+        ],
+        "links": [
+          {
+            "label": "Windows installation guide",
+            "url": "/install/windows/"
+          },
+          {
+            "label": "Plugin Folder Finder tool",
+            "url": "/plugin-folder/"
+          }
+        ]
+      },
+      {
+        "heading": "Linux installation (native package, Flatpak & Snap)",
+        "paragraphs": [
+          "On Linux, GIMP skips Python plug-ins unless the .py file has the executable permission bit set. Run the chmod command matching your installation method after copying the three folders."
+        ],
+        "table": {
+          "headers": [
+            "Install method",
+            "Default GIMP 3.2 plug-ins directory",
+            "GIMP 3.0 directory"
+          ],
+          "rows": [
+            [
+              "System package (.deb / RPM / AppImage)",
+              "~/.config/GIMP/3.2/plug-ins/",
+              "~/.config/GIMP/3.0/plug-ins/"
+            ],
+            [
+              "Flatpak (org.gimp.GIMP)",
+              "~/.var/app/org.gimp.GIMP/config/GIMP/3.2/plug-ins/",
+              "~/.var/app/org.gimp.GIMP/config/GIMP/3.0/plug-ins/"
+            ],
+            [
+              "Snap",
+              "~/snap/gimp/current/.config/GIMP/3.2/plug-ins/",
+              "~/snap/gimp/current/.config/GIMP/3.0/plug-ins/"
+            ]
+          ]
+        },
+        "tree": "chmod +x ~/.config/GIMP/3.2/plug-ins/group_layers/group_layers.py \\\n         ~/.config/GIMP/3.2/plug-ins/multi_merge/multi_merge.py \\\n         ~/.config/GIMP/3.2/plug-ins/ungroup_layers/ungroup_layers.py",
+        "links": [
+          {
+            "label": "Linux installation guide",
+            "url": "/install/linux/"
+          }
+        ]
+      },
+      {
+        "heading": "macOS status (unverified)",
+        "paragraphs": [
+          "The developer only documents testing on Linux Mint and Windows 10/11, and macOS has not been tested by us. Because all three plugins are pure Python 3 scripts using standard GIMP 3 GI APIs with no compiled binaries, they may work on macOS GIMP 3 inside ~/Library/Application Support/GIMP/3.2/plug-ins/ (or 3.0/) after running chmod +x on each .py file — treat macOS support as unverified until confirmed."
+        ]
+      }
+    ],
+    "warning": "No one-click installer is provided. Copy only the three plugin folders — not the ZIP file itself and not the README.md — into plug-ins/. Do not mix these folder names with the outdated names written in the upstream README unless you rename both the folder and the .py file identically.",
+    "check": "Restart GIMP, open any image, and click Layer in the top menu bar (or right-click a layer in the Layers dock). All three commands — Group Selected Layers, Merge Selected Layers, and Ungroup Selected Layers — should appear enabled on RGB, Grayscale, and Indexed images."
+  },
+  "articles": [
+    {
+      "id": "quick-answer",
+      "heading": "Quick Answer: How to Group, Ungroup & Merge Selected Layers in GIMP 3",
+      "paragraphs": [
+        "GIMP 3 lets you multi-select layers in the Layers dock, yet it still lacks single-click Photoshop-style commands to wrap selected layers into a new group, unpack a group without deleting its contents, or merge only your selected layers (including non-adjacent ones). GIMP Photoshop-Style Layer Workflow is a free set of three pure Python plugins that adds Group Selected Layers, Ungroup Selected Layers, and Merge Selected Layers directly to GIMP's Layer menu and Layers dock right-click menu.",
+        "This plugin suite is designed specifically for GIMP 3.0 and GIMP 3.2 (including GIMP 3.2.8). It is not an installer, not a Photoshop UI theme (like PhotoGIMP), and not a Smart Object system — it stays small, transparent, and focused on daily layer management."
+      ],
+      "table": {
+        "headers": [
+          "Fact",
+          "Verified detail"
+        ],
+        "rows": [
+          [
+            "Plugin name",
+            "GIMP Photoshop-Style Layer Workflow"
+          ],
+          [
+            "Author",
+            "yousei3 (scripts refined with AI assistance — Google Gemini)"
+          ],
+          [
+            "Latest release",
+            "Ver1.0 (published March 15, 2026)"
+          ],
+          [
+            "Archive size",
+            "5,853 bytes (GIMP_PhotoshopStyleLayerWorkflow.zip)"
+          ],
+          [
+            "GIMP compatibility",
+            "GIMP 3.0 and GIMP 3.2 (manual test confirmed working on GIMP 3.2.8; GIMP 2.10 incompatible)"
+          ],
+          [
+            "Platforms",
+            "Developer tested on Linux Mint & Windows 10/11 (macOS unverified)"
+          ],
+          [
+            "License",
+            "README declares GPL-3.0 (no standalone LICENSE file committed in repo or ZIP)"
+          ],
+          [
+            "Dependencies",
+            "None (built-in GIMP 3 Python 3 + GI bindings)"
+          ],
+          [
+            "One-click installer",
+            "No — manual folder copy into plug-ins/"
+          ],
+          [
+            "Price",
+            "Free & open source"
+          ],
+          [
+            "Default shortcuts",
+            "None assigned (configure in Edit → Keyboard Shortcuts)"
+          ],
+          [
+            "Undo support",
+            "Single Ctrl+Z undo step per command"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "testing-results",
+      "heading": "Our Manual Testing Results (GIMP 3.2.8)",
+      "paragraphs": [
+        "We manually installed and tested GIMP Photoshop-Style Layer Workflow on GIMP 3.2.8 on December 23, 2026 (tested by sailin0037). Copying the three plugin folders manually into GIMP's plug-ins directory succeeded immediately with no Python errors or missing dependencies, and all three menu items registered properly in GIMP's Layer menu.",
+        "One important detail about our verification screenshot above: the Smart Object submenu shown between Merge Selected Layers and Ungroup Selected Layers belongs to a separate plugin installed in the same GIMP profile (Smart Objects for GIMP 3.2) and is not part of GIMP Photoshop-Style Layer Workflow."
+      ],
+      "table": {
+        "headers": [
+          "Test item",
+          "Result",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "GIMP 3.2.8 compatibility",
+            "Working",
+            "Confirmed manually on December 23, 2026 by sailin0037"
+          ],
+          [
+            "One-click installation",
+            "Unavailable",
+            "Must manually copy the 3 folders into GIMP's plug-ins directory"
+          ],
+          [
+            "Manual copy-paste install",
+            "Successful",
+            "All three scripts loaded cleanly after restarting GIMP"
+          ],
+          [
+            "Group Selected Layers",
+            "Working",
+            "Visible & enabled in Layer menu screenshot"
+          ],
+          [
+            "Merge Selected Layers",
+            "Working",
+            "Visible & enabled in Layer menu screenshot (highlighted)"
+          ],
+          [
+            "Ungroup Selected Layers",
+            "Working",
+            "Visible & enabled in Layer menu screenshot"
+          ],
+          [
+            "Smart Object submenu in screenshot",
+            "Separate plugin",
+            "From Smart Objects for GIMP 3.2 — unrelated to this package"
+          ],
+          [
+            "Exact tested operating system",
+            "Pending confirmation",
+            "Not named in the test log or cropped screenshot; full OS verification badge is held until confirmed"
+          ],
+          [
+            "Tested archive hash check",
+            "Pending confirmation",
+            "Plugin ZIP was not bundled inside our test archive; upstream Ver1.0 ZIP was inspected & hashed separately below"
+          ]
+        ]
+      },
+      "links": [
+        {
+          "label": "How we test GIMP plugins",
+          "url": "/how-we-test/"
+        },
+        {
+          "label": "Smart Objects for GIMP 3.2",
+          "url": "/plugins/smart-objects/"
+        }
+      ]
+    },
+    {
+      "id": "commands",
+      "heading": "The 3 Commands Explained (Menus, Procedures & Behavior)",
+      "paragraphs": [
+        "Each command ships as an independent GIMP 3 Python plugin. You can install all three together for the full workflow, or omit any individual folder you do not need — none of the three scripts depend on each other."
+      ],
+      "table": {
+        "headers": [
+          "Menu label",
+          "Folder / .py file",
+          "PDB procedure ID",
+          "Min selected",
+          "Destructive?",
+          "What it actually does"
+        ],
+        "rows": [
+          [
+            "Group Selected Layers",
+            "group_layers/group_layers.py",
+            "python-multigroup-layers",
+            "1 layer",
+            "No",
+            "Creates Group_<unix_timestamp> at the topmost selected layer's parent & position, moves all selected layers into it preserving stack order, and selects the new group."
+          ],
+          [
+            "Merge Selected Layers",
+            "multi_merge/multi_merge.py",
+            "python-multimerge-layers",
+            "2 layers",
+            "Yes (undoable via Ctrl+Z)",
+            "Moves selected layers into a temporary group (MGD_GRP_<unix_timestamp>), runs GIMP's built-in gimp-group-layer-merge procedure, and selects the resulting merged layer."
+          ],
+          [
+            "Ungroup Selected Layers",
+            "ungroup_layers/ungroup_layers.py",
+            "python-multiungroup-layers",
+            "1 group (ignores non-groups)",
+            "Group mask/opacity/mode discarded",
+            "For every selected Gimp.GroupLayer, moves its direct children up to the group's parent position preserving order, then deletes the empty group container."
+          ]
+        ]
+      },
+      "list": [
+        "All three procedures register in two places: the top menu bar (Layer →) and the Layers dock right-click context menu (<Layers>/Layers Menu).",
+        "All three declare set_image_types(\"*\") and Gimp.ProcedureSensitivityMask.ALWAYS, so they appear enabled on RGB, Grayscale, and Indexed documents alike.",
+        "If you want Photoshop-style folder names inside the Layers dock, press F2 (or double-click) right after running Group Selected Layers to rename Group_<timestamp> immediately."
+      ]
+    },
+    {
+      "id": "source-audit",
+      "heading": "Release Package Audit, SHA-256 Checksums & Exact Code Behavior",
+      "paragraphs": [
+        "We downloaded and inspected the official Ver1.0 release ZIP (GIMP_PhotoshopStyleLayerWorkflow.zip) directly from GitHub on December 27, 2026, checked every file's SHA-256 digest, and read all three Python scripts line by line.",
+        "Reading the actual source files exposed an important documentation discrepancy on the upstream GitHub README — catching it upfront saves beginners from a broken install."
+      ],
+      "callout": "Verified README mismatch: The upstream README tells users to copy scripts from a src/ directory into folders named group_selected_layers/ and merge_selected_layers/. Neither src/ nor those folder names exist in the GitHub repository or Ver1.0 ZIP. Always keep the real extracted folder names: group_layers/, multi_merge/, and ungroup_layers/.",
+      "table": {
+        "headers": [
+          "File in Ver1.0 ZIP",
+          "Size (bytes)",
+          "SHA-256 checksum"
+        ],
+        "rows": [
+          [
+            "GIMP_PhotoshopStyleLayerWorkflow.zip (outer archive)",
+            "5,853",
+            "862a572ebf197390cbf8647efd81dfa84c48b674c5941ce48c8eb427ecd4795e"
+          ],
+          [
+            "group_layers/group_layers.py",
+            "2,677",
+            "98a71481f4bab33837adecf01ad0328477fad9c7dca46354dd6f9042177260cf"
+          ],
+          [
+            "multi_merge/multi_merge.py",
+            "3,201",
+            "82cddadbc7d39621f444c7c801a3dad8cc08959e28f27fb1215f04c76b56a0f2"
+          ],
+          [
+            "ungroup_layers/ungroup_layers.py",
+            "2,315",
+            "34286aafb1ed5c1501ab7533f45cfb439ae5ade429b423ca00146e9aff26b129"
+          ],
+          [
+            "README.md",
+            "2,543",
+            "c66f399b15832f622d75e9477e51803b42ad26b1102cb360840aec2fdcca66c0"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Notable implementation details found in the Python source",
+          "list": [
+            "GIMP GI typelib version: all three files call gi.require_version('Gimp', '3.0'), which is correct for both GIMP 3.0 and GIMP 3.2 (both expose the 3.0 GI namespace).",
+            "Undo safety: every command opens image.undo_group_start() and closes image.undo_group_end() inside a finally block, so even a complex multi-layer operation reverts cleanly with a single Ctrl+Z and never leaves GIMP's undo stack stuck.",
+            "Stack order preservation: both Group and Merge sort selected layers via image.get_item_position(l) and insert in reversed() order at index 0, keeping the topmost visual layer on top.",
+            "Cross-parent edge case: get_item_position() returns a layer's index relative to its own parent container, not its global depth in the stack. Selecting layers from different groups at once can place the resulting group or merge unexpectedly — keep selections within the same parent level.",
+            "Silent no-op guards: Group exits silently if 0 layers are selected; Merge exits silently if fewer than 2 layers are selected; Ungroup silently skips any selected non-group layer.",
+            "Nested groups during Ungroup: Ungroup moves direct children up one level without recursively unpacking nested sub-groups.",
+            "Group properties warning: Ungroup calls image.remove_layer(item) on the emptied group container, so any opacity, blend mode, or layer mask placed on the group itself is discarded.",
+            "License note: README.md declares GNU General Public License v3.0 and references a LICENSE file, though no standalone LICENSE file is currently present in the GitHub tree or Ver1.0 ZIP."
+          ]
+        },
+        {
+          "heading": "Security & dependency audit",
+          "paragraphs": [
+            "All three scripts import only Python standard library modules (sys, time) plus GIMP's built-in gi / GLib / GObject / Gimp bindings. There is zero network access, zero subprocess execution, zero filesystem writes outside GIMP's own document state, and zero obfuscated code."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selecting-layers",
+      "heading": "How to Select Multiple Layers in GIMP 3",
+      "paragraphs": [
+        "All three commands rely on GIMP 3's multi-layer selection API (image.get_selected_layers()). Unlike GIMP 2.10 — which only allowed one active layer at a time — GIMP 3 lets you highlight multiple layers simultaneously right inside the Layers dock."
+      ],
+      "table": {
+        "headers": [
+          "Selection goal",
+          "Windows / Linux",
+          "macOS",
+          "Tips"
+        ],
+        "rows": [
+          [
+            "Select a single layer",
+            "Click the layer",
+            "Click the layer",
+            "Used for Ungroup Selected Layers on one group"
+          ],
+          [
+            "Select a contiguous range",
+            "Click first layer, hold Shift, click last layer",
+            "Click first layer, hold Shift, click last layer",
+            "Fastest way to group or merge adjacent layers"
+          ],
+          [
+            "Select non-adjacent layers",
+            "Hold Ctrl and click each layer",
+            "Hold Cmd (or Ctrl depending on mapping) and click each layer",
+            "Ideal for Merge Selected Layers across the stack"
+          ],
+          [
+            "Deselect one layer from a set",
+            "Ctrl+click the highlighted layer",
+            "Cmd+click the highlighted layer",
+            "Keep unrelated layers untouched before merging"
+          ],
+          [
+            "Select multiple groups to unpack",
+            "Ctrl+click each group header",
+            "Cmd+click each group header",
+            "Ungroup Selected Layers unpacks all selected groups in one go"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tutorials",
+      "heading": "Step-by-Step Tutorials",
+      "subsections": [
+        {
+          "heading": "1. How to group selected layers in GIMP 3",
+          "ordered": [
+            "Open the Layers dock (Ctrl+L if hidden) and select one or more layers at the same nesting level using Shift+click or Ctrl+click.",
+            "Right-click one of the highlighted layers (or open the top Layer menu) and click Group Selected Layers.",
+            "The plugin creates a new group named Group_<timestamp> where your topmost selected layer sat and moves all selected layers inside it in their exact original stacking order.",
+            "Press F2 (or double-click the new group name) to rename it something descriptive, such as Hero Text or Product Shadow.",
+            "Need to undo? Press Ctrl+Z once — the entire move and group creation unwinds together."
+          ],
+          "paragraphs": [
+            "Built-in GIMP alternative: Click Layer → New Layer Group (or the folder icon at the bottom of the Layers dock), then manually drag each layer into the new empty folder one at a time. The plugin removes that repetitive dragging."
+          ]
+        },
+        {
+          "heading": "2. How to ungroup layers in GIMP 3 without deleting them",
+          "ordered": [
+            "Select one or more layer groups in the Layers dock (Ctrl+click to unpack several groups at once).",
+            "Right-click the selection (or open Layer →) and choose Ungroup Selected Layers.",
+            "Every direct child inside the group moves back out to the group's former position and parent level, preserving exact stacking order, and the empty group folder is removed.",
+            "Check any visual change if the group previously had a layer mask, non-Normal blend mode, or reduced opacity — those container properties are removed along with the empty group."
+          ],
+          "paragraphs": [
+            "Built-in GIMP alternative: Expand the group, drag every child layer outside above or below the folder, and finally click Delete Layers on the empty folder."
+          ]
+        },
+        {
+          "heading": "3. How to merge selected (even non-adjacent) layers in GIMP 3",
+          "ordered": [
+            "Save a backup copy (File → Save a Copy) if you might want to edit those individual layers again after closing the file.",
+            "Select at least 2 layers at the same nesting level using Shift+click or Ctrl+click. (If you want to combine non-adjacent layers — for example layer 1 and layer 4 without touching layers 2 and 3 — hold Ctrl and click only those two.)",
+            "Click Layer → Merge Selected Layers (or right-click → Merge Selected Layers in the Layers dock).",
+            "The plugin bundles the selection into a temporary group, calls GIMP's gimp-group-layer-merge engine, leaves a single merged layer selected, and keeps everything in a single Undo step."
+          ],
+          "paragraphs": [
+            "Built-in GIMP alternative: Hide every other layer in the entire document, press Ctrl+M (Image → Merge Visible Layers…), then turn visibility back on for the layers you hid. Merge Selected Layers skips hiding and unhiding every unrelated layer."
+          ]
+        },
+        {
+          "heading": "4. Non-destructive alternative: Keep originals editable",
+          "paragraphs": [
+            "Before merging complex composites, duplicate your selected layers (Shift+Ctrl+D), group the duplicates as an Archive Backup folder (eye toggled off), and run Merge Selected Layers on the working copies. For editable linked or embedded sub-documents, pair this workflow with Smart Objects for GIMP 3.2."
+          ],
+          "links": [
+            {
+              "label": "Smart Objects for GIMP 3.2",
+              "url": "/plugins/smart-objects/"
+            },
+            {
+              "label": "Export Layers & Batcher guide",
+              "url": "/plugins/export-layers/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-vs-merge",
+      "heading": "Plugin Commands vs Built-in GIMP: Group, Merge, Merge Visible & Flatten",
+      "paragraphs": [
+        "Choosing the wrong command can accidentally flatten transparency, merge hidden adjustment layers, or destroy editable text. Use this comparison table to pick the exact operation you need."
+      ],
+      "table": {
+        "headers": [
+          "Command",
+          "Where to find it",
+          "What it operates on",
+          "Keeps originals?",
+          "Preserves alpha / transparency?",
+          "Best use case"
+        ],
+        "rows": [
+          [
+            "Group Selected Layers",
+            "Plugin (Layer → / Layers menu)",
+            "1+ selected layers",
+            "Yes (fully editable)",
+            "Yes",
+            "Organize related layers into a folder instantly"
+          ],
+          [
+            "Ungroup Selected Layers",
+            "Plugin (Layer → / Layers menu)",
+            "1+ selected group layers",
+            "Yes (group mask/mode lost)",
+            "Yes",
+            "Unpack a group cleanly without dragging children manually"
+          ],
+          [
+            "Merge Selected Layers",
+            "Plugin (Layer → / Layers menu)",
+            "2+ selected layers (even non-adjacent)",
+            "No (single Undo in session)",
+            "Yes",
+            "Combine specific layers without touching the rest of the stack"
+          ],
+          [
+            "Merge Down",
+            "Built-in (Layer → Merge Down)",
+            "Active layer + layer directly beneath",
+            "No (single Undo)",
+            "Yes",
+            "Bake one overlay/modification layer into its base layer"
+          ],
+          [
+            "Merge Layer Groups",
+            "Built-in (Layer → Merge Layer Groups)",
+            "Selected layer group(s)",
+            "No (single Undo)",
+            "Yes",
+            "Collapse an existing folder while respecting its group mode & opacity"
+          ],
+          [
+            "Merge Visible Layers… (Ctrl+M)",
+            "Built-in (Image → Merge Visible Layers…)",
+            "Every eye-visible layer",
+            "No (hidden layers stay)",
+            "Yes",
+            "Combine all currently visible elements with clipping dialog options"
+          ],
+          [
+            "New from Visible",
+            "Built-in (Layer → New from Visible)",
+            "Composite of all visible layers",
+            "Yes (adds new top layer)",
+            "Yes",
+            "Create a stamped layer for sharpening or filters without destroying edits"
+          ],
+          [
+            "Flatten Image",
+            "Built-in (Image → Flatten Image)",
+            "All visible layers",
+            "No (discards hidden layers)",
+            "No (fills transparent areas with BG color)",
+            "Final print/JPEG export prep when no layers or transparency are needed"
+          ]
+        ]
+      },
+      "links": [
+        {
+          "label": "GIMP 3.2 Docs — Merge Down",
+          "url": "https://docs.gimp.org/3.2/en/gimp-layer-merge-down.html"
+        },
+        {
+          "label": "GIMP 3.2 Docs — Merge Visible Layers",
+          "url": "https://docs.gimp.org/3.2/en/gimp-image-merge-layers.html"
+        },
+        {
+          "label": "GIMP 3.2 Docs — Flatten Image",
+          "url": "https://docs.gimp.org/3.2/en/gimp-image-flatten.html"
+        },
+        {
+          "label": "GIMP 3.2 Docs — New from Visible",
+          "url": "https://docs.gimp.org/3.2/en/gimp-layer-new-from-visible.html"
+        }
+      ]
+    },
+    {
+      "id": "shortcuts",
+      "heading": "Photoshop-Style Keyboard Shortcuts (and GIMP 3.2 Default Conflicts)",
+      "paragraphs": [
+        "The plugin ships without default keybindings so it never hijacks your existing GIMP workflow. To bind your own shortcuts, open Edit → Keyboard Shortcuts, search for Group Selected Layers, Ungroup Selected Layers, or Merge Selected Layers, click the Shortcut column, and press your key combination. Before copying Photoshop muscle memory blindly, check GIMP 3.2's real built-in defaults below."
+      ],
+      "table": {
+        "headers": [
+          "Action",
+          "Photoshop shortcut",
+          "GIMP 3.2 default binding",
+          "Conflict?",
+          "Recommended binding"
+        ],
+        "rows": [
+          [
+            "Group Selected Layers",
+            "Ctrl+G",
+            "Open Gradients dialog (per GIMP 3.2 key reference)",
+            "Yes — overrides Gradients dialog",
+            "Ctrl+G (if you rarely open Gradients via hotkey) or Ctrl+Alt+G (safer)"
+          ],
+          [
+            "Ungroup Selected Layers",
+            "Ctrl+Shift+G",
+            "Unassigned",
+            "No conflict",
+            "Ctrl+Shift+G (safe drop-in match)"
+          ],
+          [
+            "Merge Selected Layers",
+            "Ctrl+E",
+            "Export / Overwrite image (per GIMP 3.2 key reference)",
+            "Yes — overrides quick Export/Overwrite!",
+            "Ctrl+Alt+E (keeps Export safe) or Ctrl+E only if you always use Export As (Shift+Ctrl+E)"
+          ],
+          [
+            "Merge Visible Layers",
+            "Ctrl+Shift+E",
+            "Ctrl+M (Shift+Ctrl+E is Export As in GIMP 3.2)",
+            "Different key",
+            "Keep GIMP's native Ctrl+M"
+          ],
+          [
+            "Duplicate Layers",
+            "Ctrl+J",
+            "Shift+Ctrl+D",
+            "Different key",
+            "Keep Shift+Ctrl+D or rebind in Keyboard Shortcuts"
+          ],
+          [
+            "New Layer",
+            "Ctrl+Shift+N",
+            "Shift+Ctrl+N",
+            "Exact match",
+            "Already matches Photoshop"
+          ],
+          [
+            "Anchor floating layer / mask",
+            "N/A",
+            "Ctrl+H",
+            "N/A",
+            "Keep GIMP default"
+          ]
+        ]
+      },
+      "callout": "Watch out for Ctrl+E in GIMP 3.2: By default, Ctrl+E runs File → Export (or Overwrite filename.ext on imported PNG/JPG files). Rebinding Merge Selected Layers to Ctrl+E disables one-key quick overwrite exports — use Ctrl+Alt+E if you export frequently, or keep Shift+Ctrl+E for Export As.",
+      "links": [
+        {
+          "label": "GIMP 3.2 Docs — Creating Shortcuts",
+          "url": "https://docs.gimp.org/3.2/en/gimp-concepts-shortcuts.html"
+        },
+        {
+          "label": "Photoshop to GIMP migration guide",
+          "url": "/photoshop-to-gimp/"
+        }
+      ]
+    },
+    {
+      "id": "plugin-comparison",
+      "heading": "Layer Workflow vs PhotoGIMP vs Smart Objects vs Batcher",
+      "paragraphs": [
+        "Users coming from Adobe Photoshop often confuse layer-organization plugins, UI configuration packs, and Smart Object engines. Each tool solves a completely different problem — and you can safely run Layer Workflow alongside Smart Objects and Batcher."
+      ],
+      "table": {
+        "headers": [
+          "Tool",
+          "Primary job",
+          "Adds Group / Ungroup / Merge Selected?",
+          "Replaces UI layout?",
+          "GIMP 3.2.8 status"
+        ],
+        "rows": [
+          [
+            "GIMP Photoshop-Style Layer Workflow",
+            "Multi-layer Group, Ungroup & Merge Selected commands",
+            "Yes (all 3 commands)",
+            "No (3 menu entries only)",
+            "Manually tested working (OS confirmation pending)"
+          ],
+          [
+            "Smart Objects for GIMP 3.2",
+            "Embedded & linked non-destructive .xcf layers + Filter Mask",
+            "No",
+            "No (Layer → Smart Object submenu)",
+            "Verified by us — GIMP 3.2.8 · Windows"
+          ],
+          [
+            "PhotoGIMP",
+            "Photoshop-style icons, layout, splash & keyboard shortcuts",
+            "No (cannot add new plugin commands)",
+            "Yes (overwrites profile config)",
+            "Compatibility issues detected on GIMP 3.2.8 (B & V shortcuts broke)"
+          ],
+          [
+            "Batcher",
+            "Bulk resize, convert, filter & export layers/images",
+            "No",
+            "No",
+            "Verified by us — GIMP 3.2.8 · Windows"
+          ],
+          [
+            "Built-in GIMP 3 Layers",
+            "Manual New Layer Group, drag-and-drop, Merge Down/Group/Visible",
+            "Partial (no 1-click Group/Ungroup/Merge Selected)",
+            "Built-in",
+            "Built into GIMP 3.2.8"
+          ]
+        ]
+      },
+      "links": [
+        {
+          "label": "Smart Objects for GIMP 3.2",
+          "url": "/plugins/smart-objects/"
+        },
+        {
+          "label": "PhotoGIMP compatibility test",
+          "url": "/plugins/photogimp/"
+        },
+        {
+          "label": "Batcher for GIMP 3",
+          "url": "/plugins/batcher/"
+        },
+        {
+          "label": "Browse UI & workflow plugins",
+          "url": "/categories/ui/"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting & Uninstalling",
+      "table": {
+        "headers": [
+          "Problem",
+          "Most likely cause",
+          "Exact fix"
+        ],
+        "rows": [
+          [
+            "Commands do not appear in Layer → menu",
+            "Wrong folder name (e.g. group_selected_layers/ containing group_layers.py), extra wrapper folder, or GIMP 3.0 path used on GIMP 3.2",
+            "Check Edit → Preferences → Folders → Plug-ins. Ensure the immediate subfolders are named exactly group_layers, multi_merge, and ungroup_layers with matching .py filenames inside. Restart GIMP."
+          ],
+          [
+            "Missing commands on Linux (or macOS)",
+            ".py files lack executable (+x) permission",
+            "Run chmod +x on group_layers.py, multi_merge.py, and ungroup_layers.py inside your active plug-ins/ folder, then restart GIMP."
+          ],
+          [
+            "Merge Selected Layers appears to do nothing",
+            "Fewer than 2 layers are selected",
+            "Hold Ctrl or Shift and select at least 2 layers before clicking Merge Selected Layers. The script exits silently when fewer than 2 layers are highlighted."
+          ],
+          [
+            "Group Selected Layers appears to do nothing",
+            "Zero layers selected",
+            "Click at least 1 layer in the Layers dock before running the command."
+          ],
+          [
+            "Ungroup Selected Layers does nothing",
+            "Selected item is a regular layer, not a layer group folder",
+            "Select the group container (folder icon) itself — not a child layer inside it — then run Ungroup Selected Layers."
+          ],
+          [
+            "Layers jump into the wrong group or reorder unexpectedly",
+            "Layers selected across different parent nesting levels",
+            "Press Ctrl+Z, move the target layers into the same parent level (e.g. all at root or all inside the same group), and re-run Group or Merge."
+          ],
+          [
+            "Group blend mode, opacity, or mask disappeared after ungrouping",
+            "Ungroup deletes the empty group container after unpacking its children",
+            "Expected behavior (same in Photoshop). Press Ctrl+Z if you need the group mask/mode back, or apply the mask/mode to individual child layers."
+          ],
+          [
+            "Error: gimp-group-layer-merge not found",
+            "Very old/broken GIMP installation or mismatched GIMP 2.10 build",
+            "Verify you are running GIMP 3.0 or 3.2 (Help → About GIMP). This plugin suite cannot run on GIMP 2.10."
+          ],
+          [
+            "Plugin stops working after upgrading GIMP 3.0 → 3.2",
+            "GIMP 3.2 reads %APPDATA%\\GIMP\\3.2\\plug-ins\\ (~/.config/GIMP/3.2/plug-ins/) instead of 3.0/",
+            "Copy all three folders from the old 3.0/plug-ins/ directory into the new 3.2/plug-ins/ directory (keep +x permissions on Linux) and restart GIMP."
+          ],
+          [
+            "Keyboard shortcut Ctrl+E stopped exporting",
+            "Ctrl+E was reassigned to Merge Selected Layers",
+            "Open Edit → Keyboard Shortcuts, assign Merge Selected Layers to Ctrl+Alt+E, and restore Ctrl+E to File → Export."
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "How to uninstall cleanly",
+          "ordered": [
+            "Close GIMP completely.",
+            "Open your active plug-ins/ folder (from Edit → Preferences → Folders → Plug-ins).",
+            "Delete any or all of the three subfolders: group_layers/, multi_merge/, and ungroup_layers/.",
+            "Restart GIMP — the commands disappear from Layer → and the Layers dock right-click menu immediately. No registry entries or system files are modified."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Fix missing GIMP plugins guide",
+          "url": "/guides/missing-plugins/"
+        },
+        {
+          "label": "Plugin Folder Finder",
+          "url": "/plugin-folder/"
+        }
+      ]
+    }
+  ],
+  "knownIssues": [
+    "No one-click installer: you must manually copy group_layers/, multi_merge/, and ungroup_layers/ into GIMP's user plug-ins directory (and run chmod +x on Linux).",
+    "Upstream README folder names (src/, group_selected_layers/, merge_selected_layers/) do not match the actual repository or Ver1.0 ZIP (group_layers/, multi_merge/, ungroup_layers/).",
+    "Selecting layers across different nesting levels can reorder or place the group/merge unexpectedly because item positions are sorted relative to each layer's own parent.",
+    "Ungroup Selected Layers deletes the empty group container, discarding any layer mask, opacity, or blend mode attached to the group itself; Merge Selected Layers is destructive (reversible with a single Ctrl+Z during the session)."
+  ],
+  "workflow": {
+    "title": "Example Multi-Layer Mockup Organization Workflow",
+    "steps": [
+      "Open a multi-layer poster or UI mockup containing Background, Product Photo, Shadow, Badge Shape, Badge Glow, Headline, and Subheadline layers.",
+      "Hold Ctrl (or Shift) in the Layers dock to select Headline and Subheadline, then click Layer → Group Selected Layers and press F2 to rename Group_<timestamp> to Copy.",
+      "Select Badge Shape and Badge Glow, then run Layer → Merge Selected Layers to bake the badge element into one compact layer (keep a duplicate archived first if you may tweak the glow later).",
+      "Select an older imported folder you no longer need nested, run Layer → Ungroup Selected Layers to promote its contents cleanly, and confirm everything reverts in one step with Ctrl+Z if needed."
+    ],
+    "result": "Clean, predictable layer hierarchy with grouped text, consolidated non-adjacent elements, and unpacked legacy folders — zero drag-and-drop juggling."
+  },
+  "faq": [
+    {
+      "group": "General & Compatibility",
+      "items": [
+        {
+          "q": "Does GIMP 3 have built-in Group, Ungroup, and Merge Selected Layers commands?",
+          "a": "GIMP 3 supports multi-layer selection, New Layer Group, Merge Down, Merge Layer Groups, and Merge Visible Layers, but it still does not include one-click Group Selected Layers, Ungroup Selected Layers, or Merge Selected (non-adjacent) Layers commands. This free plugin adds all three."
+        },
+        {
+          "q": "Does GIMP Photoshop-Style Layer Workflow work on GIMP 3.2.8?",
+          "a": "Yes. Both the developer (who lists GIMP 3.0 and 3.2 support) and our manual test on December 23, 2026 confirmed that all three commands load and appear properly in GIMP 3.2.8's Layer menu. Note that exact OS confirmation from our test log is still pending."
+        },
+        {
+          "q": "Does this plugin work on GIMP 2.10 or GIMP 2.8?",
+          "a": "No. It requires GIMP 3's multi-layer selection API (get_selected_layers), Gimp.GroupLayer API, and Python 3 GI bindings (gi.require_version('Gimp', '3.0')). It cannot run on GIMP 2.10 or GIMP 2.8."
+        },
+        {
+          "q": "Does it work on Windows, Linux, and macOS?",
+          "a": "The developer tested on Linux Mint and Windows 10/11 across GIMP 3.0 and 3.2. Because all three scripts are pure Python 3 with no native binaries, they may also work on macOS GIMP 3 after adding chmod +x permissions, though macOS remains unverified."
+        },
+        {
+          "q": "Is the plugin free and safe to use?",
+          "a": "Yes. It is free, open-source Python code (~8 KB total across all three scripts). We inspected every line in the Ver1.0 ZIP: there is no network access, no external binary, no subprocess execution, and only standard library modules (sys, time) plus GIMP's own GI bindings."
+        },
+        {
+          "q": "Was this plugin written with AI assistance?",
+          "a": "Yes. On the official repository and Ver1.0 release notes, author yousei3 transparently states they collaborated with Google Gemini while learning Python/GIMP plugin development and manually tested the resulting scripts on Linux Mint and Windows."
+        }
+      ]
+    },
+    {
+      "group": "Installation & Missing Menu Commands",
+      "items": [
+        {
+          "q": "Why does the README mention group_selected_layers and merge_selected_layers when the ZIP has group_layers and multi_merge?",
+          "a": "The upstream README is out of sync with the actual repository and Ver1.0 ZIP. Neither src/ nor group_selected_layers/ nor merge_selected_layers/ exists in the ZIP. Always keep the extracted folder names exactly as shipped: group_layers/, multi_merge/, and ungroup_layers/."
+        },
+        {
+          "q": "Is there a one-click installer for Windows or Linux?",
+          "a": "No. Our manual test confirmed there is no installer script — you must extract GIMP_PhotoshopStyleLayerWorkflow.zip and manually copy the three plugin folders into your GIMP user plug-ins directory."
+        },
+        {
+          "q": "Where do I put the folders on Windows GIMP 3.2?",
+          "a": "Paste %APPDATA%\\GIMP\\3.2\\plug-ins\\ into File Explorer's address bar and copy group_layers, multi_merge, and ungroup_layers directly inside. If your build uses a custom path, verify it via Edit → Preferences → Folders → Plug-ins inside GIMP."
+        },
+        {
+          "q": "Why aren't the commands showing up on Linux?",
+          "a": "Linux requires the executable bit on Python plug-ins. Run chmod +x on group_layers.py, multi_merge.py, and ungroup_layers.py inside ~/.config/GIMP/3.2/plug-ins/ (or the Flatpak/Snap equivalent), then restart GIMP."
+        },
+        {
+          "q": "Do I have to install all three folders together?",
+          "a": "No. Each script is completely standalone (python-multigroup-layers, python-multimerge-layers, python-multiungroup-layers). You can install only the one or two commands you actually want."
+        },
+        {
+          "q": "Where do the commands appear after restarting GIMP?",
+          "a": "All three appear in two places: the top Layer → menu (Group Selected Layers, Merge Selected Layers, Ungroup Selected Layers) and the Layers dock right-click context menu."
+        }
+      ]
+    },
+    {
+      "group": "Grouping, Ungrouping & Merging Behavior",
+      "items": [
+        {
+          "q": "Can I merge non-adjacent layers without hiding every other layer?",
+          "a": "Yes — that is the biggest advantage of Merge Selected Layers. Hold Ctrl (Cmd on macOS) to select any 2 or more layers at the same nesting level, then click Merge Selected Layers. Unselected layers in between are completely untouched."
+        },
+        {
+          "q": "Why is my newly created group named Group_1798357000?",
+          "a": "The group_layers.py script generates unique folder names using Group_ plus the current Unix timestamp via int(time.time()). Press F2 (or double-click the name) to rename it immediately after grouping."
+        },
+        {
+          "q": "Is Merge Selected Layers destructive? Can I undo it?",
+          "a": "Yes, merging replaces the original selected layers with a single merged layer — save a backup copy before closing the file if you still need individual layers. Inside the current session, pressing Ctrl+Z once cleanly restores all original layers because the script uses a GIMP undo group."
+        },
+        {
+          "q": "Can I ungroup multiple groups at once?",
+          "a": "Yes. Ctrl+click multiple layer group containers in the Layers dock and run Ungroup Selected Layers. Every selected group is unpacked in a single undoable step, while any accidentally selected non-group layers are safely ignored."
+        },
+        {
+          "q": "What happens to nested sub-groups when I ungroup?",
+          "a": "Only one level is unpacked: direct children (including nested sub-groups) move up intact to the outer parent position without flattening deeper groups."
+        },
+        {
+          "q": "What happens to a group's mask, opacity, or blend mode when ungrouping?",
+          "a": "Because ungroup_layers.py removes the empty group container with image.remove_layer(item), any mask, opacity, or blend mode applied directly to that group is discarded — just like ungrouping in Photoshop. If you want to bake the group's appearance instead, use built-in Layer → Merge Layer Groups."
+        },
+        {
+          "q": "Do these commands preserve layer stacking order?",
+          "a": "Yes — provided all selected layers share the same parent container. Both Group and Merge sort selected layers by position and insert them in reverse order to maintain top-to-bottom visual stacking."
+        }
+      ]
+    },
+    {
+      "group": "Shortcuts & Photoshop Migration",
+      "items": [
+        {
+          "q": "Does this plugin automatically assign Ctrl+G, Ctrl+Shift+G, and Ctrl+E?",
+          "a": "No. None of the scripts register default keybindings. Assign them yourself via Edit → Keyboard Shortcuts so you stay in control of conflicts."
+        },
+        {
+          "q": "Does assigning Ctrl+E or Ctrl+G break anything in GIMP 3.2?",
+          "a": "Yes, both collide with GIMP 3.2 defaults: Ctrl+E is Export / Overwrite and Ctrl+G opens the Gradients dialog. Ctrl+Shift+G is unassigned by default and safe to use. For Merge Selected Layers, Ctrl+Alt+E avoids accidentally overwriting your quick Export shortcut."
+        },
+        {
+          "q": "What is the Smart Object submenu in your screenshot?",
+          "a": "That submenu belongs to a separate plugin (Smart Objects for GIMP 3.2 by hexsian) that was installed in the same GIMP instance. GIMP Photoshop-Style Layer Workflow only adds Group Selected Layers, Merge Selected Layers, and Ungroup Selected Layers."
+        },
+        {
+          "q": "Do I need PhotoGIMP to use this plugin?",
+          "a": "No. PhotoGIMP only changes icons, window layout, and config files — it does not add Group/Ungroup/Merge Selected commands. On GIMP 3.2.8, our testing found shortcut issues with PhotoGIMP 3.1, whereas this Layer Workflow plugin runs cleanly standalone."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting, Updates & Uninstalling",
+      "items": [
+        {
+          "q": "What happens if I select layers from inside different groups at once?",
+          "a": "The scripts compare each layer's index relative to its own parent container, not its global depth. Selecting across different nesting levels can place the group or merged layer in an unexpected location. Keep selections within the same parent level for predictable results."
+        },
+        {
+          "q": "What is the difference between Merge Selected Layers and Merge Visible Layers (Ctrl+M)?",
+          "a": "Merge Visible Layers (Ctrl+M) collapses every eye-visible layer in the entire image (leaving hidden layers alone) and offers clipping options. Merge Selected Layers collapses only the layers you explicitly highlighted — even if other layers are visible."
+        },
+        {
+          "q": "How do I uninstall GIMP Photoshop-Style Layer Workflow?",
+          "a": "Close GIMP, open your active plug-ins/ folder, delete group_layers/, multi_merge/, and ungroup_layers/, and restart GIMP. All three menu commands are removed cleanly with no leftover files."
+        }
+      ]
+    }
+  ]
 }

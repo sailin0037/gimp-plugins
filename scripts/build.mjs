@@ -911,6 +911,27 @@ for (const p of plugins) {
         <span id="apCopied" style="font-size:13px;color:var(--muted)" aria-live="polite"></span>
       </div>
     </div></section>` : '';
+  const layerSimSection = p.slug === 'gimp-layer-workflow' ? `<section class="det-article" id="layer-sim"><h2>Interactive Layer Workflow Simulator</h2>
+    <p>Try how <strong>Group Selected Layers</strong>, <strong>Ungroup Selected Layers</strong>, and <strong>Merge Selected Layers</strong> behave — and compare them side-by-side with GIMP's built-in <strong>Merge Down</strong>, <strong>Merge Visible</strong>, and <strong>Flatten Image</strong> — before installing anything. Click layer rows (or checkboxes) to multi-select, toggle eyes for visibility, and press <strong>Undo</strong> to test single-step undo groups.</p>
+    <div class="finder-card" id="layerSim">
+      <div class="layer-sim-toolbar" role="toolbar" aria-label="Layer operations">
+        <button type="button" class="btn btn-primary btn-sm" data-ls-action="group" title="python-multigroup-layers">Group Selected</button>
+        <button type="button" class="btn btn-primary btn-sm" data-ls-action="ungroup" title="python-multiungroup-layers">Ungroup Selected</button>
+        <button type="button" class="btn btn-primary btn-sm" data-ls-action="mergeSelected" title="python-multimerge-layers">Merge Selected</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-ls-action="mergeDown">Merge Down (native)</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-ls-action="mergeVisible">Merge Visible (native)</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-ls-action="flatten">Flatten Image (native)</button>
+      </div>
+      <div class="layer-sim-subbar">
+        <button type="button" class="btn btn-secondary btn-sm" id="lsSelectAll">Select All Top-Level</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="lsClear">Clear Selection</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="lsUndo" disabled>Undo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="lsReset">Reset Stack</button>
+      </div>
+      <div class="layer-sim-list" id="lsList" role="listbox" aria-multiselectable="true" aria-label="Simulated GIMP Layers stack"></div>
+      <div class="finder-output layer-sim-log" id="lsLog" aria-live="polite">Educational browser simulation of Ver1.0 script behavior. Select 2+ layers at the same level and click <strong>Group Selected</strong> or <strong>Merge Selected</strong>, or select <strong>Icons Group</strong> and click <strong>Ungroup Selected</strong>.</div>
+      <p class="install-note" style="margin:10px 0 0">Note: Educational client-side simulation mirroring the exact logic of <code>group_layers.py</code>, <code>ungroup_layers.py</code>, and <code>multi_merge.py</code>. Actual pixel compositing runs inside GIMP 3.</p>
+    </div></section>` : '';
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.pageH1 || p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(gimpVersionLabel(v))}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by us · ${esc(p.verified.os)}</span>` : ''}${p.verifiedIssue ? `<span class="chip warn">&#9888; GIMP ${esc(p.verifiedIssue.gimp)} · Tested by us · Compatibility issues</span>` : ''}</div></div><div class="det-actions" id="downloads">${communityButtonsHTML}${upstreamButtonsHTML}${p.builtIn ? `<a class="btn btn-primary btn-lg" href="#how-to-use">How to Use ${esc(p.name)}</a><a class="btn btn-secondary" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('external')}Official GIMP documentation</a>` : `<a class="btn ${downloads.length || communityDownloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : (p.dlLabel || 'Get extension')}`}</a>`}${communityTrustHTML}<span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
@@ -920,6 +941,7 @@ for (const p of plugins) {
     ${ddsCalcSection}
     ${upscaleCalcSection}
     ${arrowPreviewSection}
+    ${layerSimSection}
     ${articlesHTML(record)}
     ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${faqHTML(record)}${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}

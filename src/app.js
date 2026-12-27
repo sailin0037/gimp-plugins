@@ -714,6 +714,207 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     renderArrow();
   }
 
+  const layerSim = $('#layerSim');
+  if (layerSim) {
+    const listEl = $('#lsList');
+    const logEl = $('#lsLog');
+    const undoBtn = $('#lsUndo');
+    const makeInitial = () => [
+      { id: 'l1', name: 'Headline Text', kind: 'layer', badge: 'Text · Normal', visible: true, selected: true, color: '#4d8dff' },
+      { id: 'l2', name: 'Badge Glow', kind: 'layer', badge: 'Normal · 80%', visible: true, selected: false, color: '#e6b451' },
+      {
+        id: 'g1', name: 'Icons Group', kind: 'group', badge: 'Group · Mask · Screen', visible: true, selected: false, open: true, color: '#4cc38a',
+        children: [
+          { id: 'l3', name: 'Arrow Icon', kind: 'layer', badge: 'Normal', visible: true, selected: false, color: '#4cc38a' },
+          { id: 'l4', name: 'Checkmark Icon', kind: 'layer', badge: 'Normal', visible: true, selected: false, color: '#4cc38a' }
+        ]
+      },
+      { id: 'l5', name: 'Product Photo', kind: 'layer', badge: 'Normal', visible: true, selected: true, color: '#8f8f97' },
+      { id: 'l6', name: 'Sky Tint (hidden)', kind: 'layer', badge: 'Multiply · Hidden', visible: false, selected: false, color: '#d9a13d' },
+      { id: 'l7', name: 'Background', kind: 'layer', badge: 'No alpha · Base', visible: true, selected: false, color: '#6b7280' }
+    ];
+    let nodes = makeInitial();
+    let history = [];
+    let uid = 100;
+    const clone = (x) => JSON.parse(JSON.stringify(x));
+    const pushUndo = () => { history.push(clone(nodes)); if (history.length > 20) history.shift(); undoBtn.disabled = false; };
+    const escTxt = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const setLog = (msg, tone = '') => {
+      logEl.dataset.tone = tone;
+      logEl.innerHTML = msg;
+    };
+    const walk = (arr, parent = null, fn) => {
+      arr.forEach((n, idx) => {
+        fn(n, arr, idx, parent);
+        if (n.kind === 'group' && n.children) walk(n.children, n, fn);
+      });
+    };
+    const findSelected = () => {
+      const out = [];
+      walk(nodes, null, (n, arr, idx, parent) => {
+        if (n.selected) out.push({ node: n, arr, idx, parent });
+      });
+      return out;
+    };
+    const findById = (id) => {
+      let hit = null;
+      walk(nodes, null, (n, arr, idx, parent) => { if (n.id === id) hit = { node: n, arr, idx, parent }; });
+      return hit;
+    };
+    const clearSelection = () => walk(nodes, null, (n) => { n.selected = false; });
+    const removeByIds = (arr, idSet) => {
+      for (let i = arr.length - 1; i >= 0; i--) {
+        if (idSet.has(arr[i].id)) arr.splice(i, 1);
+        else if (arr[i].kind === 'group' && arr[i].children) removeByIds(arr[i].children, idSet);
+      }
+    };
+    const renderNodes = (arr, depth = 0, parentHidden = false) => arr.map((n) => {
+      const isGrp = n.kind === 'group';
+      const dim = !n.visible || parentHidden;
+      const eyeLabel = n.visible ? 'Hide' : 'Show';
+      const row = `<div class="layer-sim-row${n.selected ? ' is-selected' : ''}${isGrp ? ' is-group' : ''}${dim ? ' is-hidden' : ''}" data-ls-row="${n.id}" style="padding-left:${10 + depth * 22}px" role="option" aria-selected="${n.selected ? 'true' : 'false'}">
+        <button type="button" class="layer-sim-eye" data-ls-eye="${n.id}" aria-label="${eyeLabel} ${escTxt(n.name)}" title="${eyeLabel} layer">${n.visible ? '&#128065;' : '&#8856;'}</button>
+        <input type="checkbox" data-ls-chk="${n.id}" ${n.selected ? 'checked' : ''} aria-label="Select ${escTxt(n.name)}">
+        ${isGrp ? `<button type="button" class="layer-sim-fold" data-ls-fold="${n.id}" aria-label="Toggle group">${n.open !== false ? '&#9662;' : '&#9656;'}</button>` : `<span class="layer-sim-swatch" style="background:${n.color}"></span>`}
+        <span class="layer-sim-name">${isGrp ? '&#128193; ' : ''}${escTxt(n.name)}</span>
+        <span class="layer-sim-badge">${escTxt(n.badge)}</span>
+      </div>`;
+      const kids = isGrp && n.open !== false && n.children?.length ? renderNodes(n.children, depth + 1, dim) : '';
+      return row + kids;
+    }).join('');
+    const render = () => { listEl.innerHTML = renderNodes(nodes) || '<p style="padding:12px;margin:0;color:var(--text-3)">No layers left. Click Reset Stack.</p>'; };
+    const ts = () => Math.floor(Date.now() / 1000);
+    const parentKey = (p) => p ? p.id : 'ROOT';
+
+    const runAction = (action) => {
+      const sel = findSelected();
+      if (action === 'group') {
+        if (!sel.length) return setLog('<strong>Group Selected Layers:</strong> 0 layers selected — <code>group_layers.py</code> exits silently with no error.', 'warn');
+        const parents = new Set(sel.map(s => parentKey(s.parent)));
+        if (parents.size > 1) return setLog('<strong>Cross-parent selection detected!</strong> In <code>group_layers.py</code>, positions are sorted relative to each layer\'s own parent — select layers at the same nesting level for predictable ordering.', 'warn');
+        pushUndo();
+        const top = sel.slice().sort((a, b) => a.idx - b.idx)[0];
+        const targetArr = top.arr;
+        const insertIdx = top.idx;
+        const idSet = new Set(sel.map(s => s.node.id));
+        const moved = targetArr.filter(n => idSet.has(n.id)).map(n => ({ ...n, selected: false }));
+        // filter out children if user had somehow selected both parent & child
+        const group = { id: 'g' + (++uid), name: `Group_${ts()}`, kind: 'group', badge: `Group · ${moved.length} layers`, visible: true, selected: true, open: true, color: '#4d8dff', children: moved };
+        const kept = [];
+        let inserted = false;
+        targetArr.forEach((n, i) => {
+          if (i === insertIdx) { kept.push(group); inserted = true; }
+          if (!idSet.has(n.id)) kept.push(n);
+        });
+        if (!inserted) kept.push(group);
+        targetArr.splice(0, targetArr.length, ...kept);
+        render();
+        return setLog(`<strong>python-multigroup-layers:</strong> Created <code>${escTxt(group.name)}</code> containing ${moved.length} layer(s) in exact stack order. Wrapped in one <code>undo_group</code> (click <strong>Undo</strong> to revert in 1 step).`, 'ok');
+      }
+      if (action === 'ungroup') {
+        const groups = sel.filter(s => s.node.kind === 'group');
+        if (!groups.length) return setLog('<strong>Ungroup Selected Layers:</strong> No group container selected — <code>ungroup_layers.py</code> safely ignores regular layers.', 'warn');
+        pushUndo();
+        let unpacked = 0; let hadProps = false;
+        groups.sort((a, b) => b.idx - a.idx).forEach(({ node, arr, idx }) => {
+          if (/Mask|Screen|Multiply|%/i.test(node.badge)) hadProps = true;
+          const kids = (node.children || []).map(k => ({ ...k, selected: false }));
+          unpacked += kids.length;
+          arr.splice(idx, 1, ...kids);
+        });
+        render();
+        return setLog(`<strong>python-multiungroup-layers:</strong> Unpacked ${unpacked} direct child layer(s) from ${groups.length} group(s) and deleted the empty group container(s).${hadProps ? ' <em>Note: the group\'s mask/blend mode was discarded (matching GIMP/Photoshop behavior).</em>' : ''}`, 'ok');
+      }
+      if (action === 'mergeSelected') {
+        if (sel.length < 2) return setLog('<strong>Merge Selected Layers:</strong> Select at least 2 layers — <code>multi_merge.py</code> exits silently when fewer than 2 are highlighted.', 'warn');
+        const parents = new Set(sel.map(s => parentKey(s.parent)));
+        if (parents.size > 1) return setLog('<strong>Cross-parent selection detected!</strong> In <code>multi_merge.py</code>, keep selections inside the same parent level so the temporary group merges in predictable order.', 'warn');
+        pushUndo();
+        const top = sel.slice().sort((a, b) => a.idx - b.idx)[0];
+        const targetArr = top.arr;
+        const insertIdx = top.idx;
+        const idSet = new Set(sel.map(s => s.node.id));
+        const names = sel.map(s => s.node.name);
+        const merged = { id: 'm' + (++uid), name: `Merged (${sel.length} layers)`, kind: 'layer', badge: 'Normal · Merged', visible: true, selected: true, color: '#a78bfa' };
+        const kept = [];
+        targetArr.forEach((n, i) => {
+          if (i === insertIdx) kept.push(merged);
+          if (!idSet.has(n.id)) kept.push(n);
+        });
+        targetArr.splice(0, targetArr.length, ...kept);
+        render();
+        return setLog(`<strong>python-multimerge-layers:</strong> Bundled [${escTxt(names.join(', '))}] into temporary <code>MGD_GRP_${ts()}</code>, called <code>gimp-group-layer-merge</code>, and replaced them with one layer. Destructive unless you click <strong>Undo</strong>.`, 'ok');
+      }
+      if (action === 'mergeDown') {
+        if (sel.length !== 1) return setLog('<strong>Merge Down (native):</strong> Select exactly 1 layer to merge it into the layer immediately below it.', 'warn');
+        const { node, arr, idx } = sel[0];
+        if (idx >= arr.length - 1) return setLog('<strong>Merge Down (native):</strong> No layer exists below <em>' + escTxt(node.name) + '</em>.', 'warn');
+        pushUndo();
+        const below = arr[idx + 1];
+        const merged = { id: 'md' + (++uid), name: `${node.name} + ${below.name}`, kind: 'layer', badge: 'Normal · 100%', visible: true, selected: true, color: below.color };
+        arr.splice(idx, 2, merged);
+        render();
+        return setLog(`<strong>Layer → Merge Down (built-in):</strong> Combined <em>${escTxt(node.name)}</em> into <em>${escTxt(below.name)}</em> immediately beneath it.`, 'ok');
+      }
+      if (action === 'mergeVisible') {
+        const visTop = nodes.filter(n => n.visible);
+        if (visTop.length < 2) return setLog('<strong>Merge Visible (native):</strong> Fewer than 2 visible top-level layers to merge.', 'warn');
+        pushUndo();
+        const hidden = nodes.filter(n => !n.visible);
+        clearSelection();
+        nodes = [
+          { id: 'mv' + (++uid), name: `Merged Visible (${visTop.length} items)`, kind: 'layer', badge: 'Alpha kept · Hidden untouched', visible: true, selected: true, color: '#4cc38a' },
+          ...hidden
+        ];
+        render();
+        return setLog(`<strong>Image → Merge Visible Layers (Ctrl+M):</strong> Merged all ${visTop.length} visible top-level layers while keeping ${hidden.length} hidden layer(s) untouched.`, 'ok');
+      }
+      if (action === 'flatten') {
+        pushUndo();
+        const hiddenCount = nodes.filter(n => !n.visible).length;
+        nodes = [{ id: 'fl' + (++uid), name: 'Background (Flattened)', kind: 'layer', badge: 'No alpha · 100%', visible: true, selected: true, color: '#6b7280' }];
+        render();
+        return setLog(`<strong>Image → Flatten Image (built-in):</strong> Collapsed all visible layers into Background, stripped transparency (alpha), and discarded ${hiddenCount} hidden layer(s).`, 'ok');
+      }
+    };
+
+    listEl.addEventListener('click', (e) => {
+      const eye = e.target.closest('[data-ls-eye]');
+      if (eye) {
+        const hit = findById(eye.dataset.lsEye);
+        if (hit) { hit.node.visible = !hit.node.visible; render(); }
+        return;
+      }
+      const fold = e.target.closest('[data-ls-fold]');
+      if (fold) {
+        const hit = findById(fold.dataset.lsFold);
+        if (hit) { hit.node.open = hit.node.open === false; render(); }
+        return;
+      }
+      const row = e.target.closest('[data-ls-row]');
+      if (row) {
+        const hit = findById(row.dataset.lsRow);
+        if (hit) {
+          if (e.target.tagName !== 'INPUT') hit.node.selected = !hit.node.selected;
+          else hit.node.selected = e.target.checked;
+          render();
+        }
+      }
+    });
+    $$('[data-ls-action]', layerSim).forEach(btn => btn.addEventListener('click', () => runAction(btn.dataset.lsAction)));
+    $('#lsSelectAll').addEventListener('click', () => { clearSelection(); nodes.forEach(n => { n.selected = true; }); render(); setLog('Selected all top-level items (same parent level).'); });
+    $('#lsClear').addEventListener('click', () => { clearSelection(); render(); setLog('Selection cleared.'); });
+    undoBtn.addEventListener('click', () => {
+      if (!history.length) return;
+      nodes = history.pop();
+      undoBtn.disabled = !history.length;
+      render();
+      setLog('<strong>Undo (Ctrl+Z):</strong> Reverted the entire previous operation in a single step.', 'ok');
+    });
+    $('#lsReset').addEventListener('click', () => { history = []; undoBtn.disabled = true; nodes = makeInitial(); render(); setLog('Layer stack reset. Try Group Selected, Ungroup Selected, or Merge Selected.'); });
+    render();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

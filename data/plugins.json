@@ -2585,7 +2585,9 @@
       "3.0",
       "3.2"
     ],
-    "status3": "Maintainer reports GIMP 3.0 and 3.2 support on Windows and Linux.",
+    "pageTitle": "How to Group, Ungroup & Merge Layers in GIMP 3 – Free Plugin",
+    "pageH1": "GIMP Photoshop-Style Layer Workflow – Group, Ungroup and Merge Layers",
+    "status3": "Developer documents GIMP 3.0 and 3.2 on Windows and Linux. Manual test confirmed working on GIMP 3.2.8 (OS confirmation pending).",
     "status210": "Requires GIMP 3",
     "os": [
       "Win",
@@ -2594,28 +2596,41 @@
     "legacy": false,
     "featured": 38,
     "upd": "2026-03-15",
-    "updated": "2026-12-21",
+    "updated": "2026-12-27",
     "lic": "GPL-3.0",
     "url": "https://github.com/yousei3/gimp-photoshop-layer-workflow",
     "dlUrl": "https://github.com/yousei3/gimp-photoshop-layer-workflow/releases/tag/Ver1.0",
-    "dlLabel": "Upstream release",
+    "dlLabel": "Official Ver1.0 release",
     "tags": [
       "layers",
       "groups",
-      "workflow"
+      "workflow",
+      "photoshop",
+      "merge-layers"
     ],
-    "desc": "Group, ungroup, and merge selected layers with dedicated commands in GIMP’s Layer menu.",
-    "about": "Use these three commands to organize a layered mockup or bring a multi-layer illustration into a simpler structure. You can put selected layers in a new group, move a group’s contents out, or merge selected layers directly. Save a copy before merging when you still need to edit individual layers later.",
+    "desc": "Group, ungroup and merge selected layers in GIMP 3 with this free Photoshop-style plugin. Download, install and assign shortcuts — tested on GIMP 3.2.8.",
+    "about": "GIMP Photoshop-Style Layer Workflow adds three missing Photoshop-style layer commands directly to GIMP's Layer menu and Layers dock right-click menu: Group Selected Layers, Ungroup Selected Layers, and Merge Selected Layers. Instead of manually creating an empty folder and dragging layers one by one, you can select multiple layers and group, unpack, or merge them in a single undoable step. Built as three lightweight, dependency-free Python plugins for GIMP 3.0 and GIMP 3.2, it integrates cleanly with custom keyboard shortcuts and works across RGB, Grayscale, and Indexed images.",
     "feat": [
-      "Group selected layers",
-      "Ungroup layers while keeping their contents",
-      "Merge selected layers from the Layer menu or Layers dock"
+      "Group Selected Layers — wraps 1 or more selected layers into a new timestamped layer group while preserving stack order",
+      "Ungroup Selected Layers — unpacks direct children of one or more selected groups and deletes the empty group containers",
+      "Merge Selected Layers — merges 2 or more selected layers (including non-adjacent selections) into one layer via gimp-group-layer-merge",
+      "Single-step Undo (Ctrl+Z) — every command runs inside a GIMP undo group for safe reversal",
+      "Dual menu integration — appears under both Layer → and the Layers dock right-click context menu",
+      "Assignable keyboard shortcuts via Edit → Keyboard Shortcuts (no built-in shortcut conflicts)",
+      "Pure Python 3 with zero external dependencies, supporting RGB, Grayscale, and Indexed images"
     ],
-    "note": "Extract the Ver1.0 release ZIP and place its group_layers, multi_merge, and ungroup_layers folders directly inside the user plug-ins directory. Keep each same-named .py file inside its folder and make it executable on Linux. Restart GIMP and check the Layer menu or right-click in the Layers dock.",
+    "screenshot": {
+      "alt": "GIMP 3.2.8 Layer menu displaying Group Selected Layers, Merge Selected Layers, and Ungroup Selected Layers from the GIMP Photoshop-Style Layer Workflow plugin",
+      "width": 744,
+      "height": 760,
+      "caption": "Manual test screenshot on GIMP 3.2.8 showing all three commands registered inside the Layer menu: Group Selected Layers, Merge Selected Layers, and Ungroup Selected Layers (the separate Smart Object submenu visible between them belongs to the Smart Objects plugin, not Layer Workflow). Tested by sailin0037 on December 23, 2026 (OS confirmation pending)."
+    },
+    "note": "Download GIMP_PhotoshopStyleLayerWorkflow.zip from Ver1.0 and copy the group_layers, multi_merge, and ungroup_layers folders directly into your GIMP user plug-ins directory (do not use the outdated README folder names without renaming the .py files). On Linux, run chmod +x on each .py file. Restart GIMP and check Layer → or right-click in the Layers dock.",
     "related": [
       "smart-objects",
       "export-layers",
-      "photogimp"
+      "photogimp",
+      "batcher"
     ],
     "sources": [
       {
@@ -2626,11 +2641,19 @@
         ]
       },
       {
-        "label": "Upstream release and platform downloads",
+        "label": "Upstream release and platform downloads (Ver1.0)",
         "url": "https://github.com/yousei3/gimp-photoshop-layer-workflow/releases/tag/Ver1.0",
         "versions": [
           "3.x"
         ]
+      },
+      {
+        "label": "GIMP 3.2 Documentation — Layer Groups",
+        "url": "https://docs.gimp.org/3.2/en/gimp-layer-groups.html"
+      },
+      {
+        "label": "GIMP 3.2 Documentation — Merge Layer Groups",
+        "url": "https://docs.gimp.org/3.2/en/gimp-layer-merge-group.html"
       }
     ],
     "releaseAssets": [
