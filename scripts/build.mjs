@@ -932,6 +932,41 @@ for (const p of plugins) {
       <div class="finder-output layer-sim-log" id="lsLog" aria-live="polite">Educational browser simulation of Ver1.0 script behavior. Select 2+ layers at the same level and click <strong>Group Selected</strong> or <strong>Merge Selected</strong>, or select <strong>Icons Group</strong> and click <strong>Ungroup Selected</strong>.</div>
       <p class="install-note" style="margin:10px 0 0">Note: Educational client-side simulation mirroring the exact logic of <code>group_layers.py</code>, <code>ungroup_layers.py</code>, and <code>multi_merge.py</code>. Actual pixel compositing runs inside GIMP 3.</p>
     </div></section>` : '';
+  const fusionCalcSection = p.slug === 'gimp-fusion' ? `<section class="det-article" id="fusion-calc"><h2>Interactive Stack Planner, Auto Pyramid Levels &amp; RAM Estimator</h2>
+    <p>Estimate raw GIMP layer memory, check the exact automatic <code>Pyramid levels = 0</code> count (<code>floor(log2(shorter side))</code>, capped at <code>FZ_MAX_LEVELS = 32</code>), get recommended dialog settings, and copy a ready-to-run <code>fusion-cli</code> command for your camera or microscope stack.</p>
+    <div class="finder-card" id="fusionCalc">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+        <button type="button" class="btn btn-secondary btn-sm" data-fc-preset="24mp">24 MP Bracket (6000×4000)</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-fc-preset="12mp">12 MP Photo (4000×3000)</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-fc-preset="45mp">45 MP Macro (8192×5464)</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-fc-preset="micro">Microscopy (2048×2048 Gray)</button>
+      </div>
+      <div class="finder-controls">
+        <label>Mode<select id="fcMode"><option value="focus" selected>Focus Stack</option><option value="exposures">Merge Exposures</option></select></label>
+        <label>Width (px)<input id="fcW" type="number" min="64" max="24000" value="6000"></label>
+        <label>Height (px)<input id="fcH" type="number" min="64" max="24000" value="4000"></label>
+        <label>Bit depth<select id="fcBits"><option value="1">8-bit integer</option><option value="2" selected>16-bit integer</option><option value="4">32-bit float</option></select></label>
+        <label>Color mode<select id="fcCh"><option value="3" selected>RGB (3 ch)</option><option value="1">Grayscale (1 ch)</option></select></label>
+        <label>Layers (2–100)<input id="fcN" type="number" min="2" max="100" value="5"></label>
+        <label>Alignment<select id="fcAlign"><option value="none">None (tripod/rail)</option><option value="translation">Shift</option><option value="scale" selected>Shift and scale</option><option value="similarity">Shift, rotation &amp; scale</option></select></label>
+        <label>Output file<input id="fcOut" type="text" value="stacked.pfm" style="background:var(--sunken);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:14px;width:100%"></label>
+        <label style="justify-content:flex-end"><span style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding-bottom:8px"><input id="fcDepth" type="checkbox" checked> Include depth map</span></label>
+      </div>
+      <div style="overflow-x:auto"><table class="workflow-table"><thead><tr><th>Calculated estimate</th><th>Value</th></tr></thead><tbody>
+        <tr><td>Auto pyramid levels (setting = <code>0</code>)</td><td><strong id="fcLevels">11</strong></td></tr>
+        <tr><td>Uncompressed GIMP layer buffers</td><td><strong id="fcLayerRam">720.0 MB</strong></td></tr>
+        <tr><td>Output layer(s) size</td><td id="fcOutSize">144.0 MB (+ 48.0 MB depth)</td></tr>
+        <tr><td>Recommended GIMP dialog starting point</td><td id="fcRec">Sharpest layer per pixel, blended · Energy of the Laplacian · Shift and scale</td></tr>
+      </tbody></table></div>
+      <div class="finder-output" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="font-size:12px;font-weight:600;color:var(--text-2)">Generated <code>fusion-cli</code> command (PFM inputs)</span>
+          <button type="button" class="btn btn-secondary copy-btn" id="fcCopy">Copy command</button>
+        </div>
+        <pre style="margin:0;white-space:pre-wrap;word-break:break-all"><code id="fcCmd"></code></pre>
+      </div>
+      <p class="install-note" id="fcNote" style="margin-top:10px">Formula-based raw buffer estimate (matching upstream's 5 × 24 MP 16-bit RGB = 720 MB GIMP layer calculation). Actual peak processing RAM adds working pyramid/alignment buffers (see upstream Ryzen 9 5900X benchmarks below).</p>
+    </div></section>` : '';
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.pageH1 || p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(gimpVersionLabel(v))}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by us · ${esc(p.verified.os)}</span>` : ''}${p.verifiedIssue ? `<span class="chip warn">&#9888; GIMP ${esc(p.verifiedIssue.gimp)} · Tested by us · Compatibility issues</span>` : ''}</div></div><div class="det-actions" id="downloads">${communityButtonsHTML}${upstreamButtonsHTML}${p.builtIn ? `<a class="btn btn-primary btn-lg" href="#how-to-use">How to Use ${esc(p.name)}</a><a class="btn btn-secondary" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('external')}Official GIMP documentation</a>` : `<a class="btn ${downloads.length || communityDownloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : (p.dlLabel || 'Get extension')}`}</a>`}${communityTrustHTML}<span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
@@ -942,6 +977,7 @@ for (const p of plugins) {
     ${upscaleCalcSection}
     ${arrowPreviewSection}
     ${layerSimSection}
+    ${fusionCalcSection}
     ${articlesHTML(record)}
     ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${faqHTML(record)}${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}

@@ -915,6 +915,78 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     render();
   }
 
+  const fusionCalc = $('#fusionCalc');
+  if (fusionCalc) {
+    const modeEl = $('#fcMode');
+    const wEl = $('#fcW');
+    const hEl = $('#fcH');
+    const bitsEl = $('#fcBits');
+    const chEl = $('#fcCh');
+    const nEl = $('#fcN');
+    const alignEl = $('#fcAlign');
+    const outEl = $('#fcOut');
+    const depthEl = $('#fcDepth');
+    const levelsEl = $('#fcLevels');
+    const ramEl = $('#fcLayerRam');
+    const outSizeEl = $('#fcOutSize');
+    const recEl = $('#fcRec');
+    const cmdEl = $('#fcCmd');
+    const copyBtn = $('#fcCopy');
+    const PRESETS = {
+      '24mp': { mode: 'exposures', w: 6000, h: 4000, bits: 2, ch: 3, n: 5, align: 'none', depth: false, out: 'merged.pfm' },
+      '12mp': { mode: 'focus', w: 4000, h: 3000, bits: 1, ch: 3, n: 10, align: 'scale', depth: true, out: 'stacked.pfm' },
+      '45mp': { mode: 'focus', w: 8192, h: 5464, bits: 2, ch: 3, n: 15, align: 'scale', depth: true, out: 'stacked.pfm' },
+      micro: { mode: 'focus', w: 2048, h: 2048, bits: 2, ch: 1, n: 30, align: 'translation', depth: true, out: 'zstack.pfm' }
+    };
+    const fmtMB = (bytes) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(2)} GB` : `${(bytes / 1e6).toFixed(1)} MB`;
+    const updateFc = () => {
+      const mode = modeEl.value;
+      const w = Math.max(64, Math.min(24000, parseInt(wEl.value, 10) || 6000));
+      const h = Math.max(64, Math.min(24000, parseInt(hEl.value, 10) || 4000));
+      const bpc = parseInt(bitsEl.value, 10) || 2;
+      const ch = parseInt(chEl.value, 10) || 3;
+      const n = Math.max(2, Math.min(100, parseInt(nEl.value, 10) || 5));
+      const align = alignEl.value;
+      const depth = mode === 'focus' && depthEl.checked;
+      depthEl.disabled = mode !== 'focus';
+      const outName = (outEl.value || (mode === 'focus' ? 'stacked.pfm' : 'merged.pfm')).replace(/[^a-zA-Z0-9._-]/g, '_');
+      const shortSide = Math.min(w, h);
+      const levels = Math.min(32, Math.max(1, Math.floor(Math.log2(shortSide))));
+      const oneLayer = w * h * ch * bpc;
+      const allLayers = oneLayer * n;
+      const depthBytes = depth ? w * h * bpc : 0;
+      levelsEl.textContent = `${levels} (floor(log2(${shortSide})))`;
+      ramEl.textContent = `${fmtMB(allLayers)} (${n} × ${fmtMB(oneLayer)})`;
+      outSizeEl.textContent = depth ? `${fmtMB(oneLayer)} (+ ${fmtMB(depthBytes)} depth map)` : fmtMB(oneLayer);
+      const alignTxt = { none: 'No alignment', translation: 'Shift', scale: 'Shift and scale', similarity: 'Shift, rotation & scale' }[align];
+      recEl.textContent = mode === 'focus'
+        ? `Sharpest layer per pixel, blended · Energy of the Laplacian · ${alignTxt}${depth ? ' · Depth map on' : ''}`
+        : `Contrast 1.00 · Saturation 1.00 · Well-exposedness 1.00 (w 0.200) · Perceptual values · ${alignTxt}`;
+      const cmd = mode === 'focus'
+        ? `fusion-cli focus --method=pyramid --measure=laplacian --noise=1.0 --window=2.0 --align=${align}${depth ? ' --depth=depth.pfm' : ''} -o ${outName} slice*.pfm`
+        : `fusion-cli exposures --contrast=1 --saturation=1 --exposure=1 --sigma=0.2 --align=${align} -o ${outName} exp*.pfm`;
+      cmdEl.textContent = cmd;
+    };
+    [modeEl, wEl, hEl, bitsEl, chEl, nEl, alignEl, outEl, depthEl].forEach((el) => {
+      el.addEventListener('input', updateFc);
+      el.addEventListener('change', updateFc);
+    });
+    $$('[data-fc-preset]', fusionCalc).forEach((btn) => btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.fcPreset];
+      if (!p) return;
+      modeEl.value = p.mode; wEl.value = p.w; hEl.value = p.h; bitsEl.value = String(p.bits);
+      chEl.value = String(p.ch); nEl.value = p.n; alignEl.value = p.align; depthEl.checked = p.depth; outEl.value = p.out;
+      updateFc();
+    }));
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(cmdEl.textContent || '').then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy command'; }, 1800);
+      });
+    });
+    updateFc();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

@@ -2678,7 +2678,9 @@
       "3.0",
       "3.2"
     ],
-    "status3": "Requires GIMP 3.0 or newer. The maintainer tested 3.2.8.",
+    "pageTitle": "GIMP Focus Stacking & HDR Exposure Blending – Fusion Plugin",
+    "pageH1": "GIMP Fusion – Focus Stacking, Exposure Blending and Image Alignment",
+    "status3": "Requires GIMP 3.0 or newer (native C / Meson source build). Developer tested on GIMP 3.2.8 for Linux.",
     "status210": "Requires GIMP 3",
     "os": [
       "Linux"
@@ -2686,28 +2688,36 @@
     "legacy": false,
     "featured": 39,
     "upd": "2026-12-07",
-    "updated": "2026-12-21",
+    "updated": "2026-12-27",
     "lic": "GPL-3.0-or-later",
     "url": "https://github.com/sandbranch/gimp-fusion",
     "dlUrl": "https://github.com/sandbranch/gimp-fusion#building-and-installing",
-    "dlLabel": "Upstream install instructions",
+    "dlLabel": "Build & install guide",
     "tags": [
       "focus-stacking",
       "exposure-fusion",
-      "layer-alignment"
+      "hdr",
+      "layer-alignment",
+      "depth-map",
+      "microscopy"
     ],
-    "desc": "Stack photos taken at different focus distances, blend bracketed exposures, or align layers by image content.",
-    "about": "Load the source photos as layers. For macro or microscopy work, use Focus Stack to combine sharp areas across the series. For an exposure bracket, use Merge Exposures to blend the useful detail from each shot. The result appears on a new layer above the inputs, and the plug-in works with 8-bit, 16-bit, and floating-point images.",
+    "desc": "Download GIMP Fusion for focus stacking, exposure blending and automatic image alignment. Learn how to combine macro photos and bracketed exposures in GIMP 3.",
+    "about": "GIMP Fusion is a free, open-source native C plugin for GIMP 3 that brings three core computational photography tools straight into the Image menu — with no Enfuse, Hugin, Python, or GPU required. Use Focus Stack for macro, product, landscape, and microscopy depth extension (with an optional grayscale depth map), Merge Exposures for HDR-style Mertens exposure fusion across bracketed shots, and Align Layers by Content for subpixel shift, scale, and rotation registration. Everything runs locally in 8-bit, 16-bit, or floating-point precision across RGB and grayscale layers, writing the result to a new non-destructive layer above the inputs.",
     "feat": [
-      "Focus stacking with an optional depth map",
-      "Exposure fusion for bracketed photographs",
-      "Content-based layer alignment with translation, scaling, and rotation"
+      "Focus Stack (Image → Focus Stack…) — 4 stacking methods, Energy of the Laplacian or Local Variance sharpness, and optional relative depth map",
+      "Merge Exposures (Image → Merge Exposures…) — Mertens, Kautz & Van Reeth (2007) exposure fusion with contrast, saturation, and well-exposedness weights",
+      "Align Layers by Content (Image → Align Layers by Content…) — subpixel phase correlation + Gauss-Newton ESM alignment for shift, scale, and rotation",
+      "Full precision — 8-bit integer, 16-bit integer, and 32-bit floating-point RGB and grayscale images",
+      "Memory-efficient streaming C11 engine with optional OpenMP multi-core acceleration — no Enfuse, Hugin, or external programs needed",
+      "Smart alpha output, single-step Undo, optional crop to common overlap, and Save/Load Settings inside GIMP 3 dialogs",
+      "Includes standalone fusion-cli command-line tool for PFM files, scripting, and benchmarking"
     ],
-    "note": "Build the plug-in for native GIMP on Linux. On Debian or Ubuntu the upstream instructions list GIMP 3 development headers, Meson, Ninja, and a C compiler. From the source directory, run meson setup build with -Dplugindir set to the user plug-ins directory shown in GIMP Preferences. Run ninja -C build install and restart. Try Image → Focus Stack, Merge Exposures, or Align Layers by Content.",
+    "note": "Build GIMP Fusion (v0.1.0 in meson.build) from source on Linux using Meson, Ninja, a C compiler, and GIMP 3 development headers (libgimp-3.0-dev). Configure with -Dplugindir=$HOME/.config/GIMP/3.2/plug-ins (or 3.0 for GIMP 3.0), run ninja -C build install, and restart GIMP. Windows, macOS, and Flatpak builds are unverified. Commands appear under Image → next to Merge Visible Layers.",
     "related": [
       "gmic",
       "photoflow",
-      "pandora"
+      "lensfun",
+      "gimp-fix-ca"
     ],
     "sources": [
       {
@@ -2716,6 +2726,25 @@
         "versions": [
           "3.x"
         ]
+      },
+      {
+        "label": "Upstream Meson build configuration (v0.1.0)",
+        "url": "https://github.com/sandbranch/gimp-fusion/blob/HEAD/meson.build",
+        "versions": [
+          "3.x"
+        ]
+      },
+      {
+        "label": "Upstream GIMP 3 plug-in source (main.c)",
+        "url": "https://github.com/sandbranch/gimp-fusion/blob/HEAD/src/plugin/main.c"
+      },
+      {
+        "label": "Upstream CLI reference (fusion-cli.c)",
+        "url": "https://github.com/sandbranch/gimp-fusion/blob/HEAD/tools/fusion-cli.c"
+      },
+      {
+        "label": "GIMP 3.2 Documentation — Open as Layers",
+        "url": "https://docs.gimp.org/3.2/en/gimp-file-open-as-layer.html"
       }
     ]
   },

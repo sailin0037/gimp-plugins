@@ -11,35 +11,1315 @@
   },
   "tested": [],
   "lastVerified": null,
+  "toc": [
+    {
+      "id": "compatibility-evidence",
+      "label": "Compatibility evidence"
+    },
+    {
+      "id": "installHelper",
+      "label": "Linux source build & installation"
+    },
+    {
+      "id": "fusion-calc",
+      "label": "Interactive stack planner & RAM calculator"
+    },
+    {
+      "id": "quick-answers",
+      "label": "Quick answers & plugin specs"
+    },
+    {
+      "id": "core-features",
+      "label": "The 3 commands & Image menu layout"
+    },
+    {
+      "id": "focus-tutorial",
+      "label": "How to focus stack in GIMP 3"
+    },
+    {
+      "id": "focus-settings",
+      "label": "Focus Stack settings & 4 methods explained"
+    },
+    {
+      "id": "depth-map",
+      "label": "Relative depth maps (macro & microscopy)"
+    },
+    {
+      "id": "exposures-tutorial",
+      "label": "How to blend HDR exposures in GIMP 3"
+    },
+    {
+      "id": "exposure-settings",
+      "label": "Merge Exposures settings & HDR vs fusion"
+    },
+    {
+      "id": "align-tutorial",
+      "label": "How to auto-align layers by content"
+    },
+    {
+      "id": "architecture",
+      "label": "Why native C instead of GEGL + algorithms"
+    },
+    {
+      "id": "cli-pdb",
+      "label": "fusion-cli reference & scriptable PDB IDs"
+    },
+    {
+      "id": "benchmarks",
+      "label": "Upstream accuracy tests & Ryzen benchmarks"
+    },
+    {
+      "id": "shot-counts",
+      "label": "How many photos to shoot (guide)"
+    },
+    {
+      "id": "comparisons",
+      "label": "Comparisons: Enfuse, focus-stack & GIMP plugins"
+    },
+    {
+      "id": "troubleshooting",
+      "label": "Troubleshooting, licenses & references"
+    },
+    {
+      "id": "faq",
+      "label": "Frequently asked questions (32)"
+    }
+  ],
   "evidence": [
     {
       "type": "upstream",
-      "release": "Upstream source build",
+      "release": "v0.1.0 (source build, meson.build)",
       "gimp": "3.2.8",
       "os": "Linux",
-      "result": "The maintainer reports testing with GIMP 3.2.8 and documents a native Linux build.",
+      "date": "2026-12-07",
+      "result": "Developer documents testing native C compilation against GIMP 3.2.8 (requires gimp-3.0 >= 3.0.0) on Linux, including 64/64 unit tests under ASan/UBSan, 25/25 Mertens/OpenCV crosschecks, 22+21 headless GIMP checks, 13/13 real-image tests, and 14/14 Broadway GUI checks. Independent GIMPPlugins.com verification is pending.",
       "source": "https://github.com/sandbranch/gimp-fusion#building-and-installing"
     }
   ],
   "install": {
-    "package": "C source build",
-    "requirements": "Native GIMP 3, GIMP development headers, Meson, Ninja, and a C compiler.",
+    "package": "C11 source build — meson.build reports version 0.1.0 (no precompiled binaries or GitHub releases yet)",
+    "requirements": "Native GIMP 3.0 or newer (gimp-3.0 >= 3.0.0, gimpui-3.0 >= 3.0.0), Meson >= 0.60.0, Ninja, C compiler with optional OpenMP, and Git. No Python, Enfuse, Hugin, or GPU required.",
+    "downloadNote": "Note: There is no one-click installer or precompiled Windows/macOS ZIP on GitHub Releases. Compiling from source on native Linux takes only a few seconds with Meson and Ninja. All dialog and output screenshots shown on this page are attributed to sandbranch/gimp-fusion upstream documentation (GPL-3.0-or-later / CC0 / NASA-JPL) — not claimed as independent GIMPPlugins.com test runs.",
+    "prerequisite": {
+      "label": "Official sandbranch/gimp-fusion build & install instructions",
+      "url": "https://github.com/sandbranch/gimp-fusion#building-and-installing"
+    },
     "steps": [
-      "Follow the upstream Meson build instructions. Set the plugindir option to the active plug-ins directory in GIMP Preferences.",
-      "Run ninja -C build install and restart GIMP."
+      "Install build dependencies on Debian/Ubuntu: sudo apt update && sudo apt install gimp libgimp-3.0-dev meson ninja-build build-essential git",
+      "Clone the repository: git clone https://github.com/sandbranch/gimp-fusion.git && cd gimp-fusion",
+      "Check your active GIMP plug-ins directory inside GIMP via Edit → Preferences → Folders → Plug-ins (usually ~/.config/GIMP/3.2/plug-ins on GIMP 3.2 or ~/.config/GIMP/3.0/plug-ins on GIMP 3.0).",
+      "Configure the Meson build pointing -Dplugindir to your active plug-ins directory (Meson automatically creates the required gimp-fusion/ subfolder inside plugindir).",
+      "Compile and install: ninja -C build install",
+      "Restart GIMP completely and open Image → to confirm Focus Stack…, Merge Exposures…, and Align Layers by Content… appear next to Merge Visible Layers."
     ],
-    "check": "Open an image and confirm that Image → Focus Stack appears."
-  },
-  "workflow": {
-    "title": "Stack a pair of macro shots",
-    "steps": [
-      "Open two photographs of the same subject taken at different focus distances as layers.",
-      "Run Image → Focus Stack. Enable alignment if the frames shifted between exposures.",
-      "Inspect the resulting layer and compare the subject detail with both inputs."
+    "sections": [
+      {
+        "heading": "Exact Meson build commands (Linux)",
+        "paragraphs": [
+          "Choose the command matching your installed GIMP 3 profile folder. On GIMP 3.2 (including 3.2.8), pass ~/.config/GIMP/3.2/plug-ins; on GIMP 3.0, pass ~/.config/GIMP/3.0/plug-ins."
+        ],
+        "tree": "# 1. Install dependencies (Debian / Ubuntu)\nsudo apt update\nsudo apt install gimp libgimp-3.0-dev meson ninja-build build-essential git\n\n# 2. Clone source\ngit clone https://github.com/sandbranch/gimp-fusion.git\ncd gimp-fusion\n\n# 3. Configure (GIMP 3.2 / 3.2.8)\nmeson setup build -Dplugindir=$HOME/.config/GIMP/3.2/plug-ins\n\n#    (Use 3.0 instead if running GIMP 3.0:)\n#    meson setup build -Dplugindir=$HOME/.config/GIMP/3.0/plug-ins\n\n# 4. Build and install into plug-ins/gimp-fusion/gimp-fusion\nninja -C build install"
+      },
+      {
+        "heading": "Meson build options (from meson_options.txt)",
+        "table": {
+          "headers": [
+            "Option",
+            "Values",
+            "Default",
+            "What it controls"
+          ],
+          "rows": [
+            [
+              "-Dplugindir=PATH",
+              "Folder path",
+              "System GIMP plug-ins dir",
+              "Target plug-ins directory; binary installs into PATH/gimp-fusion/gimp-fusion"
+            ],
+            [
+              "-Dplugin=...",
+              "auto | enabled | disabled",
+              "auto",
+              "Set disabled to build only fusion-core, fusion-cli, and unit tests without libgimp-3.0-dev"
+            ],
+            [
+              "-Dopenmp=...",
+              "auto | enabled | disabled",
+              "auto",
+              "Enables multi-core OpenMP parallel loops over pixels (single-threaded if disabled)"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Meson defaults to buildtype=debugoptimized, c_std=gnu11, warning_level=2, and passes -ffp-contract=off for reproducible floating-point math across CPUs."
+        ]
+      },
+      {
+        "heading": "Windows, macOS & Flatpak status",
+        "table": {
+          "headers": [
+            "Platform / package",
+            "Status",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Native Linux (Debian/Ubuntu/Fedora/Arch)",
+              "Developer documented (GIMP 3.2.8)",
+              "Requires libgimp-3.0-dev (or equivalent dev package), Meson >= 0.60, Ninja, and GCC/Clang."
+            ],
+            [
+              "Linux Flatpak (org.gimp.GIMP)",
+              "Unverified",
+              "Sandboxed Flatpak GIMP uses a separate SDK runtime and ~/.var/app/org.gimp.GIMP/config/GIMP/3.2/plug-ins/; native host binaries may fail due to glibc/library mismatches."
+            ],
+            [
+              "Windows",
+              "Unverified",
+              "No precompiled .exe release exists yet. Building requires MSYS2/MinGW-w64 with GIMP 3 dev libraries (untested upstream and by us)."
+            ],
+            [
+              "macOS",
+              "Unverified",
+              "No macOS bundle or Homebrew formula exists yet. Native build instructions target Linux only."
+            ]
+          ]
+        },
+        "links": [
+          {
+            "label": "Linux GIMP plugin installation guide",
+            "url": "/install/linux/"
+          },
+          {
+            "label": "GIMP Plugin Folder Finder",
+            "url": "/plugin-folder/"
+          }
+        ]
+      }
     ],
-    "result": "The output layer should combine sharp detail from different distances. Check edges where the source frames shift or overlap."
+    "warning": "No cancellation button exists while processing runs inside GIMP. Save your XCF project before running large stacks or alignment jobs, and verify the binary installed inside plug-ins/gimp-fusion/gimp-fusion (GIMP 3 requires the matching subfolder name).",
+    "check": "Restart GIMP, open an RGB or Grayscale image, and open the Image menu. You should see Focus Stack…, Merge Exposures…, and Align Layers by Content… placed right beside Merge Visible Layers… and Align Visible Layers…."
   },
+  "articles": [
+    {
+      "id": "quick-answers",
+      "heading": "Quick Answers & Verified Specifications",
+      "subsections": [
+        {
+          "heading": "How to focus stack photos in GIMP 3 (Quick Answer)",
+          "paragraphs": [
+            "Install GIMP Fusion, load your focus-bracketed frames via File → Open as Layers (Ctrl+Alt+O), select the layers (or hide unrelated layers), and run Image → Focus Stack…. Pick Sharpest layer per pixel, blended, set Align first to Shift and scale if focus breathing occurred, optionally check Add a depth map, and click OK. A new Focus stack layer is added above your originals without altering them."
+          ]
+        },
+        {
+          "heading": "How to blend HDR exposures in GIMP 3 (Quick Answer)",
+          "paragraphs": [
+            "Open your bracketed dark, normal, and bright exposures via File → Open as Layers and click Image → Merge Exposures…. Keep Contrast, Saturation, and Well-exposedness at 1.00 (width 0.200) and Blend in set to Perceptual values (as in the paper), enable alignment if shot handheld, and click OK to create a balanced Merged exposures layer with no tone-mapping step required."
+          ]
+        },
+        {
+          "heading": "Complete plugin specification table",
+          "table": {
+            "headers": [
+              "Specification",
+              "Verified detail"
+            ],
+            "rows": [
+              [
+                "Plugin name",
+                "GIMP Fusion"
+              ],
+              [
+                "Author / copyright",
+                "sandbranch (David, 2026)"
+              ],
+              [
+                "Source version (meson.build)",
+                "0.1.0 (no tagged GitHub Release published yet)"
+              ],
+              [
+                "Price & license",
+                "Free, GPL-3.0-or-later (pyramid.c / mertens.py retain Mertens BSD-2-Clause notice)"
+              ],
+              [
+                "Plugin type",
+                "Native compiled C11 plugin + optional OpenMP + standalone fusion-cli"
+              ],
+              [
+                "GIMP requirement",
+                "GIMP 3.0 or newer (gimp-3.0 >= 3.0.0; developer tested on GIMP 3.2.8)"
+              ],
+              [
+                "Bit depths & color modes",
+                "8-bit integer, 16-bit integer, 32-bit float · RGB and Grayscale"
+              ],
+              [
+                "External dependencies",
+                "None at runtime (no Enfuse, Hugin, OpenCV, Python, or GPU needed)"
+              ],
+              [
+                "Documented platform",
+                "Linux (source build via Meson + Ninja); Windows, macOS & Flatpak unverified"
+              ],
+              [
+                "Internet / account required",
+                "No — 100% local offline processing after compilation"
+              ],
+              [
+                "Verification status",
+                "Developer tested on GIMP 3.2.8 (Linux); independent GIMPPlugins.com test pending"
+              ],
+              [
+                "Menu location",
+                "<Image>/Image/[Arrange] — next to Merge Visible Layers and Align Visible Layers"
+              ],
+              [
+                "Output behavior",
+                "Creates a new layer above the topmost input layer (originals stay untouched)"
+              ],
+              [
+                "PDB procedure IDs",
+                "plug-in-fusion-focus-stack, plug-in-fusion-merge-exposures, plug-in-fusion-align-layers"
+              ]
+            ]
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "How we test & label GIMP plugins",
+          "url": "/how-we-test/"
+        }
+      ]
+    },
+    {
+      "id": "core-features",
+      "heading": "The 3 Photography Commands Inside GIMP's Image Menu",
+      "paragraphs": [
+        "Unlike plugins buried deep inside Filters, GIMP Fusion registers all three tools inside Image → [Arrange] right next to GIMP's native Merge Visible Layers… and Align Visible Layers…. Note that Indexed color images are excluded (RGB* and GRAY* only)."
+      ],
+      "table": {
+        "headers": [
+          "Menu command",
+          "PDB procedure ID",
+          "Output layer(s) created",
+          "Primary use case"
+        ],
+        "rows": [
+          [
+            "Image → Focus Stack…",
+            "plug-in-fusion-focus-stack",
+            "Focus stack (+ hidden Focus stack depth if enabled)",
+            "Macro, insects, jewelry, flowers, products, landscapes, microscopy z-stacks"
+          ],
+          [
+            "Image → Merge Exposures…",
+            "plug-in-fusion-merge-exposures",
+            "Merged exposures",
+            "HDR-style exposure fusion from bracketed shots (landscapes, sunsets, interiors, real estate)"
+          ],
+          [
+            "Image → Align Layers by Content…",
+            "plug-in-fusion-align-layers",
+            "Transforms input layers in place (single undo step)",
+            "Subpixel registration (shift, scale, rotation) for brackets or focus series"
+          ]
+        ]
+      },
+      "images": [
+        {
+          "src": "/images/plugins/gimp-fusion/image-menu.png",
+          "width": 700,
+          "height": 680,
+          "alt": "GIMP 3 Image menu showing Align Layers by Content, Focus Stack, and Merge Exposures next to Merge Visible Layers and Align Visible Layers",
+          "caption": "Upstream developer documentation screenshot (sandbranch/gimp-fusion, GPL-3.0-or-later): all three commands sit directly inside GIMP's Image menu beside Merge Visible Layers… and Align Visible Layers…."
+        }
+      ]
+    },
+    {
+      "id": "focus-tutorial",
+      "heading": "How to Focus Stack Photos in GIMP 3 (Step-by-Step)",
+      "paragraphs": [
+        "Focus stacking combines multiple photographs focused at different distances into one image with extended apparent depth of field — indispensable for macro photography, product shots, flowers, insects, jewelry, landscapes, and microscopy z-stacks where even f/16 cannot keep front and back simultaneously sharp."
+      ],
+      "ordered": [
+        "Capture a focus series keeping tripod position, focal length, aperture, ISO, shutter speed, white balance, and lighting identical while stepping focus from nearest to farthest point with overlapping sharp bands.",
+        "Open GIMP and import all frames with File → Open as Layers (Ctrl+Alt+O). Order layers bottom-to-top by focus distance if you plan to generate a depth map (black = bottom layer sharpest, white = top layer sharpest).",
+        "Select at least 2 target layers in the Layers dock (Shift+click or Ctrl+click), or hide unrelated layers and leave Layers set to The selected ones, or all visible ones.",
+        "Click Image → Focus Stack… to open the dialog.",
+        "Keep Method set to Sharpest layer per pixel, blended for natural macro/product results, and Sharpness measure set to Energy of the Laplacian.",
+        "Set Align first: No: they are aligned for locked rails/tripods, Shift for small camera/stage drift, Shift and scale for lens focus breathing, or Shift, rotation and scale for handheld wobble.",
+        "Check Add a depth map if you want a hidden grayscale focus-depth layer underneath the result (leave Depth map smoothing at 4.0 px to start).",
+        "Leave Pyramid levels at 0 (auto = floor(log2(shorter side))) and Clip to the normal range checked (uncheck on 32-bit float images if you want overshoot preserved).",
+        "Click OK and wait (there is no Cancel button during execution). Inspect fine edges, hair, and corners at 100% zoom, then save as .XCF before exporting."
+      ],
+      "images": [
+        {
+          "src": "/images/plugins/gimp-fusion/focus-dialog.png",
+          "width": 426,
+          "height": 704,
+          "alt": "GIMP Fusion Focus Stack dialog showing Sharpest layer per pixel blended, Energy of the Laplacian, Noise smoothing 1.00, Measuring window 2.00, Power 4.00, Shift and scale alignment, and depth map enabled",
+          "caption": "Upstream developer dialog screenshot (sandbranch/gimp-fusion, GPL-3.0-or-later): Focus Stack configuration dialog. Note that Power only activates when Weighted by sharpness is chosen, and Depth map smoothing only activates when Add a depth map is checked."
+        },
+        {
+          "src": "/images/plugins/gimp-fusion/focus-result.jpg",
+          "width": 1400,
+          "height": 900,
+          "alt": "GIMP 3 window showing a stacked Mars rock grain photograph from NASA Curiosity MAHLI with 8 source layers, a Focus stack layer, and a hidden Focus stack depth layer",
+          "caption": "Upstream developer result screenshot (source images: NASA/JPL-Caltech/MSSS Curiosity MAHLI, public domain): 8 focus slices (00.jpg–07.jpg) combined into Focus stack with hidden Focus stack depth layer directly underneath."
+        }
+      ],
+      "links": [
+        {
+          "label": "GIMP 3.2 Docs — Open as Layers",
+          "url": "https://docs.gimp.org/3.2/en/gimp-file-open-as-layer.html"
+        },
+        {
+          "label": "RAW photo workflow guide",
+          "url": "/guides/open-raw-images/"
+        }
+      ]
+    },
+    {
+      "id": "focus-settings",
+      "heading": "Focus Stack Settings, Exact Ranges & 4 Methods Compared",
+      "paragraphs": [
+        "All default values and numeric ranges below were verified directly against src/plugin/main.c and src/core/fz.h (FZ_MAX_LEVELS = 32)."
+      ],
+      "subsections": [
+        {
+          "heading": "The 4 focus stacking methods compared",
+          "table": {
+            "headers": [
+              "Method label",
+              "Internal ID",
+              "How it combines pixels",
+              "Best use & tradeoff"
+            ],
+            "rows": [
+              [
+                "Sharpest layer per pixel, blended",
+                "pyramid (default)",
+                "Hard winner-take-all mask (1 for sharpest, 0 for others) blended across a Laplacian pyramid (same concept as enfuse's hard mask)",
+                "Best general default for macro, flowers, and product shots — seamless transitions without seams."
+              ],
+              [
+                "Sharpest detail per scale",
+                "coefficients",
+                "Selects the pyramid coefficient with highest local energy at every scale (Burt & Kolczynski 1993); coarsest residual is averaged",
+                "Slightly crisper fine texture (55.0 dB vs 50.8 dB on synthetic test), slightly more sensitive to high-ISO noise."
+              ],
+              [
+                "Weighted by sharpness",
+                "soft",
+                "Weights proportional to sharpness^power, blended in a pyramid (controlled by the Power slider)",
+                "Smoother and cleaner on noisy low-light stacks; slightly softer micro-contrast."
+              ],
+              [
+                "Sharpest layer per pixel, not blended",
+                "pixels",
+                "Copies raw winning pixel values verbatim from the sharpest source layer (tested bit-for-bit upstream)",
+                "Scientific measurement / inspecting focus masks and exact winning regions; visible hard seams."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Complete Focus Stack parameter reference (from main.c)",
+          "table": {
+            "headers": [
+              "Parameter",
+              "Range / choices",
+              "Default",
+              "Notes"
+            ],
+            "rows": [
+              [
+                "Layers",
+                "auto, selected, visible, all",
+                "auto",
+                "auto picks selected layers if 2+ are selected, otherwise all top-level visible layers."
+              ],
+              [
+                "Sharpness measure",
+                "Energy of the Laplacian | Local variance",
+                "Energy of the Laplacian",
+                "Computed on Rec. 709 luma after Noise smoothing blur."
+              ],
+              [
+                "Noise smoothing",
+                "0.0 – 10.0 px (sigma)",
+                "1.00",
+                "Pre-blur before measuring sharpness so grain/hot pixels do not win over true detail."
+              ],
+              [
+                "Measuring window",
+                "0.5 – 20.0 px (sigma)",
+                "2.00",
+                "Neighborhood size over which local sharpness energy or variance is pooled."
+              ],
+              [
+                "Power",
+                "0.5 – 20.0",
+                "4.00",
+                "Weight exponent — only active when Method is Weighted by sharpness."
+              ],
+              [
+                "Blend in",
+                "As image stores them | Perceptual | Linear light",
+                "As image stores them",
+                "Linear 16-bit microscopy stacks stay linear by default."
+              ],
+              [
+                "Align first",
+                "None | Shift | Shift and scale | Shift, rotation and scale",
+                "None",
+                "Does not modify original layers; warps internally with Catmull-Rom interpolation."
+              ],
+              [
+                "Crop to the common area",
+                "On / Off",
+                "Off",
+                "Crops the canvas to the overlapping region covered by every aligned layer."
+              ],
+              [
+                "Add a depth map",
+                "On / Off",
+                "Off",
+                "Adds a hidden grayscale Focus stack depth layer immediately beneath Focus stack."
+              ],
+              [
+                "Depth map smoothing",
+                "0.0 – 50.0 px (sigma)",
+                "4.0",
+                "Confidence-weighted smoothing (sharpness = confidence) — only active when Add a depth map is on."
+              ],
+              [
+                "Pyramid levels",
+                "0 – 32",
+                "0 (auto)",
+                "0 computes floor(log2(shorter side)). Does NOT turn off pyramid blending!"
+              ],
+              [
+                "Clip to the normal range",
+                "On / Off",
+                "On",
+                "Clamps output to 0..1; turn off on 32-bit float images to retain slight edge overshoot."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "depth-map",
+      "heading": "Relative Depth Maps (Macro, Editing Masks & Microscopy)",
+      "paragraphs": [
+        "When Add a depth map is enabled in Focus Stack…, GIMP Fusion creates a second layer named Focus stack depth immediately beneath Focus stack — hidden by default (toggle its eye icon in the Layers dock to view it). Black (0.0) corresponds to the bottom layer being sharpest, white (1.0) corresponds to the top layer being sharpest, and fractional values between layers are interpolated via a parabola fitted through the winning layer and its immediate neighbors.",
+        "Depth values are confidence-weighted and smoothed with sigma = Depth map smoothing (default 4.0 px) so flat, textureless regions borrow depth estimates from textured neighboring structures. Crucially, no full stack of sharpness maps is held in RAM — depth tracking happens on the fly during streaming.",
+        "Important limitation: This is a relative focus-index map (in the image's own encoding), NOT a calibrated metric distance map. Areas missing pixels in some layers (after alignment or with smaller layers) show biased depth estimates near the borders."
+      ],
+      "images": [
+        {
+          "src": "/images/plugins/gimp-fusion/mahli-depth.png",
+          "width": 1584,
+          "height": 592,
+          "alt": "Side-by-side grayscale comparison showing the Curiosity rover MAHLI onboard range map alongside GIMP Fusion's generated relative depth map",
+          "caption": "Upstream developer comparison (sandbranch/gimp-fusion; source imagery: NASA/JPL-Caltech/MSSS Curiosity MAHLI, public domain): GIMP Fusion's focus depth map compared with the rover's onboard range map (rank correlation 0.961–0.986, inverse direction)."
+        }
+      ]
+    },
+    {
+      "id": "exposures-tutorial",
+      "heading": "How to Blend HDR-Style Bracketed Exposures in GIMP 3",
+      "paragraphs": [
+        "Exposure fusion rescues high-contrast scenes — bright skies over dark foregrounds, sunlit windows inside real estate rooms, sunsets, and night architecture — by picking the best-exposed, sharpest, and best-saturated regions from each bracketed shot and blending them seamlessly in a Laplacian pyramid."
+      ],
+      "ordered": [
+        "Shoot a bracketed sequence on a tripod (or steady handheld burst): a common starting set is -2 EV (protect highlights), 0 EV (midtones), and +2 EV (lift shadows). High-contrast interiors may need 5–7 frames.",
+        "Load all exposures via File → Open as Layers (Ctrl+Alt+O). Layer order does NOT matter for exposure fusion.",
+        "Click Image → Merge Exposures….",
+        "Start with Contrast = 1.00, Saturation = 1.00, Well-exposedness = 1.00, Well-exposedness width = 0.200 (the original Mertens 2007 paper defaults).",
+        "Keep Blend in on Perceptual values (as in the paper) for camera JPEGs or gamma-encoded TIFF/PNG files; try Linear light for linear-encoded 16-bit/32-bit RAW exports.",
+        "If captured handheld, set Align first to Shift (or Shift, rotation and scale) and check Crop to the common area to trim misaligned borders.",
+        "Click OK to generate a new Merged exposures layer above the input stack. Save as .XCF and adjust Curves/Levels or color grading gently afterward."
+      ],
+      "images": [
+        {
+          "src": "/images/plugins/gimp-fusion/exposures-dialog.png",
+          "width": 426,
+          "height": 558,
+          "alt": "GIMP Fusion Merge Exposures dialog showing Contrast 1.00, Saturation 1.00, Well-exposedness 1.00, Well-exposedness width 0.200, Perceptual values, and Align first disabled",
+          "caption": "Upstream developer dialog screenshot (sandbranch/gimp-fusion, GPL-3.0-or-later): Merge Exposures defaults implementing Mertens, Kautz & Van Reeth (2007)."
+        },
+        {
+          "src": "/images/plugins/gimp-fusion/exposures-result.jpg",
+          "width": 1400,
+          "height": 900,
+          "alt": "GIMP 3 displaying a merged Ageratum flower exposure fusion layer created from three bracketed CC0 exposures (00.jpg, 01.jpg, 02.jpg)",
+          "caption": "Upstream developer result screenshot (source bracket: Wikimedia Commons CC0 Ageratum by Reub2000): 3 exposures combined into a single balanced Merged exposures layer above the untouched originals."
+        }
+      ]
+    },
+    {
+      "id": "exposure-settings",
+      "heading": "Merge Exposures Weights & Exposure Fusion vs Traditional HDR",
+      "subsections": [
+        {
+          "heading": "Complete Merge Exposures parameter reference (from main.c)",
+          "table": {
+            "headers": [
+              "Parameter",
+              "Range / choices",
+              "Default",
+              "Effect (set weight to 0 to disable)"
+            ],
+            "rows": [
+              [
+                "Contrast",
+                "0.0 – 10.0",
+                "1.00",
+                "Exponent for local Laplacian contrast magnitude on grayscale luma (Matlab rgb2gray). Higher values favor detailed textures."
+              ],
+              [
+                "Saturation",
+                "0.0 – 10.0",
+                "1.00",
+                "Exponent for RGB channel spread. Higher values boost vivid areas; 0 disables it (ignored on grayscale)."
+              ],
+              [
+                "Well-exposedness",
+                "0.0 – 10.0",
+                "1.00",
+                "Exponent for Gaussian closeness to 0.5 per channel. Avoids blown highlights and crushed blacks."
+              ],
+              [
+                "Well-exposedness width",
+                "0.05 – 1.0",
+                "0.200",
+                "Gaussian sigma around 0.5. Paper default is 0.2; wider accepts more bright/dark mid-edges."
+              ],
+              [
+                "Blend in",
+                "Perceptual values | Linear light",
+                "Perceptual values",
+                "Perceptual matches camera JPEGs in the Mertens paper; Linear suits linear 16/32-bit RAW pipelines."
+              ],
+              [
+                "Align first",
+                "None | Shift | Shift and scale | Shift, rotation and scale",
+                "None",
+                "Aligns via local-contrast normalized images (ignoring clipped pixels) without modifying originals."
+              ],
+              [
+                "Crop to the common area",
+                "On / Off",
+                "Off",
+                "Crops canvas to the shared overlap of all layers after alignment."
+              ],
+              [
+                "Pyramid levels",
+                "0 – 32",
+                "0 (auto)",
+                "0 uses floor(log2(shorter side)). More levels blend broader tones with fewer low-frequency halos."
+              ],
+              [
+                "Clip to the normal range",
+                "On / Off",
+                "On",
+                "Clips overshoot to 0..1; disable on 32-bit float images to preserve full dynamic range."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Exposure fusion vs traditional HDR radiance merging",
+          "table": {
+            "headers": [
+              "Feature",
+              "Exposure fusion (GIMP Fusion)",
+              "Traditional HDR + tone mapping"
+            ],
+            "rows": [
+              [
+                "Combines multiple exposures",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "Requires camera response curve / EXIF EV",
+                "No (works on arbitrary JPEGs/TIFFs/PNGs)",
+                "Yes (usually needs exposure times / CRF)"
+              ],
+              [
+                "Produces intermediate 32-bit radiance map",
+                "No — blends directly to final balanced image",
+                "Yes (OpenEXR / Radiance .hdr)"
+              ],
+              [
+                "Needs separate tone-mapping step",
+                "No — ready right away",
+                "Yes (Reinhard, Filmic, Mantiuk, etc.)"
+              ],
+              [
+                "Natural look out of the box",
+                "High (avoids harsh over-tone-mapped HDR halos)",
+                "Depends heavily on tone mapper"
+              ],
+              [
+                "Best for physically linear lighting / VFX IBL",
+                "No",
+                "Yes"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "align-tutorial",
+      "heading": "How to Automatically Align Layers by Content in GIMP 3",
+      "paragraphs": [
+        "GIMP Fusion also exposes its alignment engine as a standalone command — Image → Align Layers by Content… — so you can register brackets, focus series, or image pairs before running other filters, retouching, or manual layer masks. Unlike the two merge commands, Align Layers by Content transforms the layers themselves (in one single Undo step) using GIMP's interpolation while keeping each layer's canvas size."
+      ],
+      "ordered": [
+        "Open your frames via File → Open as Layers and select 2+ layers (or leave Layers on auto for all visible top-level layers).",
+        "Click Image → Align Layers by Content….",
+        "Pick Transform: Shift (x/y only), Shift and scale (handles focus breathing), or Shift, rotation and scale (handheld tilt + drift).",
+        "Pick Content: Other exposures (compares locally normalized contrast, ignoring clipped areas — tolerates EV differences) or Other focus, same exposure (compares perceptual brightness directly).",
+        "Click OK. Every frame aligns to the middle layer in the selected stack, chained neighbor-to-neighbor so only adjacent frames (1 EV or 1 focus step apart) are ever compared."
+      ],
+      "images": [
+        {
+          "src": "/images/plugins/gimp-fusion/align-dialog.png",
+          "width": 426,
+          "height": 392,
+          "alt": "GIMP Fusion Align Layers by Content dialog showing Transform options (Shift, Shift and scale, Shift rotation and scale) and Content options (Other exposures, Other focus same exposure)",
+          "caption": "Upstream developer dialog screenshot (sandbranch/gimp-fusion, GPL-3.0-or-later): standalone content-based layer alignment dialog. Layers always align to the middle layer in one undoable step."
+        }
+      ],
+      "table": {
+        "headers": [
+          "Shooting scenario",
+          "Recommended Transform",
+          "Recommended Content"
+        ],
+        "rows": [
+          [
+            "Tripod exposure bracket with minor vibration",
+            "Shift",
+            "Other exposures"
+          ],
+          [
+            "Handheld exposure bracket (slight tilt/rotation)",
+            "Shift, rotation and scale",
+            "Other exposures"
+          ],
+          [
+            "Macro focus stack with lens focus breathing",
+            "Shift and scale",
+            "Other focus, same exposure"
+          ],
+          [
+            "Microscope z-stack (fixed magnification, stage drift)",
+            "Shift (avoids defocus-as-magnification bias!)",
+            "Other focus, same exposure"
+          ],
+          [
+            "Heavy defocus slices where scale drifts corners",
+            "Shift only (0.16 px vs 0.62 px upstream test!)",
+            "Other focus, same exposure"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "architecture",
+      "heading": "Technical Deep Dive: Why Native C Instead of GEGL + Algorithms",
+      "paragraphs": [
+        "Many developers ask why GIMP Fusion was built as a standalone C11 plug-in core (src/core) rather than a chain of GIMP 3 GEGL operations. The author documented three exact architectural reasons verified against GIMP 3.2:"
+      ],
+      "list": [
+        "Memory streaming vs tiled buffers: Laplacian pyramid blending needs whole images, not tiles. An N-input GEGL op holds all N float buffers simultaneously. GIMP Fusion reads one layer at a time (2 passes, or 3 with alignment), so 30 grayscale 4 MP slices use just 254 MB in GIMP and 5× 24 MP RGB exposures use 1.40 GB.",
+        "Dynamic N-layer inputs: GEGL pads are fixed per op class (aux, aux2…), so a GEGL filter dialog cannot accept an arbitrary stack of 30+ layers.",
+        "No editability loss: GIMP 3.2 applies filters with aux inputs destructively anyway (verified upstream in app/tools/gimpfiltertool.c at GIMP_3_2_6), so creating a new non-destructive layer above the inputs is cleaner."
+      ],
+      "subsections": [
+        {
+          "heading": "Exact algorithmic details & intentional improvements over Mertens (2007)",
+          "list": [
+            "Exposure fusion core follows Tom Mertens' Matlab code: Burt-Adelson [1 4 6 4 1]/16 kernel, Matlab rgb2gray luminance weights, floor(log2(shorter side)) levels, and 1e-12 epsilon.",
+            "Fix 1 — single-precision flat-area guard: In float32, flat 8-bit/16-bit ramps leave ~1e-7 Laplacian rounding noise that exceeds 1e-12. Treating contrast below 1e-6 as zero cut max error on ramps from 0.04 down to 3e-5.",
+            "Fix 2 — missing-pixel normalization: Where no layer covers the canvas (smaller offsets or aligned borders), weights sum to 0. Dividing every pyramid level by the Gaussian pyramid of summed weights prevents dark edge bleed while leaving covered areas mathematically identical.",
+            "Alignment pipeline: Gaussian pyramid → phase correlation with sinc subpixel peak estimator (Foroosh, Zerubia & Berthod 2002) up to 512 px max level (shifts up to 1/4 of shorter side) → Gauss-Newton / Lucas-Kanade ESM with gain & offset (Benhimane & Malis 2004) from ~64 px to full resolution → Catmull-Rom warp.",
+            "Smart alpha & undo: Output layers only allocate an alpha channel when an input layer has alpha or alignment leaves uncovered pixels (alpha < 1.0). All operations wrap layer edits in clean undo groups."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cli-pdb",
+      "heading": "fusion-cli Command-Line Tool, PDB Scripting & FUSION_STATS",
+      "paragraphs": [
+        "Every Meson build compiles a standalone headless executable called fusion-cli (works on Portable Float Map .pfm gray/RGB files — build it without GIMP using meson setup build -Dplugin=disabled). On Linux, setting FUSION_STATS=1 when launching GIMP prints exact wall-clock seconds, peak RSS (VmHWM from /proc/self/status), and layer read count to stderr."
+      ],
+      "tree": "# Focus stack PFM files + save depth map\nfusion-cli focus --method=pyramid --measure=laplacian --noise=1.0 --window=2.0 \\\n  --align=scale --depth=depth.pfm -o stacked.pfm slice*.pfm\n\n# Merge exposures with Mertens defaults and alignment\nfusion-cli exposures --contrast=1 --saturation=1 --exposure=1 --sigma=0.2 \\\n  --align=similarity -o merged.pfm exp*.pfm\n\n# Synthetic benchmark (no disk I/O): 5 x 24 MP RGB exposures\nfusion-cli exposures --synthetic=6000,4000,5,3 --stats -o /dev/null\n\n# Measure GIMP plug-in performance in stderr logs (Linux)\nFUSION_STATS=1 gimp",
+      "table": {
+        "headers": [
+          "fusion-cli subcommand",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "exposures",
+            "Exposure fusion across 2+ PFM files or --synthetic=W,H,N,C"
+          ],
+          [
+            "focus",
+            "Focus stack with optional --depth=out.pfm and --method=pyramid|coeff|soft|pixels"
+          ],
+          [
+            "align",
+            "Estimate chained transforms (--model=translation|scale|similarity, --normalize=0|1, --reference=K)"
+          ],
+          [
+            "weights",
+            "Dump exposure weight map to a grayscale PFM"
+          ],
+          [
+            "pyramid",
+            "Decompose + collapse Laplacian pyramid round-trip check"
+          ],
+          [
+            "warp",
+            "Apply affine similarity warp --transform=a,b,tx,ty to a PFM"
+          ],
+          [
+            "phase",
+            "Print dx dy peak subpixel phase-correlation shift between two PFM images"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "benchmarks",
+      "heading": "Upstream Verification Results & Performance Benchmarks",
+      "paragraphs": [
+        "All numbers below were published by the upstream developer (sandbranch/gimp-fusion) — GIMPPlugins.com has NOT independently measured these benchmarks."
+      ],
+      "subsections": [
+        {
+          "heading": "Upstream automated test suite (tests/run.sh)",
+          "table": {
+            "headers": [
+              "Test script",
+              "Coverage",
+              "Upstream result"
+            ],
+            "rows": [
+              [
+                "tests/check.sh",
+                "Core unit tests (pyramids, FFT vs DFT, fusion, focus, align, NaN, missing pixels) incl. ASan + UBSan + leak check",
+                "64 / 64 passed, 0 sanitizer reports"
+              ],
+              [
+                "tests/crosscheck.sh",
+                "Numpy port of Mertens Matlab code, OpenCV 5.0 MergeMertens, synthetic ground-truth scenes",
+                "25 / 25 passed"
+              ],
+              [
+                "tests/gimp-test.sh",
+                "Headless GIMP 3 (8/16-bit/float, RGB/gray, groups, masks, offsets, align, crop, errors) + ASan",
+                "22 + 21 checks passed"
+              ],
+              [
+                "tests/real.sh",
+                "CC0 Ageratum bracket, NASA Curiosity MAHLI Mars stacks, BBBC006v1 microscopy z-stack",
+                "13 / 13 passed"
+              ],
+              [
+                "tests/gui/gui-test.sh",
+                "Live GTK dialogs on Broadway (menu, OK, outputs, screenshots)",
+                "14 / 14 passed"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Real-world & synthetic accuracy highlights (upstream measurements)",
+          "list": [
+            "Exposure fusion vs Mertens numpy float64 port: max diff 3.3e-5 (8-bit, 5 frames, 138 dB); 8.8e-5 on real CC0 Ageratum bracket; 1.8e-4 on 16-bit with 1e-6 contrast rule.",
+            "vs OpenCV 5.0 MergeMertens: 36.4 dB synthetic / 41.6 dB real bracket (OpenCV uses +1 extra pyramid level vs Mertens' code).",
+            "Synthetic focus stack (8 RGB slices): 53.7 dB vs ground truth (best single slice 34.3 dB) — coefficients 55.0 dB, pixels 50.8 dB, soft 49.0 dB; depth correlation 0.998 (mean error 0.077 slices).",
+            "Synthetic microscopy (12 noisy 16-bit gray slices, +0.2% mag/slice + drift): 36.8 dB aligned vs 27.0 dB unaligned (best slice 26.3 dB); depth correlation 0.997 on cells.",
+            "NASA/JPL Curiosity MAHLI Mars rock stacks: 101% and 98% of rover onboard Laplacian sharpness; depth map rank-correlates 0.961 and 0.986 with rover range map; 0.7%/slice breathing NCC lifted from 0.70–0.82 to 0.95–0.99.",
+            "BBBC006v1 fluorescence z-stack (9 planes, 16-bit): correlates 0.994 with the dataset's labeled best-focus plane."
+          ]
+        },
+        {
+          "heading": "Speed & peak memory — AMD Ryzen 9 5900X (12C/24T, 60 GB, upstream)",
+          "table": {
+            "headers": [
+              "Workload",
+              "fusion-cli (core)",
+              "Plug-in inside GIMP 3"
+            ],
+            "rows": [
+              [
+                "5 exposures, 6000 × 4000 (24 MP) RGB",
+                "3.0 – 5.0 s · 1.23 GB",
+                "4.1 – 9.9 s · 1.40 GB"
+              ],
+              [
+                "5 exposures, 24 MP RGB, aligned (similarity)",
+                "8.6 – 9.3 s · 1.98 GB",
+                "10.7 – 20 s · 2.04 GB"
+              ],
+              [
+                "30 focus slices, 2048 × 2048 gray + depth map",
+                "1.7 – 2.1 s · 203 MB",
+                "3.3 – 3.4 s · 254 MB"
+              ],
+              [
+                "30 focus slices, 2048 × 2048 gray, aligned (scale)",
+                "11 – 15 s · 311 MB",
+                "15 – 33 s · 344 MB"
+              ]
+            ]
+          },
+          "paragraphs": [
+            "Note: GIMP's own open layer storage for five 24 MP 16-bit RGB layers takes ~720 MB separately. Peak plugin memory was measured via Linux VmHWM (not getrusage). No GPU is used or required."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shot-counts",
+      "heading": "How Many Photos Do You Need for Focus Stacking or Bracketing?",
+      "table": {
+        "headers": [
+          "Photography genre",
+          "Typical starting count",
+          "Suggested method / alignment"
+        ],
+        "rows": [
+          [
+            "Landscape near-to-far focus stack",
+            "2 – 5 frames",
+            "Sharpest layer per pixel, blended · Shift"
+          ],
+          [
+            "Product & jewelry studio stack",
+            "3 – 15 frames",
+            "Sharpest layer per pixel, blended · Shift and scale"
+          ],
+          [
+            "Botanical / flower macro",
+            "5 – 20 frames",
+            "Sharpest layer per pixel, blended · Shift and scale"
+          ],
+          [
+            "Insect / extreme 1:1–5:1 macro",
+            "10 – 50 frames (30–100+ high mag)",
+            "Sharpest detail per scale (low ISO) · Shift and scale"
+          ],
+          [
+            "Microscopy z-stack (fixed mag)",
+            "Varies by objective & step",
+            "Sharpest layer per pixel (or not blended for metrics) · Shift"
+          ],
+          [
+            "HDR-style exposure bracket",
+            "3 – 7 exposures (e.g. -2 / 0 / +2 EV)",
+            "Merge Exposures · Perceptual values"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "comparisons",
+      "heading": "Comparisons: Focus Stackers & Companion GIMP Photography Plugins",
+      "subsections": [
+        {
+          "heading": "GIMP Fusion vs Enfuse vs PetteriAimonen/focus-stack vs dcknuth/gimp_focus_stack",
+          "table": {
+            "headers": [
+              "Tool",
+              "Runs inside GIMP 3?",
+              "Exposure fusion?",
+              "Focus stacking?",
+              "Depth map?",
+              "Platform & caveat"
+            ],
+            "rows": [
+              [
+                "GIMP Fusion (sandbranch)",
+                "Yes (native C plugin)",
+                "Yes (Mertens)",
+                "Yes (4 methods)",
+                "Yes (smooth relative)",
+                "Linux source build; 8/16/32-bit float RGB & gray; zero external programs"
+              ],
+              [
+                "Enfuse + Hugin align_image_stack",
+                "No (external CLI)",
+                "Yes (gold standard)",
+                "Yes (--hard-mask)",
+                "No built-in map",
+                "Cross-platform CLI; older wrappers pass layers via disk temp files"
+              ],
+              [
+                "PetteriAimonen/focus-stack",
+                "No (external CLI)",
+                "No (focus only)",
+                "Yes (very fast C++/OpenCV)",
+                "Optional export",
+                "Cross-platform CLI; great for 50–100+ macro stacks before retouching in GIMP"
+              ],
+              [
+                "dcknuth/gimp_focus_stack",
+                "Yes (wrapper)",
+                "No",
+                "Yes (via focus-stack.exe)",
+                "Depends on CLI",
+                "Windows-only wrapper outputting 8-bit JPEG (per GIMP Fusion research notes)"
+              ],
+              [
+                "Manual GIMP layers & masks",
+                "Yes (built-in)",
+                "Manual gradient/luminosity masks",
+                "Manual brush masking",
+                "No",
+                "Zero install; impractical beyond 2–3 frames"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Companion GIMP plugins for a complete photography pipeline",
+          "table": {
+            "headers": [
+              "Plugin",
+              "Role in your workflow",
+              "When to use it"
+            ],
+            "rows": [
+              [
+                "Lensfun",
+                "Camera/lens distortion, vignetting & CA profiles",
+                "Before stacking (legacy GIMP 2.10 plugin; see GIMP 3 alternatives)"
+              ],
+              [
+                "GIMP Fix-CA",
+                "Lateral & directional chromatic aberration removal",
+                "Clean color fringing along high-contrast edges before/after stacking"
+              ],
+              [
+                "GIMP Fourier",
+                "FFT periodic pattern & moiré removal",
+                "Clean print/mesh interference after exposure fusion"
+              ],
+              [
+                "Wavelet Decompose",
+                "Frequency separation & local sharpening",
+                "Built into GIMP 3.2.8 — refine textures & reduce noise after merging"
+              ],
+              [
+                "G'MIC-Qt",
+                "650+ creative filters, denoise & color grading",
+                "Final color look and denoising after GIMP Fusion completes"
+              ]
+            ]
+          }
+        }
+      ],
+      "links": [
+        {
+          "label": "Best GIMP photography plugins",
+          "url": "/guides/photography-plugins/"
+        },
+        {
+          "label": "G'MIC-Qt for GIMP 3",
+          "url": "/plugins/gmic-plugin/"
+        },
+        {
+          "label": "Wavelet Decompose",
+          "url": "/plugins/wavelet-decompose/"
+        },
+        {
+          "label": "GIMP Fourier FFT",
+          "url": "/plugins/gimp-fourier/"
+        },
+        {
+          "label": "GIMP Fix-CA",
+          "url": "/plugins/gimp-fix-ca/"
+        },
+        {
+          "label": "Lensfun",
+          "url": "/plugins/lensfun/"
+        },
+        {
+          "label": "Layer Workflow plugin",
+          "url": "/plugins/gimp-layer-workflow/"
+        },
+        {
+          "label": "GIMP 3.2 directory",
+          "url": "/extensions/gimp-3-2/"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting, Uninstalling, Licenses & Scientific References",
+      "table": {
+        "headers": [
+          "Issue",
+          "Likely cause",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "Commands missing from Filters menu",
+            "Wrong menu path",
+            "Look under Image → (next to Merge Visible Layers…), NOT Filters →."
+          ],
+          [
+            "Commands missing from Image menu after build",
+            "Wrong -Dplugindir or GIMP 3.0 path used on 3.2",
+            "Verify plug-ins/gimp-fusion/gimp-fusion exists inside the folder shown in Edit → Preferences → Folders → Plug-ins, then restart GIMP."
+          ],
+          [
+            "Only fusion-cli built; plugin skipped",
+            "Missing libgimp-3.0-dev / gimpui-3.0 or -Dplugin=disabled",
+            "Install libgimp-3.0-dev and re-run meson setup --reconfigure build -Dplugin=enabled."
+          ],
+          [
+            "Commands grayed out",
+            "Indexed color mode image",
+            "Convert image to RGB or Grayscale via Image → Mode (Indexed is unsupported)."
+          ],
+          [
+            "Dark borders or transparent fringes after align",
+            "Uncovered edges from shifted layers",
+            "Check Crop to the common area, or crop manually after stacking."
+          ],
+          [
+            "Defocused blobs scale incorrectly on microscope stack",
+            "Scale model interprets blur spread as magnification",
+            "Switch Align first to Shift instead of Shift and scale."
+          ],
+          [
+            "Double edges / ghosting on trees, water, or cars",
+            "Moving subjects (no ghost removal exists)",
+            "Retouch affected regions manually using a layer mask painted over the sharpest clean input layer."
+          ],
+          [
+            "Stacked image picks up sensor noise",
+            "Sharpness measure triggers on grain",
+            "Increase Noise smoothing (e.g. 1.5–2.5 px), or switch Method to Weighted by sharpness."
+          ],
+          [
+            "No Cancel button during long stack",
+            "Known upstream UI limitation",
+            "Test on a downscaled copy first and save your .XCF before running 30–100 full-res layers."
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "How to uninstall cleanly",
+          "paragraphs": [
+            "Close GIMP, delete the gimp-fusion/ subfolder from your active plug-ins directory (e.g. ~/.config/GIMP/3.2/plug-ins/gimp-fusion/), and restart GIMP."
+          ]
+        },
+        {
+          "heading": "Licenses, patent note & scientific references",
+          "list": [
+            "Code license: GPL-3.0-or-later. src/core/pyramid.c and tests/ref/mertens.py carry Tom Mertens' BSD-2-Clause notice. Zero code copied from Enfuse (GPL-2.0-or-later).",
+            "Upstream patent check (2026-09-28): README notes a brief Google Patents search found no pre-2009 exposure-fusion patent by Mertens, Kautz, or Van Reeth (not legal advice).",
+            "Image credits on this page: Ageratum bracket (Wikimedia Commons, Reub2000, CC0); MAHLI focus stacks sols 5020/5003 (NASA/JPL-Caltech/MSSS, public domain); dialog/menu screenshots (sandbranch/gimp-fusion, GPL-3.0-or-later).",
+            "Key papers: Mertens, Kautz & Van Reeth (2007/2009) Exposure Fusion; Hessel (IPOL 2018); Burt & Adelson (1983) Laplacian Pyramid; Burt & Kolczynski (1993); Foroosh, Zerubia & Berthod (2002) subpixel phase correlation; Benhimane & Malis (2004) ESM."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Fix missing GIMP plugins guide",
+          "url": "/guides/missing-plugins/"
+        }
+      ]
+    }
+  ],
   "knownIssues": [
-    "The published install instructions cover native Linux. If the plug-in menu is missing, check that Meson built the GIMP plug-in and installed it in the directory your running GIMP uses."
+    "Source build only (Linux Meson + Ninja): no precompiled Windows, macOS, or Flatpak binaries are published yet.",
+    "No Cancel button exists while processing inside GIMP — save your XCF before running large stacks.",
+    "No perspective/lens-distortion alignment and no ghost removal for moving objects (leaves, water, cars, people); shifts supported up to 1/4 of shorter side.",
+    "Defocus looks like magnification under the scale model (0.62 px corner drift vs 0.16 px shift-only on upstream's heavy-defocus microscopy test), and chaining accumulates drift over very long stacks.",
+    "Reads each layer twice (3× with alignment), and single-precision float cutoff (1e-6 vs double 1e-12) differs up to 0.014 on smooth 16-bit gradients vs literal Matlab Mertens code.",
+    "No translations yet, and output is a new raster layer (not a live editable GEGL filter)."
+  ],
+  "workflow": {
+    "title": "Stack a pair of macro photos or a 3-shot HDR bracket",
+    "steps": [
+      "Open your focus series or bracketed exposure shots via File → Open as Layers (Ctrl+Alt+O).",
+      "Select your target layers (or hide unrelated layers), then run Image → Focus Stack… (for sharp depth) or Image → Merge Exposures… (for balanced highlights/shadows).",
+      "Choose Shift and scale alignment for macro focus breathing (or Shift, rotation and scale for handheld brackets), optionally add a depth map for focus stacks, and inspect the new layer at 100% zoom."
+    ],
+    "result": "A new Focus stack (plus optional hidden Focus stack depth) or Merged exposures layer sits above the untouched source layers, ready for final retouching or XCF archiving."
+  },
+  "faq": [
+    {
+      "group": "Download, Source Build & Compatibility",
+      "items": [
+        {
+          "q": "Is GIMP Fusion free and open source?",
+          "a": "Yes. GIMP Fusion is free, open-source C11 software released under GPL-3.0-or-later (with BSD-2-Clause notices retained for Tom Mertens' pyramid reference code)."
+        },
+        {
+          "q": "Does GIMP Fusion work with GIMP 3.2.8?",
+          "a": "Yes — the upstream developer (sandbranch) explicitly built and tested GIMP Fusion against GIMP 3.2.8 on Linux (requires gimp-3.0 >= 3.0.0). Independent GIMPPlugins.com hands-on testing is still pending."
+        },
+        {
+          "q": "Does GIMP Fusion work on GIMP 2.10?",
+          "a": "No. It uses the GIMP 3.0 C plug-in API (gimp-3.0 and gimpui-3.0) and cannot compile for GIMP 2.10."
+        },
+        {
+          "q": "Is there a Windows installer or precompiled download?",
+          "a": "No precompiled Windows, macOS, or Linux release ZIP exists yet on GitHub Releases. The documented installation method is compiling from source on native Linux using Meson and Ninja."
+        },
+        {
+          "q": "Does GIMP Fusion work on macOS or Flatpak?",
+          "a": "Neither macOS nor Linux Flatpak builds have been verified upstream or by us. Check the official sandbranch/gimp-fusion repository for future platform updates."
+        },
+        {
+          "q": "Do I need Python, Enfuse, Hugin, or OpenCV to run GIMP Fusion?",
+          "a": "No. Everything — pyramids, sharpness measures, alignment, FFT, and exposure fusion — is written directly in C11 inside the plugin itself. OpenCV is used only by the developer's optional test suite."
+        },
+        {
+          "q": "Does GIMP Fusion require a GPU or internet connection?",
+          "a": "No. It runs entirely offline on your CPU with optional OpenMP multi-core acceleration."
+        },
+        {
+          "q": "What bit depths and color modes are supported?",
+          "a": "8-bit integer, 16-bit integer, and 32-bit floating-point images in both RGB and Grayscale. Indexed color mode is not supported."
+        }
+      ]
+    },
+    {
+      "group": "Focus Stacking & Depth Maps",
+      "items": [
+        {
+          "q": "Can GIMP 3 do native focus stacking with this plugin?",
+          "a": "Yes. Image → Focus Stack… blends sharp regions from any number of focus-bracketed layers into one new Focus stack layer while keeping the originals intact."
+        },
+        {
+          "q": "What is the best focus stacking method in GIMP Fusion?",
+          "a": "Start with Sharpest layer per pixel, blended (the default, matching enfuse's hard-mask pyramid style). Try Sharpest detail per scale for crisp low-ISO textures, or Weighted by sharpness for noisy stacks."
+        },
+        {
+          "q": "How many photos do I need for focus stacking?",
+          "a": "At least 2 frames focused at different distances. Typical ranges are 2–5 for landscapes, 3–15 for products, 5–20 for flowers, and 10–50+ (or 100+) for high-magnification macro."
+        },
+        {
+          "q": "Can GIMP Fusion generate a depth map?",
+          "a": "Yes. Check Add a depth map inside Focus Stack… to create a hidden grayscale Focus stack depth layer directly underneath Focus stack (black = bottom layer sharpest, white = top layer sharpest)."
+        },
+        {
+          "q": "Where did my depth map go after clicking OK?",
+          "a": "It is created directly under the Focus stack layer and hidden by default (eye icon off). Click the eye icon in the Layers dock to inspect it."
+        },
+        {
+          "q": "Is the depth map an exact physical distance measurement?",
+          "a": "No. It stores relative focus-layer indices smoothed with sharpness confidence — useful for masks, visualization, and z-stack inspection, not calibrated metric distances."
+        },
+        {
+          "q": "Can GIMP Fusion handle microscopy z-stacks?",
+          "a": "Yes. It explicitly supports 16-bit grayscale images, linear blending ('As the image stores them'), and was validated upstream on the BBBC006v1 fluorescence dataset (0.994 correlation with best plane)."
+        },
+        {
+          "q": "Can focus stacking fix a single blurry photo?",
+          "a": "No. Every detail must be sharp in at least one input frame; stacking combines complementary sharpness rather than hallucinating missing focus."
+        }
+      ]
+    },
+    {
+      "group": "HDR & Exposure Blending",
+      "items": [
+        {
+          "q": "Is GIMP Fusion an HDR plugin?",
+          "a": "It creates HDR-style balanced photographs using Mertens exposure fusion — no intermediate 32-bit radiance map or tone mapper is created, and no EXIF/camera response curve is needed."
+        },
+        {
+          "q": "What are the best Merge Exposures settings to start with?",
+          "a": "Use Contrast 1.00, Saturation 1.00, Well-exposedness 1.00, Well-exposedness width 0.200, and Blend in: Perceptual values (as in the paper) — the original Mertens (2007) defaults."
+        },
+        {
+          "q": "What happens if I set Contrast, Saturation, or Well-exposedness to 0?",
+          "a": "Setting any weight exponent to 0 completely disables that quality criterion during weight calculation."
+        },
+        {
+          "q": "When should I switch Blend in to Linear light?",
+          "a": "Use Perceptual values for camera JPEGs and gamma-encoded files; test Linear light when working from linear-encoded 16-bit/32-bit RAW exports."
+        },
+        {
+          "q": "What does Clip to the normal range do?",
+          "a": "Laplacian pyramid blending can overshoot slightly past 0 or 1 at sharp edges. Keeping it checked clamps to 0..1; uncheck on 32-bit floating-point images if you want to keep overshoot values."
+        },
+        {
+          "q": "Can Merge Exposures recover completely blown-out skies?",
+          "a": "Only if a darker frame in your bracket actually captured highlight detail. Clipped white across every exposure cannot be recovered."
+        },
+        {
+          "q": "Does Merge Exposures remove moving objects or ghosting?",
+          "a": "No. Moving people, cars, water, or swaying branches may ghost and need manual mask touch-ups using clean input layers."
+        }
+      ]
+    },
+    {
+      "group": "Alignment, CLI & Performance",
+      "items": [
+        {
+          "q": "How do I auto-align layers by content in GIMP 3?",
+          "a": "Load your layers and run Image → Align Layers by Content…. Choose Shift, Shift and scale, or Shift, rotation and scale, and select Other exposures (contrast-normalized) or Other focus, same exposure (brightness)."
+        },
+        {
+          "q": "Which alignment mode handles macro focus breathing?",
+          "a": "Use Shift and scale for macro lens focus breathing. For fixed-magnification microscopes with heavy defocus, use Shift only to avoid defocus blur being mistaken for magnification."
+        },
+        {
+          "q": "Can GIMP Fusion correct perspective distortion?",
+          "a": "No. Alignment supports translation, uniform scale, and rotation (similarity) up to shifts of 1/4 of the shorter side — not perspective/homography or lens distortion."
+        },
+        {
+          "q": "What does Pyramid levels 0 mean?",
+          "a": "Zero chooses the automatic count floor(log2(shorter side)) matching Mertens' reference code (range 0–32). It does NOT turn pyramid blending off."
+        },
+        {
+          "q": "Does GIMP Fusion include a command-line tool?",
+          "a": "Yes — fusion-cli compiles alongside the plugin (or standalone via -Dplugin=disabled) and supports exposures, focus, align, weights, pyramid, warp, and phase subcommands on PFM files."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting & Comparisons",
+      "items": [
+        {
+          "q": "Why isn't GIMP Fusion under Filters?",
+          "a": "All three commands sit in the Image menu (<Image>/Image/[Arrange]), right beside Merge Visible Layers… and Align Visible Layers…."
+        },
+        {
+          "q": "How is GIMP Fusion different from Enfuse or PetteriAimonen/focus-stack?",
+          "a": "Enfuse and focus-stack are external CLI tools requiring separate installs and file round-trips. GIMP Fusion runs directly inside GIMP 3 with native 8/16/32-bit layer support, built-in depth maps, and zero external dependencies."
+        },
+        {
+          "q": "Why is there no Cancel button during stacking?",
+          "a": "The upstream C plug-in currently does not implement mid-run cancellation. Always save your XCF before processing huge stacks, and test parameters on a smaller copy first."
+        },
+        {
+          "q": "How do I uninstall GIMP Fusion?",
+          "a": "Close GIMP, delete the gimp-fusion/ subfolder from your active plug-ins directory (e.g. ~/.config/GIMP/3.2/plug-ins/gimp-fusion/), and restart GIMP."
+        }
+      ]
+    }
   ]
 }
