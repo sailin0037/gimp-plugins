@@ -967,6 +967,61 @@ for (const p of plugins) {
       </div>
       <p class="install-note" id="fcNote" style="margin-top:10px">Formula-based raw buffer estimate (matching upstream's 5 × 24 MP 16-bit RGB = 720 MB GIMP layer calculation). Actual peak processing RAM adds working pyramid/alignment buffers (see upstream Ryzen 9 5900X benchmarks below).</p>
     </div></section>` : '';
+  const gbCheckerSection = p.slug === 'tilemap-gb' ? `<section class="det-article" id="gb-checker"><h2>Free Game Boy Tileset Checker – Validate Your PNG Before Export</h2>
+    <p>100% client-side checker (your PNG never leaves your device). Drop in a PNG to check tile divisibility, inspect an <code>8×8</code>–<code>32×32</code> pixel-crisp grid, highlight <strong>&gt;4-color tile violations</strong>, count duplicate tiles (with optional CGB flipped X/Y detection), download a <code>.pal</code> file, and copy the exact <code>png2gbtiles</code> command. Does not claim binary <code>.gbr</code>/<code>.gbm</code> export — use <code>png2gbtiles</code> for final conversion.</p>
+    <div class="finder-card" id="gbChecker">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px">
+        <label class="btn btn-primary btn-sm" style="cursor:pointer;margin:0">Upload PNG / Image<input id="gbFile" type="file" accept="image/png,image/gif,image/webp,image/bmp" hidden></label>
+        <button type="button" class="btn btn-secondary btn-sm" id="gbDemo">Load Demo 160×144 Map</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="gbDlPal">Download .pal</button>
+        <span id="gbFileMeta" style="font-size:12.5px;color:var(--text-3)">Dimension calculator active (upload PNG or load demo for pixel inspection)</span>
+      </div>
+      <div class="finder-controls">
+        <label>Width (px)<input id="gbW" type="number" min="8" max="2048" step="1" value="160"></label>
+        <label>Height (px)<input id="gbH" type="number" min="8" max="2048" step="1" value="144"></label>
+        <label>Tile size<select id="gbTile"><option value="8x8" selected>8 × 8 (16 B / tile)</option><option value="8x16">8 × 16 (32 B / tile)</option><option value="16x16">16 × 16 (64 B / tile)</option><option value="32x32">32 × 32 (256 B / tile)</option></select></label>
+        <label>Target system<select id="gbSys"><option value="dmg" selected>Game Boy — DMG (4 colors)</option><option value="cgb">Game Boy Color — CGB (32 colors)</option></select></label>
+        <label>Export mode<select id="gbExport"><option value="-gbr" selected>Tileset (.gbr)</option><option value="-gbm">Map + Tileset (.gbm)</option><option value="-csource">GBDK C source (.c)</option></select></label>
+        <label>CLI shell<select id="gbShell"><option value="win" selected>Windows (.\png2gbtiles.exe)</option><option value="linux">Linux (./png2gbtiles)</option></select></label>
+      </div>
+      <div class="gb-pal-row">
+        <label style="font-size:12.5px;font-weight:600;color:var(--text-2)">4-color .pal preset
+          <select id="gbPal" style="margin-left:6px;background:var(--sunken);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:13px">
+            <option value="soft" selected>Soft Green (CLI README)</option>
+            <option value="classic">Classic DMG Green</option>
+            <option value="gray">Grayscale</option>
+            <option value="ocean">Ocean</option>
+            <option value="amber">Warm Amber</option>
+          </select>
+        </label>
+        <span id="gbSwatches" class="gb-swatches" aria-label="Selected palette swatches"></span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 12px;font-size:13px">
+        <label style="display:inline-flex;align-items:center;gap:5px"><input id="gbGrid" type="checkbox" checked> Grid overlay</label>
+        <label style="display:inline-flex;align-items:center;gap:5px"><input id="gbBad" type="checkbox" checked> Highlight &gt;4-color tiles (red)</label>
+        <label style="display:inline-flex;align-items:center;gap:5px"><input id="gbDedup" type="checkbox" checked> Pattern dedup</label>
+        <label style="display:inline-flex;align-items:center;gap:5px"><input id="gbFlip" type="checkbox"> CGB Flip X/Y dedup</label>
+      </div>
+      <div class="gb-stage" id="gbStage" hidden>
+        <canvas id="gbCanvas" aria-label="Pixel-crisp Game Boy tile validation preview"></canvas>
+      </div>
+      <div style="overflow-x:auto"><table class="workflow-table"><thead><tr><th>Validation metric</th><th>Result</th></tr></thead><tbody>
+        <tr><td>Dimensions &amp; grid</td><td id="gbDims">20 × 18 = 360 tile positions · <strong>Valid</strong></td></tr>
+        <tr><td>Unoptimized raw 2bpp graphics</td><td id="gbRawBytes">5,760 bytes</td></tr>
+        <tr><td>Unique colors (whole image)</td><td id="gbColors">— (upload PNG or click Demo)</td></tr>
+        <tr><td>Unique / duplicate tiles</td><td id="gbUnique">— (upload PNG or click Demo)</td></tr>
+        <tr><td>Tiles exceeding 4 colors</td><td id="gbViol">— (upload PNG or click Demo)</td></tr>
+        <tr><td>Estimated deduplicated 2bpp</td><td id="gbOptBytes">— (upload PNG or click Demo)</td></tr>
+      </tbody></table></div>
+      <div class="finder-output" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="font-size:12px;font-weight:600;color:var(--text-2)">Generated <code>png2gbtiles</code> command</span>
+          <button type="button" class="btn btn-secondary copy-btn" id="gbCopy">Copy command</button>
+        </div>
+        <pre style="margin:0;white-space:pre-wrap;word-break:break-all"><code id="gbCmd"></code></pre>
+      </div>
+      <p class="install-note" style="margin-top:10px">Note: CGB sub-palette checks count distinct colors per tile (&le;4) and total image colors (&le;32). Confirm strict consecutive 4-color index grouping inside GIMP's Colormap dialog before running <code>png2gbtiles</code>.</p>
+    </div></section>` : '';
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.pageH1 || p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(gimpVersionLabel(v))}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by us · ${esc(p.verified.os)}</span>` : ''}${p.verifiedIssue ? `<span class="chip warn">&#9888; GIMP ${esc(p.verifiedIssue.gimp)} · Tested by us · Compatibility issues</span>` : ''}</div></div><div class="det-actions" id="downloads">${communityButtonsHTML}${upstreamButtonsHTML}${p.builtIn ? `<a class="btn btn-primary btn-lg" href="#how-to-use">How to Use ${esc(p.name)}</a><a class="btn btn-secondary" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('external')}Official GIMP documentation</a>` : `<a class="btn ${downloads.length || communityDownloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : (p.dlLabel || 'Get extension')}`}</a>`}${communityTrustHTML}<span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
@@ -978,6 +1033,7 @@ for (const p of plugins) {
     ${arrowPreviewSection}
     ${layerSimSection}
     ${fusionCalcSection}
+    ${gbCheckerSection}
     ${articlesHTML(record)}
     ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${faqHTML(record)}${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}

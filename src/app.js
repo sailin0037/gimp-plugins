@@ -987,6 +987,232 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     updateFc();
   }
 
+  const gbChecker = $('#gbChecker');
+  if (gbChecker) {
+    const PALS = {
+      soft: ['#C6D783', '#8ECF53', '#2D632F', '#11380F'],
+      classic: ['#9BBC0F', '#8BAC0F', '#306230', '#0F380F'],
+      gray: ['#FFFFFF', '#AAAAAA', '#555555', '#000000'],
+      ocean: ['#E0F8F8', '#80C8D8', '#387898', '#102840'],
+      amber: ['#FFF2C0', '#E8B860', '#986030', '#402010']
+    };
+    const fileEl = $('#gbFile');
+    const demoBtn = $('#gbDemo');
+    const dlPalBtn = $('#gbDlPal');
+    const metaEl = $('#gbFileMeta');
+    const wEl = $('#gbW');
+    const hEl = $('#gbH');
+    const tileEl = $('#gbTile');
+    const sysEl = $('#gbSys');
+    const expEl = $('#gbExport');
+    const shellEl = $('#gbShell');
+    const palEl = $('#gbPal');
+    const swatchEl = $('#gbSwatches');
+    const gridEl = $('#gbGrid');
+    const badEl = $('#gbBad');
+    const dedupEl = $('#gbDedup');
+    const flipEl = $('#gbFlip');
+    const stageEl = $('#gbStage');
+    const canvas = $('#gbCanvas');
+    const ctx = canvas.getContext('2d');
+    const dimsEl = $('#gbDims');
+    const rawEl = $('#gbRawBytes');
+    const colorsEl = $('#gbColors');
+    const uniqueEl = $('#gbUnique');
+    const violEl = $('#gbViol');
+    const optEl = $('#gbOptBytes');
+    const cmdEl = $('#gbCmd');
+    const copyBtn = $('#gbCopy');
+    let srcCanvas = null;
+    let srcName = 'tileset.png';
+
+    const renderSwatches = () => {
+      const cols = PALS[palEl.value] || PALS.soft;
+      swatchEl.innerHTML = cols.map((c) => `<span class="gb-swatch" style="background:${c}" title="${c}"></span>`).join('');
+    };
+    const canonicalKey = (rgba, tw, th, allowFlip) => {
+      const fwd = [];
+      for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
+        const i = (y * tw + x) * 4;
+        fwd.push((rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2] | (rgba[i + 3] < 128 ? -1 : 0));
+      }
+      if (!allowFlip) return fwd.join(',');
+      const fx = [], fy = [], fxy = [];
+      for (let y = 0; y < th; y++) for (let x = 0; x < tw; x++) {
+        fx.push(fwd[y * tw + (tw - 1 - x)]);
+        fy.push(fwd[(th - 1 - y) * tw + x]);
+        fxy.push(fwd[(th - 1 - y) * tw + (tw - 1 - x)]);
+      }
+      return [fwd.join(','), fx.join(','), fy.join(','), fxy.join(',')].sort()[0];
+    };
+    const updateGb = () => {
+      renderSwatches();
+      const [tw, th] = tileEl.value.split('x').map(Number);
+      const sys = sysEl.value;
+      const isCgb = sys === 'cgb';
+      flipEl.disabled = !isCgb;
+      const w = srcCanvas ? srcCanvas.width : Math.max(8, Math.min(2048, parseInt(wEl.value, 10) || 160));
+      const h = srcCanvas ? srcCanvas.height : Math.max(8, Math.min(2048, parseInt(hEl.value, 10) || 144));
+      if (srcCanvas) { wEl.value = w; hEl.value = h; }
+      const divOk = w % tw === 0 && h % th === 0;
+      const cols = Math.floor(w / tw);
+      const rows = Math.floor(h / th);
+      const total = cols * rows;
+      const bytesPerTile = (tw * th) / 4; // 2bpp: 2 bits per pixel
+      const rawBytes = total * bytesPerTile;
+      dimsEl.innerHTML = `${cols} × ${rows} = <strong>${total.toLocaleString()}</strong> tile positions (${w}×${h} px) · ${divOk ? '<strong style="color:var(--green)">Valid</strong>' : `<strong style="color:var(--red)">Remainder ${w % tw}×${h % th} px</strong>`}`;
+      rawEl.textContent = `${rawBytes.toLocaleString()} bytes (${bytesPerTile} B per ${tw}×${th} tile)`;
+
+      // Build CLI command
+      const exe = shellEl.value === 'win' ? '.\\png2gbtiles.exe' : './png2gbtiles';
+      const ext = expEl.value === '-gbr' ? '.gbr' : expEl.value === '-gbm' ? '.gbm' : '.c';
+      const base = srcName.replace(/\.[^.]+$/, '') || 'tileset';
+      const flags = [expEl.value, isCgb ? '-c' : '-g'];
+      if (tileEl.value !== '8x8') flags.push(`-tilesz=${tileEl.value}`);
+      if (!dedupEl.checked && expEl.value === '-gbm') flags.push('-d');
+      if (isCgb && !flipEl.checked && expEl.value === '-gbm') flags.push('-f');
+      flags.push(`-pal=${palEl.value}.pal`);
+      cmdEl.textContent = `${exe} ${srcName} ${flags.join(' ')} ${base}${ext}`;
+
+      if (!srcCanvas) return;
+      stageEl.hidden = false;
+      const scale = Math.max(1, Math.min(4, Math.floor(640 / w)));
+      canvas.width = w * scale;
+      canvas.height = h * scale;
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(srcCanvas, 0, 0, canvas.width, canvas.height);
+
+      const sctx = srcCanvas.getContext('2d');
+      const imgData = sctx.getImageData(0, 0, w, h).data;
+      const globalColors = new Set();
+      for (let i = 0; i < imgData.length; i += 4) {
+        globalColors.add(`${imgData[i]},${imgData[i + 1]},${imgData[i + 2]}`);
+      }
+      const maxTotal = isCgb ? 32 : 4;
+      colorsEl.innerHTML = `<strong>${globalColors.size}</strong> / ${maxTotal} ${globalColors.size <= maxTotal ? '<span style="color:var(--green)">✓ OK</span>' : '<span style="color:var(--red)">⚠ Over limit</span>'}`;
+
+      const seen = new Set();
+      const badTiles = [];
+      let dupCount = 0;
+      const allowFlip = isCgb && flipEl.checked;
+      for (let ty = 0; ty < rows; ty++) {
+        for (let tx = 0; tx < cols; tx++) {
+          const tileBuf = new Uint8ClampedArray(tw * th * 4);
+          const tColors = new Set();
+          for (let y = 0; y < th; y++) {
+            for (let x = 0; x < tw; x++) {
+              const si = ((ty * th + y) * w + (tx * tw + x)) * 4;
+              const di = (y * tw + x) * 4;
+              tileBuf[di] = imgData[si]; tileBuf[di + 1] = imgData[si + 1]; tileBuf[di + 2] = imgData[si + 2]; tileBuf[di + 3] = imgData[si + 3];
+              tColors.add(`${imgData[si]},${imgData[si + 1]},${imgData[si + 2]}`);
+            }
+          }
+          if (tColors.size > 4) badTiles.push([tx, ty, tColors.size]);
+          const key = canonicalKey(tileBuf, tw, th, allowFlip);
+          if (seen.has(key)) dupCount++;
+          else seen.add(key);
+        }
+      }
+      const unique = dedupEl.checked ? seen.size : total;
+      const savedPct = total ? (((total - unique) / total) * 100).toFixed(1) : '0.0';
+      uniqueEl.innerHTML = `<strong>${seen.size}</strong> unique · ${dupCount} duplicate (${savedPct}% saved${allowFlip ? ', incl. flips' : ''})`;
+      violEl.innerHTML = badTiles.length
+        ? `<strong style="color:var(--red)">${badTiles.length} tile(s) exceed 4 colors</strong> (highlighted red)`
+        : '<strong style="color:var(--green)">0 violations ✓</strong>';
+      optEl.textContent = `${(unique * bytesPerTile).toLocaleString()} bytes (${total - unique} tile(s) deduplicated)`;
+
+      if (badEl.checked) {
+        ctx.fillStyle = 'rgba(229, 100, 108, 0.42)';
+        ctx.strokeStyle = '#ff3b3b';
+        ctx.lineWidth = 2;
+        badTiles.forEach(([tx, ty]) => {
+          ctx.fillRect(tx * tw * scale, ty * th * scale, tw * scale, th * scale);
+          ctx.strokeRect(tx * tw * scale + 1, ty * th * scale + 1, tw * scale - 2, th * scale - 2);
+        });
+      }
+      if (gridEl.checked) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= w; x += tw) {
+          ctx.beginPath(); ctx.moveTo(x * scale + 0.5, 0); ctx.lineTo(x * scale + 0.5, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y <= h; y += th) {
+          ctx.beginPath(); ctx.moveTo(0, y * scale + 0.5); ctx.lineTo(canvas.width, y * scale + 0.5); ctx.stroke();
+        }
+      }
+    };
+    const loadDemo = () => {
+      const c = document.createElement('canvas');
+      c.width = 160; c.height = 144;
+      const g = c.getContext('2d');
+      const p = PALS[palEl.value] || PALS.soft;
+      // Tile-aligned demo map with grass, path, pond, border walls + 1 intentional 5-color test tile
+      for (let ty = 0; ty < 18; ty++) for (let tx = 0; tx < 20; tx++) {
+        g.fillStyle = p[1];
+        g.fillRect(tx * 8, ty * 8, 8, 8);
+        if (ty === 0 || ty === 17 || tx === 0 || tx === 19) {
+          g.fillStyle = p[3]; g.fillRect(tx * 8, ty * 8, 8, 8);
+          g.fillStyle = p[2]; g.fillRect(tx * 8 + 1, ty * 8 + 1, 6, 4);
+        } else if (tx >= 8 && tx <= 11) {
+          g.fillStyle = p[0]; g.fillRect(tx * 8, ty * 8, 8, 8);
+          g.fillStyle = p[2]; g.fillRect(tx * 8 + 2, ty * 8 + 3, 1, 1); g.fillRect(tx * 8 + 5, ty * 8 + 6, 1, 1);
+        } else if (tx >= 2 && tx <= 6 && ty >= 4 && ty <= 9) {
+          g.fillStyle = p[2]; g.fillRect(tx * 8, ty * 8, 8, 8);
+          g.fillStyle = p[0]; g.fillRect(tx * 8 + 1, ty * 8 + 2, 4, 1);
+        } else {
+          g.fillStyle = p[2]; g.fillRect(tx * 8 + 2, ty * 8 + 2, 1, 2); g.fillRect(tx * 8 + 5, ty * 8 + 5, 1, 2);
+        }
+      }
+      // Intentional 5-color violation tile at (15, 8) so user immediately sees red highlighting!
+      g.fillStyle = p[0]; g.fillRect(15 * 8, 8 * 8, 8, 8);
+      g.fillStyle = p[1]; g.fillRect(15 * 8, 8 * 8, 4, 4);
+      g.fillStyle = p[2]; g.fillRect(15 * 8 + 4, 8 * 8, 4, 4);
+      g.fillStyle = p[3]; g.fillRect(15 * 8, 8 * 8 + 4, 4, 4);
+      g.fillStyle = '#ff0080'; g.fillRect(15 * 8 + 4, 8 * 8 + 4, 4, 4);
+      srcCanvas = c; srcName = 'demo_map.png';
+      metaEl.textContent = 'Demo 160×144 map loaded (includes 1 intentional 5-color error tile at col 15, row 8)';
+      updateGb();
+    };
+    fileEl.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = im.width; c.height = im.height;
+        c.getContext('2d').drawImage(im, 0, 0);
+        srcCanvas = c; srcName = f.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        metaEl.textContent = `${f.name} · ${im.width}×${im.height} px (processed locally — never uploaded)`;
+        URL.revokeObjectURL(url);
+        updateGb();
+      };
+      im.src = url;
+    });
+    demoBtn.addEventListener('click', loadDemo);
+    dlPalBtn.addEventListener('click', () => {
+      const cols = PALS[palEl.value] || PALS.soft;
+      const blob = new Blob([cols.map(c => c.toLowerCase()).join('\n') + '\n'], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${palEl.value}.pal`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    [wEl, hEl, tileEl, sysEl, expEl, shellEl, palEl, gridEl, badEl, dedupEl, flipEl].forEach((el) => {
+      el.addEventListener('input', updateGb);
+      el.addEventListener('change', updateGb);
+    });
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(cmdEl.textContent || '').then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy command'; }, 1800);
+      });
+    });
+    updateGb();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

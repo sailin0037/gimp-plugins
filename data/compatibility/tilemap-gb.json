@@ -1,134 +1,1079 @@
 {
   "slug": "tilemap-gb",
-  "toc": [
-    { "id": "downloads", "label": "Download v1.3.3 & png2gbtiles CLI" },
-    { "id": "quick-info", "label": "Quick status & metadata" },
-    { "id": "formats", "label": "Supported formats & DMG/CGB features" },
-    { "id": "compatibility", "label": "GIMP 2 plugin vs standalone CLI" },
-    { "id": "installHelper", "label": "Installation & palette rules" },
-    { "id": "limitations", "label": "Known upstream limitations" },
-    { "id": "troubleshooting", "label": "Troubleshooting" },
-    { "id": "faq", "label": "Frequently asked questions" }
-  ],
+  "upstream": "https://github.com/bbbbbr/gimp-tilemap-gb",
+  "catalog": {
+    "gimp": [
+      "2.10",
+      "2.8"
+    ],
+    "os": [
+      "windows",
+      "linux"
+    ]
+  },
   "tested": [],
+  "lastVerified": null,
+  "toc": [
+    {
+      "id": "compatibility-evidence",
+      "label": "Compatibility evidence"
+    },
+    {
+      "id": "installHelper",
+      "label": "Downloads & GIMP 2 installation"
+    },
+    {
+      "id": "gb-checker",
+      "label": "Interactive Game Boy Tileset Checker"
+    },
+    {
+      "id": "quick-answer",
+      "label": "Quick answer & plugin specs"
+    },
+    {
+      "id": "gimp3-compat",
+      "label": "GIMP 3 compatibility & workflow"
+    },
+    {
+      "id": "tileset-vs-tilemap",
+      "label": "Tilesets vs tilemaps explained"
+    },
+    {
+      "id": "formats",
+      "label": "File formats (GBR vs GIMP Brush GBR, GBM, C)"
+    },
+    {
+      "id": "create-tileset",
+      "label": "How to create a Game Boy tileset in GIMP"
+    },
+    {
+      "id": "png2gbtiles-guide",
+      "label": "Convert PNG to GBR, GBM & C (GIMP 3 CLI)"
+    },
+    {
+      "id": "cli-options",
+      "label": "All png2gbtiles CLI options & examples"
+    },
+    {
+      "id": "palettes",
+      "label": "DMG vs CGB palette limits & .pal files"
+    },
+    {
+      "id": "tile-sizes",
+      "label": "Tile sizes, grid math & 2bpp byte count"
+    },
+    {
+      "id": "deduplication",
+      "label": "How tile deduplication saves ROM space"
+    },
+    {
+      "id": "tool-comparison",
+      "label": "Tilemap GB vs png2gbtiles vs GBTD vs GBMB"
+    },
+    {
+      "id": "release-audit",
+      "label": "Verified v1.3.3 archive sizes & SHA-256"
+    },
+    {
+      "id": "troubleshooting",
+      "label": "Troubleshooting"
+    },
+    {
+      "id": "known-issues",
+      "label": "Known upstream limitations"
+    },
+    {
+      "id": "faq",
+      "label": "Frequently asked questions (30)"
+    }
+  ],
   "evidence": [
     {
       "type": "upstream",
       "release": "v1.3.3",
       "gimp": "2.10.12+ (Win) / 2.8+ (Linux)",
-      "os": "Linux, Windows (GIMP 2 plugin + standalone png2gbtiles CLI)",
-      "result": "Official bbbbbr/gimp-tilemap-gb README and v1.3.3 release provide gimp-file-tilemap.zip (48.8 KB) plus standalone png2gbtiles CLI archives for Windows (395 KB) and Linux (65.9 KB). Supports GBR/GBM import-export and GBDK/ZGB C output.",
+      "os": "Windows, Linux (GIMP 2 plugin + standalone png2gbtiles CLI)",
+      "date": "2024-04-16",
+      "result": "Official bbbbbr/gimp-tilemap-gb v1.3.3 release ships gimp-file-tilemap.zip (50,001 B), png2gbtiles-windows.zip (404,910 B), and png2gbtiles-linux.zip (67,496 B), plus Windows GIMP 2 executable bin/windows/file_tilemap_export.exe on master. No native GIMP 3 build is documented; independent GIMPPlugins.com manual testing is pending.",
       "source": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3"
     }
   ],
-  "articles": [
-    {
-      "id": "quick-info",
-      "heading": "Quick status & release details",
-      "table": {
-        "headers": ["Property", "Details"],
-        "rows": [
-          ["Tool name", "Tilemap GB (+ png2gbtiles standalone CLI)"],
-          ["Developer", "bbbbbr"],
-          ["Latest release", "v1.3.3 (catalog date April 16, 2024)"],
-          ["Target GIMP version", "GIMP 2.10 / 2.8 (plugin incompatible with GIMP 3)"],
-          ["GIMP 3 workflow", "Export PNG from GIMP 3 and run standalone png2gbtiles CLI"],
-          ["Supported tile sizes", "8×8, 8×16, 16×16, 32×32"],
-          ["Supported modes", "GB 2bpp (DMG, 4 colors) & CGB Color (32 colors, 8×4 sub-palettes)"],
-          ["License", "GPL-3.0"],
-          ["Independent test status", "Not manually tested by us (legacy GIMP 2 binary)"]
+  "install": {
+    "package": "Two separate download tracks: (1) Native GIMP 2 plugin binaries and (2) Standalone png2gbtiles CLI for GIMP 3 users (v1.3.3)",
+    "requirements": "GIMP 2 plugin: GIMP 2.10.12+ (Windows) or GIMP 2.8+ (Linux). Standalone png2gbtiles CLI: works independently on Windows or Linux with PNGs exported from GIMP 3, Aseprite, Krita, or any editor. macOS builds are unverified.",
+    "downloadNote": "Separate downloads — do NOT install png2gbtiles inside GIMP's plug-ins folder. It is a standalone terminal executable and will not appear in GIMP menus. Windows GIMP 2 plugin executable (file_tilemap_export.exe) is hosted separately in bin/windows/ on the master branch (not bundled in the v1.3.3 GitHub Release ZIPs).",
+    "prerequisite": {
+      "label": "Windows GIMP 2 plugin executable — file_tilemap_export.exe (master branch)",
+      "url": "https://github.com/bbbbbr/gimp-tilemap-gb/blob/master/bin/windows/file_tilemap_export.exe"
+    },
+    "steps": [
+      "Pick the right track: GIMP 2 plugin (direct import/export menus) OR standalone png2gbtiles CLI (recommended for GIMP 3.0 / 3.2.8).",
+      "For GIMP 2 Windows: download file_tilemap_export.exe from bin/windows/ and place it in %APPDATA%\\GIMP\\2.10\\plug-ins\\ (check Edit → Preferences → Folders → Plug-ins if unsure).",
+      "For GIMP 2 Linux: extract file-tilemap (154,528 B) from gimp-file-tilemap.zip into ~/.config/GIMP/2.10/plug-ins/ (or ~/.gimp-2.8/plug-ins/ on GIMP 2.8) and run chmod +x file-tilemap.",
+      "For GIMP 3 (Windows or Linux): download png2gbtiles-windows.zip or png2gbtiles-linux.zip, extract png2gbtiles.exe / png2gbtiles into a convenient folder, export your pixel art as PNG from GIMP 3, and run conversion commands in PowerShell or Terminal.",
+      "Restart GIMP (for GIMP 2 plugin installs only) and verify Game Boy tilemap formats appear in File → Export As / Open."
+    ],
+    "sections": [
+      {
+        "heading": "Download group 1 — Native GIMP 2 plugin",
+        "table": {
+          "headers": [
+            "Download",
+            "Platform",
+            "GIMP version",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "file_tilemap_export.exe (GitHub master)",
+              "Windows",
+              "GIMP 2.10.12+",
+              "Download raw file from bin/windows/ on GitHub; copy to GIMP 2.10 plug-ins folder"
+            ],
+            [
+              "gimp-file-tilemap.zip (50,001 B / 48.8 KB)",
+              "Linux",
+              "GIMP 2.8+",
+              "Contains file-tilemap (154,528 B); requires chmod +x"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "label": "Download file_tilemap_export.exe (Windows GIMP 2)",
+            "url": "https://github.com/bbbbbr/gimp-tilemap-gb/blob/master/bin/windows/file_tilemap_export.exe"
+          },
+          {
+            "label": "Download gimp-file-tilemap.zip (Linux GIMP 2)",
+            "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip"
+          }
         ]
       },
-      "links": [
-        { "label": "Release v1.3.3 (GitHub)", "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3" },
-        { "label": "Upstream README & source", "url": "https://github.com/bbbbbr/gimp-tilemap-gb" },
-        { "label": "Pixel Art Scalers (same author)", "url": "/plugins/pixel-art-scalers/" },
-        { "label": "DDS texture guide", "url": "/plugins/dds/" }
-      ]
-    },
+      {
+        "heading": "Download group 2 — Standalone png2gbtiles CLI (GIMP 3 workflow)",
+        "table": {
+          "headers": [
+            "Download",
+            "Platform",
+            "Size (ZIP / binary)",
+            "Menu integration"
+          ],
+          "rows": [
+            [
+              "png2gbtiles-windows.zip",
+              "Windows",
+              "395 KB (png2gbtiles.exe = 1,210,880 B)",
+              "None — standalone CLI tool"
+            ],
+            [
+              "png2gbtiles-linux.zip",
+              "Linux",
+              "65.9 KB (png2gbtiles = 196,232 B)",
+              "None — standalone CLI tool (run chmod +x)"
+            ]
+          ]
+        },
+        "links": [
+          {
+            "label": "Download png2gbtiles for Windows",
+            "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/png2gbtiles-windows.zip"
+          },
+          {
+            "label": "Download png2gbtiles for Linux",
+            "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/png2gbtiles-linux.zip"
+          },
+          {
+            "label": "Official png2gbtiles CLI docs",
+            "url": "https://github.com/bbbbbr/gimp-tilemap-gb/tree/master/console"
+          }
+        ]
+      },
+      {
+        "heading": "GIMP 2 plug-ins directory paths",
+        "table": {
+          "headers": [
+            "Platform / version",
+            "Default plug-ins folder"
+          ],
+          "rows": [
+            [
+              "Windows — GIMP 2.10",
+              "%APPDATA%\\GIMP\\2.10\\plug-ins\\  (system: C:\\Program Files\\GIMP 2\\lib\\gimp\\2.0\\plug-ins)"
+            ],
+            [
+              "Linux — GIMP 2.10",
+              "~/.config/GIMP/2.10/plug-ins/"
+            ],
+            [
+              "Linux — GIMP 2.8",
+              "~/.gimp-2.8/plug-ins/"
+            ]
+          ]
+        },
+        "tree": "# Linux GIMP 2.10 executable permission\nchmod +x ~/.config/GIMP/2.10/plug-ins/file-tilemap\n\n# Linux png2gbtiles standalone CLI permission\nchmod +x ./png2gbtiles",
+        "links": [
+          {
+            "label": "Windows installation guide",
+            "url": "/install/windows/"
+          },
+          {
+            "label": "Linux installation guide",
+            "url": "/install/linux/"
+          },
+          {
+            "label": "Plugin Folder Finder",
+            "url": "/plugin-folder/"
+          }
+        ]
+      }
+    ],
+    "warning": "Legacy GIMP 2 plugin notice: Tilemap GB has NO native GIMP 3.0 or GIMP 3.2.8 plugin build. Do NOT place file_tilemap_export.exe or file-tilemap inside GIMP 3.2/plug-ins/. Use the standalone png2gbtiles CLI on exported PNGs instead.",
+    "check": "GIMP 2 users: restart GIMP, open an indexed image, and confirm .gbr/.gbm/.c Game Boy formats appear. GIMP 3 users: run ./png2gbtiles (or .\\png2gbtiles.exe on Windows) in a terminal to confirm it prints the Usage message."
+  },
+  "articles": [
     {
-      "id": "formats",
-      "heading": "Supported formats & DMG / CGB features (verified in README)",
+      "id": "quick-answer",
+      "heading": "Quick Answer & Plugin Specifications",
+      "paragraphs": [
+        "Can GIMP export Game Boy tilesets and tilemaps? Yes. On GIMP 2 (2.10.12+ Windows / 2.8+ Linux), Tilemap GB imports and exports Game Boy Tile Designer (.gbr), Game Boy Map Builder (.gbm), and GBDK/ZGB C source files directly. On GIMP 3 (including GIMP 3.2.8), there is no native plugin build — instead, design your artwork in GIMP 3, export a PNG, and convert it with the companion standalone png2gbtiles command-line tool.",
+        "Both tools are free, open-source (GPL-3.0), run 100% offline, and support both Original Game Boy (DMG, 4 colors) and Game Boy Color (CGB, 32 colors across eight 4-color sub-palettes)."
+      ],
       "table": {
-        "headers": ["Category", "Formats / capabilities"],
+        "headers": [
+          "Specification",
+          "Verified detail"
+        ],
         "rows": [
-          ["Tile Map export", "GBM (Game Boy Map Builder) · C Source (GBDK / ZGB)"],
-          ["Tile Set export", "GBR (Game Boy Tile Designer) · C Source (GBDK / ZGB)"],
-          ["Import", "GBR tilesets and GBM tilemaps"],
-          ["DMG & CGB features", "Tile deduplication · Optional palette remapping / repair"],
-          ["CGB-only features", "Flipped X/Y tile deduplication · Alternate palette deduplication"],
-          ["Settings persistence", "Stored inside native GIMP XCF images as a Parasite"]
+          [
+            "Plugin name",
+            "Tilemap GB (+ companion CLI: png2gbtiles)"
+          ],
+          [
+            "Developer",
+            "bbbbbr"
+          ],
+          [
+            "Latest release",
+            "v1.3.3 (April 16, 2024)"
+          ],
+          [
+            "License & price",
+            "GPL-3.0 · Free & open source"
+          ],
+          [
+            "Plugin type",
+            "Compiled native C binary + standalone CLI"
+          ],
+          [
+            "Native GIMP support",
+            "GIMP 2 only (Windows 2.10.12+ / Linux 2.8+)"
+          ],
+          [
+            "GIMP 3 / 3.2.8 workflow",
+            "Export PNG → standalone png2gbtiles CLI (no native GIMP 3 plugin)"
+          ],
+          [
+            "macOS status",
+            "Unverified (no compiled macOS release)"
+          ],
+          [
+            "Systems supported",
+            "Original Game Boy (DMG) & Game Boy Color (CGB)"
+          ],
+          [
+            "Output formats",
+            ".gbr (GBTD), .gbm (GBMB), .c (GBDK/ZGB), reverse → .png"
+          ],
+          [
+            "Tile sizes",
+            "8×8, 8×16, 16×16, 32×32"
+          ],
+          [
+            "Duplicate tile removal",
+            "Yes (plus CGB flipped X/Y & alternate-palette dedup)"
+          ],
+          [
+            "Independent manual testing",
+            "Pending (developer documented only — not marked Verified by us)"
+          ],
+          [
+            "Internet / account",
+            "Not required — 100% local offline conversion"
+          ]
         ]
       }
     },
     {
-      "id": "compatibility",
-      "heading": "GIMP 2 plugin vs standalone png2gbtiles CLI",
+      "id": "gimp3-compat",
+      "heading": "Does Tilemap GB Work with GIMP 3.2.8? (Compatibility Matrix)",
+      "paragraphs": [
+        "Because Tilemap GB's native plugin links against libgimp2.0, GIMP 3 cannot load it. However, the standalone png2gbtiles converter requires zero GIMP APIs — making it completely future-proof for GIMP 3.0, GIMP 3.2, GIMP 3.2.8, Aseprite, Krita, or Piskel."
+      ],
       "table": {
-        "headers": ["Package (v1.3.3)", "Size", "Works with GIMP 3?"],
+        "headers": [
+          "GIMP version",
+          "Native plugin",
+          "Standalone png2gbtiles PNG workflow"
+        ],
         "rows": [
-          ["gimp-file-tilemap.zip", "48.8 KB", "No (GIMP 2 Linux plugin binary)"],
-          ["png2gbtiles-windows.zip", "395 KB", "Yes — standalone CLI (export PNG from GIMP 3)"],
-          ["png2gbtiles-linux.zip", "65.9 KB", "Yes — standalone CLI (export PNG from GIMP 3)"]
+          [
+            "GIMP 3.2.8",
+            "No documented build (incompatible)",
+            "Available (Windows & Linux)"
+          ],
+          [
+            "GIMP 3.2",
+            "No documented build (incompatible)",
+            "Available (Windows & Linux)"
+          ],
+          [
+            "GIMP 3.0",
+            "No documented build (incompatible)",
+            "Available (Windows & Linux)"
+          ],
+          [
+            "GIMP 2.10.38",
+            "Developer documented (2.10.12+)",
+            "Available (Windows & Linux)"
+          ],
+          [
+            "GIMP 2.10.12",
+            "Developer documented (Win & Linux)",
+            "Available (Windows & Linux)"
+          ],
+          [
+            "GIMP 2.8 (Linux)",
+            "Developer documented",
+            "Available (Windows & Linux)"
+          ]
         ]
       },
-      "callout": "Upstream explicitly notes this plugin is 'functional, but not polished'. On GIMP 3.2, export your indexed map as PNG and convert it via the standalone png2gbtiles CLI."
-    },
-    {
-      "id": "limitations",
-      "heading": "Usage rules & known upstream limitations",
-      "list": [
-        "Image must be Indexed color (max 4 colors for DMG, or 32 colors across 8 consecutive 4-color sub-palettes for CGB) unless palette repair/ignore flags are enabled.",
-        "Work on an 8×8 grid with image dimensions evenly divisible by the chosen tile size (8×8, 8×16, 16×16, or 32×32).",
-        "GBMB Export only populates the Export Location Format if it was present on an earlier Import.",
-        "Unused tiles from an imported GBTD/GBMB map are discarded on re-export.",
-        "Tileset ordering can shift on re-export (based on first encounter scanning left-to-right, top-to-bottom)."
+      "ordered": [
+        "Draw your pixel art in GIMP 3 using an 8×8 grid and hard-edged Pencil tool (N).",
+        "Convert to indexed color (or prepare a clean 4-color DMG / 32-color CGB palette).",
+        "Export the artwork via File → Export As as an uncompressed PNG.",
+        "Run png2gbtiles on your PNG to generate .gbr, .gbm, or GBDK/ZGB .c source files.",
+        "Open the output in GBTD, GBMB, or compile straight into your GBDK ROM."
+      ],
+      "links": [
+        {
+          "label": "GIMP 3 vs GIMP 2.10 guide",
+          "url": "/guides/gimp-3-vs-2-10/"
+        },
+        {
+          "label": "Browse GIMP 2.10 legacy extensions",
+          "url": "/extensions/gimp-2-10/"
+        },
+        {
+          "label": "Browse GIMP 3 extensions",
+          "url": "/extensions/gimp-3/"
+        }
       ]
     },
     {
-      "id": "troubleshooting",
-      "heading": "Troubleshooting Tilemap GB",
+      "id": "tileset-vs-tilemap",
+      "heading": "Game Boy Tilesets vs Tilemaps Explained",
+      "paragraphs": [
+        "Classic 8-bit hardware does not store full-screen backgrounds as raw bitmaps. Instead, graphics are split into reusable 8×8 blocks (tilesets) plus a grid of tile index numbers (tilemaps). One grass tile can appear 120 times on a level map while consuming only 16 bytes of tile graphics in ROM."
+      ],
       "table": {
-        "headers": ["Problem", "Cause", "Fix"],
+        "headers": [
+          "Property",
+          "Tileset (.gbr)",
+          "Tilemap (.gbm)"
+        ],
         "rows": [
-          ["Export fails with palette error", "RGB image or >4 colors inside one CGB tile", "Convert to Indexed mode (4 colors DMG / 8×4 sub-palettes CGB) or enable Ignore/Repair Palette Errors"],
-          ["Linux plugin does not load", "Missing executable flag", "Run chmod +x file-tilemap inside your GIMP 2 plug-ins folder"],
-          ["Plugin won't load in GIMP 3", "Legacy GIMP 2 binary", "Export PNG from GIMP 3 and run png2gbtiles standalone CLI"]
+          [
+            "Stores",
+            "Unique pixel tile graphics (2bpp)",
+            "Grid of tile index references (+ CGB attributes)"
+          ],
+          [
+            "Typical contents",
+            "Grass, water, stone wall, door, tree, HUD frame",
+            "Level layout arranging those tiles across the screen"
+          ],
+          [
+            "Companion editor",
+            "Game Boy Tile Designer (GBTD)",
+            "Game Boy Map Builder (GBMB)"
+          ],
+          [
+            "Duplicate optimization",
+            "Stores each unique pattern once",
+            "Points repeated map cells back to the same tile index"
+          ],
+          [
+            "C source export",
+            "Tile data arrays for GBDK / ZGB",
+            "Map index arrays (+ attribute arrays for CGB)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "formats",
+      "heading": "Supported Formats & Game Boy .gbr vs GIMP Brush .gbr",
+      "table": {
+        "headers": [
+          "Format",
+          "Extension",
+          "Direction",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "PNG",
+            ".png",
+            "Input & reverse output",
+            "CLI accepts indexed PNGs — plus 24/32-bit RGB PNGs when using -pal=file"
+          ],
+          [
+            "Game Boy Tile Designer",
+            ".gbr",
+            "Import & export",
+            "Tile graphics format (NOT a GIMP Brush!)"
+          ],
+          [
+            "Game Boy Map Builder",
+            ".gbm",
+            "Import & export",
+            "Map layout referencing a matching .gbr tileset"
+          ],
+          [
+            "GBDK / ZGB C Source",
+            ".c",
+            "Export",
+            "Ready-to-compile C tile/map arrays (supports -var= and -bank=)"
+          ],
+          [
+            "Palette Remap File",
+            ".pal",
+            "Input",
+            "Plain text #RRGGBB hex colors, one color per line"
+          ],
+          [
+            "GIMP Native Project",
+            ".xcf",
+            "Editable master",
+            "Stores persistent plugin export settings as an XCF parasite in GIMP 2"
+          ]
+        ]
+      },
+      "callout": "File extension collision warning: GIMP's own Brush format ALSO uses the .gbr extension. A Game Boy Tile Designer (.gbr) file and a GIMP Brush (.gbr) file are completely incompatible formats. Always open Game Boy .gbr files in GBTD, Tilemap GB (GIMP 2), or convert them back to PNG with png2gbtiles."
+    },
+    {
+      "id": "create-tileset",
+      "heading": "How to Create a Game Boy Tileset in GIMP (Step-by-Step)",
+      "ordered": [
+        "Create a new image (File → New) with dimensions evenly divisible by 8 — e.g. 160 × 144 (exact Game Boy screen: 20 × 18 tiles), 128 × 128 (16 × 16), or 256 × 256 (32 × 32).",
+        "Open Image → Configure Grid and set Horizontal spacing = 8 px, Vertical spacing = 8 px, Horizontal/Vertical offset = 0 px.",
+        "Enable View → Show Grid and View → Snap to Grid so every tile stays cleanly aligned.",
+        "Select the Pencil tool (N) with a 1 px hard-edged brush (disable antialiasing and avoid fuzzy brushes that introduce stray colors).",
+        "Paint reusable tiles inside each 8×8 cell using a 4-color DMG palette (or up to eight 4-color sub-palettes for CGB).",
+        "Convert to Indexed mode (Image → Mode → Indexed) with maximum 4 colors (DMG) or 32 colors (CGB), dithering set to None for crisp pixel control.",
+        "Save your editable master as gameboy-tileset.xcf, then export via File → Export As as tileset.png."
+      ],
+      "links": [
+        {
+          "label": "GIMP 3.2 Docs — Configure Grid",
+          "url": "https://docs.gimp.org/3.2/en/gimp-image-configure-grid.html"
+        },
+        {
+          "label": "GIMP 3.2 Docs — Indexed Color Mode",
+          "url": "https://docs.gimp.org/3.2/en/gimp-image-convert-indexed.html"
+        },
+        {
+          "label": "Pixel Art Scalers for GIMP",
+          "url": "/plugins/pixel-art-scalers/"
+        }
+      ]
+    },
+    {
+      "id": "png2gbtiles-guide",
+      "heading": "How to Convert PNG to Game Boy Tiles, Maps & C (GIMP 3 CLI)",
+      "paragraphs": [
+        "Verified directly against console/README.md in bbbbbr/gimp-tilemap-gb. Run .\\png2gbtiles.exe on Windows PowerShell or ./png2gbtiles on Linux inside the extracted folder (or add the executable to your PATH). Supported conversions: .png → .gbm + .gbr, .png → .gbr, .png → .c, .gbm + .gbr → .png, and .gbr → .png."
+      ],
+      "tree": "# PNG to Game Boy Tile Designer tileset (.gbr)\n./png2gbtiles tileset.png -gbr tileset.gbr\n# Windows PowerShell:\n.\\png2gbtiles.exe tileset.png -gbr tileset.gbr\n\n# PNG to Game Boy Map Builder (.gbm + matching .gbr)\n./png2gbtiles worldmap.png -gbm worldmap.gbm\n\n# PNG to GBDK / ZGB C source\n./png2gbtiles tileset.png -csource tileset.c\n\n# Force DMG (4 colors max) or CGB (up to 32 colors)\n./png2gbtiles tileset.png -gbr -g tileset.gbr\n./png2gbtiles tileset.png -gbr -c tileset.gbr\n\n# Reverse conversion back to PNG (keep matching .gbr beside .gbm!)\n./png2gbtiles tileset.gbr -png tileset.png\n./png2gbtiles worldmap.gbm -png worldmap.png"
+    },
+    {
+      "id": "cli-options",
+      "heading": "Complete png2gbtiles CLI Options Reference (18 Verified Flags)",
+      "table": {
+        "headers": [
+          "Flag",
+          "Verified function (from console/README.md)"
+        ],
+        "rows": [
+          [
+            "-gbr",
+            "Export a Game Boy Tile Designer tileset (.gbr)"
+          ],
+          [
+            "-gbm",
+            "Export a Game Boy Map Builder map (.gbm) and tileset (.gbr)"
+          ],
+          [
+            "-csource",
+            "Export C source arrays for GBDK / ZGB"
+          ],
+          [
+            "-png",
+            "Convert .gbr or .gbm (+ matching .gbr) back to PNG"
+          ],
+          [
+            "-g",
+            "Force Original Game Boy (DMG) mode — max 4 colors"
+          ],
+          [
+            "-c",
+            "Force Game Boy Color (CGB) mode — up to 32 colors"
+          ],
+          [
+            "-d",
+            "Disable map tile deduplication of identical PATTERNS (.gbm only)"
+          ],
+          [
+            "-f",
+            "Disable map tile deduplication of FLIP X/Y tiles (.gbm only, CGB)"
+          ],
+          [
+            "-p",
+            "Disable map tile deduplication of ALTERNATE PALETTE (.gbm only, CGB)"
+          ],
+          [
+            "-i",
+            "Ignore palette errors (CLI picks highest guessed CGB palette #)"
+          ],
+          [
+            "-pal=[file]",
+            "Remap PNG to hex palette file (allows indexed OR 24/32-bit RGB PNGs)"
+          ],
+          [
+            "-var=[name]",
+            "Base variable name for exported C/map symbols (defaults to filename)"
+          ],
+          [
+            "-bank=[num]",
+            "Set ROM bank number for all output modes"
+          ],
+          [
+            "-tileorg=[num]",
+            "Tile index offset for maps (instead of starting at 0)"
+          ],
+          [
+            "-tilesz=[size]",
+            "Set tile size: 8x8, 8x16, 16x16, or 32x32"
+          ],
+          [
+            "-q",
+            "Quiet mode — suppress all output"
+          ],
+          [
+            "-e",
+            "Errors only — suppress non-error messages"
+          ],
+          [
+            "-v",
+            "Verbose output during conversion"
+          ]
+        ]
+      },
+      "tree": "# Custom 16x16 metatiles\npng2gbtiles worldmap.png -gbm -tilesz=16x16 worldmap.gbm\n\n# CGB map with custom palette, ROM bank 4, and tile offset 64\npng2gbtiles worldmap.png -gbm -c -pal=mypal.pal -bank=4 -tileorg=64\n\n# GBDK C source with explicit symbol name\npng2gbtiles forest.png -csource -var=forest_tiles forest.c\n\n# Disable all three dedup passes (keep literal tile layout)\npng2gbtiles worldmap.png -gbm -d -f -p worldmap.gbm"
+    },
+    {
+      "id": "palettes",
+      "heading": "DMG vs CGB Palette Rules & Custom .pal Format",
+      "paragraphs": [
+        "Game Boy Color allows up to 32 colors overall, NOT 32 colors per tile. The palette is split into eight consecutive 4-color sub-palettes (indexes 0–3, 4–7, 8–11, 12–15, 16–19, 20–23, 24–27, 28–31), and each individual tile can use colors from only ONE sub-palette at a time. In CGB .pal files, the total number of colors must be an even multiple of 4."
+      ],
+      "table": {
+        "headers": [
+          "Rule",
+          "Original Game Boy (DMG)",
+          "Game Boy Color (CGB)"
+        ],
+        "rows": [
+          [
+            "Total palette limit",
+            "4 colors",
+            "32 colors (even multiple of 4)"
+          ],
+          [
+            "Sub-palettes",
+            "1 × 4-shade palette",
+            "8 × consecutive 4-color sub-palettes"
+          ],
+          [
+            "Max colors inside one tile",
+            "4 colors",
+            "4 colors (from ONE sub-palette)"
+          ],
+          [
+            "Pattern deduplication",
+            "Yes",
+            "Yes"
+          ],
+          [
+            "Flipped X/Y deduplication",
+            "No (no DMG flip attributes)",
+            "Yes"
+          ],
+          [
+            "Alternate-palette deduplication",
+            "No",
+            "Yes"
+          ]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Sample 4-color DMG palettes (downloadable in the checker above)",
+          "table": {
+            "headers": [
+              "Palette",
+              "Index 0 (Lightest)",
+              "Index 1 (Light)",
+              "Index 2 (Dark)",
+              "Index 3 (Darkest)"
+            ],
+            "rows": [
+              [
+                "Soft Green (official CLI README example)",
+                "#C6D783",
+                "#8ECF53",
+                "#2D632F",
+                "#11380F"
+              ],
+              [
+                "Classic DMG Green",
+                "#9BBC0F",
+                "#8BAC0F",
+                "#306230",
+                "#0F380F"
+              ],
+              [
+                "Grayscale",
+                "#FFFFFF",
+                "#AAAAAA",
+                "#555555",
+                "#000000"
+              ],
+              [
+                "Ocean",
+                "#E0F8F8",
+                "#80C8D8",
+                "#387898",
+                "#102840"
+              ],
+              [
+                "Warm Amber",
+                "#FFF2C0",
+                "#E8B860",
+                "#986030",
+                "#402010"
+              ]
+            ]
+          },
+          "tree": "# Example gameboy.pal (#RRGGBB, 1 color per line)\n#c6d783\n#8ecf53\n#2d632f\n#11380f"
+        }
+      ]
+    },
+    {
+      "id": "tile-sizes",
+      "heading": "Supported Tile Sizes, Screen Grid Math & Raw 2bpp Sizes",
+      "paragraphs": [
+        "Game Boy 2bpp graphics store 2 bits per pixel — meaning each 8×8 tile occupies exactly 16 bytes (8 × 8 × 2 ÷ 8). Always choose image dimensions evenly divisible by your tile size."
+      ],
+      "table": {
+        "headers": [
+          "Canvas size",
+          "8×8 grid (cols × rows)",
+          "Total tile positions",
+          "Raw 2bpp (if all unique)"
+        ],
+        "rows": [
+          [
+            "32 × 32 px",
+            "4 × 4",
+            "16",
+            "256 bytes"
+          ],
+          [
+            "64 × 64 px",
+            "8 × 8",
+            "64",
+            "1,024 bytes"
+          ],
+          [
+            "128 × 128 px",
+            "16 × 16",
+            "256",
+            "4,096 bytes"
+          ],
+          [
+            "160 × 144 px (GB screen)",
+            "20 × 18",
+            "360",
+            "5,760 bytes"
+          ],
+          [
+            "256 × 256 px (GB BG buffer)",
+            "32 × 32",
+            "1,024",
+            "16,384 bytes"
+          ],
+          [
+            "512 × 512 px",
+            "64 × 64",
+            "4,096",
+            "65,536 bytes"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "deduplication",
+      "heading": "How Tile Deduplication Cuts ROM Usage",
+      "paragraphs": [
+        "Tilemap GB performs up to three deduplication passes when generating a map (.gbm or C source). For example, if a 160×144 screen (360 tile positions = 5,760 bytes raw 2bpp) reuses tiles down to 120 unique graphics, raw tile data drops to 1,920 bytes — a 66.7% reduction (illustrative math excluding map/attribute bytes)."
+      ],
+      "list": [
+        "Pattern deduplication (DMG & CGB): merges identical 8×8 pixel patterns into one stored tile index (disable with -d).",
+        "Flipped X/Y deduplication (CGB only): detects horizontally, vertically, or XY-mirrored copies and reuses the base tile with flip attribute flags (disable with -f).",
+        "Alternate-palette deduplication (CGB only): reuses identical pixel geometry drawn with a different 4-color sub-palette (disable with -p)."
+      ]
+    },
+    {
+      "id": "tool-comparison",
+      "heading": "Tilemap GB vs png2gbtiles vs GBTD vs GBMB",
+      "table": {
+        "headers": [
+          "Feature",
+          "Tilemap GB (plugin)",
+          "png2gbtiles (CLI)",
+          "GBTD",
+          "GBMB"
+        ],
+        "rows": [
+          [
+            "Interface",
+            "GIMP 2 menus",
+            "Terminal / scripts",
+            "Standalone GUI",
+            "Standalone GUI"
+          ],
+          [
+            "Works with GIMP 3",
+            "No (GIMP 2 only)",
+            "Yes (via exported PNG)",
+            "Independent",
+            "Independent"
+          ],
+          [
+            "Tileset (.gbr)",
+            "Import & export",
+            "PNG ↔ GBR",
+            "Create & edit",
+            "Reads GBR"
+          ],
+          [
+            "Tilemap (.gbm)",
+            "Import & export",
+            "PNG ↔ GBM",
+            "No",
+            "Create & edit"
+          ],
+          [
+            "GBDK / ZGB C export",
+            "Direct",
+            "Direct (-csource)",
+            "Direct",
+            "Direct"
+          ],
+          [
+            "Batch / CI automation",
+            "Manual GUI",
+            "Ideal (Makefile / scripts)",
+            "Manual GUI",
+            "Manual GUI"
+          ]
         ]
       },
       "links": [
-        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
-        { "label": "Export & formats category", "url": "/categories/export/" },
-        { "label": "Export Layers guide", "url": "/plugins/export-layers/" }
+        {
+          "label": "GBTD & GBMB on GitHub (gbdk-2020)",
+          "url": "https://github.com/gbdk-2020/GBTD_GBMB"
+        },
+        {
+          "label": "Batcher for GIMP 3",
+          "url": "/plugins/batcher/"
+        },
+        {
+          "label": "Export Layers guide",
+          "url": "/plugins/export-layers/"
+        },
+        {
+          "label": "Browse Export & Print plugins",
+          "url": "/categories/export/"
+        }
+      ]
+    },
+    {
+      "id": "release-audit",
+      "heading": "Verified v1.3.3 Release Archives & SHA-256 Checksums",
+      "paragraphs": [
+        "We downloaded and hashed all three official v1.3.3 GitHub Release ZIPs (published April 16, 2024) on December 27, 2026 so you can verify file integrity before running binaries."
+      ],
+      "table": {
+        "headers": [
+          "Archive",
+          "Inner executable",
+          "ZIP size",
+          "SHA-256 checksum"
+        ],
+        "rows": [
+          [
+            "gimp-file-tilemap.zip",
+            "file-tilemap (154,528 B)",
+            "50,001 B",
+            "e9b8ee5db2adfbb6409a6b4093445686a5375d2489c2ffd98b60dfd6fd3ee7e2"
+          ],
+          [
+            "png2gbtiles-windows.zip",
+            "png2gbtiles.exe (1,210,880 B)",
+            "404,910 B",
+            "998c7e65d7c1bf2c627bca4ebef0980cc84ae85c1827ad7ce8acc7b84ba5c38c"
+          ],
+          [
+            "png2gbtiles-linux.zip",
+            "png2gbtiles (196,232 B)",
+            "67,496 B",
+            "15b9f391ed246b0a62ea8fc96a76a9999686c5e658164d38840ca0c7abe90d46"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting Tilemap GB & png2gbtiles",
+      "table": {
+        "headers": [
+          "Problem",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "Plugin missing in GIMP 3 / 3.2.8",
+            "No native GIMP 3 binary exists",
+            "Export artwork as PNG and run standalone png2gbtiles instead."
+          ],
+          [
+            "Plugin missing in GIMP 2",
+            "Wrong plug-ins folder or missing +x on Linux",
+            "Confirm path via Edit → Preferences → Folders → Plug-ins; run chmod +x file-tilemap on Linux."
+          ],
+          [
+            "PNG conversion reports too many colors",
+            "RGB image or >4 (DMG) / >32 (CGB) colors",
+            "Use Image → Mode → Indexed (or pass -pal=gameboy.pal to CLI)."
+          ],
+          [
+            "CGB per-tile palette violation",
+            "A single tile mixes colors from 2+ 4-color sub-palettes",
+            "Reassign colors inside one consecutive 4-color group (e.g. 0–3), or pass -i to force override."
+          ],
+          [
+            "Image dimensions rejected",
+            "Width or height not divisible by tile size",
+            "Crop or expand canvas to a multiple of 8, 16, or 32 px."
+          ],
+          [
+            "GBR opens as a GIMP Brush",
+            "Shared .gbr extension between GBTD and GIMP",
+            "Open Game Boy .gbr files with GBTD, Tilemap GB importer (GIMP 2), or png2gbtiles -png."
+          ],
+          [
+            "GBM → PNG fails",
+            "Missing companion .gbr tileset",
+            "Keep the matching .gbr file in the same folder with its expected name."
+          ],
+          [
+            "Tile indexes shifted after editing map",
+            "Tiles are ordered left-to-right, top-to-bottom on export",
+            "Back up original .gbr/.gbm files; use -d -f -p if literal order is critical."
+          ],
+          [
+            "Command not recognized in PowerShell / shell",
+            "Current directory is not on PATH",
+            "Prefix with .\\png2gbtiles.exe on Windows PowerShell or ./png2gbtiles on Linux."
+          ]
+        ]
+      },
+      "links": [
+        {
+          "label": "Fix missing GIMP plugins guide",
+          "url": "/guides/missing-plugins/"
+        }
       ]
     }
   ],
-  "install": {
-    "package": "gimp-file-tilemap.zip (48.8 KB) or standalone png2gbtiles CLI (v1.3.3)",
-    "requirements": "GIMP 2.10.12+ (Win) / GIMP 2.8+ (Linux) for the plugin. Standalone png2gbtiles CLI runs independently of GIMP version.",
-    "downloadNote": "For GIMP 3.2 workflows, download png2gbtiles-windows.zip (395 KB) or png2gbtiles-linux.zip (65.9 KB) and feed it PNG exports.",
-    "prerequisite": {
-      "label": "Tilemap GB v1.3.3 release page (GitHub)",
-      "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3"
-    },
+  "knownIssues": [
+    "Legacy GIMP 2 plugin only: no native GIMP 3.0 or GIMP 3.2.8 build is published (use standalone png2gbtiles CLI with exported PNGs).",
+    "Windows plugin executable (file_tilemap_export.exe) sits in bin/windows/ on master rather than inside the v1.3.3 GitHub Release ZIPs; macOS builds remain unverified.",
+    "Upstream notes the plugin is functional but unpolished: tile order changes with map layout (first-encounter left→right, top→bottom scan), unused tiles are discarded on GBM re-export, and GBMB Export Location Format is only populated after a preceding import.",
+    "Note subtle behavior difference on ignoring CGB palette errors: main README mentions 'first palette found', while console/README.md states 'highest guessed palette #'."
+  ],
+  "workflow": {
+    "title": "Convert a GIMP 3 pixel art map into GBDK / GBMB files",
     "steps": [
-      "On GIMP 2 Linux: download gimp-file-tilemap.zip, extract file-tilemap into ~/.config/GIMP/2.10/plug-ins/, and run chmod +x file-tilemap.",
-      "On GIMP 2 Windows: check the Windows binary link in the upstream README (targets GIMP 2.10.12+).",
-      "On GIMP 3 (any OS): skip the plugin binary, export indexed PNG maps, and run png2gbtiles from the command line."
+      "Create a 160 × 144 px (or 256 × 256 px) indexed image in GIMP 3 on an 8×8 grid with 4 colors (DMG) or up to eight 4-color groups (CGB) and export as worldmap.png.",
+      "Drop worldmap.png into the Game Boy Tileset Checker above to confirm divisibility, color count, duplicate savings, and zero >4-color tile violations.",
+      "Copy the generated png2gbtiles command (e.g. ./png2gbtiles worldmap.png -gbm -g worldmap.gbm) to produce ready-to-use .gbm/.gbr or -csource .c files."
     ],
-    "warning": "Source images must be Indexed color and evenly divisible by your chosen tile size (8×8, 8×16, 16×16, or 32×32).",
-    "check": "In GIMP 2, open an indexed map and import/export a .gbr or .gbm file — export settings persist inside saved .xcf files as a Parasite."
+    "result": "Validated, deduplicated Game Boy tile graphics and maps ready for GBTD, GBMB, GBDK, or ZGB — no GIMP 2 downgrade required."
   },
   "faq": [
     {
-      "group": "Compatibility & usage",
+      "group": "Download & Compatibility",
       "items": [
-        { "q": "Does Tilemap GB work in GIMP 3?", "a": "The GIMP plugin binary targets GIMP 2 only. For GIMP 3, export your indexed map as PNG and use the standalone png2gbtiles CLI tool from the same v1.3.3 release." },
-        { "q": "What formats can Tilemap GB import and export?", "a": "Imports GBR (GBTD) and GBM (GBMB); exports GBR, GBM and C source files for GBDK / ZGB." },
-        { "q": "Does it support Game Boy Color (CGB)?", "a": "Yes — including 32-color palettes (8 consecutive 4-color sub-palettes), flipped X/Y tile deduplication and alternate-palette deduplication." },
-        { "q": "What tile sizes are supported?", "a": "8×8, 8×16, 16×16 and 32×32 pixels." },
-        { "q": "Why does export fail on my tilemap image?", "a": "The image must be Indexed color (not RGB), evenly divisible by the tile size, and stay within 4 colors per tile (unless Ignore/Repair Palette Errors is enabled)." },
-        { "q": "Does it remember export settings between sessions?", "a": "Yes — Tile & Map Export settings are stored inside saved native GIMP XCF files as a Parasite." }
+        {
+          "q": "Is Tilemap GB free and open source?",
+          "a": "Yes. Both the GIMP 2 plugin and standalone png2gbtiles CLI are free, open-source software under GPL-3.0."
+        },
+        {
+          "q": "Does Tilemap GB work with GIMP 3 or GIMP 3.2.8?",
+          "a": "No native GIMP 3 plugin build exists — the plugin targets GIMP 2.10/2.8. GIMP 3 users should export PNG artwork and convert it using the standalone png2gbtiles CLI."
+        },
+        {
+          "q": "What is the latest Tilemap GB release?",
+          "a": "v1.3.3, published on GitHub on April 16, 2024."
+        },
+        {
+          "q": "Where is the Windows GIMP 2 plugin executable?",
+          "a": "The developer hosts file_tilemap_export.exe inside bin/windows/ on the master branch (it is not bundled inside the v1.3.3 release ZIPs). It targets GIMP 2.10.12+."
+        },
+        {
+          "q": "Does Tilemap GB work on Linux?",
+          "a": "Yes — gimp-file-tilemap.zip targets GIMP 2.8+ on Linux, and png2gbtiles-linux.zip runs standalone on Linux."
+        },
+        {
+          "q": "Is there a macOS build?",
+          "a": "No compiled macOS build is published or independently verified."
+        },
+        {
+          "q": "Do I need GIMP installed to use png2gbtiles?",
+          "a": "No. png2gbtiles is a standalone binary that converts PNG, GBR, GBM, and C files from any image editor (GIMP 3, Aseprite, Krita, etc.)."
+        },
+        {
+          "q": "Is Tilemap GB a Python plugin?",
+          "a": "No. Both the GIMP 2 plugin and png2gbtiles are compiled native binaries."
+        }
+      ]
+    },
+    {
+      "group": "Creating Game Boy Graphics & Palettes",
+      "items": [
+        {
+          "q": "How do I make a Game Boy tileset in GIMP?",
+          "a": "Create an image divisible by 8 (e.g. 160×144 or 128×128), set an 8×8 grid (Image → Configure Grid), draw with the 1 px Pencil tool (N), convert to Indexed mode (4 colors DMG / 32 colors CGB), export as PNG, and convert with Tilemap GB or png2gbtiles."
+        },
+        {
+          "q": "What tile sizes does Tilemap GB support?",
+          "a": "8×8 (standard hardware tiles), 8×16, 16×16, and 32×32 metatiles."
+        },
+        {
+          "q": "How many colors can a Game Boy or Game Boy Color tile have?",
+          "a": "Both DMG and CGB allow at most 4 colors inside any single tile. DMG allows 4 colors total; CGB allows up to 32 colors split into eight consecutive 4-color sub-palettes."
+        },
+        {
+          "q": "Why does CGB reject my 16-color image?",
+          "a": "Even with fewer than 32 total colors, every individual tile must draw exclusively from one consecutive 4-color sub-palette (e.g. indexes 0–3 or 4–7). Mixing two sub-palettes inside one 8×8 tile triggers a CGB palette violation."
+        },
+        {
+          "q": "What format is a .pal palette remap file?",
+          "a": "Plain text with one #RRGGBB hex color per line (e.g. #c6d783). For CGB, total colors must be an even multiple of 4 (up to 32)."
+        },
+        {
+          "q": "Can png2gbtiles accept regular 24-bit/32-bit RGB PNGs?",
+          "a": "Yes — when you supply -pal=yourpalette.pal, console/README.md explicitly allows both indexed and 24/32-bit RGB PNGs."
+        },
+        {
+          "q": "How many bytes is one 8×8 Game Boy tile?",
+          "a": "Exactly 16 bytes in raw 2bpp format (64 pixels × 2 bits ÷ 8)."
+        }
+      ]
+    },
+    {
+      "group": "PNG Conversion, GBR/GBM & Deduplication",
+      "items": [
+        {
+          "q": "How do I convert PNG to GBR?",
+          "a": "Run png2gbtiles tileset.png -gbr tileset.gbr (prefix with .\\ on Windows PowerShell or ./ on Linux)."
+        },
+        {
+          "q": "How do I convert PNG to GBM?",
+          "a": "Run png2gbtiles worldmap.png -gbm worldmap.gbm to output both map (.gbm) and companion tileset (.gbr)."
+        },
+        {
+          "q": "How do I export GBDK / ZGB C source files?",
+          "a": "Use -csource: png2gbtiles tileset.png -csource -var=forest_tiles forest.c (optionally add -bank=4)."
+        },
+        {
+          "q": "Can png2gbtiles convert GBR or GBM back into PNG?",
+          "a": "Yes: png2gbtiles tileset.gbr -png tileset.png (and keep the matching .gbr beside any .gbm when converting a map back to PNG)."
+        },
+        {
+          "q": "Are GIMP .gbr brushes the same as Game Boy .gbr tilesets?",
+          "a": "No — they only share a filename extension. Use GBTD, Tilemap GB's importer, or png2gbtiles -png for Game Boy .gbr files."
+        },
+        {
+          "q": "What is tile deduplication?",
+          "a": "It detects identical tile patterns (plus flipped X/Y and alternate-palette matches in CGB mode) so repeated tiles are stored once and referenced many times by the map."
+        },
+        {
+          "q": "How do I disable duplicate tile removal?",
+          "a": "Pass -d (pattern dedup), -f (flipped X/Y dedup), and/or -p (alternate-palette dedup) when exporting .gbm maps."
+        },
+        {
+          "q": "Can I convert PNGs exported from Aseprite or Krita?",
+          "a": "Yes — png2gbtiles works on any compliant PNG regardless of which editor created it."
+        }
+      ]
+    },
+    {
+      "group": "Troubleshooting & Limitations",
+      "items": [
+        {
+          "q": "Why did my tile indexes change after editing the map?",
+          "a": "Tilemap GB orders exported tiles by when they first appear scanning left-to-right, top-to-bottom. Changing the map can renumber tiles."
+        },
+        {
+          "q": "Why did unused tiles disappear when re-exporting a GBM map?",
+          "a": "Re-exporting an imported GBMB map discards tiles not referenced on the map. Always keep a backup of your original .gbr/.gbm files."
+        },
+        {
+          "q": "What does -tileorg=64 do?",
+          "a": "It offsets map tile indices to start at 64 instead of 0 — helpful when sharing VRAM across multiple backgrounds or fonts."
+        },
+        {
+          "q": "What does -i (ignore palette errors) do in CGB mode?",
+          "a": "In the CLI it continues export using the highest guessed CGB palette number (note the main GIMP README describes forcing to 4 colors using the first palette found), which can alter tile colors."
+        },
+        {
+          "q": "Why does the Game Boy Tileset Checker run inside my browser?",
+          "a": "Uploaded PNGs are decoded purely locally with HTML5 Canvas — your artwork never leaves your device."
+        },
+        {
+          "q": "Does the browser checker export real .gbr or .gbm binaries?",
+          "a": "No — it validates dimensions, grid alignment, >4-color violations, duplicates, raw 2bpp sizes, lets you download a valid .pal file, and generates the exact png2gbtiles CLI command for real GBR/GBM/C export."
+        },
+        {
+          "q": "Is Tilemap GB verified on GIMP 3.2.8 by GIMPPlugins.com?",
+          "a": "No — we only list documented upstream v1.3.3 compatibility (GIMP 2.10/2.8) and keep independent testing marked pending."
+        }
       ]
     }
   ]

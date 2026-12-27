@@ -2286,26 +2286,32 @@
     "lic": "GPL-3.0",
     "url": "https://github.com/bbbbbr/gimp-tilemap-gb",
     "dlUrl": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3",
-    "dlLabel": "Upstream release",
+    "dlLabel": "Official v1.3.3 release",
     "tags": [
       "game-boy",
       "tilemaps",
       "tilesets",
       "gbdk",
-      "sprites"
+      "sprites",
+      "pixel-art"
     ],
-    "desc": "Import and export Game Boy / Game Boy Color tilemaps & tilesets (.gbr, .gbm, GBDK C) from GIMP 2. Includes v1.3.3 downloads and png2gbtiles CLI info.",
-    "about": "Tilemap GB by bbbbbr is a GIMP 2 plugin and companion CLI tool (png2gbtiles) for Game Boy (DMG) and Game Boy Color (CGB) homebrew development. It imports and exports GBTD (.gbr) tilesets, GBMB (.gbm) tilemaps and GBDK/ZGB C source files, with tile deduplication, CGB flipped-tile and alternate-palette dedup, and persistent XCF parasite export settings. Release v1.3.3 targets GIMP 2.10 / 2.8 (incompatible with GIMP 3).",
+    "desc": "Download Tilemap GB to convert PNG images into Game Boy tilesets, tilemaps, GBR, GBM and GBDK C files. Includes GIMP 2 installation and a GIMP 3 workflow.",
+    "about": "Tilemap GB by bbbbbr is a free, open-source Game Boy (DMG) and Game Boy Color (CGB) tileset and tilemap exporter with two components: a native GIMP 2 plugin (importing/exporting GBTD .gbr, GBMB .gbm, and GBDK/ZGB C source files) and the standalone png2gbtiles command-line converter. It supports automatic duplicate tile removal, CGB flipped X/Y and alternate-palette optimization, custom .pal palette remapping, and persistent XCF parasite export settings. Native GIMP plugin builds target GIMP 2.10/2.8 only — GIMP 3 users can export an indexed or RGB PNG and convert it locally with png2gbtiles.",
     "feat": [
-      "Import/export .gbr (GBTD), .gbm (GBMB) and GBDK/ZGB C source files",
-      "DMG & CGB tile deduplication (incl. flipped X/Y & alternate palettes)",
-      "Companion standalone png2gbtiles CLI works independently of GIMP version"
+      "Import and export GBTD (.gbr) tilesets, GBMB (.gbm) tilemaps, and GBDK/ZGB C source arrays",
+      "DMG (4-color) and CGB (32-color across eight 4-color sub-palettes) hardware rule support",
+      "Automatic duplicate tile deduplication plus CGB flipped X/Y and alternate-palette optimization",
+      "Configurable tile sizes: 8×8, 8×16, 16×16, and 32×32 metatiles",
+      "Custom #RRGGBB .pal palette remapping and error repair (supports indexed and 24/32-bit RGB PNGs in CLI)",
+      "Persistent XCF parasite settings inside GIMP 2 across save/reload cycles",
+      "Standalone png2gbtiles CLI (Windows & Linux) converts PNG ↔ GBR/GBM/C independently of GIMP version"
     ],
-    "note": "For Linux, extract file-tilemap from gimp-file-tilemap.zip (48.8 KB) into your GIMP 2 plug-ins folder and mark it executable. Windows binaries in the README target GIMP 2.10.12+. Images must be indexed color (4 colors DMG / 32 colors CGB across 8 sub-palettes) on 8×8, 8×16, 16×16 or 32×32 grids. On GIMP 3, use the standalone png2gbtiles CLI.",
+    "note": "Release v1.3.3 (April 16, 2024) targets GIMP 2 only (no native GIMP 3 build exists). For GIMP 2 Windows (2.10.12+), copy file_tilemap_export.exe from bin/windows/ into %APPDATA%\\GIMP\\2.10\\plug-ins\\. For GIMP 2 Linux (2.8+), extract file-tilemap from gimp-file-tilemap.zip into ~/.config/GIMP/2.10/plug-ins/ and run chmod +x. For GIMP 3, export PNG and use the standalone png2gbtiles CLI.",
     "related": [
       "pixel-art-scalers",
-      "dds",
-      "export-layers"
+      "export-layers",
+      "batcher",
+      "dds"
     ],
     "sources": [
       {
@@ -2317,31 +2323,43 @@
         ]
       },
       {
+        "label": "Windows GIMP 2 executable (file_tilemap_export.exe)",
+        "url": "https://github.com/bbbbbr/gimp-tilemap-gb/blob/master/bin/windows/file_tilemap_export.exe"
+      },
+      {
+        "label": "Standalone png2gbtiles CLI documentation",
+        "url": "https://github.com/bbbbbr/gimp-tilemap-gb/tree/master/console"
+      },
+      {
         "label": "Release v1.3.3 assets",
         "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/tag/v1.3.3"
+      },
+      {
+        "label": "GBTD & GBMB (Game Boy Tile Designer / Map Builder)",
+        "url": "https://github.com/gbdk-2020/GBTD_GBMB"
       }
     ],
     "releaseAssets": [
       {
-        "label": "Download GIMP 2 Linux ZIP (48.8 KB)",
+        "label": "GIMP 2 Linux ZIP (48.8 KB)",
         "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip"
       },
       {
-        "label": "Download png2gbtiles CLI Windows (395 KB)",
+        "label": "png2gbtiles CLI Windows (395 KB)",
         "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/png2gbtiles-windows.zip"
       },
       {
-        "label": "Download png2gbtiles CLI Linux (65.9 KB)",
+        "label": "png2gbtiles CLI Linux (65.9 KB)",
         "url": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/png2gbtiles-linux.zip"
       }
     ],
     "binaryUrl": "https://github.com/bbbbbr/gimp-tilemap-gb/releases/download/v1.3.3/gimp-file-tilemap.zip",
     "updated": "2026-12-27",
-    "status3": "Incompatible — use standalone png2gbtiles CLI",
-    "status210": "Documented upstream (v1.3.3)",
-    "pageTitle": "Tilemap GB for GIMP – Game Boy Tileset & Tilemap Exporter (GBDK / GBMB)",
-    "pageH1": "Tilemap GB – Game Boy & CGB Tilemap Exporter for GIMP 2 (+ CLI for GIMP 3)",
-    "cardDescription": "Export Game Boy / CGB tilemaps & tilesets (.gbr, .gbm, GBDK C) from GIMP 2, or use standalone png2gbtiles CLI alongside GIMP 3.",
+    "status3": "No native GIMP 3 plugin — use standalone png2gbtiles CLI with exported PNGs",
+    "status210": "Documented upstream (Win 2.10.12+ / Linux 2.8+)",
+    "pageTitle": "GIMP Tilemap GB – Convert PNG to Game Boy Tilesets & Maps",
+    "pageH1": "Tilemap GB – Game Boy Tileset and Tilemap Exporter for GIMP",
+    "cardDescription": "Convert PNG images into Game Boy / CGB tilesets, tilemaps, GBR, GBM and GBDK C files. GIMP 2 plugin + standalone png2gbtiles CLI for GIMP 3.",
     "cardActionLabel": "View Downloads & Guide",
     "cardActionHref": "/plugins/tilemap-gb/"
   },
