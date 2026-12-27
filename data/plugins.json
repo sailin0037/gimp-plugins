@@ -988,7 +988,7 @@
     "legacy": true,
     "featured": 16,
     "upd": "2016-10-02",
-    "lic": "GPL-2.0",
+    "lic": "MIT",
     "url": "https://github.com/auris/gimp-save-for-web",
     "dlUrl": "https://github.com/auris/gimp-save-for-web",
     "dlLabel": "Upstream project",
@@ -997,17 +997,44 @@
       "compression",
       "web"
     ],
-    "desc": "Live side-by-side JPEG/GIF/PNG preview with quality sliders and file-size readout.",
-    "about": "Save for Web compares a compressed image with the original while you adjust export settings. Watch the size estimate and inspect fine edges to choose a quality level for the web.",
+    "desc": "Verified info for Aurimas Juška’s legacy Save for Web GIMP 2 C plug-in (JPEG, PNG-24, PNG-8, GIF, v0.29.3, MIT). Includes build steps and GIMP 3 alternatives.",
+    "about": "Save for Web (gimp-save-for-web) by Aurimas Juška is a legacy open-source C plug-in that lets you experiment with web export settings while viewing an automatically updated preview and file-size statistics. Verified source targets in src/ are JPEG, PNG-24, PNG-8 and GIF. Because configure.in requires the legacy GIMP 2 API (gimp-2.0 >= 2.3.0), it does not load in GIMP 3 — use GIMP 3’s built-in Export As dialog or Batcher instead.",
     "feat": [
-      "Live side-by-side compression preview",
-      "File-size readout as you drag quality",
-      "Fast way to hit a kilobyte budget"
+      "Automatically updated preview and file-size statistics (per README)",
+      "JPEG, PNG-24, PNG-8 and GIF export targets (verified in src/)",
+      "Built-in resize and crop widgets (webx_resize_widget.c, webx_crop_widget.c)",
+      "MIT-style license; C source build (libgimp2.0 >= 2.3.0)"
     ],
-    "note": "Build with the GIMP 2 development libraries. Run the upstream build and install steps, or copy the compiled src/webexport executable into the matching GIMP 2 plug-ins folder and restart. Upstream documents the GIMP 2 API.",
+    "note": "Legacy GIMP 2 C plug-in (last updated 2016-10-02, v0.29.3 in configure.in). Build with libtool, automake, intltool and libgimp2.0-dev using ./autogen.sh, ./configure and make, then copy src/webexport into your GIMP 2 plug-ins folder. Not compatible with GIMP 3.",
     "related": [
       "export-layers",
       "bimp"
+    ],
+    "updated": "2026-12-27",
+    "status3": "Not compatible — GIMP 2 API only",
+    "status210": "GIMP 2 API (compile from source)",
+    "pageTitle": "GIMP Save for Web (0.29.3) – Source, Formats & GIMP 3 Alternatives",
+    "pageH1": "Save for Web for GIMP 2 – Verified Source Info & GIMP 3 Alternatives",
+    "cardDescription": "Legacy GIMP 2 C plug-in with live JPEG, PNG-24, PNG-8 and GIF export preview and file-size readout. Source build only.",
+    "cardActionLabel": "View Details",
+    "cardActionHref": "/plugins/save-for-web/",
+    "sources": [
+      {
+        "label": "Official GitHub repository",
+        "url": "https://github.com/auris/gimp-save-for-web"
+      },
+      {
+        "label": "README (build instructions)",
+        "url": "https://github.com/auris/gimp-save-for-web/blob/master/README"
+      },
+      {
+        "label": "configure.in (version 0.29.3 & GIMP 2 API)",
+        "url": "https://github.com/auris/gimp-save-for-web/blob/master/configure.in"
+      },
+      {
+        "label": "COPYING (MIT-style license)",
+        "url": "https://github.com/auris/gimp-save-for-web/blob/master/COPYING"
+      }
     ]
   },
   {

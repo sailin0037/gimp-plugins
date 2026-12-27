@@ -1,0 +1,179 @@
+{
+  "slug": "save-for-web",
+  "toc": [
+    { "id": "downloads", "label": "Source code (GitHub)" },
+    { "id": "quick-info", "label": "Verified plugin details" },
+    { "id": "gimp-3", "label": "GIMP 3 compatibility & alternatives" },
+    { "id": "formats", "label": "Supported formats (from source)" },
+    { "id": "installHelper", "label": "How to build & install (GIMP 2)" },
+    { "id": "comparison", "label": "Legacy Save for Web vs built-in export" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "0.29.3 (configure.in)",
+      "gimp": "2 (libgimp2.0 >= 2.3.0)",
+      "os": "Source build (Linux / Unix; GIMP 2 dev libs)",
+      "result": "Verified from auris/gimp-save-for-web README, configure.in and src/: C plug-in compiled to src/webexport against gimp-2.0 >= 2.3.0 and gimpui-2.0 >= 2.3.0. COPYING contains MIT-style license text. Not ported to GIMP 3.",
+      "source": "https://github.com/auris/gimp-save-for-web"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Verified plugin details",
+      "paragraphs": [
+        "Save for Web (gimp-save-for-web) is a legacy open-source C plug-in by Aurimas Juška that lets you experiment with web export settings while viewing an automatically updated preview and file-size statistics. Every fact below is verified directly against the upstream repository."
+      ],
+      "table": {
+        "headers": ["Property", "Verified value"],
+        "rows": [
+          ["Plugin name", "Save for Web (gimp-save-for-web)"],
+          ["Author", "Aurimas Juška (auris)"],
+          ["Version (configure.in)", "0.29.3"],
+          ["Language / Binary", "C (compiles to src/webexport)"],
+          ["License (COPYING)", "MIT-style"],
+          ["API requirement", "gimp-2.0 >= 2.3.0, gimpui-2.0 >= 2.3.0"],
+          ["GIMP 3 compatibility", "Not compatible (GIMP 2 API only)"],
+          ["Latest repo update", "2016-10-02"],
+          ["Manual testing by us", "Pending (not yet hands-on tested)"],
+          ["Source repository", "github.com/auris/gimp-save-for-web"]
+        ]
+      },
+      "links": [
+        { "label": "Official GitHub repository", "url": "https://github.com/auris/gimp-save-for-web" },
+        { "label": "README (build instructions)", "url": "https://github.com/auris/gimp-save-for-web/blob/master/README" },
+        { "label": "configure.in (version & GIMP 2 requirement)", "url": "https://github.com/auris/gimp-save-for-web/blob/master/configure.in" },
+        { "label": "COPYING (license text)", "url": "https://github.com/auris/gimp-save-for-web/blob/master/COPYING" }
+      ]
+    },
+    {
+      "id": "gimp-3",
+      "heading": "GIMP 3 compatibility & modern alternatives",
+      "callout": "Save for Web is a legacy GIMP 2 C plug-in (gimp-2.0 >= 2.3.0) with no upstream GIMP 3 port. It does NOT load in GIMP 3.0 or GIMP 3.2.",
+      "table": {
+        "headers": ["Option for GIMP 3 users", "What it offers", "Link"],
+        "rows": [
+          ["GIMP 3 built-in JPEG / WebP / PNG export", "Modern format export (including WebP and AVIF depending on build) with live preview option in the export dialog — no plug-in required.", "Built into GIMP 3"],
+          ["Batcher", "Batch resize, rename, convert folders (JPEG, PNG, WebP, etc.) and export individual layers on GIMP 3.", "Batcher (/plugins/batcher/)"],
+          ["Export Layers", "Layer-exporting guide covering GIMP 3 (Batcher) and legacy GIMP 2.10 (Export Layers 4.1).", "Export Layers (/plugins/export-layers/)"]
+        ]
+      },
+      "links": [
+        { "label": "Batcher for GIMP 3", "url": "/plugins/batcher/" },
+        { "label": "Export Layers guide", "url": "/plugins/export-layers/" },
+        { "label": "GIMP plugin compatibility tracker", "url": "/compatibility/" }
+      ]
+    },
+    {
+      "id": "formats",
+      "heading": "What formats & components are verified in the source code?",
+      "paragraphs": [
+        "Inspecting src/ in auris/gimp-save-for-web confirms four export targets plus built-in preview, resize and crop widgets. There is NO WebP target, NO Python installer and NO CLI batch wrapper documented in the README."
+      ],
+      "table": {
+        "headers": ["Source file(s)", "Verified role"],
+        "rows": [
+          ["webx_jpeg_target.c / .h", "JPEG export target"],
+          ["webx_png24_target.c / .h", "PNG-24 export target"],
+          ["webx_png8_target.c / .h", "PNG-8 export target"],
+          ["webx_gif_target.c / .h", "GIF export target"],
+          ["webx_indexed_target.c / .h", "Indexed color target helper"],
+          ["webx_preview.c / .h", "Automatically updated preview pane"],
+          ["webx_resize_widget.c / .h", "Image resize widget"],
+          ["webx_crop_widget.c / .h", "Image crop widget"],
+          ["webx_dialog.c / webx_pipeline.c", "Dialog UI and export pipeline"]
+        ]
+      }
+    },
+    {
+      "id": "comparison",
+      "heading": "Legacy Save for Web vs built-in GIMP 3 export & Batcher",
+      "table": {
+        "headers": ["Feature", "Save for Web 0.29.3", "GIMP 3 built-in Export As", "Batcher (GIMP 3)"],
+        "rows": [
+          ["GIMP 3 support", "No (libgimp2.0 API)", "Built in", "Yes (verified on 3.2.8)"],
+          ["Formats", "JPEG, PNG-24, PNG-8, GIF", "JPEG, PNG, WebP, GIF, AVIF (build-dependent)", "Any format GIMP exports"],
+          ["WebP support", "Not in source tree", "Yes", "Yes"],
+          ["Language / Install", "C (compile from source)", "No install needed", "Python ZIP"],
+          ["Batch folder conversion", "Not documented in README", "Single image", "Yes"],
+          ["Upstream status", "Legacy (last updated 2016)", "Actively maintained", "Actively maintained"]
+        ]
+      },
+      "links": [
+        { "label": "Batch resize images guide", "url": "/guides/batch-resize-images/" },
+        { "label": "Export plugins category", "url": "/categories/export/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Build & compatibility troubleshooting",
+      "table": {
+        "headers": ["Problem", "Cause", "Solution"],
+        "rows": [
+          ["Will not load in GIMP 3", "Targets gimp-2.0 / gimpui-2.0 API", "Use GIMP 3 built-in Export As or Batcher"],
+          ["Missing ./configure when cloning git", "Git repo requires autotools bootstrap", "Run ./autogen.sh first (per README / HACKING)"],
+          ["Missing libgimp2.0-dev during build", "GIMP 2 dev headers not installed", "Install libtool automake intltool libgimp2.0-dev on Debian/Ubuntu"],
+          ["Looking for WebP or Python install.py", "Not part of auris/gimp-save-for-web", "Use GIMP's built-in WebP export or Batcher instead"],
+          ["Compiled binary not detected", "Copied to wrong plug-ins folder", "Copy src/webexport into your GIMP 2 plug-ins directory and restart"]
+        ]
+      },
+      "links": [
+        { "label": "Find your GIMP plugins folder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "C source code (compiles to src/webexport)",
+    "requirements": "Legacy GIMP 2 development libraries (gimp-2.0 >= 2.3.0, gimpui-2.0 >= 2.3.0). On Debian/Ubuntu, the upstream README lists: libtool, automake, intltool, libgimp2.0-dev.",
+    "steps": [
+      "Install build prerequisites (Debian/Ubuntu README command: sudo apt-get install libtool automake intltool libgimp2.0-dev).",
+      "Clone or extract https://github.com/auris/gimp-save-for-web. If building from a git clone, run ./autogen.sh first (see the repository HACKING file).",
+      "Run ./configure, then make, then make install (or copy src/webexport into your local GIMP 2 plug-ins folder).",
+      "Restart GIMP 2."
+    ],
+    "sections": [
+      {
+        "heading": "Debian / Ubuntu build commands (from upstream README)",
+        "tree": "sudo apt-get install libtool automake intltool libgimp2.0-dev\n./autogen.sh\n./configure\nmake\n# System install:\nmake install\n# Or local user install (GIMP 2):\ncp src/webexport ~/.gimp-X.X/plug-ins/"
+      }
+    ],
+    "warning": "This is a legacy GIMP 2 C plug-in (last updated 2016). It does NOT work in GIMP 3.0 or 3.2, and no precompiled official Windows/macOS binary is hosted in the repository.",
+    "check": "In GIMP 2, confirm the compiled webexport plug-in appears and displays a preview and file-size statistics when exporting."
+  },
+  "tested": [],
+  "faq": [
+    {
+      "group": "Verified Compatibility and Source Facts",
+      "items": [
+        {
+          "q": "Who created GIMP Save for Web and where is the real repository?",
+          "a": "Save for Web (gimp-save-for-web) is created by Aurimas Juška (auris) at https://github.com/auris/gimp-save-for-web."
+        },
+        {
+          "q": "Does Save for Web work with GIMP 3?",
+          "a": "No. Its configure.in requires gimp-2.0 >= 2.3.0 and gimpui-2.0 >= 2.3.0 (the legacy GIMP 2 C API). Use GIMP 3's built-in Export As dialog or Batcher instead."
+        },
+        {
+          "q": "What version and license does the upstream repository use?",
+          "a": "configure.in lists version 0.29.3 (last repository update 2016-10-02). The COPYING file contains an MIT-style license."
+        },
+        {
+          "q": "Which image formats are supported in auris/gimp-save-for-web?",
+          "a": "The src/ directory contains export targets for JPEG, PNG-24, PNG-8 and GIF (plus an indexed color helper). It does not include a WebP target."
+        },
+        {
+          "q": "Is Save for Web a Python plug-in?",
+          "a": "No. It is a C plug-in compiled with autotools (./autogen.sh, ./configure, make) into the src/webexport binary."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested Save for Web?",
+          "a": "No — manual hands-on testing is pending. All details on this page are verified directly from the upstream README, configure.in, COPYING and src/ directory."
+        }
+      ]
+    }
+  ]
+}
