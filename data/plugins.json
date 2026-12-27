@@ -1438,26 +1438,51 @@
     "featured": 24,
     "upd": "2010-08-14",
     "lic": "GPL-2.0",
-    "url": "https://gitlab.gnome.org/GNOME/gimp-gap",
+    "url": "https://gitlab.gnome.org/Archive/gimp-gap",
     "dlUrl": "https://download.gimp.org/gimp/plug-ins/v2.6/gap/",
     "dlLabel": "GIMP 2.6 source archive",
     "tags": [
       "animation",
       "frames",
-      "video"
+      "video",
+      "gif",
+      "webp"
     ],
-    "desc": "Frame-by-frame animation suite: onion skinning, morphing, video import and export.",
-    "about": "GIMP Animation Package manages an animation as a sequence of image files. Onion skinning shows adjacent frames while you adjust a moving object or refine a transition.",
+    "desc": "Legacy GIMP Animation Package (GAP 2.6.0) for frame-by-frame animation, onion skinning and video sequences. Archived — see GIMP 3 animation workflows and modern alternatives.",
+    "about": "GIMP Animation Package (GIMP-GAP) is an archived suite of legacy plug-ins built for GIMP 2.6 that adds a Video menu for frame-by-frame animation, onion skinning, morphing and video import/export. Its official GNOME GitLab repository is archived and GAP 2.6.0 is incompatible with GIMP 3. This guide covers the official source archive, compatibility facts, built-in GIMP 3.2 GIF/WebP animation workflows, Batcher + FFmpeg frame pipelines and modern open-source alternatives.",
     "feat": [
-      "Frame-by-frame animation with onion skinning",
-      "Video import and export",
-      "Morphing and frame manipulation"
+      "Legacy GIMP 2.6 frame-by-frame animation suite with Video menu (archived)",
+      "Onion skinning, morphing, storyboard and video-to-frames source modules",
+      "Includes complete GIMP 3.2 built-in GIF/WebP animation guide and modern alternatives"
     ],
-    "note": "The GIMP project archives GAP 2.6.0 as source. Use an installation that matches the package?s GIMP and GTK dependencies. Current GIMP 3 compatibility is unverified.",
+    "note": "The GIMP project archives GAP 2.6.0 (gimp-gap-2.6.0.tar.bz2, 8 MB, MD5 249ed829de8b78675c0fe4ef4212089f) as source code for GIMP 2.6 and its matching GTK 2 dependencies. It is not compatible with GIMP 3. For animation inside GIMP 3.2, use layer-based frames with Filters → Animation → Playback…, Optimize (for GIF), and GIF/WebP export — or pair Batcher with FFmpeg or Krita.",
     "related": [
       "export-layers",
-      "batcher"
-    ]
+      "batcher",
+      "puppet-warp"
+    ],
+    "sources": [
+      {
+        "label": "Archived GNOME GitLab repository",
+        "url": "https://gitlab.gnome.org/Archive/gimp-gap"
+      },
+      {
+        "label": "Official GIMP 2.6 source archive & MD5",
+        "url": "https://download.gimp.org/gimp/plug-ins/v2.6/gap/"
+      },
+      {
+        "label": "GIMP 3.2 Animation filters docs",
+        "url": "https://docs.gimp.org/3.2/en/filters-animation.html"
+      }
+    ],
+    "updated": "2026-12-27",
+    "status3": "Incompatible — use built-in GIMP 3 animation or alternatives",
+    "status210": "Legacy 2.6 source (unverified on 2.10)",
+    "pageTitle": "GIMP Animation Package (GAP) – Download, GIMP 3 Status & Alternatives",
+    "pageH1": "GIMP Animation Package (GAP) – Legacy Download & GIMP 3 Animation Guide",
+    "cardDescription": "Legacy GIMP 2.6 frame-by-frame animation suite (archived). Includes official source archive, GIMP 3.2 GIF/WebP guide and modern alternatives.",
+    "cardActionLabel": "View Guide & Alternatives",
+    "cardActionHref": "/plugins/gap/"
   },
   {
     "id": "mathmap",

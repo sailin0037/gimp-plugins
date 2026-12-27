@@ -1,0 +1,252 @@
+{
+  "slug": "gap",
+  "toc": [
+    { "id": "downloads", "label": "Official GAP 2.6.0 archive" },
+    { "id": "quick-info", "label": "Quick status & archive checksum" },
+    { "id": "compatibility", "label": "Does GIMP-GAP work in GIMP 3 or 2.10?" },
+    { "id": "what-was-gap", "label": "What was GIMP Animation Package?" },
+    { "id": "installHelper", "label": "Source archive notes (legacy 2.6)" },
+    { "id": "gimp3-animation", "label": "How to animate in GIMP 3.2 (built-in)" },
+    { "id": "gif-vs-webp", "label": "GIF vs WebP animated export" },
+    { "id": "layer-video-workflow", "label": "Export frames & build video with Batcher + FFmpeg" },
+    { "id": "alternatives", "label": "Modern alternatives to GIMP-GAP" },
+    { "id": "comparison", "label": "GAP vs GIMP 3.2 vs Krita vs OpenToonz" },
+    { "id": "troubleshooting", "label": "Troubleshooting & common questions" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "2.6.0",
+      "gimp": "2.6",
+      "os": "Source tarball (Linux / Unix / legacy Win)",
+      "result": "Official GIMP download index archives gimp-gap-2.6.0.tar.bz2 (8 MB, MD5 249ed829de8b78675c0fe4ef4212089f) targeting GIMP 2.6 and above. GNOME GitLab moved the repository to the read-only Archive namespace.",
+      "source": "https://gitlab.gnome.org/Archive/gimp-gap"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & official archive details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Project name", "GIMP Animation Package (GIMP-GAP)"],
+          ["Maintainer", "GNOME / GIMP team (archived)"],
+          ["Last official archive", "gimp-gap-2.6.0.tar.bz2 (8 MB)"],
+          ["Target GIMP version", "GIMP 2.6 (legacy GTK 2 / PDB API)"],
+          ["GIMP 3 / 3.2 compatibility", "Incompatible (archived — not ported to GIMP 3)"],
+          ["GIMP 2.10 compatibility", "Legacy 2.6 source (unverified on current 2.10)"],
+          ["Repository status", "Read-only archive at gitlab.gnome.org/Archive/gimp-gap"],
+          ["Archive format", "Source code tarball (.tar.bz2, no official GIMP 3 binary)"],
+          ["Published MD5 checksum", "249ed829de8b78675c0fe4ef4212089f"],
+          ["License", "GPL-2.0"],
+          ["Independent test status", "Not manually tested on GIMP 3.2.8 (incompatible architecture)"]
+        ]
+      },
+      "callout": "If you searched for how to make GIFs, animated WebPs or frame-by-frame animations in GIMP 3.2, you do not need GAP. Jump straight to our built-in GIMP 3.2 animation guide or the Batcher + FFmpeg workflow below.",
+      "links": [
+        { "label": "Archived GNOME GitLab repository", "url": "https://gitlab.gnome.org/Archive/gimp-gap" },
+        { "label": "Official GIMP 2.6 source archive", "url": "https://download.gimp.org/gimp/plug-ins/v2.6/gap/" },
+        { "label": "GIMP Animation plugins category", "url": "/categories/anim/" },
+        { "label": "How we test plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "Does GIMP-GAP work with GIMP 3 or GIMP 2.10?",
+      "paragraphs": [
+        "No — GIMP-GAP is incompatible with GIMP 3. It was built for the GIMP 2.6 era using legacy GTK 2 libraries and the old C procedural database (PDB) API. Because GIMP 3 moved to GTK 3, GEGL-based processing and a completely redesigned plug-in API, GAP 2.6.0 cannot compile against or run inside GIMP 3.2.",
+        "Upstream GNOME moved the repository to the read-only Archive namespace (gitlab.gnome.org/Archive/gimp-gap). There is no official GAP port for GIMP 3."
+      ],
+      "table": {
+        "headers": ["GIMP version", "GIMP-GAP 2.6.0 status", "Recommended path"],
+        "rows": [
+          ["GIMP 3.2 / 3.0", "Incompatible (legacy GTK 2 / PDB plug-in)", "Built-in GIF/WebP animation, Batcher + FFmpeg, or Krita"],
+          ["GIMP 2.10", "Legacy 2.6 source (unverified on 2.10)", "Use built-in Filters → Animation or dedicated animation software"],
+          ["GIMP 2.6", "Original target version", "Official source tarball (gimp-gap-2.6.0.tar.bz2)"]
+        ]
+      }
+    },
+    {
+      "id": "what-was-gap",
+      "heading": "What was GIMP Animation Package (GIMP-GAP)?",
+      "paragraphs": [
+        "According to the official archive README, GIMP-GAP is a collection of plug-ins written to extend GIMP 2.6 and above with tools to create and edit animations as sequences of single numbered image frames.",
+        "Instead of cramming every frame into one giant layer stack, GAP managed individual frame files on disk and added a dedicated Video menu inside image windows with helpers such as onion skinning, multi-frame filtering, morphing, storyboard assembly and video splitting/encoding."
+      ],
+      "table": {
+        "headers": ["Legacy GAP capability", "What it solved in GIMP 2.6", "Modern GIMP 3 / free replacement"],
+        "rows": [
+          ["Frame sequence management", "Edit numbered frame files one by one", "Layers as frames in GIMP 3, or Krita / OpenToonz timeline"],
+          ["Onion skinning", "Preview neighboring frames while drawing", "Krita / OpenToonz (built-in onion skinning)"],
+          ["Batch filter across frames", "Apply an effect to dozens of frames", "Batcher (verified on GIMP 3.2.8) or G'MIC-Qt"],
+          ["Video split to frames / encode", "Convert video files to frames and back", "FFmpeg CLI (lossless, modern codecs like MP4/WebM)"],
+          ["Pose & shape tweening", "Move elements across frames", "Puppet Warp (ARAP) snapshots + manual layers, or Blender"]
+        ]
+      },
+      "links": [
+        { "label": "Batcher for GIMP 3 (verified on 3.2.8)", "url": "/plugins/batcher/" },
+        { "label": "G'MIC-Qt 650+ filters (verified on 3.2.8)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Puppet Warp for pose variations", "url": "/plugins/puppet-warp/" }
+      ]
+    },
+    {
+      "id": "gimp3-animation",
+      "heading": "How to create animations natively in GIMP 3.2 (no plugin needed)",
+      "paragraphs": [
+        "GIMP 3.2 includes built-in animation playback, GIF optimization and animated GIF/WebP export right out of the box. Every layer acts as a single animation frame, ordered from bottom (Frame 1) to top (last frame)."
+      ],
+      "ordered": [
+        "Create a new image and add one layer per animation frame. The bottom layer plays first; the top layer plays last.",
+        "Control timing and frame disposal directly in each layer name using parentheses — for example: Frame 1 (100ms)(replace) or Spark (80ms)(combine).",
+        "Use (replace) when each frame should clear the previous frame (such as moving sprites on transparency), or (combine) to stack new changes on top of earlier frames.",
+        "Preview your animation by opening Filters → Animation → Playback…. Use play, pause, frame stepping, zoom, speed scaling and cumulative vs one-frame-per-layer modes.",
+        "For GIF output, optionally run Filters → Animation → Optimize (for GIF) first so GIMP discards unchanged pixels between frames to shrink file size.",
+        "Export via File → Export As, choose .gif or .webp, check As animation, set looping and default frame delay, and save."
+      ],
+      "table": {
+        "headers": ["Layer name tag", "Effect", "Best for"],
+        "rows": [
+          ["(100ms)", "Shows the frame for 100 milliseconds (10 fps)", "Custom per-frame timing"],
+          ["(replace)", "Clears the previous frame before drawing this one", "Moving characters or transparent objects"],
+          ["(combine)", "Draws this frame over the previous frame", "Progressive reveals, blinking eyes, small diffs"]
+        ]
+      },
+      "links": [
+        { "label": "Official GIMP 3.2 Animation filters docs", "url": "https://docs.gimp.org/3.2/en/filters-animation.html" },
+        { "label": "Official GIMP 3.2 Playback docs", "url": "https://docs.gimp.org/3.2/en/plug-in-animationplay.html" },
+        { "label": "Official GIMP 3.2 Optimize (for GIF) docs", "url": "https://docs.gimp.org/3.2/en/plug-in-optimize.html" }
+      ]
+    },
+    {
+      "id": "gif-vs-webp",
+      "heading": "Animated GIF vs animated WebP export in GIMP 3.2",
+      "table": {
+        "headers": ["Feature", "Animated GIF", "Animated WebP"],
+        "rows": [
+          ["Color depth", "Up to 256 colors (indexed palette)", "Full RGB color"],
+          ["Transparency", "Binary (fully opaque or fully transparent)", "Smooth alpha transparency (soft shadows)"],
+          ["Compression", "Lossless LZW (larger files for photos)", "Lossy or lossless (much smaller web files)"],
+          ["Compatibility", "Universal (older apps, forums, email)", "Modern browsers & web platforms"],
+          ["GIMP 3.2 docs", "file-gif-export.html", "file-webp-export.html"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP 3.2 GIF export documentation", "url": "https://docs.gimp.org/3.2/en/file-gif-export.html" },
+        { "label": "GIMP 3.2 WebP export documentation", "url": "https://docs.gimp.org/3.2/en/file-webp-export.html" }
+      ]
+    },
+    {
+      "id": "layer-video-workflow",
+      "heading": "Modern frame-sequence workflow: GIMP 3 + Batcher + FFmpeg",
+      "paragraphs": [
+        "If you used GAP to extract frames from a video, edit or filter every frame, and re-encode the video, pairing FFmpeg with Batcher (our GIMP 3.2.8-verified batch processor) gives you modern codec support (H.264, VP9, AV1, WebP) without relying on unmaintained GIMP 2.6 code."
+      ],
+      "ordered": [
+        "Split a video into PNG frames using FFmpeg: ffmpeg -i input.mp4 frame_%04d.png",
+        "Run Batcher (File → Batch Convert) inside GIMP 3.2 to resize, adjust colors or apply compatible filters across the entire folder of PNG frames automatically.",
+        "If your animation lives as layers inside one .xcf file instead, use Batcher's File → Export Layers (or legacy Export Layers on GIMP 2.10) to save each layer as a separate PNG.",
+        "Re-assemble the edited PNG frames back into video with FFmpeg: ffmpeg -framerate 24 -i frame_%04d.png -c:v libx264 -pix_fmt yuv420p output.mp4"
+      ],
+      "links": [
+        { "label": "Batcher for GIMP 3 (batch filter & export layers)", "url": "/plugins/batcher/" },
+        { "label": "Export Layers guide (GIMP 3 & 2.10)", "url": "/plugins/export-layers/" },
+        { "label": "Official FFmpeg project", "url": "https://ffmpeg.org/" }
+      ]
+    },
+    {
+      "id": "alternatives",
+      "heading": "Best free open-source alternatives to GIMP-GAP",
+      "table": {
+        "headers": ["Tool", "Type", "Why pick it over GAP"],
+        "rows": [
+          ["GIMP 3.2 built-in", "Layer-based image editor", "Fastest for simple GIFs, banners and animated WebPs with zero installs"],
+          ["Batcher + FFmpeg", "GIMP 3 plugin + CLI encoder", "Modern replacement for GAP's video-split, batch-filter and re-encode pipeline"],
+          ["Krita", "Free 2D painting & animation app", "Full timeline, onion skinning, audio sync and frame-by-frame drawing"],
+          ["OpenToonz", "Free 2D animation studio", "Production-grade cel animation, exposure sheets and scene tools"]
+        ]
+      },
+      "links": [
+        { "label": "Krita official site", "url": "https://krita.org/" },
+        { "label": "OpenToonz official site", "url": "https://opentoonz.github.io/e/" },
+        { "label": "GIMP 3 plugin directory", "url": "/extensions/gimp-3/" },
+        { "label": "GIMP 2.10 plugin directory", "url": "/extensions/gimp-2-10/" }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "Feature comparison: GAP 2.6 vs GIMP 3.2 built-in vs Krita vs OpenToonz",
+      "table": {
+        "headers": ["Capability", "GIMP-GAP 2.6", "GIMP 3.2 built-in", "Krita", "OpenToonz"],
+        "rows": [
+          ["Active maintenance", "Archived (no)", "Yes", "Yes", "Yes"],
+          ["Works in GIMP 3.2", "No", "Built in", "Standalone app", "Standalone app"],
+          ["Timeline & onion skinning", "Legacy 2.6 plug-ins", "No (layers as frames)", "Yes", "Yes"],
+          ["Animated GIF / WebP export", "Legacy formats", "Yes (native)", "Yes (via FFmpeg)", "Yes (via FFmpeg)"],
+          ["Video codec support", "Outdated 2.6 era", "No (use FFmpeg)", "Modern (via FFmpeg)", "Modern (via FFmpeg)"],
+          ["Best suited for", "Historical GIMP 2.6 setups", "Quick web GIFs & WebPs", "Hand-drawn 2D animation", "Studio cel animation"]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting & common pitfalls",
+      "table": {
+        "headers": ["Issue", "Cause", "What to do"],
+        "rows": [
+          ["GAP fails to compile on modern Linux/Windows", "Expects legacy GIMP 2.6 & GTK 2 headers", "Do not attempt to build for GIMP 3; use built-in GIMP 3 animation or Batcher + FFmpeg"],
+          ["Video menu missing in GIMP 3", "GAP is not compatible with GIMP 3", "Use Filters → Animation → Playback… for native preview or Krita for timeline animation"],
+          ["GIF looks grainy or has jagged transparency", "GIF is limited to 256 colors & binary alpha", "Export as animated WebP (full RGB + soft alpha) instead"],
+          ["Layers play backwards in GIF/WebP", "GIMP reads animation frames bottom-to-top", "Move Frame 1 to the bottom of the Layers stack"],
+          ["Large animated GIF file size", "Unchanged pixels duplicated across frames", "Run Filters → Animation → Optimize (for GIF) before exporting"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP compatibility checker", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "gimp-gap-2.6.0.tar.bz2 (8 MB source archive, MD5: 249ed829de8b78675c0fe4ef4212089f)",
+    "requirements": "Legacy source archive for GIMP 2.6 and matching GTK 2 development dependencies. Cannot be installed by dropping files into GIMP 3 plug-ins folders.",
+    "downloadNote": "No official precompiled binary exists for GIMP 3 or GIMP 2.10. For modern animation work, skip installing GAP and use GIMP 3.2's built-in Filters → Animation tools, Batcher + FFmpeg, or Krita.",
+    "prerequisite": {
+      "label": "Archived GNOME GitLab repository (read-only)",
+      "url": "https://gitlab.gnome.org/Archive/gimp-gap"
+    },
+    "steps": [
+      "Verify whether you actually need GAP 2.6 — if you are on GIMP 3.2 or 2.10, use the built-in Filters → Animation tools or Krita instead.",
+      "For archival GIMP 2.6 builds only: download gimp-gap-2.6.0.tar.bz2 (8 MB) from download.gimp.org/gimp/plug-ins/v2.6/gap/.",
+      "Check archive integrity against the published MD5 file (249ed829de8b78675c0fe4ef4212089f).",
+      "Compile inside an environment matching GIMP 2.6 and GTK 2 development libraries (not supported on modern GIMP 3)."
+    ],
+    "warning": "Do not extract the GAP source tarball into your GIMP 3.2 or 3.0 plug-ins directory — GIMP cannot execute uncompiled C source archives or legacy GIMP 2.6 PDB plug-ins.",
+    "check": "On GIMP 3.2, open Filters → Animation → Playback… to verify built-in animation playback works immediately without installing GAP."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & status",
+      "items": [
+        { "q": "Does GIMP Animation Package (GAP) work with GIMP 3.2?", "a": "No. GAP 2.6.0 targets GIMP 2.6 with legacy GTK 2 and PDB APIs. GNOME moved the repository to its read-only Archive namespace, and no GIMP 3 port exists." },
+        { "q": "Where can I download the official GAP archive?", "a": "The official source archive (gimp-gap-2.6.0.tar.bz2, 8 MB, MD5 249ed829de8b78675c0fe4ef4212089f) is hosted at download.gimp.org/gimp/plug-ins/v2.6/gap/." },
+        { "q": "Why is gitlab.gnome.org/GNOME/gimp-gap redirecting to login?", "a": "GNOME moved deprecated projects into its Archive namespace. Use gitlab.gnome.org/Archive/gimp-gap instead." },
+        { "q": "Can I drop GAP into my GIMP 3 plug-ins folder?", "a": "No. It is an uncompiled C source archive built for GIMP 2.6 — dropping it into a GIMP 3 or 2.10 plug-ins folder will not work." }
+      ]
+    },
+    {
+      "group": "Animating in GIMP 3.2 & alternatives",
+      "items": [
+        { "q": "How do I make an animated GIF or WebP in GIMP 3.2 without GAP?", "a": "Create one layer per frame (bottom = Frame 1), optionally add timing/disposal tags like (100ms)(replace) to layer names, preview via Filters → Animation → Playback…, and export as .gif or .webp with As animation enabled." },
+        { "q": "Should I export animations as GIF or WebP?", "a": "Use WebP for full RGB color, smooth alpha transparency and smaller files on modern browsers. Use GIF only when universal compatibility with legacy platforms is required." },
+        { "q": "Why does my GIMP animation play backwards?", "a": "GIMP plays layers from the bottom of the stack upward. Place Frame 1 at the bottom and your final frame at the top." },
+        { "q": "How do I split a video into frames and batch-edit them without GAP?", "a": "Use FFmpeg to extract PNG frames, process the folder with Batcher inside GIMP 3.2, and re-encode back to MP4/WebM with FFmpeg." },
+        { "q": "What is the best free replacement for GAP onion skinning and timelines?", "a": "Krita and OpenToonz are both free, open-source and actively maintained with full timelines, onion skinning and modern animation tools." },
+        { "q": "Has GIMPPlugins.com manually tested GAP 2.6.0 on GIMP 3.2.8?", "a": "No — GAP 2.6.0 is an archived GIMP 2.6 source release incompatible with GIMP 3.2's plug-in architecture." }
+      ]
+    }
+  ]
+}
