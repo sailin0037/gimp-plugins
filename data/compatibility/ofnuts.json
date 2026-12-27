@@ -1,0 +1,159 @@
+{
+  "slug": "ofnuts",
+  "toc": [
+    { "id": "downloads", "label": "Download selector (GIMP 3 vs GIMP 2)" },
+    { "id": "quick-info", "label": "Quick information & two repositories" },
+    { "id": "tools", "label": "Popular Ofnuts tools & categories" },
+    { "id": "installHelper", "label": "How to install ofn3-* (GIMP 3) & ofn-* (GIMP 2)" },
+    { "id": "verify-python", "label": "Verify Python & find your GIMP directory" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "gimp-tools & gimp3-tools (SourceForge)",
+      "gimp": "2.8 / 2.10 (ofn-*) · 3+ (ofn3-*)",
+      "os": "Windows, Linux, macOS",
+      "result": "Ofnuts maintains two separate SourceForge projects: gimp-tools (Python 2, GIMP 2.8/2.10, prefixed ofn-) and gimp3-tools (Python 3, GIMP 3, prefixed ofn3-). Older ofn- scripts do not run in GIMP 3.",
+      "source": "https://sourceforge.net/projects/gimp3-tools/files/"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Which Ofnuts repository should I download?",
+      "callout": "Important: Ofnuts splits GIMP 2 and GIMP 3 scripts into two separate SourceForge projects. Older ofn- scripts (Python 2) will NOT run in GIMP 3 — always download the ofn3- versions from gimp3-tools for GIMP 3.",
+      "table": {
+        "headers": ["GIMP version", "Official SourceForge project", "Prefix / Python"],
+        "rows": [
+          ["GIMP 3 (3.0 / 3.2)", "Gimp3 Tools (sourceforge.net/projects/gimp3-tools/files/)", "ofn3-* · Python 3"],
+          ["GIMP 2.8 / 2.10", "Gimp Tools (sourceforge.net/projects/gimp-tools/files/)", "ofn-* · Python 2"]
+        ]
+      },
+      "links": [
+        { "label": "Gimp3 Tools — GIMP 3 ports (ofn3-*)", "url": "https://sourceforge.net/projects/gimp3-tools/files/" },
+        { "label": "Gimp Tools — GIMP 2 archive (ofn-*)", "url": "https://sourceforge.net/projects/gimp-tools/files/" },
+        { "label": "Gimp-Forum.net discussions", "url": "https://www.gimp-forum.net/" }
+      ]
+    },
+    {
+      "id": "tools",
+      "heading": "Categories & notable Ofnuts tools",
+      "paragraphs": [
+        "Each Ofnuts download is an individual small plugin ZIP containing the script, any helper files and a Doc/ folder explaining its exact menu path (often inside right-click context menus in the Paths or Layers dialogs). Browse the matching SourceForge folders below."
+      ],
+      "table": {
+        "headers": ["Area / Folder", "Verified examples & purpose"],
+        "rows": [
+          ["General (GIMP 3: gimp3-tools)", "Utility scripts mainly covering layers (e.g. layer tiling)"],
+          ["Management (GIMP 3: gimp3-tools)", "Resource management tools"],
+          ["Paths (GIMP 3: gimp3-tools)", "Vector path transformations and editing tools"],
+          ["ofn-export-layers (GIMP 2)", "Export layers as separate image files (on GIMP 3, also see Batcher)"],
+          ["ofn-autoscale-layer (GIMP 2)", "Automatically scales layers to match the canvas"],
+          ["ofn-average-fill (GIMP 2)", "Fills selections using their average sampled color"],
+          ["ofn-erase-background (GIMP 2)", "Makes uniform backgrounds (around text or logos) transparent"]
+        ]
+      },
+      "links": [
+        { "label": "Batcher (GIMP 3 layer export & batch)", "url": "/plugins/batcher/" },
+        { "label": "Export Layers guide", "url": "/plugins/export-layers/" },
+        { "label": "Scripts & utilities category", "url": "/categories/script/" },
+        { "label": "Export plugins category", "url": "/categories/export/" },
+        { "label": "Compatibility tracker", "url": "/compatibility/" }
+      ]
+    },
+    {
+      "id": "verify-python",
+      "heading": "Verify Python support & print your exact GIMP directory",
+      "paragraphs": [
+        "Ofnuts documents a built-in Python Console command to verify Python is active and display your exact user profile directory before copying any plugin."
+      ],
+      "table": {
+        "headers": ["GIMP version", "Menu path", "Command to run"],
+        "rows": [
+          ["GIMP 3 (Python 3)", "Filters → Development → Python-Fu → Python Console", "print(Gimp.directory())"],
+          ["GIMP 2.10 (Python 2)", "Filters → Python-Fu → Console", "print gimp.directory"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugins Folder Finder", "url": "/plugin-folder/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Ofnuts plugins not showing up?",
+      "table": {
+        "headers": ["Problem", "Cause", "Solution"],
+        "rows": [
+          ["Script missing in GIMP 3", "Downloaded legacy ofn- (Python 2) script", "Download the ofn3- version from gimp3-tools"],
+          ["Helper import error on GIMP 3", "Copied only the .py file instead of full ZIP", "Extract the full subfolder preserving helper files and structure"],
+          ["Cannot find command in Filters menu", "Many Ofnuts scripts register inside dialog menus", "Check the Doc/ folder inside the ZIP — look in Paths or Layers context menus"],
+          ["Standalone .py ignored (GIMP 2)", "Browser appended .txt extension", "Confirm filename ends in .py (not .py.txt)"],
+          ["Ignored on Linux / macOS", "Missing execute bit", "Run chmod +x on the main Python plugin file and restart GIMP"],
+          ["Python Console missing", "GIMP installed without Python support", "Enable Python plug-in support in your GIMP installer / packages"]
+        ]
+      },
+      "links": [
+        { "label": "Fix missing GIMP plugins guide", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugins Folder Finder", "url": "/plugin-folder/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "Individual tool ZIP files from SourceForge (ofn3-* for GIMP 3, ofn-* for GIMP 2)",
+    "requirements": "Python plug-in support enabled in GIMP (Python 3 for gimp3-tools / ofn3-*, Python 2 for gimp-tools / ofn-*).",
+    "steps": [
+      "Pick the right SourceForge project: gimp3-tools (ofn3-*) for GIMP 3, or gimp-tools (ofn-*) for GIMP 2.8 / 2.10.",
+      "Open GIMP and locate your active plug-ins folder via Edit → Preferences → Folders → Plug-Ins (or use the Python Console command above).",
+      "Extract the downloaded ZIP directly into plug-ins/ while preserving its folder structure (keep helper files and the Doc/ folder together).",
+      "On Linux and macOS, mark the main .py entry file executable (chmod +x), then restart GIMP and check the included Doc/ file for the exact menu location."
+    ],
+    "sections": [
+      {
+        "heading": "Important packaging rule (GIMP 3)",
+        "paragraphs": [
+          "Most ofn3-* packages ship helper scripts inside the subfolder alongside the main Python plugin. Do NOT pull loose files out of their folder — unzip the entire plugin folder into plug-ins/."
+        ]
+      },
+      {
+        "heading": "Unix executable permission",
+        "tree": "chmod +x ~/.config/GIMP/3.2/plug-ins/<plugin-folder>/<plugin-name>.py"
+      }
+    ],
+    "warning": "Do not install legacy ofn-* (Python 2) scripts from gimp-tools into GIMP 3 — they will fail to load. Always use ofn3-* from gimp3-tools.",
+    "check": "Restart GIMP and check the exact menu or right-click dialog path listed inside the ZIP's Doc/ folder (often Paths or Layers context menus)."
+  },
+  "tested": [],
+  "faq": [
+    {
+      "group": "Compatibility and Installation",
+      "items": [
+        {
+          "q": "Do Ofnuts plugins work with GIMP 3?",
+          "a": "Use the separate gimp3-tools SourceForge project (ofn3-* prefix, Python 3). Legacy ofn-* scripts from gimp-tools are Python 2 / GIMP 2 only and do not load in GIMP 3."
+        },
+        {
+          "q": "Where do I download official Ofnuts scripts?",
+          "a": "For GIMP 3: https://sourceforge.net/projects/gimp3-tools/files/. For GIMP 2.8 / 2.10: https://sourceforge.net/projects/gimp-tools/files/."
+        },
+        {
+          "q": "Why can't I find an Ofnuts script in the Filters menu?",
+          "a": "Many Ofnuts scripts register inside context menus — right-click a path in the Paths dialog or a layer in the Layers dialog. Check the Doc/ folder inside the ZIP for exact placement."
+        },
+        {
+          "q": "Should I extract the entire ZIP folder for ofn3-* plugins?",
+          "a": "Yes. Preserve the subfolder structure so GIMP 3 finds the main Python entry script together with any packaged helper files and Doc/ folder."
+        },
+        {
+          "q": "How do I find my GIMP profile folder using Python?",
+          "a": "In GIMP 3, open Filters → Development → Python-Fu → Python Console and run print(Gimp.directory()). In GIMP 2.10, run print gimp.directory."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested Ofnuts Tools?",
+          "a": "Manual hands-on testing is currently pending. All details on this page are verified from Ofnuts' official SourceForge projects and Gimp-Forum.net documentation."
+        }
+      ]
+    }
+  ]
+}

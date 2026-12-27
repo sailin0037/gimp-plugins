@@ -527,7 +527,10 @@
     "type": "plugin",
     "kind": "Python",
     "cat": "script",
-    "v": [],
+    "v": [
+      "2.10",
+      "3.x"
+    ],
     "os": [
       "Win",
       "Linux",
@@ -546,28 +549,46 @@
       "arrows",
       "measurement"
     ],
-    "desc": "60+ precision scripts: paths, arrows, tiling, averaging and exact measurement.",
-    "about": "Ofnuts Tools is a collection of small utilities for paths, layers and guides. Pick a path tool to draw arrows along a curve or use layer averaging to reduce noise in aligned exposures.",
+    "desc": "Download Ofnuts GIMP Python scripts: ofn3-* for GIMP 3 (gimp3-tools) and ofn-* for GIMP 2.10 (gimp-tools). Includes install rules, Python check and troubleshooting.",
+    "about": "Ofnuts Tools is a widely used collection of small, focused Python utilities for GIMP paths, layers, guides and resource management. Ofnuts maintains two separate SourceForge projects: gimp3-tools (ofn3-* prefix, Python 3) for GIMP 3, and gimp-tools (ofn-* prefix, Python 2) for GIMP 2.8 / 2.10. Each download ships its own Doc/ folder explaining exact menu placement.",
     "feat": [
       "Arrow and dimension annotation from paths",
       "Layer averaging for tripod-free noise reduction",
       "Tiling, guides and measurement utilities"
     ],
-    "note": "The linked SourceForge collection targets GIMP 2 and needs Python 2 support. For GIMP 3, choose a port from Ofnuts? separate Gimp3 Tools collection linked below. Follow the selected tool?s README for its requirements and menu location.",
+    "note": "Use gimp3-tools (ofn3-*, Python 3) for GIMP 3, and gimp-tools (ofn-*, Python 2) for GIMP 2.8 / 2.10. Extract each ZIP preserving its subfolder structure and follow the tool's included Doc/ folder for its exact menu location.",
     "related": [
       "akkana",
       "pandora"
     ],
     "sources": [
       {
-        "label": "Separate GIMP 3 ports",
-        "url": "https://sourceforge.net/projects/gimp3-tools/files/"
+        "label": "Gimp3 Tools — GIMP 3 ports (ofn3-*)",
+        "url": "https://sourceforge.net/projects/gimp3-tools/files/",
+        "versions": [
+          "3.x"
+        ]
       },
       {
-        "label": "Original GIMP 2 archive",
-        "url": "https://sourceforge.net/projects/gimp-tools/files/"
+        "label": "Gimp Tools — GIMP 2 archive (ofn-*)",
+        "url": "https://sourceforge.net/projects/gimp-tools/files/",
+        "versions": [
+          "2.10"
+        ]
+      },
+      {
+        "label": "Gimp-Forum.net discussions",
+        "url": "https://www.gimp-forum.net/"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Use separate gimp3-tools (ofn3-*) repo",
+    "status210": "Use gimp-tools (ofn-*) repo",
+    "pageTitle": "Ofnuts GIMP Plugins – Download ofn3-* (GIMP 3) & ofn-* (GIMP 2)",
+    "pageH1": "Ofnuts Tools for GIMP – Path, Layer & Utility Scripts (GIMP 3 & 2.10)",
+    "cardDescription": "Small Python utilities for paths, layers, arrows, tiling and cleanup. Separate ofn3-* repo for GIMP 3 and ofn-* repo for GIMP 2.",
+    "cardActionLabel": "View Downloads",
+    "cardActionHref": "/plugins/ofnuts/"
   },
   {
     "id": "wavelet-decompose",
