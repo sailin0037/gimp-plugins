@@ -454,6 +454,45 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     filterTracker();
   }
 
+  const homeChecker = $('#homeCompatChecker');
+  if (homeChecker) {
+    const scope = $('#hcScope');
+    const ver = $('#hcVer');
+    const os = $('#hcOs');
+    const task = $('#hcTask');
+    const countEl = $('#hcCount');
+    const resetBtn = $('#hcReset');
+    const rows = Array.from(homeChecker.querySelectorAll('tbody tr'));
+    const applyChecker = () => {
+      let shown = 0;
+      const needTested = scope.value === 'tested';
+      for (const row of rows) {
+        const isTested = row.dataset.tested === '1';
+        const vers = (row.dataset.versions || '').split(' ').filter(Boolean);
+        const platforms = (row.dataset.platforms || '').split(' ').filter(Boolean);
+        const cat = row.dataset.cat || '';
+        const matchScope = !needTested || isTested;
+        const matchVer = !ver.value || vers.includes(ver.value);
+        const matchOs = !os.value || platforms.includes(os.value);
+        const matchTask = !task.value || task.value.split(',').includes(cat);
+        const ok = matchScope && matchVer && matchOs && matchTask;
+        row.hidden = !ok;
+        if (ok) shown++;
+      }
+      countEl.textContent = shown
+        ? `Showing ${shown} of ${rows.length} listings`
+        : 'No matching plugins — try All plugins or reset filters.';
+    };
+    homeChecker.querySelector('.compat-checker-controls').hidden = false;
+    [scope, ver, os, task].forEach(el => el.addEventListener('change', applyChecker));
+    resetBtn.addEventListener('click', () => {
+      scope.value = 'all';
+      ver.value = os.value = task.value = '';
+      applyChecker();
+    });
+    applyChecker();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

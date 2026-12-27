@@ -79,7 +79,7 @@ const cssFile = `/assets/styles.${assetHash(css)}.css`;
 const jsFile = `/assets/app.${assetHash(js)}.js`;
 
 const catName = (id) => (cats.find((c) => c.id === id) || {}).name || id;
-const HOME = { name: 'Home', path: '/' };
+const HOME = { name: 'GIMP Plugins', path: '/' };
 const DIRECTORY = { name: 'Extensions', path: '/extensions/' };
 const versionPath = (version) => (version === '3.2' || version === '3.2+') ? '/extensions/gimp-3-2/' : version.startsWith('3.') ? '/extensions/gimp-3/' : '/extensions/gimp-2-10/';
 const categoryTrail = (id) => [HOME, DIRECTORY, { name: catName(id), path: catHref(id) }];
@@ -226,10 +226,10 @@ ${locale ? `<header id="navbar" class="localized-header"><div class="nav-in loca
   <div class="nav-in">
     <a class="brand" href="/" aria-label="gimpplugins home">${BRAND_MARK}gimpplugins</a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/extensions/?type=plugin"${nav === 'plugins' ? ' class="active"' : ''}>Plugins</a>
+      <a href="/extensions/"${nav === 'plugins' ? ' class="active"' : ''}>Browse Plugins</a>
+      <a href="/compatibility/"${nav === 'compat' ? ' class="active"' : ''}>Compatibility</a>
       <a href="/extensions/?type=script"${nav === 'scripts' ? ' class="active"' : ''}>Scripts</a>
-      <a href="/extensions/?type=brush"${nav === 'brushes' ? ' class="active"' : ''}>Brushes</a>
-      <a href="/install/"${nav === 'docs' ? ' class="active"' : ''}>Docs</a>
+      <a href="/install/"${nav === 'docs' ? ' class="active"' : ''}>Installation Guides</a>
     </nav>
     <div class="nav-right">
       <div class="nav-search" id="navSearchWrap">
@@ -247,10 +247,11 @@ ${locale ? `<header id="navbar" class="localized-header"><div class="nav-in loca
 </header>
 <div id="mobileMenu">
   <form class="m-search" id="mSearchForm" role="search">${I('search')}<input id="mSearch" type="text" placeholder="Search extensions…" aria-label="Search extensions"></form>
-  <a class="mlink" href="/extensions/?type=plugin">Plugins</a>
+  <a class="mlink" href="/extensions/">Browse Plugins</a>
+  <a class="mlink" href="/compatibility/">Compatibility</a>
   <a class="mlink" href="/extensions/?type=script">Scripts</a>
   <a class="mlink" href="/extensions/?type=brush">Brushes</a>
-  <a class="mlink" href="/install/">Docs</a>
+  <a class="mlink" href="/install/">Installation Guides</a>
   <a class="mlink" href="/extensions/?saved=1">Saved bookmarks <span id="mSavedCnt" style="color:var(--text-3);font-weight:500"></span></a>
   <div class="m-row"><a class="btn btn-primary" href="/submit/">Submit an extension</a></div>
 </div>
@@ -371,23 +372,35 @@ const moreV3Cards = pickByIds(['openvino', 'openfill', 'smart-objects', 'wavelet
 const legacyCards = pickByIds(['bimp', 'export-layers', 'fx-foundry', 'elsamuko']);
 const recent = plugins.slice().sort((a, b) => (b.upd > a.upd ? 1 : -1)).slice(0, 5);
 const v3n = plugins.filter((p) => supportsGimp3(p)).length;
-const testedRows = plugins
+const compatRowsAll = plugins
   .map((p) => {
     const rec = compatibilityRecords.get(p.slug);
-    const t = rec?.tested?.[0];
-    if (!t) return null;
-    const status = p.builtIn
-      ? 'Built in'
-      : t.passed === false
-        ? 'Issues detected'
-        : /preview error/i.test(t.result || '')
-          ? 'Working with preview issues'
-          : 'Working';
-    return { p, t, status };
+    const t = rec?.tested?.[0] || null;
+    const isTested = Boolean(t);
+    const status = t
+      ? (p.builtIn
+          ? 'Built in'
+          : t.passed === false
+            ? 'Issues detected'
+            : /preview error/i.test(t.result || '')
+              ? 'Preview issues'
+              : 'Working')
+      : p.builtIn
+        ? 'Built in'
+        : p.v.length
+          ? 'Developer documented'
+          : 'Unverified';
+    const vers = new Set();
+    if (supportsGimp3(p)) vers.add('3');
+    if (p.v.includes('3.2') || p.v.includes('3.2+') || p.v.includes('3.x') || p.confirmedVersions?.includes('3.2')) vers.add('3.2');
+    if (t?.gimp === '3.2.8') vers.add('3.2.8');
+    if (p.v.includes('3.0') || p.v.includes('3.x') || p.confirmedVersions?.includes('3.0')) vers.add('3.0');
+    if (p.v.includes('2.10')) vers.add('2.10');
+    const osList = p.os.map(o => o === 'Win' ? 'windows' : o === 'macOS' ? 'mac' : 'linux');
+    return { p, t, isTested, status, vers: [...vers], osList };
   })
-  .filter(Boolean)
-  .sort((a, b) => (b.t.date || '').localeCompare(a.t.date || ''));
-const testedCount = testedRows.length;
+  .sort((a, b) => Number(b.isTested) - Number(a.isTested) || (b.t?.date || '').localeCompare(a.t?.date || '') || a.p.featured - b.p.featured);
+const testedCount = compatRowsAll.filter(r => r.isTested).length;
 const guideHref = guide => Object.hasOwn(taskExtras, guide.slug) ? `/${guide.slug}/` : `/guides/${guide.slug}/`;
 const guideLinks = guides.slice(0, 3).map(g => `<a class="pop-chip" href="${guideHref(g)}">${esc(g.label)}</a>`).join('')
   + '<a class="pop-chip" href="/guides/">All tutorials</a>';
@@ -437,7 +450,18 @@ const homeBody = `<section class="hero"><div class="wrap"><h1>${esc(homeHeading)
   href === '/plugins/export-layers/'
     ? `<div class="task-card"><b>${esc(task)}</b><span><a class="link" href="/plugins/batcher/">GIMP 3: Batcher</a> · <a class="link" href="/plugins/export-layers/">2.10: Export Layers</a></span></div>`
     : `<a class="task-card" href="${href}"><b>${esc(task)}</b><span>${esc(target)} &rarr;</span></a>`).join('')}</div></section>
-<section class="section" id="compatibility-summary"><div class="sec-head"><div><h2>GIMP Plugin Compatibility</h2><p class="sub">We check developer docs and manually test selected plugins so you know what works before installing.</p></div><a class="see-all" href="/compatibility/">View all reports ${I('arrowR')}</a></div><div class="home-table-wrap"><table class="workflow-table"><thead><tr><th>Plugin</th><th>Plugin version</th><th>GIMP</th><th>Platform</th><th>Tested</th><th>Result</th></tr></thead><tbody>${testedRows.map(({ p, t, status }) => `<tr><td><a class="link" href="${pluginHref(p)}">${esc(p.name)}</a></td><td>${esc(t.release)}</td><td>${esc(t.gimp)}</td><td>${esc(t.os)}</td><td>${esc(t.date)}</td><td><a class="link" href="${pluginHref(p)}#compatibility-evidence">${esc(status)} &rarr;</a></td></tr>`).join('')}</tbody></table></div>
+<section class="section" id="compatibility-summary"><div class="sec-head"><div><h2>GIMP Plugin Compatibility Checker</h2><p class="sub">Filter by GIMP version, operating system or task using our real test results and documented compatibility data.</p></div><a class="see-all" href="/compatibility/">View all reports ${I('arrowR')}</a></div>
+<div id="homeCompatChecker">
+  <div class="compat-checker-controls" hidden>
+    <label>Show <select id="hcScope"><option value="tested" selected>Manually tested (${testedCount})</option><option value="all">All extensions (${plugins.length})</option></select></label>
+    <label>GIMP <select id="hcVer"><option value="">All versions</option><option value="3.2.8">GIMP 3.2.8 (tested)</option><option value="3.2">GIMP 3.2</option><option value="3.0">GIMP 3.0</option><option value="2.10">GIMP 2.10</option></select></label>
+    <label>OS <select id="hcOs"><option value="">All platforms</option><option value="windows">Windows</option><option value="linux">Linux</option><option value="mac">macOS</option></select></label>
+    <label>Task <select id="hcTask"><option value="">All tasks</option><option value="ai">AI editing</option><option value="retouch">Object removal &amp; retouch</option><option value="batch,export">Batch &amp; export</option><option value="raw,correct">Photography &amp; RAW</option><option value="fx,paint,transform,anim">Effects &amp; design</option><option value="ui,script">UI &amp; scripts</option></select></label>
+    <button type="button" class="btn btn-secondary btn-sm" id="hcReset">Reset</button>
+    <span class="compat-checker-count" id="hcCount">Showing ${testedCount} of ${compatRowsAll.length} listings</span>
+  </div>
+  <div class="home-table-wrap"><table class="workflow-table"><thead><tr><th>Plugin</th><th>Version</th><th>GIMP</th><th>Platform</th><th>Tested</th><th>Result</th></tr></thead><tbody>${compatRowsAll.map(({ p, t, isTested, status, vers, osList }) => `<tr${isTested ? '' : ' hidden'} data-tested="${isTested ? '1' : '0'}" data-versions="${esc(vers.join(' '))}" data-platforms="${esc(osList.join(' '))}" data-cat="${esc(p.cat)}"><td><a class="link" href="${pluginHref(p)}">${esc(p.name)}</a></td><td>${esc(t ? t.release : (p.upd || '—'))}</td><td>${esc(t ? t.gimp : (p.v.length ? p.v.map(gimpVersionLabel).join(', ') : 'Unverified'))}</td><td>${esc(t ? t.os : osNames(p).join(', '))}</td><td>${esc(t ? t.date : '—')}</td><td><a class="link" href="${pluginHref(p)}${isTested ? '#compatibility-evidence' : ''}">${esc(status)} &rarr;</a></td></tr>`).join('')}</tbody></table></div>
+</div>
 <div class="compat-alerts">
   <div class="compat-alert"><b>PhotoGIMP — Compatibility issues</b>Layout and B/V shortcut issues observed on GIMP 3.2.8 Windows. <a href="/plugins/photogimp/">Read test report &rarr;</a></div>
   <div class="compat-alert"><b>BIMP — GIMP 2.10 only</b>Original build is incompatible with GIMP 3. Use <a href="/plugins/batcher/">Batcher</a> instead (verified on GIMP 3.2.8).</div>
@@ -740,7 +764,7 @@ for (const p of plugins) {
       ? '<p class="callout"><b>Compatibility issues on GIMP 3.2.8 (Windows).</b> During manual testing, the Photoshop-style layout and several keyboard shortcuts—including <b>B</b> (Brush Tool) and <b>V</b> (Move Tool)—did not work as expected. Back up your existing GIMP profile before installing.</p>'
       : p.id === 'export-layers' ? '<p><a class="link" href="/plugins/batcher/">Use Batcher for batch processing in GIMP 3</a>.</p>' : '';
   const canon = pluginHref(p);
-  const trail = [...categoryTrail(p.cat), { name: p.name, path: canon }];
+  const trail = [HOME, { name: catName(p.cat), path: catHref(p.cat) }, { name: p.name, path: canon }];
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.pageH1 || p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(gimpVersionLabel(v))}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by us · ${esc(p.verified.os)}</span>` : ''}${p.verifiedIssue ? `<span class="chip warn">&#9888; GIMP ${esc(p.verifiedIssue.gimp)} · Tested by us · Compatibility issues</span>` : ''}</div></div><div class="det-actions" id="downloads">${communityButtonsHTML}${upstreamButtonsHTML}${p.builtIn ? `<a class="btn btn-primary btn-lg" href="#how-to-use">How to Use ${esc(p.name)}</a><a class="btn btn-secondary" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('external')}Official GIMP documentation</a>` : `<a class="btn ${downloads.length || communityDownloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : (p.dlLabel || 'Get extension')}`}</a>`}${communityTrustHTML}<span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
