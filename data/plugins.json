@@ -1239,25 +1239,40 @@
     "tags": [
       "raw",
       "layers",
-      "non-destructive"
+      "non-destructive",
+      "photoflow"
     ],
-    "desc": "Open RAW files and edit GIMP layers using the PhotoFlow plug-ins.",
-    "about": "PhFGimp opens RAW files in PhotoFlow and returns the rendered image to GIMP. Its second plug-in lets you send an existing layer to PhotoFlow for further editing.",
+    "desc": "PhFGimp bridges GIMP 2.9/2.10 to the PhotoFlow RAW and layer editor. Legacy CMake source — see GIMP 3 status and darktable / RawTherapee alternatives.",
+    "about": "PhFGimp by Andrea Ferrero (aferrero2707) consists of two AGPL-3.0 C++ plug-ins: file-photoflow (opens RAW files in PhotoFlow and returns the rendered image) and phf_gimp (sends an existing GIMP layer to PhotoFlow for non-destructive editing). Built via CMake against legacy GIMP 2.9-era development headers; no GIMP 3 port is verified. For GIMP 3.2, use darktable or RawTherapee for RAW development.",
     "feat": [
-      "RAW file import",
-      "Non-destructive layer editing"
+      "file-photoflow: opens camera RAW files via PhotoFlow",
+      "phf_gimp: round-trips GIMP layers to PhotoFlow for non-destructive editing",
+      "Supports PHOTOFLOW_PATH override; legacy GIMP 2.9/2.10 CMake build"
     ],
-    "note": "Install PhotoFlow as well as the two PhFGimp plug-ins. Upstream documents the GIMP 2.9-era API and a CMake build. Check the upstream instructions for the PhotoFlow executable path. A GIMP 3 port is unverified.",
+    "note": "Requires both the standalone PhotoFlow editor and the two compiled PhFGimp plug-ins. Upstream builds with cmake -DBABL_FLIPS_DISABLED=OFF -DCMAKE_BUILD_TYPE=Release .. against GIMP 2.9-era headers. Override the executable path with PHOTOFLOW_PATH if needed. No GIMP 3 port is verified — use darktable or RawTherapee on GIMP 3.2.",
     "related": [
       "lensfun",
-      "gmic"
+      "gmic",
+      "wavelet-decompose"
     ],
     "sources": [
       {
-        "label": "Build and license",
+        "label": "PhFGimp repository, CMake build & license",
         "url": "https://github.com/aferrero2707/PhFGimp"
+      },
+      {
+        "label": "PhotoFlow editor repository",
+        "url": "https://github.com/aferrero2707/PhotoFlow"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Legacy GIMP 2.9/2.10 CMake build — GIMP 3 port unverified",
+    "status210": "Legacy source (build with CMake)",
+    "pageTitle": "PhFGimp (PhotoFlow GIMP Plugin) – Build Guide, GIMP 3 Status & RAW Alternatives",
+    "pageH1": "PhFGimp (PhotoFlow Plugin) – Legacy RAW Bridge & GIMP 3 Alternatives",
+    "cardDescription": "Two legacy plug-ins (file-photoflow & phf_gimp) bridging GIMP 2.9/2.10 to PhotoFlow. Includes CMake steps, PHOTOFLOW_PATH & darktable/RawTherapee alternatives.",
+    "cardActionLabel": "View Guide & Alternatives",
+    "cardActionHref": "/plugins/photoflow/"
   },
   {
     "id": "elsamuko",

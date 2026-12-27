@@ -1,0 +1,188 @@
+{
+  "slug": "photoflow",
+  "toc": [
+    { "id": "downloads", "label": "Upstream PhFGimp repository" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "Does PhFGimp work in GIMP 3 or 2.10?" },
+    { "id": "two-plugins", "label": "The two plug-ins (file-photoflow & phf_gimp)" },
+    { "id": "installHelper", "label": "CMake build & PhotoFlow paths" },
+    { "id": "alternatives", "label": "Modern RAW alternatives for GIMP 3.2" },
+    { "id": "comparison", "label": "PhFGimp vs darktable vs RawTherapee" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "PhFGimp (master)",
+      "gimp": "2.9+ era",
+      "os": "Linux, macOS, Windows (source build + PhotoFlow binary)",
+      "result": "Upstream README documents file-photoflow and phf_gimp built via CMake against GIMP 2.9-era development headers, calling the standalone PhotoFlow executable (overridable via PHOTOFLOW_PATH). No GIMP 3 port verified.",
+      "source": "https://github.com/aferrero2707/PhFGimp"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & upstream details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plug-in suite", "PhFGimp (PhotoFlow GIMP bridge)"],
+          ["Author", "Andrea Ferrero (aferrero2707)"],
+          ["Components", "file-photoflow (RAW import) + phf_gimp (layer round-trip)"],
+          ["Companion app required", "PhotoFlow standalone editor"],
+          ["Build system", "CMake + make + make install (source)"],
+          ["Catalog date", "August 19, 2021"],
+          ["Target GIMP era", "GIMP 2.9 / 2.10 API"],
+          ["GIMP 3 / 3.2 compatibility", "Unverified — no GIMP 3 port documented upstream"],
+          ["License", "AGPL-3.0"],
+          ["Independent test status", "Not manually tested by us (legacy CMake source)"]
+        ]
+      },
+      "callout": "If you just want to open camera RAW files (.CR2, .NEF, .ARW, .DNG) in GIMP 3.2, install darktable or RawTherapee — both integrate directly as external RAW loaders with active maintenance.",
+      "links": [
+        { "label": "PhFGimp GitHub repository", "url": "https://github.com/aferrero2707/PhFGimp" },
+        { "label": "PhotoFlow GitHub repository", "url": "https://github.com/aferrero2707/PhotoFlow" },
+        { "label": "RAW & Photo Development category", "url": "/categories/raw/" },
+        { "label": "How we test plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "Does PhFGimp work with GIMP 3 or GIMP 2.10?",
+      "paragraphs": [
+        "Upstream's README explicitly notes PhFGimp requires GIMP 2.9-era development headers and a manual CMake build. It does not publish a GIMP 3 port or precompiled GIMP 3 binaries.",
+        "If you run GIMP 3.2, compiling legacy GIMP 2-era plug-ins against GIMP 3 headers will fail because of the GTK 3 and plug-in API overhaul. Use darktable or RawTherapee for active RAW development instead."
+      ],
+      "table": {
+        "headers": ["GIMP version", "PhFGimp status", "Recommended RAW workflow"],
+        "rows": [
+          ["GIMP 3.2 / 3.0", "Unverified / legacy GIMP 2.9-era source", "darktable or RawTherapee"],
+          ["GIMP 2.10", "Legacy CMake build (verify headers)", "darktable, RawTherapee, or compiled PhFGimp"],
+          ["GIMP 2.9", "Documented upstream target era", "CMake source build + PhotoFlow app"]
+        ]
+      }
+    },
+    {
+      "id": "two-plugins",
+      "heading": "How the two PhFGimp plug-ins work",
+      "table": {
+        "headers": ["Plug-in name", "Purpose", "Workflow"],
+        "rows": [
+          ["file-photoflow", "RAW file loader", "Opens a camera RAW file in the standalone PhotoFlow editor and returns the rendered image to GIMP"],
+          ["phf_gimp", "Layer round-trip filter", "Sends an existing GIMP layer to PhotoFlow for non-destructive editing, then brings the updated result back"]
+        ]
+      }
+    },
+    {
+      "id": "alternatives",
+      "heading": "Best actively maintained RAW alternatives for GIMP 3.2",
+      "table": {
+        "headers": ["Tool", "Type", "Why pick it over PhFGimp"],
+        "rows": [
+          ["darktable", "Open-source RAW developer", "Actively maintained; integrates with GIMP for non-destructive RAW import, color grading and Lensfun correction"],
+          ["RawTherapee", "Open-source RAW developer", "Actively maintained; strong demosaicing, detail/sharpening tools and GIMP integration"],
+          ["G'MIC-Qt", "GIMP 3 plugin (Verified by us)", "650+ filters for toning, film emulation, noise reduction and sharpening inside GIMP 3.2.8"],
+          ["Wavelet Decompose", "Built into GIMP 3.2.8 (Verified by us)", "Frequency separation and skin/texture editing without leaving GIMP"]
+        ]
+      },
+      "links": [
+        { "label": "darktable official website", "url": "https://www.darktable.org/" },
+        { "label": "RawTherapee official website", "url": "https://rawtherapee.com/" },
+        { "label": "GIMP 3.2 opening images & RAW docs", "url": "https://docs.gimp.org/3.2/en/gimp-images-in.html" },
+        { "label": "GimpLensfun (lens correction status)", "url": "/plugins/lensfun/" },
+        { "label": "G'MIC-Qt (verified on 3.2.8)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Wavelet Decompose (built in)", "url": "/plugins/wavelet-decompose/" }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "PhFGimp vs darktable vs RawTherapee",
+      "table": {
+        "headers": ["Feature", "PhFGimp (PhotoFlow)", "darktable", "RawTherapee"],
+        "rows": [
+          ["Active development", "Legacy (catalog 2021)", "Active", "Active"],
+          ["GIMP 3.2 compatibility", "Unverified / no port", "Recommended external RAW loader", "Recommended external RAW loader"],
+          ["Requires source compile", "Yes (CMake)", "No (official installers)", "No (official installers)"],
+          ["Built-in Lensfun profiles", "Workflow dependent", "Yes", "Yes"],
+          ["Custom executable override", "PHOTOFLOW_PATH env var", "GIMP Preferences → Image Import & Export", "GIMP Preferences → Image Import & Export"]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting PhFGimp & PhotoFlow",
+      "table": {
+        "headers": ["Issue", "Cause", "Fix"],
+        "rows": [
+          ["Plug-in cannot launch PhotoFlow", "Executable not at default OS path", "Set PHOTOFLOW_PATH to the full path of the photoflow executable"],
+          ["CMake fails on GIMP 3", "Targets GIMP 2.9-era headers", "Switch to darktable or RawTherapee for GIMP 3.2 RAW import"],
+          ["Missing RAW handler in GIMP", "No external RAW developer installed", "Install darktable or RawTherapee and restart GIMP"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP 3 plugins directory", "url": "/extensions/gimp-3/" },
+        { "label": "GIMP 2.10 plugins directory", "url": "/extensions/gimp-2-10/" },
+        { "label": "Compatibility database", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "PhFGimp CMake source + standalone PhotoFlow editor",
+    "requirements": "Requires legacy GIMP 2.9-era development headers, CMake, make, and a separately installed PhotoFlow executable.",
+    "downloadNote": "Most GIMP 3.2 users should install darktable or RawTherapee instead of compiling PhFGimp.",
+    "prerequisite": {
+      "label": "PhFGimp official GitHub repository",
+      "url": "https://github.com/aferrero2707/PhFGimp"
+    },
+    "steps": [
+      "Install legacy GIMP 2.9-era development files and the standalone PhotoFlow editor.",
+      "Clone the repository: git clone https://github.com/aferrero2707/PhFGimp",
+      "Create and enter a build folder: cd PhFGimp && mkdir -p build && cd build",
+      "Configure and compile (exact upstream flags): cmake -DBABL_FLIPS_DISABLED=OFF -DCMAKE_BUILD_TYPE=Release .. && make",
+      "Install with make install (or sudo make install depending on plug-ins folder permissions)."
+    ],
+    "sections": [
+      {
+        "heading": "Documented PhotoFlow executable paths (override with PHOTOFLOW_PATH)",
+        "table": {
+          "headers": ["Operating system", "Default search path verified in README"],
+          "rows": [
+            ["Linux", "Searched in folders listed in PATH"],
+            ["macOS", "/Applications/photoflow.app/Contents/MacOS/photoflow"],
+            ["Windows", "%USERPROFILE%\\photoflow\\bin\\photoflow.exe"],
+            ["Custom override", "Set PHOTOFLOW_PATH environment variable to full executable path"]
+          ]
+        }
+      }
+    ],
+    "warning": "No GIMP 3 port or prebuilt GIMP 3 binary exists upstream. Do not attempt to compile GIMP 2.9-era headers directly against GIMP 3.2.",
+    "check": "In GIMP 2.10 with PhotoFlow installed, open a RAW file or invoke phf_gimp on a layer to confirm PhotoFlow launches."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & installation",
+      "items": [
+        { "q": "Does PhFGimp / PhotoFlow work in GIMP 3 or GIMP 3.2.8?", "a": "No GIMP 3 port is verified upstream. PhFGimp targets GIMP 2.9-era headers and requires a manual CMake build. For GIMP 3.2 RAW import, use darktable or RawTherapee." },
+        { "q": "What is the difference between file-photoflow and phf_gimp?", "a": "file-photoflow opens camera RAW files through PhotoFlow and returns the rendered image to GIMP. phf_gimp sends an existing GIMP layer to PhotoFlow for non-destructive editing." },
+        { "q": "Do I need to install PhotoFlow separately?", "a": "Yes. PhFGimp is only the GIMP bridge — you must also install the standalone PhotoFlow editor." },
+        { "q": "How do I point PhFGimp to a custom PhotoFlow install?", "a": "Set the PHOTOFLOW_PATH environment variable to the full path of the photoflow executable." },
+        { "q": "Has GIMPPlugins.com manually tested PhFGimp on GIMP 3.2.8?", "a": "No — PhFGimp is a legacy GIMP 2.9-era CMake source project." }
+      ]
+    },
+    {
+      "group": "Build & alternatives",
+      "items": [
+        { "q": "What CMake command does upstream document?", "a": "cmake -DBABL_FLIPS_DISABLED=OFF -DCMAKE_BUILD_TYPE=Release .. followed by make and make install." },
+        { "q": "What license is PhFGimp published under?", "a": "AGPL-3.0." },
+        { "q": "What is the best GIMP 3.2 replacement for opening RAW photos?", "a": "darktable and RawTherapee are both free, open-source, actively maintained and work cleanly as external RAW loaders with GIMP." },
+        { "q": "Where does PhFGimp look for PhotoFlow on Windows and macOS?", "a": "On Windows: %USERPROFILE%\\photoflow\\bin\\photoflow.exe. On macOS: /Applications/photoflow.app/Contents/MacOS/photoflow. On Linux: PATH." },
+        { "q": "Does GIMP 3.2 have built-in lens correction for RAW files?", "a": "Use darktable or RawTherapee during RAW development — both include actively updated Lensfun databases." }
+      ]
+    }
+  ]
+}
