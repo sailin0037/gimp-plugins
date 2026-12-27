@@ -1,11 +1,308 @@
 {
   "slug": "stroke-arrows",
+  "toc": [
+    { "id": "downloads", "label": "Download Stroke Arrows v0.8" },
+    { "id": "quick-info", "label": "Quick answer, metadata & SHA-256" },
+    { "id": "installHelper", "label": "How to install (Win, Linux & macOS)" },
+    { "id": "arrow-preview", "label": "Interactive arrow settings preview" },
+    { "id": "how-to-draw", "label": "How to draw straight, curved & double arrows" },
+    { "id": "settings", "label": "All Stroke Arrows settings explained" },
+    { "id": "test-evidence", "label": "Our real testing screenshots & settings" },
+    { "id": "presets", "label": "Recommended sizes & colors" },
+    { "id": "manual-alternative", "label": "Draw arrows without a plugin" },
+    { "id": "comparisons", "label": "Stroke Arrows vs Arrow Designer vs manual" },
+    { "id": "troubleshooting", "label": "Troubleshooting & uninstall" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
   "upstream": "https://github.com/Scallact/gimp-stroke-arrows",
   "catalog": {
-    "gimp": ["3.x"],
+    "gimp": ["3.0"],
     "os": ["windows", "linux", "mac"]
   },
   "tested": [],
-  "knownIssues": [],
-  "lastVerified": null
+  "lastVerified": null,
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v0.8",
+      "gimp": "3.0+",
+      "os": "Windows, Linux, macOS (Python 3)",
+      "result": "Official Scallact/gimp-stroke-arrows v0.8 ZIP (30,468 bytes, SHA-256 4968f57b82f6bb97302c9adb1edc6e23ad238169a7e03ba1a1702c0d0dbcc107) matches our uploaded test package byte-for-byte. Screenshots confirm the dialog and rendered arrow on a separate layer; exact GIMP patch version and OS confirmation pending for our verified badge.",
+      "source": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick answer, plugin details & SHA-256 checksum",
+      "callout": "How to draw an arrow in GIMP 3: Press B to select the Paths tool, click two anchor points on ONE path (start + destination), select that path in the Paths dock, and run Edit → Stroke arrows (or right-click the path → Stroke arrows). Do NOT create two separate paths.",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "Stroke Arrows"],
+          ["Developer", "Scallact"],
+          ["Release reviewed", "v0.8 (December 7, 2025)"],
+          ["Plugin type", "Python 3 plug-in (no NumPy required)"],
+          ["Archive size", "30,468 bytes (~30 KB)"],
+          ["Verified SHA-256", "4968f57b82f6bb97302c9adb1edc6e23ad238169a7e03ba1a1702c0d0dbcc107"],
+          ["Languages", "English (default) & French (locale/fr/)"],
+          ["Menu locations", "Edit → Stroke arrows… and Paths dialog right-click → Stroke arrows…"],
+          ["Paths shortcut", "B (minimum: 2 anchor points on ONE path)"],
+          ["License / Price", "GPL-3.0 · Free & Open Source"],
+          ["Exact GIMP version badge", "Pending confirmation (screenshots confirm GIMP 3 dark UI & v0.8)"]
+        ]
+      },
+      "links": [
+        { "label": "Download v0.8 ZIP (GitHub)", "url": "https://github.com/Scallact/gimp-stroke-arrows/archive/refs/tags/v0.8.zip" },
+        { "label": "Official release v0.8", "url": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8" },
+        { "label": "Official GIMP 3.2 Paths Tool docs", "url": "https://docs.gimp.org/3.2/en/gimp-tool-path.html" },
+        { "label": "How we test GIMP plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "how-to-draw",
+      "heading": "How to draw straight, curved & double-headed arrows in GIMP 3",
+      "subsections": [
+        {
+          "heading": "Draw a straight arrow (step by step)",
+          "ordered": [
+            "Open your image or screenshot (Ctrl + O).",
+            "Press B to activate the Paths tool.",
+            "Click once at the starting point, then click a second time at the arrow tip location — both points belong to the same single path.",
+            "Open the Paths dock (Windows → Dockable Dialogs → Paths) and confirm the path is selected.",
+            "Open Edit → Stroke arrows… (or right-click the path → Stroke arrows…).",
+            "Pick Color, Arrowhead style, Wing length, Tip angle and Stroke width. Check Create new layer so you can move or hide the arrow later.",
+            "Click OK to render the arrow, save as .xcf to keep layers editable, or export PNG (Ctrl + Shift + E)."
+          ]
+        },
+        {
+          "heading": "Draw a curved arrow",
+          "ordered": [
+            "Press B and click your start and end anchor points.",
+            "Click and drag the connecting segment to bend the path into an arc (fine-tune tangent handles as needed).",
+            "Select the path in the Paths dock and run Edit → Stroke arrows….",
+            "Adjust Stroke width and Wing length, then click OK — the shaft and tip follow the curve automatically."
+          ]
+        },
+        {
+          "heading": "Draw a double-headed (two-way) arrow",
+          "ordered": [
+            "Create a path with at least two anchor points (press B) and select it.",
+            "Open Edit → Stroke arrows….",
+            "Set Tail type to two-way arrow, Tail style to same as arrowhead, and Tail width to 80–100% (relative % checked).",
+            "Check Create new layer and click OK."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "heading": "All Stroke Arrows v0.8 settings explained (verified from README)",
+      "table": {
+        "headers": ["Setting", "Options / purpose"],
+        "rows": [
+          ["Color", "Foreground color (live — changeable while dialog is open) or Black"],
+          ["Arrowhead style", "filled (solid), empty (hollow outline), or simple (open V)"],
+          ["Wing length (px)", "Length of arrowhead wings in pixels"],
+          ["Tip angle (°)", "Controls how sharp or blunt the arrowhead tip appears"],
+          ["Shape (-♦ | ▸+)", "Back geometry: negative = diamond, 0 = flat, positive = harpoon"],
+          ["Stroke width (px)", "Shaft line width and outline thickness"],
+          ["Tail type", "none, bar, bullet, feather, or two-way arrow"],
+          ["Tail style", "same as arrowhead, filled, empty, or simple (for bullet/feather/two-way)"],
+          ["Tail width & unit relative (%)", "Scales tail as % of arrow width (checked) or absolute px (unchecked)"],
+          ["Create new layer", "Draws the arrow onto a new sized layer instead of the active layer"],
+          ["Flip path direction", "Reverses arrowhead/tail ends without redrawing the path"],
+          ["Remove shaft, draw head / tail", "Render only the head, tail, or ends without the connecting shaft"],
+          ["Keep newly created paths", "Retains helper paths created during rendering"],
+          ["Save / Load / Reset", "Store and recall preferred arrow presets"]
+        ]
+      }
+    },
+    {
+      "id": "test-evidence",
+      "heading": "Our real testing screenshots & reproduced settings",
+      "paragraphs": [
+        "Both screenshots below come directly from our manual test of gimp-stroke-arrows-0.8.zip (verified byte-for-byte SHA-256 match with GitHub v0.8). Click either image to view full size. Attribution: sailin0037 (exact GIMP patch version & OS confirmation pending for the homepage verified badge)."
+      ],
+      "images": [
+        {
+          "src": "/images/plugins/stroke-arrows/dialog-test.png",
+          "width": 1070,
+          "height": 769,
+          "alt": "GIMP Stroke Arrows v0.8 dialog showing filled arrowhead, 40px wing length, 35 degree tip angle, 4px stroke width, two-way arrow tail and Create new layer checked next to a two-point path",
+          "caption": "Stroke Arrows v0.8 dialog open beside a single white path with two anchor points (Wing 40.0 px, Tip angle 35.0°, Shape 0.00, Stroke 4.0 px, Tail: two-way arrow, Create new layer checked). Click to enlarge."
+        },
+        {
+          "src": "/images/plugins/stroke-arrows/arrow-rendered.png",
+          "width": 1280,
+          "height": 724,
+          "alt": "Rendered black arrow drawn on a separate layer (dashed yellow boundary) pointing at a person in a city-square photograph in GIMP",
+          "caption": "Arrow successfully rendered onto its own new layer (dashed yellow-black boundary) following the two-point path. Click to enlarge."
+        }
+      ],
+      "table": {
+        "headers": ["Parameter", "Value shown in dialog screenshot"],
+        "rows": [
+          ["Color / Arrowhead style", "foreground color / filled"],
+          ["Wing length / Tip angle / Shape", "40.0 px / 35.0° / 0.00"],
+          ["Stroke width", "4.0 px"],
+          ["Tail type / Tail style / Tail width", "two-way arrow / same as arrowhead / 80.0% (relative %)"],
+          ["Create new layer", "Checked"],
+          ["Flip / Remove shaft / Keep paths", "Unchecked"]
+        ]
+      }
+    },
+    {
+      "id": "presets",
+      "heading": "Recommended arrow sizes & high-contrast colors",
+      "table": {
+        "headers": ["Use case", "Stroke width", "Wing length", "Tip angle"],
+        "rows": [
+          ["Small screenshot / web UI", "3 px", "18 px", "35°"],
+          ["1080p screenshot", "5 px", "30 px", "35°"],
+          ["1440p screenshot", "7 px", "42 px", "35°"],
+          ["4K screenshot", "10 px", "60 px", "35°"],
+          ["YouTube thumbnail", "12 px", "60 px", "45°"],
+          ["Technical diagram / measurement", "3 px", "20 px", "30°"],
+          ["High-res 26 MP photo (e.g. 6240×4160)", "18 px", "90 px", "40°"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Best contrasting arrow colors by background",
+          "table": {
+            "headers": ["Background", "Suggested color", "HEX"],
+            "rows": [
+              ["White / light UI", "Red or Dark Blue", "#E53935 / #1565C0"],
+              ["Black / dark UI", "Yellow or Cyan", "#FFEB3B / #00E5FF"],
+              ["Green landscape", "Magenta", "#E91E63"],
+              ["Blue sky", "Orange", "#FF6D00"],
+              ["Busy photograph", "Bright Yellow or Red", "#FFD600 / #FF3B30"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "manual-alternative",
+      "heading": "How to draw simple arrows in GIMP without a plugin",
+      "ordered": [
+        "Create a new transparent layer and pick Paintbrush (P) or Pencil (N).",
+        "Click the start point, then hold Shift and click the tip location to draw a straight shaft.",
+        "Sketch two short angled lines outward from the tip to form an arrowhead."
+      ]
+    },
+    {
+      "id": "comparisons",
+      "heading": "Stroke Arrows vs Arrow Designer vs manual drawing",
+      "table": {
+        "headers": ["Feature", "Stroke Arrows v0.8", "Arrow Designer (Akkana)", "Manual drawing"],
+        "rows": [
+          ["Install required", "Yes (30 KB Python)", "Yes (single .py)", "No"],
+          ["Input guide", "Any path (2+ anchor points)", "Rectangular selection", "Freehand + Shift"],
+          ["Curved & spiral arrows", "Yes", "No (rectangle bounds)", "Manual"],
+          ["Double-headed & feather tails", "Yes (5 tail types)", "Arrowhead only", "Manual"],
+          ["Draws on new layer", "Optional checkbox", "Always new layer", "Manual"],
+          ["Best for", "Diagrams, curves & precise callouts", "Fast screenshot arrows", "Quick one-off arrow"]
+        ]
+      },
+      "links": [
+        { "label": "Akkana's Arrow Designer & script collection", "url": "/plugins/akkana/" },
+        { "label": "Ofnuts Python plug-in collection", "url": "/plugins/ofnuts/" },
+        { "label": "Scripting & automation category", "url": "/categories/script/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting Stroke Arrows & how to uninstall",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["Path error / nothing draws", "No path selected or only 1 point", "Press B, click start + end on ONE path (2+ points), select it in Paths dock"],
+          ["Missing from Filters menu", "Registered under Edit, not Filters", "Check Edit → Stroke arrows… or right-click a path in the Paths dock"],
+          ["Missing completely after restart", "Wrong folder depth or extra outer ZIP folder", "Place pl_stroke_arrows.py directly inside plug-ins/pl_stroke_arrows/"],
+          ["Linux / macOS won't load plugin", "Missing executable flag", "Run chmod +x pl_stroke_arrows.py inside plug-ins/pl_stroke_arrows/"],
+          ["Arrow points the wrong way", "End point is at opposite side", "Check Flip path direction — no need to redraw the path"],
+          ["Arrow blends into background", "Low color contrast or thin stroke", "Switch foreground color and bump Stroke width + Wing length"],
+          ["Only arrowhead drew (no shaft)", "Remove shaft checked", "Uncheck Remove shaft, draw head / tail"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "How to uninstall Stroke Arrows",
+          "ordered": [
+            "Close GIMP completely.",
+            "Delete the pl_stroke_arrows/ folder from your user plug-ins directory.",
+            "Restart GIMP."
+          ]
+        }
+      ],
+      "links": [
+        { "label": "How to fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Windows install guide", "url": "/install/windows/" },
+        { "label": "Linux install guide", "url": "/install/linux/" },
+        { "label": "macOS install guide", "url": "/install/mac/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "gimp-stroke-arrows-0.8.zip (30,468 bytes, SHA-256 verified)",
+    "requirements": "GIMP 3 with Python 3 support (included in standard installers). No NumPy or extra dependencies required.",
+    "downloadNote": "Copy ONLY the inner pl_stroke_arrows/ folder into your plug-ins directory — NOT the outer gimp-stroke-arrows-0.8/ folder.",
+    "prerequisite": {
+      "label": "Official Stroke Arrows v0.8 release (GitHub)",
+      "url": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8"
+    },
+    "steps": [
+      "Download and extract gimp-stroke-arrows-0.8.zip (~30 KB).",
+      "Open Edit → Preferences → Folders → Plug-ins in GIMP to confirm your writable user plug-ins directory.",
+      "Copy ONLY the inner pl_stroke_arrows/ folder (containing pl_stroke_arrows.py and locale/) directly into plug-ins/.",
+      "On Linux and macOS only, run: chmod +x pl_stroke_arrows.py",
+      "Restart GIMP, press B to draw ONE path with at least two anchor points, select it, and open Edit → Stroke arrows…."
+    ],
+    "sections": [
+      {
+        "heading": "Verified v0.8 folder structure",
+        "tree": "Correct:\nplug-ins/\n└── pl_stroke_arrows/\n    ├── pl_stroke_arrows.py   (46,860 B)\n    └── locale/\n        ├── pl_stroke_arrows.pot\n        └── fr/LC_MESSAGES/pl_stroke_arrows.{mo,po}\n\nIncorrect:\nplug-ins/gimp-stroke-arrows-0.8/pl_stroke_arrows/pl_stroke_arrows.py\nplug-ins/pl_stroke_arrows.py"
+      }
+    ],
+    "warning": "Before running Stroke Arrows, draw ONE path with at least TWO anchor points (press B). You do not need two separate paths.",
+    "check": "Draw a two-point path, select it in the Paths dock, and confirm Edit → Stroke arrows… (or right-click → Stroke arrows…) opens the dialog."
+  },
+  "faq": [
+    {
+      "group": "Installation & compatibility",
+      "items": [
+        { "q": "Does GIMP have a built-in arrow tool?", "a": "Not as a dedicated shape tool — GIMP provides drawing tools and Paths for manual arrows. Stroke Arrows v0.8 adds a full arrow-rendering dialog directly to GIMP 3." },
+        { "q": "Is Stroke Arrows free and open source?", "a": "Yes — GPL-3.0 licensed, ~30 KB Python 3 plugin with no internet or account required." },
+        { "q": "Which folder do I copy after extracting gimp-stroke-arrows-0.8.zip?", "a": "Copy ONLY the inner pl_stroke_arrows/ folder directly into your GIMP 3 plug-ins directory (plug-ins/pl_stroke_arrows/pl_stroke_arrows.py). On Linux/macOS run chmod +x pl_stroke_arrows.py." },
+        { "q": "Where is Stroke Arrows in GIMP's menu?", "a": "At the bottom of the Edit menu (Edit → Stroke arrows…) and by right-clicking a path in the Paths dock." },
+        { "q": "Does Stroke Arrows work on GIMP 2.10?", "a": "No — v0.8 targets GIMP 3 only." },
+        { "q": "Has GIMPPlugins.com verified the exact GIMP 3.2.8 patch badge yet?", "a": "We verified the v0.8 ZIP SHA-256 and captured real dialog and rendering screenshots in GIMP 3's dark UI. Exact GIMP patch version and OS confirmation are pending before adding the homepage badge." }
+      ]
+    },
+    {
+      "group": "Drawing arrows & customization",
+      "items": [
+        { "q": "How do I draw an arrow in GIMP 3?", "a": "Press B (Paths tool), click start and tip points on ONE path, select the path in the Paths dock, and run Edit → Stroke arrows…." },
+        { "q": "Do I need two separate paths or two anchor points?", "a": "You only need ONE path containing at least TWO anchor points (the last point becomes the arrow tip)." },
+        { "q": "How do I draw a curved arrow?", "a": "Drag the segment connecting your two anchor points with the Paths tool (B) to curve it, then run Edit → Stroke arrows…." },
+        { "q": "How do I draw a double-headed arrow?", "a": "Set Tail type to two-way arrow and Tail style to same as arrowhead in the dialog." },
+        { "q": "What does the Shape (-♦ | ▸+) setting do?", "a": "It adjusts the rear edge of the arrowhead: negative values create a diamond shape, 0 creates a flat end, and positive values create a harpoon-style notch." },
+        { "q": "Can I change the color, reverse direction, or draw on a new layer?", "a": "Yes — change GIMP's foreground color (even while the dialog is open), check Flip path direction to reverse ends, and check Create new layer to keep annotations separate." },
+        { "q": "Can I save and reuse arrow settings?", "a": "Yes — use Save Settings and Load Saved Settings inside the dialog." },
+        { "q": "What tail types are built into Stroke Arrows v0.8?", "a": "Five types confirmed in the README: none, bar, bullet, feather and two-way arrow." }
+      ]
+    },
+    {
+      "group": "Troubleshooting",
+      "items": [
+        { "q": "Why does Stroke Arrows show a path error?", "a": "Ensure a single path with at least two anchor points is selected in the Paths dock before launching the command." },
+        { "q": "Why isn't Stroke Arrows under Filters?", "a": "It registers under Edit → Stroke arrows… and the Paths dialog right-click menu, not Filters." },
+        { "q": "Why is the arrowhead tiny or invisible?", "a": "Increase Wing length and Stroke width for high-resolution images, and pick a contrasting foreground color." },
+        { "q": "How do I uninstall Stroke Arrows?", "a": "Close GIMP, delete plug-ins/pl_stroke_arrows/, and restart GIMP." }
+      ]
+    }
+  ]
 }

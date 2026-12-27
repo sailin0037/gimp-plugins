@@ -882,6 +882,35 @@ for (const p of plugins) {
       </tbody></table></div>
       <p class="install-note" id="ucWarn" hidden style="color:#b45309;font-weight:600;margin-top:10px"></p>
     </div></section>` : '';
+  const arrowPreviewSection = p.slug === 'stroke-arrows' ? `<section class="det-article" id="arrow-preview"><h2>Interactive Arrow Settings Preview</h2>
+    <p>Approximate browser preview of Stroke Arrows v0.8 settings (runs client-side; final pixel rendering happens inside GIMP). Pick a preset or tune sliders, then copy your settings into <strong>Edit → Stroke arrows</strong>.</p>
+    <div class="finder-card" id="arrowPreview">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+        <button type="button" class="btn btn-secondary btn-sm" data-ap-preset="screenshot">1080p Screenshot</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-ap-preset="thumb">YouTube Thumbnail</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-ap-preset="diagram">Technical Diagram</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-ap-preset="twoway">Measurement (Two-Way)</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="apReset">Reset</button>
+      </div>
+      <div id="apStage" style="border-radius:10px;border:1px solid var(--border);margin-bottom:14px;overflow:hidden;background:#f8fafc">
+        <svg id="apSvg" viewBox="0 0 600 180" width="100%" height="180" role="img" aria-label="Interactive arrow preview" style="display:block"></svg>
+      </div>
+      <div class="finder-controls">
+        <label>Color<input id="apColor" type="color" value="#e53935" style="height:36px;padding:2px"></label>
+        <label>Arrowhead<select id="apHead"><option value="filled" selected>Filled</option><option value="empty">Empty</option><option value="simple">Simple</option></select></label>
+        <label>Tail type<select id="apTail"><option value="none" selected>None</option><option value="two-way">Two-way arrow</option><option value="bar">Bar</option></select></label>
+        <label>Path<select id="apPath"><option value="straight" selected>Straight</option><option value="curved">Curved</option></select></label>
+        <label>Background<select id="apBg"><option value="light" selected>Light</option><option value="dark">Dark</option><option value="grid">Transparent</option></select></label>
+        <label>Stroke (px)<input id="apWidth" type="number" min="1" max="50" value="5"></label>
+        <label>Wing (px)<input id="apWing" type="number" min="5" max="150" value="30"></label>
+        <label>Tip angle (°)<input id="apAngle" type="number" min="10" max="120" value="35"></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px"><input id="apFlip" type="checkbox"> Flip path direction</label>
+        <button type="button" class="btn btn-primary btn-sm" id="apCopy">Copy Settings</button>
+        <span id="apCopied" style="font-size:13px;color:var(--muted)" aria-live="polite"></span>
+      </div>
+    </div></section>` : '';
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.pageH1 || p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(gimpVersionLabel(v))}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by us · ${esc(p.verified.os)}</span>` : ''}${p.verifiedIssue ? `<span class="chip warn">&#9888; GIMP ${esc(p.verifiedIssue.gimp)} · Tested by us · Compatibility issues</span>` : ''}</div></div><div class="det-actions" id="downloads">${communityButtonsHTML}${upstreamButtonsHTML}${p.builtIn ? `<a class="btn btn-primary btn-lg" href="#how-to-use">How to Use ${esc(p.name)}</a><a class="btn btn-secondary" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('external')}Official GIMP documentation</a>` : `<a class="btn ${downloads.length || communityDownloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : (p.dlLabel || 'Get extension')}`}</a>`}${communityTrustHTML}<span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
@@ -890,6 +919,7 @@ for (const p of plugins) {
     ${installationHTML(p, record?.install)}
     ${ddsCalcSection}
     ${upscaleCalcSection}
+    ${arrowPreviewSection}
     ${articlesHTML(record)}
     ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${faqHTML(record)}${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}

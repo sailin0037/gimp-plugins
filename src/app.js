@@ -628,6 +628,92 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     updateUc();
   }
 
+  const arrowPreview = $('#arrowPreview');
+  if (arrowPreview) {
+    const svg = $('#apSvg');
+    const stage = $('#apStage');
+    const colorEl = $('#apColor');
+    const headEl = $('#apHead');
+    const tailEl = $('#apTail');
+    const pathEl = $('#apPath');
+    const bgEl = $('#apBg');
+    const widthEl = $('#apWidth');
+    const wingEl = $('#apWing');
+    const angleEl = $('#apAngle');
+    const flipEl = $('#apFlip');
+    const copiedEl = $('#apCopied');
+    const PRESETS = {
+      screenshot: { color: '#e53935', head: 'filled', tail: 'none', path: 'straight', width: 5, wing: 30, angle: 35, flip: false },
+      thumb: { color: '#ffeb3b', head: 'filled', tail: 'none', path: 'curved', width: 12, wing: 60, angle: 45, flip: false },
+      diagram: { color: '#1565c0', head: 'empty', tail: 'none', path: 'straight', width: 3, wing: 20, angle: 30, flip: false },
+      twoway: { color: '#00e5ff', head: 'filled', tail: 'two-way', path: 'straight', width: 4, wing: 40, angle: 35, flip: false }
+    };
+    const mkHead = (tx, ty, ang, wing, halfRad, style, color, sw) => {
+      const x1 = tx - wing * Math.cos(ang - halfRad);
+      const y1 = ty - wing * Math.sin(ang - halfRad);
+      const x2 = tx - wing * Math.cos(ang + halfRad);
+      const y2 = ty - wing * Math.sin(ang + halfRad);
+      if (style === 'simple') {
+        return `<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      const fill = style === 'filled' ? color : 'none';
+      return `<polygon points="${tx.toFixed(1)},${ty.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="${fill}" stroke="${color}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    };
+    const renderArrow = () => {
+      const color = colorEl.value || '#e53935';
+      const head = headEl.value;
+      const tail = tailEl.value;
+      const curved = pathEl.value === 'curved';
+      const bg = bgEl.value;
+      const sw = Math.max(1, Math.min(50, parseFloat(widthEl.value) || 5));
+      const wing = Math.max(5, Math.min(150, parseFloat(wingEl.value) || 30));
+      const tipDeg = Math.max(10, Math.min(120, parseFloat(angleEl.value) || 35));
+      const flip = flipEl.checked;
+      stage.style.background = bg === 'dark' ? '#0f172a' : bg === 'grid'
+        ? 'repeating-conic-gradient(#cbd5e1 0% 25%, #f8fafc 0% 50%) 50% / 16px 16px'
+        : '#f8fafc';
+      const halfRad = (tipDeg / 2) * (Math.PI / 180);
+      let sx = 90, sy = 90, ex = 510, ey = 90, c1x = 240, c1y = 20, c2x = 360, c2y = 160;
+      if (flip) { [sx, ex] = [ex, sx]; [c1x, c2x] = [c2x, c1x]; [c1y, c2y] = [c2y, c1y]; }
+      const endAng = curved ? Math.atan2(ey - c2y, ex - c2x) : Math.atan2(ey - sy, ex - sx);
+      const startAng = curved ? Math.atan2(sy - c1y, sx - c1x) : Math.atan2(sy - ey, sx - ex);
+      const baseLen = head === 'simple' ? 0 : wing * Math.cos(halfRad);
+      const lsx = tail === 'two-way' ? sx - baseLen * Math.cos(startAng) : sx;
+      const lsy = tail === 'two-way' ? sy - baseLen * Math.sin(startAng) : sy;
+      const lex = ex - baseLen * Math.cos(endAng);
+      const ley = ey - baseLen * Math.sin(endAng);
+      const d = curved ? `M ${lsx.toFixed(1)} ${lsy.toFixed(1)} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${lex.toFixed(1)} ${ley.toFixed(1)}` : `M ${lsx.toFixed(1)} ${lsy.toFixed(1)} L ${lex.toFixed(1)} ${ley.toFixed(1)}`;
+      let tailSvg = '';
+      if (tail === 'two-way') {
+        tailSvg = mkHead(sx, sy, startAng, wing, halfRad, head, color, sw);
+      } else if (tail === 'bar') {
+        const perp = startAng + Math.PI / 2;
+        const bl = Math.max(10, wing * 0.45);
+        tailSvg = `<line x1="${(sx + bl * Math.cos(perp)).toFixed(1)}" y1="${(sy + bl * Math.sin(perp)).toFixed(1)}" x2="${(sx - bl * Math.cos(perp)).toFixed(1)}" y2="${(sy - bl * Math.sin(perp)).toFixed(1)}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      }
+      svg.innerHTML = `<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"/>${tailSvg}${mkHead(ex, ey, endAng, wing, halfRad, head, color, sw)}`;
+    };
+    const applyPreset = (key) => {
+      const p = PRESETS[key];
+      if (!p) return;
+      colorEl.value = p.color; headEl.value = p.head; tailEl.value = p.tail; pathEl.value = p.path;
+      widthEl.value = p.width; wingEl.value = p.wing; angleEl.value = p.angle; flipEl.checked = p.flip;
+      if (key === 'twoway') bgEl.value = 'dark';
+      renderArrow();
+    };
+    [colorEl, headEl, tailEl, pathEl, bgEl, widthEl, wingEl, angleEl, flipEl].forEach(el => {
+      el.addEventListener('input', renderArrow);
+      el.addEventListener('change', renderArrow);
+    });
+    $$('[data-ap-preset]', arrowPreview).forEach(btn => btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-ap-preset'))));
+    $('#apReset').addEventListener('click', () => { bgEl.value = 'light'; applyPreset('screenshot'); });
+    $('#apCopy').addEventListener('click', () => {
+      const txt = `Stroke Arrows v0.8 settings: Color=${colorEl.value}, Arrowhead=${headEl.value}, Wing=${wingEl.value}px, TipAngle=${angleEl.value}°, Stroke=${widthEl.value}px, Tail=${tailEl.value}, Flip=${flipEl.checked}`;
+      navigator.clipboard?.writeText(txt).then(() => { copiedEl.textContent = 'Copied!'; setTimeout(() => { copiedEl.textContent = ''; }, 2000); });
+    });
+    renderArrow();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

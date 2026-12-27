@@ -2423,7 +2423,7 @@
     "confirmedVersions": [
       "3.0"
     ],
-    "status3": "GIMP 3.0 documented. Check your installed version.",
+    "status3": "GIMP 3.0 documented upstream (v0.8 tested — exact GIMP version & OS pending)",
     "status210": "Requires GIMP 3",
     "os": [
       "Win",
@@ -2433,7 +2433,7 @@
     "legacy": false,
     "featured": 36,
     "upd": "2025-12-07",
-    "updated": "2026-12-21",
+    "updated": "2026-12-27",
     "lic": "GPL-3.0",
     "pythonFolder": "pl_stroke_arrows",
     "screenshot": {
@@ -2443,29 +2443,30 @@
     },
     "url": "https://github.com/Scallact/gimp-stroke-arrows",
     "dlUrl": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8",
-    "dlLabel": "Upstream release",
+    "dlLabel": "Official v0.8 release",
     "tags": [
       "paths",
       "arrows",
-      "annotation"
+      "annotation",
+      "curved-arrow",
+      "double-arrow"
     ],
-    "desc": "Turn one or more GIMP paths into arrows with configurable arrowheads, tails and stroke widths.",
-    "about": "Use Stroke Arrows to label a screenshot, point out a feature in a diagram, or mark directions along curved paths. The plug-in shortens the shaft so the tip lands near the final path point. It can draw the result on a new layer to keep annotations separate from the image.",
+    "desc": "Download the free Stroke Arrows plugin for GIMP 3. Learn how to draw straight, curved and double-headed arrows, customize arrowheads and fix path errors.",
+    "about": "Stroke Arrows v0.8 by Scallact is a free, GPL-3.0 Python plugin that turns GIMP 3 paths into crisp straight, curved or double-headed arrows. Customize arrowhead style (filled, empty, simple), Shape (harpoon/flat/diamond), wing length, tip angle, stroke width and tail style (bar, bullet, feather, two-way arrow), with optional output onto a separate layer. Quick answer: press B, place at least two anchor points on ONE path, select it in the Paths dialog, and run Edit → Stroke arrows.",
     "feat": [
-      "Filled, outlined and simple arrowheads",
-      "Bar, bullet, feather and double-ended styles",
-      "Adjustable stroke width, colour and direction",
-      "Optional output on a new layer"
+      "Filled, empty (hollow) and simple arrowheads with Shape control (harpoon, flat, diamond)",
+      "Tail options: none, bar, bullet, feather and two-way (double-headed) arrow",
+      "Works on straight, curved and spiral paths with optional new-layer output & saved settings"
     ],
-    "note": "Extract the v0.8 ZIP and copy the inner pl_stroke_arrows folder into the user plug-ins directory shown in Preferences → Folders → Plug-ins. Keep pl_stroke_arrows.py directly inside that folder. On Linux and macOS, mark the Python file executable before restarting. In GIMP, draw a path with at least two points, select it in the Paths dock, and choose Edit → Stroke arrows or right-click the path and choose Stroke arrows.",
+    "note": "Extract v0.8 ZIP (30,468 B, SHA-256 matched upstream) and copy ONLY the inner pl_stroke_arrows/ folder (containing pl_stroke_arrows.py and locale/) into your GIMP 3 plug-ins folder. On Linux/macOS run chmod +x pl_stroke_arrows.py. Restart GIMP, press B to draw ONE path with at least TWO anchor points, select it in Paths, and run Edit → Stroke arrows (or right-click the path → Stroke arrows).",
     "related": [
-      "ofnuts",
       "akkana",
-      "fx-foundry"
+      "ofnuts",
+      "gegl-effects"
     ],
     "sources": [
       {
-        "label": "Scallact’s usage, install instructions and examples",
+        "label": "Scallact's usage, install instructions and examples",
         "url": "https://github.com/Scallact/gimp-stroke-arrows#readme",
         "versions": [
           "3.x"
@@ -2474,14 +2475,23 @@
       {
         "label": "Version 0.8 release for GIMP 3",
         "url": "https://github.com/Scallact/gimp-stroke-arrows/releases/tag/v0.8"
+      },
+      {
+        "label": "Report an issue (GitHub Issues)",
+        "url": "https://github.com/Scallact/gimp-stroke-arrows/issues"
       }
     ],
     "releaseAssets": [
       {
-        "label": "Download v0.8 ZIP",
+        "label": "Download Stroke Arrows v0.8 ZIP (30 KB)",
         "url": "https://github.com/Scallact/gimp-stroke-arrows/archive/refs/tags/v0.8.zip"
       }
-    ]
+    ],
+    "pageTitle": "How to Draw Arrows in GIMP 3 – Stroke Arrows Plugin Download",
+    "pageH1": "Stroke Arrows – How to Draw Arrows in GIMP 3",
+    "cardDescription": "Draw straight, curved and double-headed arrows from GIMP 3 paths with custom arrowheads, tails, live preview and saved settings.",
+    "cardActionLabel": "View Guide & Download",
+    "cardActionHref": "/plugins/stroke-arrows/"
   },
   {
     "id": "gimp-fix-ca",
