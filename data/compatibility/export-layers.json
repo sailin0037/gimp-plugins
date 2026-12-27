@@ -1,0 +1,399 @@
+{
+  "slug": "export-layers",
+  "toc": [
+    { "id": "downloads", "label": "Download selector (GIMP 3 vs 2.10)" },
+    { "id": "quick-info", "label": "Quick information" },
+    { "id": "export-gimp-3", "label": "How to export all layers in GIMP 3" },
+    { "id": "transparent-png", "label": "Export layers as transparent PNG" },
+    { "id": "formats", "label": "Supported image formats" },
+    { "id": "selection", "label": "Visible layers, groups & selection" },
+    { "id": "naming", "label": "Customize exported filenames" },
+    { "id": "sprites", "label": "Game sprites & animation frames" },
+    { "id": "installHelper", "label": "Install Export Layers in GIMP 2.10" },
+    { "id": "manual", "label": "Export layers without a plugin" },
+    { "id": "vs-batcher", "label": "Export Layers vs Batcher" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "4.1",
+      "gimp": "2.8 / 2.10",
+      "os": "Windows, Linux, macOS",
+      "result": "Original Export Layers plugin is discontinued. Developer recommends Batcher for GIMP 3 (Batcher 1.2.10 is manually verified by us on GIMP 3.2.8 for Windows; individual layer-export workflow verification is pending).",
+      "source": "https://github.com/kamilburda/gimp-export-layers"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Which Export Layers plugin should I download?",
+      "paragraphs": [
+        "Choose the plugin matching your installed GIMP version (Help → About GIMP). The original Export Layers 4.1 plugin is discontinued and only works on GIMP 2.8 / 2.10 with Python 2.7 support. For GIMP 3 and GIMP 3.2.8, Kamil Burda recommends Batcher (install Batcher 1.2.2 or newer for GIMP 3.2)."
+      ],
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "Export Layers"],
+          ["Developer", "Kamil Burda"],
+          ["Legacy version", "4.1 (discontinued)"],
+          ["Supported GIMP versions", "2.8 and 2.10 (Python 2.7.x required)"],
+          ["GIMP 3 replacement", "Batcher (recommended by developer)"],
+          ["Menu location", "File → Export Layers"],
+          ["Supported formats", "Formats available through GIMP"],
+          ["Transparency support", "Yes (PNG, WebP, TIFF, AVIF, XCF)"],
+          ["Batch exporting & custom names", "Yes"],
+          ["Processing", "Local"],
+          ["Price / License", "Free · BSD-3-Clause"]
+        ]
+      },
+      "links": [
+        { "label": "Download Batcher for GIMP 3", "url": "/plugins/batcher/" },
+        { "label": "Export Layers GitHub repository", "url": "https://github.com/kamilburda/gimp-export-layers" },
+        { "label": "Export Layers documentation", "url": "https://kamilburda.github.io/gimp-export-layers/sections/" },
+        { "label": "Batcher user guide", "url": "https://kamilburda.github.io/batcher/docs/usage/" }
+      ]
+    },
+    {
+      "id": "export-gimp-3",
+      "heading": "How to export all layers as separate images in GIMP 3",
+      "paragraphs": [
+        "To export all layers as separate images in GIMP 3, install Batcher, open your multilayer project and select File → Export Layers. Pick a destination folder, enter your preferred extension and click Export."
+      ],
+      "ordered": [
+        "Install Batcher: download the compatible ZIP archive, extract the batcher folder into your GIMP plug-ins directory and restart GIMP (Batcher 1.2.2+ required for GIMP 3.2).",
+        "Open your multilayer XCF project (File → Open).",
+        "Give each layer a descriptive, unique name in the Layers panel (for example: background, logo, navigation, button, shadow).",
+        "Go to File → Export Layers to open the Batcher export dialog.",
+        "Select an empty destination folder so originals stay safe and files are easy to check.",
+        "Enter the output file extension: png (transparent graphics), jpg (photos) or webp (web).",
+        "Review generated filenames and active filtering conditions so every desired layer is included.",
+        "Click Export, then verify file count, dimensions, filenames and transparency in the output folder."
+      ],
+      "table": {
+        "headers": ["Original layer name (website-design.xcf)", "Expected exported file"],
+        "rows": [
+          ["background", "background.png"],
+          ["logo", "logo.png"],
+          ["navigation", "navigation.png"],
+          ["button", "button.png"],
+          ["shadow", "shadow.png"]
+        ]
+      },
+      "links": [
+        { "label": "Complete Batcher installation instructions", "url": "/plugins/batcher/" },
+        { "label": "Batch resize images guide", "url": "/guides/batch-resize-images/" }
+      ]
+    },
+    {
+      "id": "transparent-png",
+      "heading": "How to export GIMP layers as transparent PNG files",
+      "ordered": [
+        "Open your multilayer project in GIMP and select the layer to check.",
+        "Go to Layer → Transparency → Add Alpha Channel if the layer lacks one.",
+        "Remove any unwanted opaque background pixels (a checkerboard indicates transparency).",
+        "Open File → Export Layers and set the output extension to png.",
+        "Choose a separate destination folder, verify included layers and click Export.",
+        "Reopen an exported PNG inside GIMP to confirm transparency is preserved."
+      ],
+      "callout": "Why do exported PNG layers have a white background? Check for opaque white pixels, missing alpha channel, an included background layer, or a viewer displaying transparency on white. Adding an alpha channel alone does not delete existing white pixels.",
+      "links": [
+        { "label": "How to remove backgrounds in GIMP", "url": "/remove-background/" }
+      ]
+    },
+    {
+      "id": "formats",
+      "heading": "Which file format should you use when exporting layers?",
+      "paragraphs": [
+        "Available export formats depend on your GIMP version and installed format plugins. Always keep your original multilayer XCF project for future editing."
+      ],
+      "table": {
+        "headers": ["Format", "Extension", "Transparency", "Best for"],
+        "rows": [
+          ["PNG", ".png", "Yes", "Icons, logos and sprites"],
+          ["JPEG", ".jpg", "No", "Photographs"],
+          ["WebP", ".webp", "Yes", "Website graphics"],
+          ["TIFF", ".tiff", "Supported", "High-quality image workflows"],
+          ["GIF", ".gif", "Limited", "Indexed graphics"],
+          ["AVIF", ".avif", "Supported", "Compressed web images"],
+          ["BMP", ".bmp", "Limited", "Legacy software compatibility"],
+          ["XCF", ".xcf", "Yes", "Editable GIMP projects"]
+        ]
+      }
+    },
+    {
+      "id": "selection",
+      "heading": "How to export visible layers, layer groups & selected layers",
+      "subsections": [
+        {
+          "id": "visible-layers",
+          "heading": "How to export only visible layers",
+          "ordered": [
+            "Toggle eye icons in the Layers panel so only the layers you want are visible.",
+            "Open File → Export Layers and locate the conditions / constraints section.",
+            "Enable a visibility-based condition (check parent group visibility for nested groups).",
+            "Confirm the preview list, select your output folder and extension, and click Export."
+          ],
+          "links": [
+            { "label": "Customizing export conditions (upstream docs)", "url": "https://kamilburda.github.io/gimp-export-layers/sections/Customizing-Export.html" }
+          ]
+        },
+        {
+          "id": "layer-groups",
+          "heading": "How to export layer groups & repeat previous exports",
+          "paragraphs": [
+            "Test layer group exporting on a small sample containing two groups and a few child layers first, since group handling varies by version and settings."
+          ],
+          "table": {
+            "headers": ["GIMP version", "Repeat previous export command"],
+            "rows": [
+              ["GIMP 3 (Batcher)", "File → Export Layers (Quick)"],
+              ["GIMP 2.10 (Export Layers)", "File → Export Layers (repeat)"]
+            ]
+          },
+          "links": [
+            { "label": "Export Layers usage docs", "url": "https://kamilburda.github.io/gimp-export-layers/sections/Usage.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naming",
+      "heading": "How to export GIMP layers using their layer names",
+      "paragraphs": [
+        "Rename layers descriptively before exporting, then configure the filename pattern to use the layer name. Use leading zeroes for numbered sequences, consistent capitalization, unique names and avoid characters disallowed by your OS."
+      ],
+      "table": {
+        "headers": ["Layer name", "Output filename"],
+        "rows": [
+          ["player-idle-01", "player-idle-01.png"],
+          ["player-idle-02", "player-idle-02.png"],
+          ["player-run-01", "player-run-01.png"],
+          ["player-run-02", "player-run-02.png"],
+          ["player-jump-01", "player-jump-01.png"]
+        ]
+      }
+    },
+    {
+      "id": "sprites",
+      "heading": "How to export game sprites & animation frames from GIMP",
+      "ordered": [
+        "Create a project at your required sprite canvas dimensions and place each frame on its own layer.",
+        "Name layers sequentially (walk-001, walk-002, etc.) and keep the character aligned across frames.",
+        "Open File → Export Layers, pick PNG and preserve canvas dimensions.",
+        "Export into your game asset directory and verify dimensions and alignment before importing."
+      ],
+      "table": {
+        "headers": ["Layer", "Exported image"],
+        "rows": [
+          ["Walk frame 1", "walk-001.png"],
+          ["Walk frame 2", "walk-002.png"],
+          ["Walk frame 3", "walk-003.png"],
+          ["Walk frame 4", "walk-004.png"],
+          ["Walk frame 5", "walk-005.png"],
+          ["Walk frame 6", "walk-006.png"]
+        ]
+      },
+      "callout": "Why are exported animation frames different sizes? Individual layer bounds can differ from the canvas. Expand layer boundaries to image size before exporting and avoid trimming transparent padding needed for sprite alignment.",
+      "links": [
+        { "label": "Pixel Art Scalers", "url": "/plugins/pixel-art-scalers/" },
+        { "label": "GIMP animation plugins", "url": "/categories/anim/" },
+        { "label": "Tilemap GB", "url": "/plugins/tilemap-gb/" }
+      ]
+    },
+    {
+      "id": "manual",
+      "heading": "How to export layers in GIMP without a plugin",
+      "paragraphs": [
+        "For projects with just a few layers, GIMP's built-in visibility toggles and File → Export As work without installing anything."
+      ],
+      "ordered": [
+        "Open your multilayer image and save an XCF backup.",
+        "Hide all layers except the one to export, then select File → Export As.",
+        "Enter filename and extension, choose your output folder and click Export.",
+        "Hide that layer, reveal the next one and repeat."
+      ],
+      "table": {
+        "headers": ["Feature", "Manual export", "Export Layers / Batcher"],
+        "rows": [
+          ["Separate installation", "No", "Yes"],
+          ["Export multiple layers automatically", "No", "Yes"],
+          ["Automatic filenames", "Manual entry", "Supported"],
+          ["Conditional filtering", "Manual selection", "Supported"],
+          ["Reusable configuration", "Limited", "Yes"],
+          ["Best for large projects", "Time-consuming", "Recommended"]
+        ]
+      }
+    },
+    {
+      "id": "vs-batcher",
+      "heading": "Export Layers vs Batcher (GIMP 2.10 vs GIMP 3)",
+      "table": {
+        "headers": ["Feature", "Export Layers 4.1", "Batcher 1.2.10"],
+        "rows": [
+          ["Developer", "Kamil Burda", "Kamil Burda"],
+          ["GIMP 3.2.8", "Incompatible", "Plugin verified by us"],
+          ["GIMP 3.0", "Incompatible", "Supported"],
+          ["GIMP 2.10", "Supported", "Incompatible"],
+          ["GIMP 2.8", "Supported", "Incompatible"],
+          ["Export individual layers", "Yes", "Yes"],
+          ["Batch image conversion", "Limited scope", "Yes"],
+          ["Batch layer editing", "Yes", "Yes"],
+          ["Development status", "Discontinued", "Maintained"],
+          ["Price / License", "Free (BSD-3-Clause)", "Free (BSD-3-Clause)"]
+        ]
+      },
+      "links": [
+        { "label": "Download Batcher for GIMP 3", "url": "/plugins/batcher/" },
+        { "label": "GIMP 3 vs GIMP 2.10 guide", "url": "/guides/gimp-3-vs-2-10/" },
+        { "label": "Export plugins category", "url": "/categories/export/" },
+        { "label": "Batch plugins category", "url": "/categories/batch/" },
+        { "label": "Compatibility tracker", "url": "/compatibility/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Export Layers not working in GIMP?",
+      "table": {
+        "headers": ["Problem", "Possible cause", "Solution"],
+        "rows": [
+          ["Missing in GIMP 3", "Legacy plugin installed", "Install Batcher instead"],
+          ["Missing in GIMP 2.10", "Python-Fu unavailable", "Verify Python 2.7 support"],
+          ["Fails to start", "Supporting folder missing", "Extract export_layers.py AND export_layers/"],
+          ["Only one image exports", "Standard Export As used", "Open File → Export Layers"],
+          ["Some layers missing", "Active filtering conditions", "Review conditions / constraints"],
+          ["Transparent areas turn white", "JPEG or opaque background", "Use PNG and check alpha channel"],
+          ["Different output dimensions", "Different layer boundaries", "Match layer size to canvas"],
+          ["Animation frames shift", "Inconsistent padding", "Keep consistent canvas bounds"],
+          ["Duplicate filenames", "Identical layer names", "Rename layers or update pattern"],
+          ["Existing files overwritten", "Overwrite setting", "Use a separate empty folder"],
+          ["Export is slow", "Many or large layers", "Test on a smaller layer set"],
+          ["Empty files exported", "Empty transparent layers", "Exclude unused layers"],
+          ["Unexpected group output", "Group handling setting", "Check group configuration"],
+          ["Settings repeat immediately", "Quick / repeat command used", "Open the full Export Layers dialog"]
+        ]
+      },
+      "links": [
+        { "label": "Find your GIMP plugins folder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "Legacy GIMP 2.10 / 2.8 ZIP (export_layers-4.1.zip)",
+    "requirements": "Export Layers 4.1 requires GIMP 2.8 or GIMP 2.10 with Python 2.7 (Python-Fu) support. If you use GIMP 3, install Batcher instead.",
+    "steps": [
+      "Download export_layers-4.1.zip from the official GitHub release and extract the archive.",
+      "Open GIMP 2.10 and go to Edit → Preferences → Folders → Plug-Ins to confirm your active user plug-ins folder, then close GIMP.",
+      "Copy both export_layers.py AND the supporting export_layers/ folder directly into your GIMP 2.10 plug-ins folder.",
+      "On Linux and macOS, ensure export_layers.py is executable (chmod +x). Restart GIMP."
+    ],
+    "warning": "Development of Export Layers 4.1 has ended. It requires Python 2.7 integration inside GIMP 2 and does NOT work in GIMP 3. For GIMP 3 / 3.2.8, use Batcher.",
+    "sections": [
+      {
+        "heading": "Legacy GIMP 2.10 folder structure",
+        "tree": "plug-ins/\n  ├── export_layers.py\n  └── export_layers/\n        └── Supporting plugin files"
+      }
+    ],
+    "check": "Open a multilayer image in GIMP 2.10 and check File → Export Layers."
+  },
+  "tested": [],
+  "faq": [
+    {
+      "group": "Installation and Compatibility",
+      "items": [
+        {
+          "q": "Does Export Layers work with GIMP 3.2.8?",
+          "a": "No. The original Export Layers 4.1 plugin is incompatible with GIMP 3.2.8. Its developer recommends Batcher for GIMP 3."
+        },
+        {
+          "q": "Is Export Layers still maintained?",
+          "a": "No. Development has ended and Kamil Burda recommends Batcher for GIMP 3 users."
+        },
+        {
+          "q": "Where can I download Export Layers for GIMP?",
+          "a": "Download Export Layers 4.1 from the official GitHub release for GIMP 2.8 / 2.10. GIMP 3 users should download Batcher."
+        },
+        {
+          "q": "Is Export Layers free and who developed it?",
+          "a": "Yes — free and open source under BSD-3-Clause, developed by Kamil Burda (who also develops Batcher)."
+        },
+        {
+          "q": "Does Export Layers require Python?",
+          "a": "Legacy Export Layers 4.1 requires Python 2.7 integration inside GIMP 2.8 / 2.10. Batcher uses GIMP 3's Python plug-in support."
+        },
+        {
+          "q": "Where is Export Layers located in GIMP?",
+          "a": "Open a multilayer image and go to File → Export Layers."
+        },
+        {
+          "q": "Why is Export Layers missing after installation?",
+          "a": "Common causes include using the legacy plugin in GIMP 3, missing Python-Fu support, missing the export_layers/ supporting folder, wrong directory, or missing executable permissions on Unix."
+        }
+      ]
+    },
+    {
+      "group": "Exporting Layers",
+      "items": [
+        {
+          "q": "Can GIMP export all layers at once?",
+          "a": "Yes. Use Batcher on GIMP 3 or Export Layers 4.1 on GIMP 2.10, open File → Export Layers, pick a folder and click Export."
+        },
+        {
+          "q": "How do I export each GIMP layer as a separate PNG, JPG or WebP?",
+          "a": "Open File → Export Layers, enter png, jpg or webp as the output extension, choose a separate destination folder and click Export."
+        },
+        {
+          "q": "Can I export only visible layers?",
+          "a": "Yes. Enable visibility-based filtering inside the conditions/constraints section of Export Layers."
+        },
+        {
+          "q": "Can I export layers using their original names?",
+          "a": "Yes. Configure the filename pattern to use layer names and verify the preview before exporting."
+        },
+        {
+          "q": "Can I export layer groups separately?",
+          "a": "Yes, though exact group-handling options depend on the plugin version and configuration — test on a small sample first."
+        },
+        {
+          "q": "Can I export hundreds of layers automatically?",
+          "a": "Yes. Speed depends on image size, layer count, format and available system memory."
+        },
+        {
+          "q": "Will exporting layers delete my original XCF project?",
+          "a": "No — it creates separate output files. Keep an XCF backup and export into a separate destination folder."
+        },
+        {
+          "q": "Can I export Photoshop PSD layers using GIMP?",
+          "a": "Yes, provided GIMP imports the PSD as a multilayer image. Some Photoshop-specific features may render differently."
+        },
+        {
+          "q": "Can I export layers from multiple XCF files?",
+          "a": "The standard Export Layers command processes the active multilayer image. Multi-file workflows may require additional scripting or Batch Convert."
+        }
+      ]
+    },
+    {
+      "group": "Transparency, Sprites and Dimensions",
+      "items": [
+        {
+          "q": "How do I preserve transparency when exporting layers?",
+          "a": "Export to PNG or WebP (JPEG drops transparency), ensure an alpha channel exists, and remove opaque background pixels."
+        },
+        {
+          "q": "Why are my exported layers cropped?",
+          "a": "Individual layer bounds may be smaller than the image canvas, or cropping may be enabled. Check both before exporting."
+        },
+        {
+          "q": "How do I export every layer at the same size?",
+          "a": "Match layer boundaries to the image canvas before exporting, which keeps game sprites and animation frames properly aligned."
+        },
+        {
+          "q": "Can I export animation frames and game sprites as PNGs?",
+          "a": "Yes. Place each frame on its own layer, use sequential names like walk-001, preserve canvas dimensions and export as PNG."
+        }
+      ]
+    }
+  ]
+}

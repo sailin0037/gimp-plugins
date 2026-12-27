@@ -681,8 +681,8 @@
       "layers",
       "sprites"
     ],
-    "desc": "Export layers as separate image files in GIMP 2.10 or 2.8. The maintainer recommends Batcher for GIMP 3.",
-    "about": "Export Layers writes a separate image for each selected layer. Use naming rules to turn a layered XCF into a set of icons or game sprites without exporting each one by hand.",
+    "desc": "Export all GIMP layers as separate PNG, JPG or WebP files. Download Export Layers for GIMP 2.10 or use Batcher for GIMP 3 with step-by-step instructions.",
+    "about": "Export Layers is a free, open-source GIMP plugin that saves individual layers from a multilayer image as separate image files — useful for transparent PNG graphics, icons, animation frames, game sprites and web assets. Kamil Burda developed the original Export Layers plugin for GIMP 2.8 and GIMP 2.10; development has ended, and the developer recommends Batcher for GIMP 3 users.",
     "feat": [
       "Export layers as separate files",
       "Apply procedures and constraints to layer selection"
@@ -696,6 +696,22 @@
           "2.10",
           "2.8"
         ]
+      },
+      {
+        "label": "Export Layers documentation",
+        "url": "https://kamilburda.github.io/gimp-export-layers/sections/"
+      },
+      {
+        "label": "Batcher developer website (GIMP 3 successor)",
+        "url": "https://kamilburda.github.io/batcher/"
+      },
+      {
+        "label": "Batcher installation guide",
+        "url": "https://kamilburda.github.io/batcher/docs/installation/"
+      },
+      {
+        "label": "Batcher user guide",
+        "url": "https://kamilburda.github.io/batcher/docs/usage/"
       }
     ],
     "related": [
@@ -711,7 +727,11 @@
         "url": "https://github.com/kamilburda/gimp-export-layers/releases/download/4.1/export_layers-4.1.zip"
       }
     ],
-    "cardActionLabel": "Download for GIMP 2.10"
+    "cardActionLabel": "Download for GIMP 2.10",
+    "pageTitle": "Export Layers in GIMP 3 & 2.10 – Save Layers as PNG Files",
+    "pageH1": "Export Layers in GIMP – Save Each Layer as a Separate Image",
+    "updated": "2026-12-27",
+    "cardDescription": "Export individual GIMP layers as separate image files. Use Batcher for GIMP 3 or Export Layers for GIMP 2.10."
   },
   {
     "id": "lensfun",
