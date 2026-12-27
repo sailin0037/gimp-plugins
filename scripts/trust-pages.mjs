@@ -90,7 +90,7 @@ export function howWeTestHTML(testedRows) {
     <td><a class="link" href="${pluginHref(p)}#compatibility-evidence">${esc(status)} &rarr;</a></td>
   </tr>`).join('');
   return `<div class="docs">
-    <p class="lead">GIMPPlugins.com claims independent compatibility testing on selected listings. This page explains exactly what we test, how badges are assigned, what we have not tested yet, and how we handle broken plugins and corrections.</p>
+    <p class="lead">We independently test selected GIMP plugins to verify installation, compatibility and functionality. This page documents our testing environment, verification process, compatibility badges, known limitations and correction policy.</p>
     <section class="det-article"><h2>Our testing environment</h2>
       <p>Manual hands-on testing is currently conducted by <strong>sailin0037</strong> on <strong>GIMP 3.2.8 for Windows</strong>. We have not yet completed systematic manual testing across Linux or macOS — listings for those platforms clearly show whether support is developer-documented, community-reported, or unverified.</p>
     </section>
@@ -187,7 +187,7 @@ export function pluginFolderHTML() {
   const dataJson = JSON.stringify(matrix).replaceAll('<', '\\u003C');
   const faqs = pluginFolderFaqs();
   return `<div class="docs">
-    <p class="lead">Select your operating system, GIMP version and extension type to get the exact installation directory — with one-click copy. Works for Python plugins, binary plugins, GEGL filters, Script-Fu scripts, brushes and profile patches like PhotoGIMP.</p>
+    <p class="lead">Select your operating system, GIMP version and extension type to find the default installation folder. Copy the directory path instantly and confirm your active configuration through GIMP Preferences. Supports Windows, Linux, Flatpak and macOS installations.</p>
     <section class="finder-card" id="folderFinder" data-matrix="${esc(dataJson)}">
       <div class="finder-controls">
         <label>Operating system
