@@ -2482,40 +2482,43 @@
     "confirmedVersions": [
       "3.0"
     ],
-    "status3": "Upstream documents GIMP 3.0 RC1 or later. Check the release for your exact version.",
-    "status210": "Use the separate GIMP 2 Fix-CA project.",
+    "status3": "Upstream documents GIMP 3.0 RC1+ source build (independent testing pending)",
+    "status210": "Use the separate GIMP 2 Fix-CA project (v4.0).",
     "os": [
       "Linux"
     ],
     "legacy": false,
     "featured": 37,
-    "upd": "2026-02-13",
-    "updated": "2026-12-21",
+    "upd": "2026-02-12",
+    "updated": "2026-12-27",
     "lic": "GPL-3.0",
     "url": "https://github.com/JoesCat/gimp3-fix-ca",
     "dlUrl": "https://github.com/JoesCat/gimp3-fix-ca/releases/tag/5.0",
-    "dlLabel": "Upstream release",
+    "dlLabel": "Official v5.0 release",
     "tags": [
       "chromatic-aberration",
       "color-fringing",
-      "lens-correction"
+      "lens-correction",
+      "defringe",
+      "scanner"
     ],
-    "desc": "Correct chromatic aberration and color fringing by aligning color channels in photos and scans.",
-    "about": "Color fringes around high-contrast edges can be especially visible near the corners of a photo. Fix-CA lets you adjust red and blue channel alignment and preview the edges as you tune the correction. It also provides directional controls for fringes that run mostly along one axis, such as in some scans.",
+    "desc": "Download GIMP Fix-CA to remove chromatic aberration, purple fringing and colored edges from photos and scans. Free GIMP 3 source plugin with build guide.",
+    "about": "GIMP3 Fix-CA (by Kriang Lerdsuwanakij and Jose Da Silva) is a free, GPL-3.0 C plug-in that corrects lateral and directional chromatic aberration by realigning red and blue color channels relative to green. Version 5.0 (February 12, 2026) adds >2 GB 64-bit file fixes, 0.02 px directional precision, Linear default interpolation and scanner calibration guidance. Shipped as Linux C source code — compilation is required.",
     "feat": [
-      "Lateral and directional correction controls",
-      "Adjustable optical center and interpolation",
-      "Preview for tuning corrections at visible edges"
+      "Lateral & directional (X/Y) red/blue channel alignment in 0.02 px steps",
+      "Adjustable optical lens center (LensX/LensY), Linear/Cubic interpolation & preview saturation",
+      "v5.0 fixes files >2 GB on 64-bit systems (source build required; no official Win/macOS binary)"
     ],
-    "note": "Download the version 5.0 source and follow the Linux build steps in the upstream README with the GIMP 3 development tools. Use the upstream gimptool install command for the compiled fix-ca binary, then restart GIMP. Open Filters → Colors → Chromatic Aberration.",
+    "note": "Official v5.0 release contains C source code — extracting the ZIP directly into plug-ins/ will NOT work. Compile on Linux with autoreconf -i, automake, ./configure --prefix=/usr, make, then install via gimptool --install-bin fix-ca (or sudo make install). Restart GIMP and open Filters → Colors → Chromatic Aberration. No official Windows/macOS binary is provided.",
     "related": [
       "lensfun",
       "gimp-fourier",
-      "gmic"
+      "gmic",
+      "wavelet-decompose"
     ],
     "sources": [
       {
-        "label": "Upstream build steps and correction examples",
+        "label": "Upstream build steps and correction examples (README)",
         "url": "https://github.com/JoesCat/gimp3-fix-ca#readme",
         "versions": [
           "3.x"
@@ -2524,14 +2527,23 @@
       {
         "label": "Version 5.0 source release",
         "url": "https://github.com/JoesCat/gimp3-fix-ca/releases/tag/5.0"
+      },
+      {
+        "label": "Report an issue (GitHub Issues)",
+        "url": "https://github.com/JoesCat/gimp3-fix-ca/issues"
       }
     ],
     "releaseAssets": [
       {
-        "label": "Download v5.0 source ZIP",
+        "label": "Download Fix-CA v5.0 Source ZIP",
         "url": "https://github.com/JoesCat/gimp3-fix-ca/archive/refs/tags/5.0.zip"
       }
-    ]
+    ],
+    "pageTitle": "GIMP Fix-CA Plugin – Remove Chromatic Aberration in GIMP 3",
+    "pageH1": "GIMP Fix-CA – Chromatic Aberration Correction Plugin",
+    "cardDescription": "Remove chromatic aberration, purple fringing and scanner color misalignment in GIMP 3 using lateral and directional channel shifts (v5.0 source).",
+    "cardActionLabel": "View Guide & Source",
+    "cardActionHref": "/plugins/gimp-fix-ca/"
   },
   {
     "id": "gimp-layer-workflow",

@@ -1,13 +1,24 @@
 {
   "slug": "gimp-fix-ca",
+  "toc": [
+    { "id": "downloads", "label": "Download Fix-CA v5.0 source" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "what-is-ca", "label": "Types of chromatic aberration" },
+    { "id": "installHelper", "label": "Compile & install on Linux" },
+    { "id": "how-to-use", "label": "How to remove chromatic aberration" },
+    { "id": "settings", "label": "All Fix-CA settings explained" },
+    { "id": "examples", "label": "Verified upstream settings examples" },
+    { "id": "interpolation", "label": "Linear vs Cubic vs None interpolation" },
+    { "id": "scanner-fix", "label": "Purple fringing & scanner alignment" },
+    { "id": "changelog", "label": "What's new in v5.0 & version history" },
+    { "id": "comparisons", "label": "Fix-CA vs Lensfun vs G'MIC" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
   "upstream": "https://github.com/JoesCat/gimp3-fix-ca",
   "catalog": {
-    "gimp": [
-      "3.x"
-    ],
-    "os": [
-      "linux"
-    ]
+    "gimp": ["3.0"],
+    "os": ["linux"]
   },
   "tested": [],
   "lastVerified": null,
@@ -16,30 +27,266 @@
       "type": "upstream",
       "release": "5.0",
       "gimp": "3.0 RC1 or later",
-      "os": "Linux",
-      "result": "The upstream build instructions target GIMP 3 and ship source. This is a build requirement.",
+      "os": "Linux (C source build)",
+      "result": "Upstream README documents v5.0 (changelog 2026-02-12, tag 2026-02-13) targeting GIMP 3.0 RC1+ with >2 GB 64-bit fixes, 0.02 px directional precision and Linear default interpolation. No official Windows or macOS binary is published; exact GIMP 3.2.8 testing confirmation is pending.",
       "source": "https://github.com/JoesCat/gimp3-fix-ca#readme"
     }
   ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick information & compatibility status",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "GIMP3 Fix-CA (Chromatic Aberration Correction)"],
+          ["Original developer", "Kriang Lerdsuwanakij (GIMP 2 Fix-CA)"],
+          ["GIMP 3 maintainer", "Jose Da Silva (JoesCat)"],
+          ["Latest release", "5.0 (changelog: February 12, 2026 · tag: February 13, 2026)"],
+          ["Plugin type", "Native C plug-in (source code — compile required)"],
+          ["Documented platform", "Linux (Windows / macOS prebuilt binaries unverified)"],
+          ["Minimum GIMP version", "GIMP 3.0 RC1+ (use separate GIMP 2 Fix-CA v4.0 for GIMP 2.10)"],
+          ["Menu location", "Filters → Colors → Chromatic Aberration"],
+          ["Processing", "100% local & offline (no Python, no GPU required)"],
+          ["Price / License", "Free & Open Source · GPL-3.0"],
+          ["Independent test badge", "Pending confirmation of exact GIMP version & OS"]
+        ]
+      },
+      "callout": "Important: the v5.0 ZIP contains C source code only. Extracting it straight into your plug-ins folder will NOT install Fix-CA — compile it with autotools and install via gimptool or sudo make install.",
+      "links": [
+        { "label": "Official v5.0 release (GitHub)", "url": "https://github.com/JoesCat/gimp3-fix-ca/releases/tag/5.0" },
+        { "label": "README & upstream walkthrough images", "url": "https://github.com/JoesCat/gimp3-fix-ca#readme" },
+        { "label": "Report an issue (GitHub Issues)", "url": "https://github.com/JoesCat/gimp3-fix-ca/issues" },
+        { "label": "How we test GIMP plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "what-is-ca",
+      "heading": "What is chromatic aberration (Lateral vs Directional vs Longitudinal)?",
+      "paragraphs": [
+        "Chromatic aberration occurs when different wavelengths of light focus at slightly different positions — leaving thin purple, blue, red, cyan or green fringes around high-contrast edges like tree branches against bright sky, buildings, windows and sharp scanned text. Fix-CA keeps the green channel fixed and shifts red and/or blue to realign them."
+      ],
+      "table": {
+        "headers": ["Type", "How it appears", "How well Fix-CA handles it"],
+        "rows": [
+          ["Lateral CA", "Worse toward image edges and corners (magnification differs per color)", "Primary strength — Lateral Red / Blue + LensX / LensY"],
+          ["Directional CA", "Uniform color shift across the entire image (scanners, aquarium glass, water)", "Primary strength — Directional X/Y in 0.02 px steps"],
+          ["Longitudinal (axial) CA", "Purple/green fringes around out-of-focus foreground/background bokeh", "Limited — may need selective color / defringe cleanup"]
+        ]
+      }
+    },
+    {
+      "id": "how-to-use",
+      "heading": "How to remove chromatic aberration in GIMP with Fix-CA",
+      "ordered": [
+        "Open your photo and duplicate the layer (Ctrl + Shift + D) so the original stays untouched.",
+        "Go to Filters → Colors → Chromatic Aberration and enable Preview (increase Preview saturation temporarily if fringes are subtle).",
+        "Zoom into an outer corner or high-contrast edge — lateral CA is usually strongest away from the center.",
+        "Adjust Lateral Red (negative pulls red inward; positive pushes outward) until red/cyan fringes narrow.",
+        "Adjust Lateral Blue gradually to reduce blue/yellow separation without creating opposite-colored fringes.",
+        "Check opposite corners — if one side improves while the other worsens, move LensX and LensY toward the side with less CA.",
+        "Compare Preview on/off across multiple edges, then click OK."
+      ]
+    },
+    {
+      "id": "settings",
+      "heading": "All GIMP Fix-CA settings explained",
+      "table": {
+        "headers": ["Setting", "Purpose"],
+        "rows": [
+          ["Preview", "Shows live correction preview (512 × 512 default since v0.2)"],
+          ["Preview saturation", "Boosts preview color only to spot subtle fringes — never alters the saved image"],
+          ["Interpolation", "Controls fractional-pixel resampling (None, Linear [default since v5.0], Cubic)"],
+          ["Lateral Blue / Red", "Scales blue/red channel inward (negative) or outward (positive) from optical center"],
+          ["LensX / LensY", "Assumed optical lens center in pixels (-1, -1 equals the image center)"],
+          ["Directional X Blue / Red", "Shifts blue or red horizontally across the entire image (0.02 px steps in v5.0)"],
+          ["Directional Y Blue / Red", "Shifts blue or red vertically across the entire image (0.02 px steps in v5.0)"]
+        ]
+      }
+    },
+    {
+      "id": "examples",
+      "heading": "Verified upstream settings examples (from JoesCat README)",
+      "paragraphs": [
+        "The parameter sets below come directly from the official gimp3-fix-ca README walkthroughs. They are reference values for those specific sample photographs — always start near 0 on your own images. View the original illustrated photos directly in the upstream GitHub README."
+      ],
+      "subsections": [
+        {
+          "heading": "Example 1 — Portrait lateral red fringing (Wat Pathum Wanaram)",
+          "table": {
+            "headers": ["Setting", "Initial pass", "Refined off-center pass"],
+            "rows": [
+              ["Interpolation", "Linear", "Linear"],
+              ["Preview saturation", "0", "0"],
+              ["Lateral Red / Blue", "-1.5 / 0.0", "-2.0 / +0.6"],
+              ["LensX / LensY", "1296 / 1944 (image center)", "1406 / 1944 (shifted right)"],
+              ["Directional X / Y", "0.0 / 0.0", "0.0 / 0.0"]
+            ]
+          }
+        },
+        {
+          "heading": "Example 2 — Strong foliage fringing (off-center lens)",
+          "table": {
+            "headers": ["Setting", "Upstream sample value"],
+            "rows": [
+              ["Interpolation", "Cubic (Best)"],
+              ["Preview saturation", "0"],
+              ["Lateral Blue / Red", "+6.0 / -2.4"],
+              ["LensX / LensY", "658 / 1280"],
+              ["Directional X / Y", "0.0 / 0.0"]
+            ]
+          }
+        },
+        {
+          "heading": "Example 3 — 1200 dpi flatbed scanner calibration",
+          "table": {
+            "headers": ["Setting", "Upstream sample value"],
+            "rows": [
+              ["Interpolation", "Linear (required for fractional shifts)"],
+              ["Directional Y Blue / Red", "+0.02 / -0.28"],
+              ["Large-file support (v5.0)", "Verified upstream for >2 GB 64-bit scans (e.g. 5.4 GB PNM sample)"]
+            ]
+          }
+        }
+      ],
+      "links": [
+        { "label": "View original example images in upstream README", "url": "https://github.com/JoesCat/gimp3-fix-ca#readme" }
+      ]
+    },
+    {
+      "id": "interpolation",
+      "heading": "Linear vs Cubic vs None interpolation",
+      "table": {
+        "headers": ["Mode", "How it works", "Best for"],
+        "rows": [
+          ["None", "Nearest whole pixel (no averaging)", "Whole-pixel shifts only — ineffective for 0.02 px scanner tweaks"],
+          ["Linear (v5.0 default)", "Averages neighboring pixels", "General correction and tiny fractional scanner alignment"],
+          ["Cubic", "Wider neighborhood interpolation", "Detailed photographs (compare side-by-side at 100% zoom)"]
+        ]
+      }
+    },
+    {
+      "id": "scanner-fix",
+      "heading": "Fixing purple fringing & scanner color alignment",
+      "paragraphs": [
+        "For purple fringing on bright sky edges, use Lateral Red and Blue first; any clipped-highlight glow left behind may need localized desaturation or color cleanup. For scanners (especially black-and-white text or sharp targets scanned at 1200–2400 dpi), zoom to 200–800%, switch Interpolation to Linear, leave Lateral at 0, and nudge Directional X/Y in 0.02 px increments until red and blue edges rise and fall together with green."
+      ]
+    },
+    {
+      "id": "changelog",
+      "heading": "What's new in Fix-CA v5.0 & version history",
+      "table": {
+        "headers": ["Version", "Date", "Key changes (verified in README)"],
+        "rows": [
+          ["5.0 (GIMP 3)", "2026-02-12", "Fixes for >2 GB files on 64-bit OS, directional resolution 0.1 → 0.02 px, default interpolation None → Linear, scanner docs, version bumped past GIMP 2 v4.0"],
+          ["0.3 (GIMP 3)", "2025-06-07", "Split spinners into two rows (issue #1)"],
+          ["0.2 (GIMP 3)", "2025-05-04", "Preview window enlarged from 200×200 to 512×512"],
+          ["0.1 (GIMP 3)", "2024-11-14", "Ready for GIMP 3.0 RC1"],
+          ["0.0 (GIMP 3)", "2024-05-15", "Initial GIMP 2.99.19 pre-release"],
+          ["4.0 (GIMP 2)", "2024-02-29", "GIMP 2.10 API, 8/16/32-bit & double precision, LensX/LensY + centerline, locale support"],
+          ["1.0.0–3.0.4", "2006–2023", "Original GIMP 2 plug-in by Kriang Lerdsuwanakij + autotools port"]
+        ]
+      }
+    },
+    {
+      "id": "comparisons",
+      "heading": "Fix-CA vs Lensfun vs G'MIC-Qt",
+      "table": {
+        "headers": ["Feature", "Fix-CA v5.0", "GimpLensfun (legacy 2)", "G'MIC-Qt"],
+        "rows": [
+          ["Manual RGB channel shifts", "Yes (0.02 px directional)", "Profile-based", "Filter-dependent"],
+          ["Scanner CA alignment", "Yes (dedicated X/Y)", "No", "Limited"],
+          ["Camera lens database", "No", "Yes (use darktable/RawTherapee on GIMP 3)", "No"],
+          ["Geometric distortion / vignette", "No", "Yes", "Selected filters"],
+          ["GIMP 3 binary availability", "Source build (Linux)", "No GIMP 3 port", "Verified on GIMP 3.2.8 (Win)"]
+        ]
+      },
+      "links": [
+        { "label": "GimpLensfun (lens distortion & GIMP 3 alternatives)", "url": "/plugins/lensfun/" },
+        { "label": "G'MIC-Qt (650+ filters, verified on 3.2.8)", "url": "/plugins/gmic-plugin/" },
+        { "label": "GIMP Fourier (moiré removal, verified on 3.2.8)", "url": "/plugins/gimp-fourier/" },
+        { "label": "Wavelet Decompose (built in)", "url": "/plugins/wavelet-decompose/" },
+        { "label": "Photography plugins guide", "url": "/guides/photography-plugins/" },
+        { "label": "Correction category", "url": "/categories/correct/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting GIMP Fix-CA",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["Missing after downloading ZIP", "Source archive not compiled", "Compile with autoreconf/automake/configure/make and install with gimptool --install-bin fix-ca"],
+          ["Build fails at configure/make", "Missing GIMP 3 / autotools dev packages", "Install GIMP 3 development headers, gcc, autoconf, automake and make"],
+          ["One corner fixes, opposite worsens", "Off-center lens or cropped photo", "Move LensX/LensY toward the corner with less fringing"],
+          ["Tiny scanner shift has no effect", "Interpolation set to None", "Switch Interpolation to Linear or Cubic"],
+          ["Preview looks unchanged", "Subtle CA hard to spot", "Temporarily increase Preview saturation and inspect edges at high zoom"],
+          ["Using GIMP 2.10", "Wrong branch downloaded", "Use the separate GIMP2-Fix-CA v4.0 release instead of v5.0"]
+        ]
+      },
+      "links": [
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Linux plugin installation guide", "url": "/install/linux/" }
+      ]
+    }
+  ],
   "install": {
-    "package": "C source archive",
-    "requirements": "GIMP 3 development tools, a C toolchain, and the dependencies in the upstream build instructions.",
+    "package": "JoesCat/gimp3-fix-ca v5.0 C source archive (compilation required)",
+    "requirements": "Linux with GIMP 3.0 RC1+ development libraries, gcc, GNU autoconf, automake, make and gimptool. No official prebuilt Windows or macOS binary.",
+    "downloadNote": "Extracting the source ZIP into plug-ins/ will NOT install Fix-CA. Follow the upstream autotools build commands below.",
+    "prerequisite": {
+      "label": "Official Fix-CA v5.0 release & build instructions (GitHub)",
+      "url": "https://github.com/JoesCat/gimp3-fix-ca/releases/tag/5.0"
+    },
     "steps": [
-      "Extract the 5.0 source ZIP. Build it using the commands for your system in the upstream README.",
-      "Install the compiled plug-in with the documented gimptool command and restart GIMP."
+      "Download and extract 5.0.zip from https://github.com/JoesCat/gimp3-fix-ca/archive/refs/tags/5.0.zip.",
+      "Install GIMP 3 development libraries, a C compiler, autoconf, automake and make.",
+      "In the extracted directory, run: autoreconf -i && automake && ./configure --prefix=/usr && make",
+      "Optionally run make check (runs headless gimp-3.0 -i — takes ~1 minute; interactive terminal recommended).",
+      "Install for your user with gimptool --install-bin fix-ca (or system-wide with sudo make install, which also installs locale files under /usr/share/locale/ and /usr/lib64/gimp/3.0/plug-ins/fix-ca/fix-ca).",
+      "Restart GIMP, open an RGB photo and launch Filters → Colors → Chromatic Aberration."
     ],
-    "check": "Open an RGB photo and look for Filters → Colors → Chromatic Aberration."
+    "warning": "No official precompiled Windows or macOS binaries are published for v5.0. GIMP 2.10 users must use the separate GIMP2-Fix-CA v4.0 branch.",
+    "check": "Restart GIMP, open an RGB image and confirm Filters → Colors → Chromatic Aberration opens with a 512 × 512 preview."
   },
   "workflow": {
     "title": "Reduce color fringing at the edge of a photo",
     "steps": [
-      "Duplicate the image layer and zoom in on a dark edge against a bright background.",
-      "Open Chromatic Aberration and adjust the red and blue channels in the preview.",
-      "Apply the correction and toggle the duplicate layer to compare the same crop."
+      "Duplicate the layer (Ctrl + Shift + D) and zoom into a high-contrast edge near a corner.",
+      "Open Filters → Colors → Chromatic Aberration, enable Preview and tune Lateral Red / Blue (plus LensX / LensY if asymmetric).",
+      "Click OK and toggle the duplicate layer to compare sharpness and reduced fringing at 100% zoom."
     ],
-    "result": "Look for a narrower color fringe with the edge detail still visible."
+    "result": "Reduces red, blue or purple edge fringing while keeping fine detail intact."
   },
   "knownIssues": [
-    "For GIMP 2.10, use the separate GIMP 2 Fix-CA project. Rebuild version 5.0 against the GIMP 3 development files for your installation."
+    "Official v5.0 ships as C source code only — no prebuilt Windows or macOS package is verified.",
+    "For GIMP 2.10, use the separate GIMP 2 Fix-CA v4.0 project rather than v5.0."
+  ],
+  "faq": [
+    {
+      "group": "Installation & compatibility",
+      "items": [
+        { "q": "Is GIMP Fix-CA free and open source?", "a": "Yes — distributed under GNU GPL-3.0." },
+        { "q": "Does Fix-CA work with GIMP 3?", "a": "Yes — GIMP3 Fix-CA v5.0 (February 12, 2026) targets GIMP 3.0 RC1+ as a compiled C plug-in. Exact GIMP 3.2.8 independent verification is pending confirmation." },
+        { "q": "Can I install Fix-CA just by unzipping into plug-ins/?", "a": "No. The official v5.0 ZIP is C source code — you must compile it with autoreconf/automake/configure/make and install the binary with gimptool." },
+        { "q": "Is there an official Windows or macOS binary for v5.0?", "a": "No precompiled Windows or macOS binary is published on the official release page; upstream documents Linux source builds." },
+        { "q": "Where is Fix-CA located in GIMP after installing?", "a": "Filters → Colors → Chromatic Aberration." },
+        { "q": "Does Fix-CA work with GIMP 2.10?", "a": "Not v5.0 — GIMP 2.10 users should use the separate GIMP2-Fix-CA v4.0 project." }
+      ]
+    },
+    {
+      "group": "Using Fix-CA & chromatic aberration",
+      "items": [
+        { "q": "How do I remove chromatic aberration or purple fringing in GIMP?", "a": "Duplicate your layer, open Filters → Colors → Chromatic Aberration, enable Preview, zoom into a corner, and adjust Lateral Red and Blue carefully." },
+        { "q": "What is the difference between Lateral and Directional CA?", "a": "Lateral CA increases toward corners (lens magnification mismatch). Directional CA shifts colors uniformly across the frame (common in scanners or photos shot through glass/water)." },
+        { "q": "What do LensX and LensY do?", "a": "They define the optical lens center used for lateral correction. Setting both to -1 uses the exact image center." },
+        { "q": "Does Preview saturation change my exported image?", "a": "No — it boosts color intensity strictly inside the preview window to help spot subtle fringes." },
+        { "q": "What changed in Fix-CA v5.0?", "a": "Fixes for files larger than 2 GB on 64-bit systems, finer 0.02 px directional increments (up from 0.1 px), Linear as default interpolation, scanner calibration docs, and version bump past v4.0." },
+        { "q": "Why doesn't a 0.02 px scanner shift change anything?", "a": "Make sure Interpolation is set to Linear or Cubic — None rounds to the nearest whole pixel." },
+        { "q": "Can Fix-CA fix barrel distortion or vignetting?", "a": "No — it aligns color channels only. Use darktable or RawTherapee (with Lensfun profiles) on GIMP 3 for geometric distortion and vignetting." },
+        { "q": "Why did fixing one corner make the opposite corner worse?", "a": "Your lens center may be off-center or cropped. Shift LensX/LensY toward the side showing less aberration." }
+      ]
+    }
   ]
 }
