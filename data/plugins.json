@@ -1406,20 +1406,41 @@
     "dlLabel": "Archived source",
     "tags": [
       "batch",
-      "convert"
+      "convert",
+      "resize",
+      "rename"
     ],
-    "desc": "The original no-frills batch converter: resize, rotate, rename, reformat, done.",
-    "about": "David's Batch Processor converts a group of images with the same resize, rotation and output settings. Use it to prepare consistently sized copies while keeping the original filenames or applying a naming rule.",
+    "desc": "Legacy David's Batch Processor (DBP 1.1.9) for GIMP 2.6 batch resize, crop, color and format conversion. Incompatible with GIMP 3 — use Batcher instead.",
+    "about": "David's Batch Processor (DBP) is a classic C++ GIMP 2.6 plug-in by David Hodson that runs repeatable queues (Turn, Blur, Colour, Resize, Crop, Sharpen, Rename and format export) through a simple GTK+ 2 dialog. The final release is 1.1.9 (preserved in Debian Sources). Because DBP depends on legacy GIMP 2.6 and GTK+ 2 APIs, it is incompatible with GIMP 3. For GIMP 3.2.8, use Batcher (manually verified by us); for GIMP 2.10, use BIMP.",
     "feat": [
-      "Lightweight batch conversion",
-      "Resize, rotate, rename, reformat",
-      "Simple dialog for basic queues"
+      "Sequential GUI tabs: Input, Turn, Blur, Colour, Resize, Crop, Sharpen, Rename and Output",
+      "Four absolute resize modes (Exact, Pad, Inside, Outside) with non-overwrite safety",
+      "Legacy 1.1.9 source preserved in Debian Sources — incompatible with GIMP 3"
     ],
-    "note": "Debian Sources preserves the source for this legacy GIMP plug-in. Check the archived build instructions for the required GIMP development libraries. Build for a matching GIMP release and test on a small batch.",
+    "note": "Debian Sources preserves DBP 1.1.9 (dbp-1.1.9/) as part of gimp-plugin-registry 9.20200928 (no configure script; built with g++ and make install against legacy GIMP 2.6 / GTK+ 2 headers). DBP is incompatible with GIMP 3. For GIMP 3.2.8, install Batcher (verified by us). For GIMP 2.10, use BIMP.",
     "related": [
+      "batcher",
       "bimp",
-      "batcher"
-    ]
+      "export-layers"
+    ],
+    "sources": [
+      {
+        "label": "Debian Sources — DBP 1.1.9 archive",
+        "url": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/"
+      },
+      {
+        "label": "Original dbp.html documentation (archived)",
+        "url": "https://sources.debian.org/data/main/g/gimp-plugin-registry/9.20200928/DBP/dbp-1.1.9/dbp.html"
+      }
+    ],
+    "updated": "2026-12-27",
+    "status3": "Incompatible — use Batcher (verified on GIMP 3.2.8)",
+    "status210": "Legacy 2.6 source (use BIMP on GIMP 2.10)",
+    "pageTitle": "David's Batch Processor (DBP) – GIMP 3 Status & Batcher Alternative",
+    "pageH1": "David's Batch Processor (DBP) – Legacy Source & GIMP 3 Alternative",
+    "cardDescription": "Classic GIMP 2.6 batch converter (1.1.9, archived in Debian Sources). Includes exact tab guide, GIMP 3 status and verified Batcher alternative.",
+    "cardActionLabel": "View Guide & Alternative",
+    "cardActionHref": "/plugins/dbp/"
   },
   {
     "id": "gap",

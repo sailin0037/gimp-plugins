@@ -1,0 +1,213 @@
+{
+  "slug": "dbp",
+  "toc": [
+    { "id": "downloads", "label": "Archived DBP 1.1.9 source" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "Does DBP work in GIMP 3 or 2.10?" },
+    { "id": "what-is-dbp", "label": "What is David's Batch Processor?" },
+    { "id": "pipeline-tabs", "label": "All DBP processing tabs (in order)" },
+    { "id": "installHelper", "label": "Archived source build notes" },
+    { "id": "limitations", "label": "Built-in limits documented upstream" },
+    { "id": "alternatives", "label": "Modern alternatives (Batcher, BIMP & ImageMagick)" },
+    { "id": "comparison", "label": "DBP vs Batcher vs BIMP vs ImageMagick" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "1.1.9",
+      "gimp": "2.6",
+      "os": "C++ source (Linux / legacy Win)",
+      "result": "Original dbp.html preserved in Debian Sources (gimp-plugin-registry 9.20200928) documents version 1.1.9 targeting GIMP 2.6 with GTK+ 2 and GPL license. No official GIMP 3 port exists.",
+      "source": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & archived source details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "David's Batch Processor (DBP)"],
+          ["Author", "David Hodson"],
+          ["Latest / final version", "1.1.9 (catalog date June 30, 2009)"],
+          ["Original target GIMP version", "GIMP 2.6 (GTK+ 2 / legacy C++ API)"],
+          ["GIMP 3 / 3.2 compatibility", "Incompatible — use Batcher instead"],
+          ["GIMP 2.10 recommendation", "Legacy source — BIMP is better supported on 2.10"],
+          ["Menu location (legacy)", "Filters → Batch Process… (Xtns on older GIMP)"],
+          ["Source preservation", "Debian Sources (gimp-plugin-registry 9.20200928, bookworm)"],
+          ["License", "GPL-2.0"],
+          ["Independent test status", "Not manually tested on GIMP 3.2.8 (legacy 2.6 C++ plugin)"]
+        ]
+      },
+      "callout": "Using GIMP 3 or GIMP 3.2.8? Skip compiling DBP 1.1.9 and install Batcher — we manually verified Batcher 1.2.10 working on GIMP 3.2.8 for Windows.",
+      "links": [
+        { "label": "Batcher for GIMP 3 (verified on 3.2.8)", "url": "/plugins/batcher/" },
+        { "label": "BIMP for GIMP 2.10", "url": "/plugins/bimp/" },
+        { "label": "Batch processing category", "url": "/categories/batch/" },
+        { "label": "How we test plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "Does David's Batch Processor work with GIMP 3 or GIMP 2.10?",
+      "paragraphs": [
+        "No — DBP is incompatible with GIMP 3. The final upstream release (1.1.9) is a C++ plug-in written against GIMP 2.6 and GTK+ 2 headers. GIMP 3 moved to GTK 3, GEGL pipelines and a new plug-in API, so legacy DBP binaries and source builds do not load in GIMP 3.2.",
+        "On GIMP 2.10, older compiled binaries are unmaintained and lack modern features like watermarking, saveable presets and WebP workflows — BIMP is the recommended GIMP 2.10 choice, while Batcher is our verified choice for GIMP 3.2.8."
+      ],
+      "table": {
+        "headers": ["GIMP version", "DBP 1.1.9 status", "Recommended plugin"],
+        "rows": [
+          ["GIMP 3.2 / 3.0", "Incompatible (legacy C++ / GTK+ 2)", "Batcher (verified on GIMP 3.2.8)"],
+          ["GIMP 2.10", "Legacy 2.6 source (unverified on current 2.10)", "BIMP"],
+          ["GIMP 2.6", "Original target version", "Archived DBP 1.1.9 source"]
+        ]
+      }
+    },
+    {
+      "id": "what-is-dbp",
+      "heading": "What is David's Batch Processor (DBP)?",
+      "paragraphs": [
+        "DBP was GIMP's classic graphical batch converter: instead of writing Script-Fu or Python scripts, users queued a list of image files, toggled optional processing tabs in sequence, previewed the first image using the Test button, and processed the entire batch automatically.",
+        "Its original developer hosted releases at ozemail.com.au/~hodsond/ (dbpSrc-1-1-9.tgz). Today, Debian Sources preserves the complete 1.1.9 source tree inside the gimp-plugin-registry package."
+      ]
+    },
+    {
+      "id": "pipeline-tabs",
+      "heading": "All DBP 1.1.9 processing tabs (verified from dbp.html)",
+      "paragraphs": [
+        "From David Hodson's original dbp.html manual preserved in Debian Sources, DBP applies enabled operations strictly in tab order:"
+      ],
+      "table": {
+        "headers": ["Tab", "What it does", "Upstream note"],
+        "rows": [
+          ["Input", "Select multiple files via GTK+ 2 chooser (Shift/Ctrl), remove or clear list", "Files should have unique base names without extensions"],
+          ["Turn", "Rotate images by 90°, 180°, or 270°", "Optional toggle"],
+          ["Blur", "Apply blur across the batch", "Uses Gauss IIR"],
+          ["Colour", "Auto Levels, brightness/contrast, saturation, or black & white", "B&W keeps RGB mode (not Grayscale)"],
+          ["Resize", "Relative scale or absolute target size", "Modes: Exact, Pad (uses BG color), Inside, Outside; uses GIMP interpolation"],
+          ["Crop", "Crop a fixed rectangular region", "Region must fit inside every input image"],
+          ["Sharpen", "Apply sharpening after resize", "Uses Unsharp Mask"],
+          ["Rename", "Set output folder, prefix/postfix and Flatten toggle", "Never overwrites existing files"],
+          ["Output", "Choose target image format and save", "Replaces extension automatically"]
+        ]
+      }
+    },
+    {
+      "id": "limitations",
+      "heading": "Known limitations documented in original DBP 1.1.9",
+      "list": [
+        "RGB images only — indexed images (such as some GIFs or palette PNGs) generally trigger an error and halt the batch.",
+        "Never overwrites existing files — you must change the filename (prefix/postfix), output format extension, or destination directory.",
+        "No preset saving or input list saving — both features were listed as unfinished ToDo items in dbp.html.",
+        "No watermarking or layer-export workflow — modern plugins like Batcher and BIMP cover both.",
+        "No active upstream maintenance — final source release is 1.1.9 (GIMP 2.6 era)."
+      ]
+    },
+    {
+      "id": "alternatives",
+      "heading": "Modern alternatives to David's Batch Processor",
+      "table": {
+        "headers": ["Alternative", "Target platform", "Why choose it over DBP"],
+        "rows": [
+          ["Batcher", "GIMP 3 / 3.2.8 (Verified by us)", "Actively maintained by Kamil Burda; batch resize, convert, rename, apply filters, export layers and save configurations"],
+          ["BIMP", "GIMP 2.10", "Well-known GUI batch processor with watermarking, cropping, compression and reusable manipulation sets"],
+          ["Export Layers (in Batcher)", "GIMP 3 & 2.10", "Save every layer inside an .xcf file as separate PNG/JPEG/WebP files"],
+          ["ImageMagick", "CLI (Win / Linux / macOS)", "Scriptable high-speed bulk conversion for hundreds or thousands of files outside GIMP"]
+        ]
+      },
+      "links": [
+        { "label": "Download Batcher for GIMP 3.2.8", "url": "/plugins/batcher/" },
+        { "label": "BIMP for GIMP 2.10", "url": "/plugins/bimp/" },
+        { "label": "Export Layers guide", "url": "/plugins/export-layers/" },
+        { "label": "G'MIC-Qt filters", "url": "/plugins/gmic-plugin/" },
+        { "label": "ImageMagick official site", "url": "https://imagemagick.org/" }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "DBP 1.1.9 vs Batcher vs BIMP vs ImageMagick",
+      "table": {
+        "headers": ["Feature", "DBP 1.1.9", "Batcher (GIMP 3)", "BIMP (GIMP 2.10)", "ImageMagick"],
+        "rows": [
+          ["GIMP 3.2.8 support", "No", "Verified by us", "No (original 2.6)", "Standalone CLI"],
+          ["Active development", "Discontinued", "Maintained", "Legacy 2.10", "Maintained"],
+          ["Save/load batch presets", "No", "Yes", "Yes", "Shell scripts"],
+          ["Watermarking", "No", "Via actions", "Built in", "Yes"],
+          ["Export GIMP layers", "No", "Yes", "No", "Separate"],
+          ["Indexed image support", "Fails / halts", "Supported", "Supported", "Supported"],
+          ["Graphical UI", "Legacy GTK+ 2", "Native GIMP 3 UI", "GTK+ 2 UI", "CLI only"]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting DBP & batch conversion issues",
+      "table": {
+        "headers": ["Problem", "Cause", "Fix"],
+        "rows": [
+          ["DBP missing from Filters menu in GIMP 3", "Legacy 2.6 C++ binary incompatible with GIMP 3", "Install Batcher (Filters → Batch Convert / File → Batch Convert)"],
+          ["Batch halts on an indexed image", "DBP expects RGB input only", "Convert indexed files to RGB first or switch to Batcher / ImageMagick"],
+          ["Output refuses to save", "DBP blocks overwriting existing files", "Add a prefix/postfix, change output format, or choose another output folder"],
+          ["Crop fails mid-batch", "Crop box falls outside a smaller image", "Group images with matching dimensions or resize before cropping"],
+          ["Build fails with missing gtk/gimp headers", "Makefile expects legacy GIMP 2.6 dev packages", "Do not compile for GIMP 3; switch to Batcher"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP 3 plugins directory", "url": "/extensions/gimp-3/" },
+        { "label": "GIMP 2.10 plugins directory", "url": "/extensions/gimp-2-10/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "Compatibility database", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "dbp-1.1.9 source tree (Debian Sources gimp-plugin-registry 9.20200928)",
+    "requirements": "Requires g++ and legacy GIMP 2.6 / GTK+ 2 development headers. There is no configure script — the archived Makefile uses make install directly.",
+    "downloadNote": "Most users should NOT compile DBP. On GIMP 3.2.8 install Batcher (verified by us); on GIMP 2.10 use BIMP.",
+    "prerequisite": {
+      "label": "View archived DBP 1.1.9 source on Debian Sources",
+      "url": "https://sources.debian.org/src/gimp-plugin-registry/9.20200928/DBP/"
+    },
+    "steps": [
+      "Confirm which GIMP version you run — if you are on GIMP 3 or 3.2.8, install Batcher instead of DBP.",
+      "For archival GIMP 2.6 systems only: inspect the source tree (dbp.cc, gimpCall.cc/.h, gui.cc/.h, op.cc/.h, Makefile) at Debian Sources.",
+      "Review and edit the simple Makefile for your legacy GIMP 2.6 and GTK+ 2 include/library paths.",
+      "Run make install in that matching GIMP 2.6 environment, then launch Filters → Batch Process…."
+    ],
+    "sections": [
+      {
+        "heading": "Archived dbp-1.1.9 source files (verified in Debian Sources)",
+        "tree": "DBP/\n├── Makefile, control, copyright\n└── dbp-1.1.9/\n    ├── dbp.cc, gimpCall.cc, gimpCall.h\n    ├── gui.cc, gui.h, op.cc, op.h\n    ├── Makefile, messages.po\n    └── dbp.html, dbp-main.png, dbp-fileSelector.png"
+      }
+    ],
+    "warning": "DBP 1.1.9 cannot be installed in GIMP 3.2 or 3.0 by copying source files or old Windows dbp.exe binaries into your plug-ins folder.",
+    "check": "On GIMP 3.2.8, install Batcher and open File → Batch Convert for a supported, verified replacement."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & downloads",
+      "items": [
+        { "q": "Does David's Batch Processor (DBP) work in GIMP 3 or GIMP 3.2.8?", "a": "No. DBP 1.1.9 is an unmaintained C++ plug-in built for GIMP 2.6 and GTK+ 2. It cannot run in GIMP 3 — use Batcher instead (manually verified on GIMP 3.2.8)." },
+        { "q": "What is the latest version of David's Batch Processor?", "a": "Version 1.1.9 is the final upstream release by David Hodson, preserved in Debian Sources under gimp-plugin-registry 9.20200928." },
+        { "q": "Where can I inspect DBP's source code today?", "a": "The original ozemail.com.au host is obsolete, but the full 1.1.9 source and original dbp.html manual are preserved on Debian Sources." },
+        { "q": "What is the best GIMP 2.10 replacement for DBP?", "a": "BIMP is the most widely used GIMP 2.10 GUI batch plugin, adding watermarking, reusable manipulation sets and active 2.10 compatibility." },
+        { "q": "Has GIMPPlugins.com manually tested DBP on GIMP 3.2.8?", "a": "No — DBP 1.1.9 is incompatible legacy GIMP 2.6 source code." }
+      ]
+    },
+    {
+      "group": "Using DBP & migration",
+      "items": [
+        { "q": "Why does DBP stop when processing some PNG or GIF files?", "a": "According to the original dbp.html manual, DBP only supports RGB images. Indexed images usually cause an error and stop the batch." },
+        { "q": "Can DBP overwrite original images?", "a": "No. DBP refuses to overwrite any existing file — you must add a prefix/postfix, change the output format extension, or choose a different output folder." },
+        { "q": "What do Exact, Pad, Inside and Outside mean in DBP Resize?", "a": "Exact stretches to target dimensions, Pad fits inside and fills margins with GIMP's background color, Inside fits within target bounds keeping aspect ratio, and Outside scales to cover target bounds keeping aspect ratio." },
+        { "q": "Can DBP save my batch settings or input list?", "a": "No. Both saving processing settings and saving input lists were listed as unimplemented ToDo items in DBP 1.1.9. Batcher in GIMP 3 supports saving workflows." },
+        { "q": "How do I batch convert images fastest outside GIMP?", "a": "Use ImageMagick from the command line for fast, scriptable resizing and format conversion across thousands of files." }
+      ]
+    }
+  ]
+}
