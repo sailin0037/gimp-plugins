@@ -187,7 +187,7 @@ function layout({ title, description, canonicalPath, nav = '', body, schema = nu
 <html lang="${lang}" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>${themeScript}</script>
 <link rel="stylesheet" href="${cssFile}">
 <title>${esc(title)}</title>
@@ -893,7 +893,7 @@ for (const p of plugins) {
         <button type="button" class="btn btn-secondary btn-sm" id="apReset">Reset</button>
       </div>
       <div id="apStage" style="border-radius:10px;border:1px solid var(--border);margin-bottom:14px;overflow:hidden;background:#f8fafc">
-        <svg id="apSvg" viewBox="0 0 600 180" width="100%" height="180" role="img" aria-label="Interactive arrow preview" style="display:block"></svg>
+        <svg id="apSvg" viewBox="0 0 600 180" width="600" height="180" role="img" aria-label="Interactive arrow preview" style="display:block;width:100%;height:auto"></svg>
       </div>
       <div class="finder-controls">
         <label>Color<input id="apColor" type="color" value="#e53935" style="height:36px;padding:2px"></label>

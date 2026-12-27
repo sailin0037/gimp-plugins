@@ -59,9 +59,9 @@ export function trackerHTML(plugins) {
       <button type="button" class="btn btn-secondary" id="resetTracker">Reset</button>
     </div>
     <p id="trackerCount" role="status"></p>
-    <table class="workflow-table"><thead><tr><th scope="col">Plugin and platforms</th><th scope="col">GIMP 2.10</th><th scope="col">GIMP 3.0</th><th scope="col">GIMP 3.2</th><th scope="col">Notes and sources</th></tr></thead>
+    <div class="table-scroll"><table class="workflow-table"><thead><tr><th scope="col">Plugin and platforms</th><th scope="col">GIMP 2.10</th><th scope="col">GIMP 3.0</th><th scope="col">GIMP 3.2</th><th scope="col">Notes and sources</th></tr></thead>
       <tbody>${sorted.map(row).join('')}</tbody>
-    </table>
+    </table></div>
     <p>Maintaining a plugin? <a class="link" href="/submit/">Submit your project</a> or use Report Error on its listing to share a version correction and upstream source.</p>
   </section>`;
 }

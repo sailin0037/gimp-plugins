@@ -128,13 +128,13 @@ sudo snap connect gimp:gimp-plugins openvino-ai-plugins-gimp:gimp-plugins</code>
         <li>Open the <a href="https://github.com/Diolinux/PhotoGIMP/releases">PhotoGIMP releases</a>, check support for your exact version and follow its Windows, macOS or Linux instructions.</li>
         <li>Apply the patch to the active GIMP version’s profile as the release instructs, then reopen GIMP to check the panel layout and shortcuts. Restore your backup if you want your original setup back.</li></ol>
         <h2>Photoshop tools and their GIMP equivalents</h2>
-        <table class="workflow-table"><thead><tr><th scope="col">In Photoshop</th><th scope="col">In GIMP</th></tr></thead><tbody>
+        <div class="table-scroll"><table class="workflow-table"><thead><tr><th scope="col">In Photoshop</th><th scope="col">In GIMP</th></tr></thead><tbody>
         <tr><th scope="row">Content-Aware Fill</th><td><a href="/plugins/resynthesizer/">Resynthesizer</a> with Heal Selection</td></tr>
         <tr><th scope="row">Camera Raw</th><td><a href="/guides/open-raw-images/">darktable or RawTherapee</a></td></tr>
         <tr><th scope="row">High Pass</th><td><a href="/filters/#high-pass">Built-in GEGL High Pass</a> or <a href="/plugins/gmic-plugin/">G’MIC-Qt</a></td></tr>
         <tr><th scope="row">Batch actions</th><td><a href="/guides/batch-resize-images/">Batcher</a> for batch processing in GIMP 3. BIMP targets GIMP 2.</td></tr>
         <tr><th scope="row">Layer styles</th><td><a href="/plugins/gegl-effects/">GEGL Effects</a> for strokes, shadows and other layer effects</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <h2 id="pspi">Photoshop plug-ins and legacy PSPI</h2>
         <p>PSPI was a bridge for some 32-bit Windows <code>.8bf</code> filters in older GIMP 2 versions. For a GIMP 3 workflow, use PhotoGIMP for shortcuts and <a href="/plugins/gmic-plugin/">G’MIC-Qt</a> or GEGL Effects for equivalent filters. Nik Collection and Topaz workflows may use the applications’ standalone export and import options.</p>
         <h2 id="cmyk">CMYK export and Separate+</h2>
