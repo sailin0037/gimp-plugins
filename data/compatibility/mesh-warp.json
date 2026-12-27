@@ -1,0 +1,414 @@
+{
+  "slug": "mesh-warp",
+  "toc": [
+    { "id": "downloads", "label": "Download Mesh Warp v2.2.0" },
+    { "id": "quick-info", "label": "Quick information & checksums" },
+    { "id": "compatibility-evidence", "label": "Does Mesh Warp work with GIMP 3.2.8?" },
+    { "id": "what-is-it", "label": "What is Mesh Warp?" },
+    { "id": "installHelper", "label": "How to install (Windows, Linux & macOS)" },
+    { "id": "how-to-use", "label": "How to use Mesh Warp" },
+    { "id": "presets", "label": "All 15 Photoshop-style warp presets" },
+    { "id": "controls", "label": "Interface controls & Split Warp / Bézier" },
+    { "id": "tutorials", "label": "Tutorials (curve text, bottle & T-shirt)" },
+    { "id": "shortcuts", "label": "Keyboard shortcuts & JSON presets" },
+    { "id": "comparisons", "label": "Comparisons (Photoshop, Puppet Warp & built-in)" },
+    { "id": "non-destructive", "label": "Non-destructive editing & fx watcher" },
+    { "id": "troubleshooting", "label": "Troubleshooting & env vars" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [
+    {
+      "release": "v2.2.0",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-27",
+      "passed": true,
+      "result": "Manually installed and tested Mesh Warp v2.2.0 (mesh-warp-windows.zip, SHA-256 matched official GitHub release) on GIMP 3.2.8 for Windows. The included install.bat worked cleanly, and the Interactive Mesh Warp & Presets editor opened with Grid mode, Custom preset selector, 4×4 mesh, Split Warp controls and Auto-Expand enabled. Tested by sailin0037."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v2.2.0",
+      "gimp": "3.2+",
+      "os": "Windows x64, Linux x86_64",
+      "result": "Release v2.2.0 (2026-12-13) ships compiled Windows (106 KB) and Linux (102 KB) archives with C GEGL operation custom:mesh-warp, 15 warp presets, Split Warp, Bézier handles, Gaussian RBF Puppet mode and optional fx filter-dialog watcher. macOS requires an untested source build.",
+      "source": "https://github.com/hexsian/gimp-mesh-warp/releases/tag/v2.2.0"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick information & official checksums",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "Mesh Warp & Transform Presets"],
+          ["Developer", "Hexsian (fork of bunnywaffle/gimp-mesh-warp)"],
+          ["Release reviewed", "v2.2.0 (December 13, 2026)"],
+          ["Required GIMP version", "3.2+ (full non-destructive Gimp.DrawableFilter workflow)"],
+          ["Tested GIMP version", "3.2.8 (Windows)"],
+          ["Platform status", "Windows verified · Linux supported · macOS source build unverified"],
+          ["Plugin type", "Python UI + native C GEGL operation (custom:mesh-warp)"],
+          ["NumPy required", "No (all math runs in C via ctypes)"],
+          ["Warp presets", "15 Photoshop-style presets + Custom + saveable JSON presets"],
+          ["Menu locations", "Filters → Deform → Mesh Warp… and Tools → Transform Tools → Mesh Warp…"],
+          ["Internet required", "No (100% local)"],
+          ["Price / License", "Free & Open Source · GPL-3.0-or-later"],
+          ["Verification status", "Verified by us — GIMP 3.2.8 · Windows (sailin0037)"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Official v2.2.0 release files & SHA-256 checksums",
+          "table": {
+            "headers": ["Platform", "File", "Size", "Published SHA-256"],
+            "rows": [
+              ["Windows x64", "mesh-warp-windows.zip", "106 KB (108,738 bytes)", "4bf4757459ae801233b5ff259ec367925f9f527f931b5fb4fcdfe50b5a810c85"],
+              ["Linux x86_64", "mesh-warp-linux.zip", "102 KB", "3ec4e6fa9c39cabac3ed8f442157c4b9e1d9bf4a753fa3545a118861f143ce83"]
+            ]
+          },
+          "callout": "We hashed our uploaded mesh-warp-windows.zip directly and confirmed it matches GitHub release v2.2.0's published SHA-256 (4bf4757459ae801233b5ff259ec367925f9f527f931b5fb4fcdfe50b5a810c85) exactly."
+        }
+      ],
+      "links": [
+        { "label": "Download Mesh Warp v2.2.0 (GitHub Releases)", "url": "https://github.com/hexsian/gimp-mesh-warp/releases/tag/v2.2.0" },
+        { "label": "Official GitHub repository & README", "url": "https://github.com/hexsian/gimp-mesh-warp" },
+        { "label": "How we test GIMP plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "testing-summary",
+      "heading": "Manual testing results (GIMP 3.2.8 on Windows)",
+      "paragraphs": [
+        "We manually installed and tested Mesh Warp v2.2.0 on GIMP 3.2.8 for Windows on December 27, 2026 (tested by sailin0037). Using the included install.bat script completed installation quickly, and the Interactive Mesh Warp & Presets dialog opened cleanly on a street photograph.",
+        "In our verification screenshot above, the dialog shows Mode set to Grid, Preset set to Custom, Cols 4 × Rows 4, Auto-Expand enabled, Preview opacity 100.0, zoom 11%, and all Split Warp buttons (| Vertical, — Horizontal, + Both, Even Spacing, Dist X, Dist Y). Note: we have not individually tested all 15 presets, Linux or macOS."
+      ],
+      "table": {
+        "headers": ["Check", "Result"],
+        "rows": [
+          ["Plugin release", "v2.2.0"],
+          ["GIMP version", "3.2.8"],
+          ["Operating system", "Windows"],
+          ["Windows ZIP SHA-256", "Exact match (4bf47574…a810c85)"],
+          ["Included installer (install.bat)", "Working"],
+          ["Interactive editor & 4×4 grid", "Working (screenshot confirmed)"],
+          ["Preset selector & Split Warp controls", "Displayed"],
+          ["Individual testing of all 15 presets", "Not yet individually tested"],
+          ["Linux x86_64", "Developer supported (not independently tested by us)"],
+          ["macOS", "Source build documented, untested"]
+        ]
+      }
+    },
+    {
+      "id": "what-is-it",
+      "heading": "What is Mesh Warp in GIMP?",
+      "paragraphs": [
+        "Mesh Warp divides a layer into a flexible grid of control points connected by smooth edges. Dragging an intersection bends the surrounding pixels so you can curve text, wrap branding around bottles or cups, shape fabric mockups and fix irregular geometry.",
+        "A coarse grid (like 4 × 4) produces smooth broad bends, while Split Warp lets you drop extra horizontal or vertical lines — or partial T-junction lines spanning a single cell — only where finer control is needed."
+      ],
+      "table": {
+        "headers": ["Editing task", "Practical application"],
+        "rows": [
+          ["Curve text & headings", "Create arched logos, badges, wave titles and banner lettering"],
+          ["Product mockups", "Wrap labels cleanly around bottles, cans, mugs and curved packaging"],
+          ["Apparel mockups", "Bend graphics along T-shirt creases and sleeve contours"],
+          ["Custom photo distortion", "Reshape isolated subjects or architectural elements"],
+          ["Reusable presets", "Save resolution-independent JSON warps for repeated branding work"]
+        ]
+      }
+    },
+    {
+      "id": "how-to-use",
+      "heading": "How to use Mesh Warp in GIMP 3.2",
+      "ordered": [
+        "Open your image in GIMP and duplicate the target layer (Ctrl + Shift + D) to keep an untouched backup.",
+        "Make sure a drawable layer is active, then launch Filters → Deform → Mesh Warp… (or Tools → Transform Tools → Mesh Warp…).",
+        "Stay in Grid mode and start with a simple 4 × 4 grid (or pick one of the 15 warp presets).",
+        "Drag grid intersections gradually to shape the layer; use Shift + click or a marquee drag to select multiple points.",
+        "Use Split Warp to add local grid lines only where you need extra curvature, and Alt + drag a tangent grip to bend edges with Bézier handles.",
+        "Enable Above / Below reference layer previews when lining a graphic up over a bottle, mug or T-shirt photo.",
+        "Keep Auto-Expand checked so warped artwork is not clipped at the original layer boundaries, then click OK.",
+        "Save your project as .xcf to keep the non-destructive GIMP 3.2 layer effect editable."
+      ]
+    },
+    {
+      "id": "presets",
+      "heading": "All 15 Photoshop-style warp presets",
+      "paragraphs": [
+        "Confirmed from Hexsian's official README, Mesh Warp includes 15 predefined warp styles plus Custom manual editing. Adjust Bend, H-D (horizontal distortion), V-D (vertical distortion) and the Vertical orientation toggle to tune each preset."
+      ],
+      "table": {
+        "headers": ["Preset", "Visual effect", "Good starting use"],
+        "rows": [
+          ["Arc", "Curves artwork into a balanced arc", "Curved badges & logos"],
+          ["Arc Lower", "Curves only the bottom edge", "Decorative headers & wordmarks"],
+          ["Arc Upper", "Curves only the top edge", "Arched titles & labels"],
+          ["Arch", "Raises the center evenly like an arch", "Sports crests & bold headings"],
+          ["Bulge", "Pushes the center outward", "Convex packaging & spherical stickers"],
+          ["Shell Lower", "Flared lower shell curvature", "Emblems & crest banners"],
+          ["Shell Upper", "Flared upper shell curvature", "Poster titles & seals"],
+          ["Flag", "S-curve waving flag deformation", "Banners & ribbons"],
+          ["Wave", "Flowing periodic wave", "Playful typography & decals"],
+          ["Fish", "Tapered center-expanded fish silhouette", "Stylized graphic lettering"],
+          ["Rise", "Diagonal rising perspective sweep", "Dynamic display headlines"],
+          ["FishEye", "Wide spherical lens bulge", "Creative photo effects"],
+          ["Inflate", "Soft puffed outward expansion", "Inflated / balloon lettering"],
+          ["Squeeze", "Pinches the center inward", "Hourglass shapes & frames"],
+          ["Twist", "Swirls inner grid cells", "Abstract art & graphic swirls"]
+        ]
+      }
+    },
+    {
+      "id": "controls",
+      "heading": "Interface controls, Split Warp & Bézier handles",
+      "table": {
+        "headers": ["Control", "Function"],
+        "rows": [
+          ["Mode (Grid / Puppet)", "Switch between direct grid vertices and local Gaussian RBF pins"],
+          ["Preset / Save / Load / Vertical", "Select 1 of 15 presets, save/load JSON setups, or flip orientation"],
+          ["Bend / H-D / V-D", "Adjust preset bend strength, horizontal and vertical distortion"],
+          ["Cols / Rows (2–48)", "Change base grid density"],
+          ["Pin Radius / Falloff / Rad", "Control Puppet pin influence radius and optional cosine drag falloff"],
+          ["Sym / Lock Edges / Auto-Expand", "Mirror L/R or T/B, lock outer border, or grow bounds automatically"],
+          ["Above / Below", "Unwarped reference layer preview (Off, Nearest, or Composite)"],
+          ["Smooth / Show Grid / Ghost Original", "One-click Laplacian smoothing, toggle grid (H), or faint original overlay"],
+          ["Split Warp (| / — / + / Even Spacing)", "Insert full or partial (Shift+click) grid lines; Ctrl+click deletes a line"],
+          ["Dist X / Dist Y", "Evenly space 3+ selected vertices horizontally (D) or vertically (V)"],
+          ["Fit / 100% / Maximize / Opacity", "Preview zoom, resize auto-fit, and layer opacity slider"],
+          ["Undo / Redo / Clear Pins / Reset", "Up to 64 undo/redo steps, clear pins, or restore original mesh"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "How Split Warp & Bézier handles work",
+          "list": [
+            "Split Warp: choose Vertical, Horizontal or Both and hover to preview a yellow dashed line. Click to insert a full line, Shift + click for a partial T-junction spanning one cell, Ctrl + click to delete the nearest line (shown in red), or Esc to exit.",
+            "Bézier handles (Coons patches in C): hold Alt and drag a vertex's tangent grip to curve edges smoothly. Press M to cycle grip coupling (symmetric, smooth, independent), or toggle Split Handles (or hold Shift while grabbing) to move a single grip alone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "heading": "Practical tutorials: curved text, bottles & T-shirts",
+      "subsections": [
+        {
+          "heading": "How to curve text in GIMP",
+          "ordered": [
+            "Create your text with the Text Tool (T) and duplicate the layer so you keep the editable original font layer.",
+            "Select the duplicate and open Filters → Deform → Mesh Warp….",
+            "Pick Arc, Arch, Flag or Wave from the Preset dropdown and dial Bend gradually.",
+            "Click OK and combine with GEGL Effects for outlines, bevels or drop shadows."
+          ],
+          "links": [
+            { "label": "GEGL Effects for text outlines & layer styles", "url": "/plugins/gegl-effects/" }
+          ]
+        },
+        {
+          "heading": "How to wrap a logo around a bottle or cup",
+          "ordered": [
+            "Open the bottle/cup photo and import your transparent PNG logo with File → Open as Layers.",
+            "Roughly scale and position the logo over the label area, then launch Mesh Warp.",
+            "Set Below to Nearest so you can see the product contours behind your logo.",
+            "Use Split Warp to add extra vertical lines near the left and right edges, bend the top/bottom to match perspective, and refine edges with Alt + drag Bézier grips.",
+            "Apply, then blend highlights and shadows with masks or layer blend modes."
+          ],
+          "links": [
+            { "label": "Smart Objects for reusable mockups", "url": "/plugins/smart-objects/" }
+          ]
+        },
+        {
+          "heading": "How to warp a design onto a T-shirt",
+          "ordered": [
+            "Place your transparent graphic above a flat or worn T-shirt photo.",
+            "Open Mesh Warp with Below set to Nearest and add Split Warp lines along major fabric folds.",
+            "Shift vertices slightly over ridges and valleys, use Smooth if a cell kinks, and apply with Auto-Expand on.",
+            "Use layer opacity, masks or a displacement/blend pass so natural cloth lighting shows through."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shortcuts",
+      "heading": "Keyboard shortcuts & reusable JSON presets",
+      "paragraphs": [
+        "Verified directly against Hexsian's official README. Saved JSON presets are resolution-independent (storing grid, split lines, handles, pins and mode) under the platform equivalent of ~/.local/share/mesh-warp/presets."
+      ],
+      "table": {
+        "headers": ["Action", "Shortcut / Control"],
+        "rows": [
+          ["Move vertex / multi-select", "Drag (Shift = 8 compass directions) · Shift + click or marquee"],
+          ["Reset vertex / selected points", "Right-click vertex, or Delete / Backspace"],
+          ["Adjust Bézier tangent handle", "Alt + drag grip (Shift = move one grip alone)"],
+          ["Cycle handle coupling", "M (symmetric → smooth → independent)"],
+          ["Add / delete Puppet pin", "Click empty canvas (Shift = no drag) / Right-click or Delete"],
+          ["Nudge selected vertices", "Arrow keys (Shift = 10 px · Ctrl = 0.1 px)"],
+          ["Scale entire mesh about center", "Alt + + (×1.2) / Alt + - (×0.8)"],
+          ["Distribute 3+ selected vertices", "D (horizontal / X) · V (vertical / Y)"],
+          ["Toggle grid overlay", "H"],
+          ["Pan / Zoom / Fit", "Wheel, Shift + wheel, Space + drag, Middle-drag / Ctrl + wheel, +, - / 0"],
+          ["Undo / Redo (up to 64 steps)", "Ctrl + Z / Ctrl + Shift + Z or Ctrl + Y"]
+        ]
+      }
+    },
+    {
+      "id": "comparisons",
+      "heading": "Mesh Warp vs Photoshop Warp, Puppet Warp & built-in tools",
+      "subsections": [
+        {
+          "heading": "Mesh Warp vs Puppet Warp (both verified on GIMP 3.2.8)",
+          "table": {
+            "headers": ["Feature", "Mesh Warp v2.2.0", "Puppet Warp v.1.4.1"],
+            "rows": [
+              ["Developer", "Hexsian / bunnywaffle", "Hexsian"],
+              ["GIMP 3.2.8 Windows test", "Verified by us", "Verified by us"],
+              ["Primary model", "Custom grid + 15 presets + Bézier", "ARAP pin-based deformation"],
+              ["Puppet pins engine", "Gaussian RBF (no rigid limb rotation)", "Full ARAP (rotates joints & limbs)"],
+              ["Best for", "Curved text, bottle/T-shirt mockups, banners", "Character poses, limbs & organic bends"]
+            ]
+          },
+          "callout": "As noted in Hexsian's README, Mesh Warp's Puppet mode uses Gaussian RBF translation — it does not rotate limbs around joints. For genuine pose changes, use Puppet Warp (ARAP) instead.",
+          "links": [
+            { "label": "Puppet Warp (ARAP) — verified on GIMP 3.2.8", "url": "/plugins/puppet-warp/" },
+            { "label": "Switch from Photoshop to GIMP", "url": "/photoshop-to-gimp/" },
+            { "label": "Liquid Rescale (content-aware scaling)", "url": "/plugins/liquid-rescale/" },
+            { "label": "Transform plugins category", "url": "/categories/transform/" }
+          ]
+        },
+        {
+          "heading": "GIMP Mesh Warp vs Adobe Photoshop Warp",
+          "table": {
+            "headers": ["Feature", "GIMP Mesh Warp", "Photoshop Warp"],
+            "rows": [
+              ["Price", "Free (GPL-3.0-or-later)", "Paid Adobe subscription"],
+              ["Interactive mesh & presets", "Yes (15 presets + Custom)", "Yes"],
+              ["Split Warp & Bézier handles", "Yes (incl. T-junctions)", "Yes"],
+              ["Non-destructive filter", "GIMP 3.2 GEGL layer filter", "Smart Object / Smart Filter"],
+              ["JSON preset export", "Yes (resolution-independent)", "No native JSON preset"],
+              ["OS support", "Win verified · Linux supported · macOS untested", "Win · macOS (no native Linux)"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-destructive",
+      "heading": "Non-destructive editing & the fx filter-dialog watcher",
+      "paragraphs": [
+        "Mesh Warp runs as a native GIMP 3.2 layer effect (Gimp.DrawableFilter) backed by backward bilinear pixel remapping in C (custom:mesh-warp). Save your file as .xcf to keep the grid, handles, pins and preset editable without baking pixels.",
+        "Like Puppet Warp, Mesh Warp includes an optional filter-dialog watcher (plug-in-mesh-warp-watcher) when compiled with -DMW_HAVE_GTK so clicking Mesh Warp in a layer's fx list hides GIMP's generic dialog and opens the interactive editor for that tab and layer. Upstream notes the watcher is verified on Linux (Wayland); you can always re-edit cleanly via Filters → Deform → Mesh Warp…."
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting & environment variables",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["Missing from Filters / Tools menu", "No image open or stale pluginrc", "Open an image with an active layer; delete pluginrc in AppData\\Roaming\\GIMP\\3.2\\ if GIMP crashed earlier and restart"],
+          ["Filter unavailable in GIMP 2.10 / 3.0", "Older API", "Upgrade to GIMP 3.2+ for Gimp.DrawableFilter support"],
+          ["AttributeError: mesh_preview_render not found", "Custom DLL missing exported symbols", "Rebuild with -Wl,--export-all-symbols or use the official Windows ZIP"],
+          ["The native core is outdated (ABI ..., need 3)", "Mismatched .py and .dll/.so versions", "Install mesh-warp.py and the GEGL library from the exact same release"],
+          ["Could not find module mesh-warp.dll", "Missing OpenMP runtime (libgomp-1.dll)", "Use the official release DLL (compiled without -fopenmp)"],
+          ["Warped pixels clipped at edge", "Auto-Expand off or canvas smaller than layer", "Enable Auto-Expand and enlarge the image canvas if needed"],
+          ["fx click opens generic dialog", "Watcher disabled or not restarted", "Restart GIMP; verify MW_WATCH is not 0 and test with MW_DEBUG=1"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Upstream environment variables",
+          "table": {
+            "headers": ["Variable", "Effect"],
+            "rows": [
+              ["MW_WATCH=0 / MW_WATCH=2", "Disable watcher (2 = dry-run log only)"],
+              ["MW_DEBUG=1", "Logs timestamped [mw-watch] / [mw-py] target matching lines"],
+              ["MW_WATCH_PREWARM=0", "Skip pre-loading GTK at startup to save memory"],
+              ["MESH_WARP_DIAG=1", "Print per-frame render timings inside the dialog"]
+            ]
+          }
+        }
+      ],
+      "links": [
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Windows installation guide", "url": "/install/windows/" },
+        { "label": "Linux installation guide", "url": "/install/linux/" },
+        { "label": "Remove backgrounds before warping", "url": "/remove-background/" },
+        { "label": "Digital painting guide", "url": "/guides/digital-painting/" },
+        { "label": "GIMP compatibility database", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "mesh-warp-windows.zip (106 KB) or mesh-warp-linux.zip (102 KB) — release v2.2.0",
+    "requirements": "Requires GIMP 3.2 or newer. No NumPy required. Windows x64 verified; Linux x86_64 supported; macOS requires an untested Homebrew source build.",
+    "downloadNote": "Always keep mesh-warp.py and the matching compiled GEGL library (mesh-warp.dll / mesh-warp.so) from the same release together — mixing versions triggers an ABI mismatch error.",
+    "prerequisite": {
+      "label": "Official Mesh Warp v2.2.0 release notes & SHA-256 checksums",
+      "url": "https://github.com/hexsian/gimp-mesh-warp/releases/tag/v2.2.0"
+    },
+    "steps": [
+      "Close GIMP completely before installing.",
+      "Download mesh-warp-windows.zip (106 KB) or mesh-warp-linux.zip (102 KB) from release v2.2.0 and extract the full mesh-warp/ folder.",
+      "On Windows: double-click install.bat inside the extracted folder. On Linux: run chmod +x install.sh && ./install.sh (make sure mesh-warp.py is executable).",
+      "Restart GIMP, open an image with an active layer, and launch Filters → Deform → Mesh Warp… (or Tools → Transform Tools → Mesh Warp…)."
+    ],
+    "sections": [
+      {
+        "heading": "Windows x64 archive contents (verified in v2.2.0)",
+        "tree": "mesh-warp/\n├── install.bat       (Windows installer launcher)\n├── install.ps1       (PowerShell installation script)\n├── LICENSE           (GPL-3.0-or-later)\n├── mesh-warp.dll     (Compiled C GEGL op custom:mesh-warp)\n├── mesh-warp.py      (Interactive Python editor)\n└── README.md         (Developer documentation)"
+      },
+      {
+        "heading": "Manual GEGL & Python paths (incl. Flatpak, Snap & macOS source build)",
+        "table": {
+          "headers": ["Platform", "Python plug-in path", "GEGL library path"],
+          "rows": [
+            ["Windows", "%APPDATA%\\GIMP\\3.2\\plug-ins\\mesh-warp\\mesh-warp.py", "%LOCALAPPDATA%\\gegl-0.4\\plug-ins\\mesh-warp.dll"],
+            ["Linux (native)", "~/.config/GIMP/3.2/plug-ins/mesh-warp/mesh-warp.py", "~/.local/share/gegl-0.4/plug-ins/mesh-warp.so"],
+            ["Linux (Flatpak)", "~/.config/GIMP/3.2/plug-ins/mesh-warp/mesh-warp.py", "~/.var/app/org.gimp.GIMP/data/gegl-0.4/plug-ins/mesh-warp.so"],
+            ["Linux (Snap)", "~/.config/GIMP/3.2/plug-ins/mesh-warp/mesh-warp.py", "~/snap/gimp/COMMON_REVISION/.local/share/gegl-0.4/plug-ins/mesh-warp.so"],
+            ["macOS (untested source)", "~/Library/Application Support/GIMP/3.2/plug-ins/mesh-warp/mesh-warp.py", "~/Library/Application Support/GEGL/0.4/plug-ins/mesh-warp.dylib"]
+          ]
+        }
+      }
+    ],
+    "warning": "No official precompiled macOS binary is published in v2.2.0. macOS users must compile from source with Homebrew (pkg-config, glib, gegl) and run sudo xattr -rd com.apple.quarantine *.dylib if Gatekeeper blocks it.",
+    "check": "Open an image with an active layer, open Filters → Deform → Mesh Warp…, switch to Grid mode and drag an inner vertex slightly to confirm the live preview updates."
+  },
+  "faq": [
+    {
+      "group": "Installation & compatibility",
+      "items": [
+        { "q": "Does GIMP have a Mesh Warp plugin?", "a": "Yes. Hexsian's free Mesh Warp & Transform Presets fork adds interactive grid deformation, Split Warp, Bézier handles and 15 Photoshop-style warp presets to GIMP 3.2+." },
+        { "q": "Does Mesh Warp work with GIMP 3.2.8?", "a": "Yes. We manually installed and tested Mesh Warp v2.2.0 on GIMP 3.2.8 for Windows (December 27, 2026) and verified the Windows archive SHA-256 matches GitHub exactly." },
+        { "q": "Does Mesh Warp work with GIMP 2.10 or 3.0?", "a": "It requires GIMP 3.2+ for full non-destructive Gimp.DrawableFilter layer effects. GIMP 2.10 is unsupported, and older 3.0 builds lack stable layer-effects integration." },
+        { "q": "Is Mesh Warp available for macOS or Linux?", "a": "Linux x86_64 binaries are provided by upstream (102 KB, not independently tested by us). macOS has no official precompiled binary — only an untested Homebrew source build." },
+        { "q": "Does Mesh Warp require NumPy?", "a": "No. All heavy math (bilinear sampling, smoothing, Gaussian RBF and Coons tessellation) runs directly inside the compiled C GEGL library via ctypes." },
+        { "q": "Where is Mesh Warp located in GIMP?", "a": "With an image and active layer open, navigate to Filters → Deform → Mesh Warp… or Tools → Transform Tools → Mesh Warp… (or press / and search Mesh Warp)." }
+      ]
+    },
+    {
+      "group": "Presets, editing & tutorials",
+      "items": [
+        { "q": "How many Photoshop-style warp presets are included?", "a": "15 presets (Arc, Arc Lower, Arc Upper, Arch, Bulge, Shell Lower, Shell Upper, Flag, Wave, Fish, Rise, FishEye, Inflate, Squeeze and Twist) plus Custom manual grid editing." },
+        { "q": "How do I curve text in GIMP with Mesh Warp?", "a": "Duplicate your editable text layer, open Filters → Deform → Mesh Warp… on the duplicate, choose Arc or Arch, and tune Bend, H-D and V-D." },
+        { "q": "What is Split Warp?", "a": "Split Warp inserts extra vertical, horizontal or partial T-junction (Shift + click) control lines exactly where needed, without increasing density across the entire mesh." },
+        { "q": "How do I use Bézier handles in Mesh Warp?", "a": "Hold Alt and drag a vertex's tangent grip to curve edges smoothly. Press M to cycle symmetric, smooth or independent handle coupling." },
+        { "q": "Can I save and reuse custom warp presets?", "a": "Yes. Click Save… / Load… to store resolution-independent JSON presets containing grid lines, handles, pins and mode." },
+        { "q": "Can Mesh Warp be used for bottle or T-shirt mockups?", "a": "Yes. Enable Below reference layer preview (Nearest or Composite) so you can align the warped graphic directly over your product photo." }
+      ]
+    },
+    {
+      "group": "Comparisons & troubleshooting",
+      "items": [
+        { "q": "What is the difference between Mesh Warp and Puppet Warp?", "a": "Mesh Warp excels at grid deformation, curved text and product mockups. Its Puppet mode uses Gaussian RBF translation and cannot rigidly rotate limbs — use Puppet Warp (ARAP) for character poses." },
+        { "q": "Is Mesh Warp non-destructive?", "a": "Yes. It saves as a GIMP 3.2 GEGL layer filter inside .xcf files so you can reopen and tweak the warp later." },
+        { "q": "Why is Mesh Warp missing from the Filters menu?", "a": "Open an image with an active layer first (it requires a drawable), confirm both .py and .dll/.so files are installed from the same release, and delete pluginrc if GIMP crashed previously." },
+        { "q": "Why does my warped image get cut off at the edge?", "a": "Enable Auto-Expand in Mesh Warp and make sure your GIMP image canvas is large enough to hold the expanded layer bounds." },
+        { "q": "What does 'The native core is outdated (ABI ..., need 3)' mean?", "a": "Your mesh-warp.py and compiled mesh-warp.dll/.so come from different versions. Reinstall both files from the same release ZIP." },
+        { "q": "Is Mesh Warp free and offline?", "a": "Yes. It is free under GPL-3.0-or-later and runs completely locally without an internet connection." }
+      ]
+    }
+  ]
+}

@@ -1773,8 +1773,7 @@
     ],
     "os": [
       "Win",
-      "Linux",
-      "macOS"
+      "Linux"
     ],
     "upd": "2026-12-13",
     "lic": "GPL-3.0-or-later",
@@ -1785,14 +1784,14 @@
       "distort",
       "transform"
     ],
-    "desc": "Bend an image with a custom grid, add control lines where you need detail, or start with a transform preset.",
-    "about": "This fork of bunnywaffle's Mesh Warp pairs a Python editor with a GEGL layer effect. Choose Filters > Deform > Mesh Warp and move grid points to fit artwork to a curved surface. Reopen the effect to refine it later.",
+    "desc": "Download Mesh Warp for GIMP 3.2.8. Bend images, curve text and transform layers with 15 Photoshop-style warp presets. Manually tested on Windows.",
+    "about": "Mesh Warp & Transform Presets by Hexsian (fork of bunnywaffle's Mesh Warp) pairs an interactive Python editor with a native C GEGL layer effect for GIMP 3.2+. It includes 15 Photoshop-style warp presets, Split Warp grid lines (including T-junctions), Bézier tangent handles, Gaussian RBF Puppet mode, saveable JSON presets and non-destructive editing. Manually verified working on GIMP 3.2.8 for Windows.",
     "feat": [
-      "Insert horizontal or vertical grid lines at precise locations",
-      "Add a partial line to refine one part of the mesh",
-      "Keep the transformation editable in the layer effects list"
+      "15 Photoshop-style warp presets plus Custom grid, Split Warp and Bézier handles",
+      "Non-destructive GIMP 3.2 GEGL layer filter with JSON presets and reference layer previews",
+      "Windows x64 verified (v2.2.0) · Linux x86_64 supported · macOS source build unverified (no NumPy required)"
     ],
-    "note": "Install mesh-warp.py and the matching GEGL library from the same release, then open Filters ? Deform ? Mesh Warp. Upstream supplies Windows and Linux builds. On macOS the author documents an untested source build and a separate GEGL folder listed below.",
+    "note": "For release v2.2.0 (2026-12-13), extract mesh-warp-windows.zip (106 KB, SHA-256 matched) or mesh-warp-linux.zip (102 KB) and run install.bat or install.sh. Keep mesh-warp.py and the matching GEGL library from the same release together. Open Filters → Deform → Mesh Warp… or Tools → Transform Tools → Mesh Warp…. On macOS, only an untested Homebrew source build is documented.",
     "slug": "mesh-warp",
     "type": "plugin",
     "legacy": false,
@@ -1809,26 +1808,39 @@
         ]
       },
       {
-        "label": "GIMP release v2.2.0",
+        "label": "GIMP release v2.2.0 & SHA-256 checksums",
         "url": "https://github.com/hexsian/gimp-mesh-warp/releases/tag/v2.2.0"
       }
     ],
     "related": [
       "puppet-warp",
       "smart-objects",
-      "pixel-art-scalers"
+      "gegl-effects"
     ],
     "status210": "Requires 3.2+",
     "releaseAssets": [
       {
-        "label": "Download Windows ZIP",
+        "label": "Download Windows ZIP (106 KB)",
         "url": "https://github.com/hexsian/gimp-mesh-warp/releases/download/v2.2.0/mesh-warp-windows.zip"
       },
       {
-        "label": "Download Linux ZIP",
+        "label": "Download Linux ZIP (102 KB)",
         "url": "https://github.com/hexsian/gimp-mesh-warp/releases/download/v2.2.0/mesh-warp-linux.zip"
       }
     ],
+    "updated": "2026-12-27",
+    "status3": "Verified by us — GIMP 3.2.8 (Windows)",
+    "pageTitle": "GIMP Mesh Warp Plugin – Download & Photoshop Warp Effects",
+    "pageH1": "Mesh Warp for GIMP 3 – Photoshop-Style Warp & Transform Presets",
+    "cardDescription": "Bend images, curve text and reshape layers using an interactive mesh, Bézier handles and 15 Photoshop-style warp presets. Verified on GIMP 3.2.8.",
+    "cardActionLabel": "View Downloads",
+    "cardActionHref": "/plugins/mesh-warp/",
+    "screenshot": {
+      "alt": "Interactive Mesh Warp & Presets v2.2.0 working on GIMP 3.2.8 for Windows showing a 4x4 deformation grid, Custom preset selector, Split Warp controls and Auto-Expand enabled",
+      "width": 1584,
+      "height": 769,
+      "caption": "Our hands-on test of Mesh Warp v2.2.0 on GIMP 3.2.8 for Windows (Grid mode, Custom preset, 4 × 4 mesh, Auto-Expand enabled, 11% preview zoom). Tested by sailin0037."
+    },
     "geglPaths": {
       "mac": "~/Library/Application Support/GEGL/0.4/plug-ins/"
     }
