@@ -493,6 +493,41 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     applyChecker();
   }
 
+  const folderFinder = $('#folderFinder');
+  if (folderFinder) {
+    const matrix = JSON.parse(folderFinder.dataset.matrix || '{}');
+    const osSel = $('#ffOs');
+    const verSel = $('#ffVer');
+    const typeSel = $('#ffType');
+    const lbl = $('#ffLabel');
+    const pathEl = $('#ffPath');
+    const copyBtn = $('#ffCopy');
+    const altWrap = $('#ffAltWrap');
+    const altEl = $('#ffAlt');
+    const altCopy = $('#ffAltCopy');
+    const noteEl = $('#ffNote');
+    const tipEl = $('#ffTip');
+    const updateFinder = () => {
+      const osObj = matrix[osSel.value];
+      const entry = osObj?.[verSel.value]?.[typeSel.value];
+      if (!entry) return;
+      lbl.textContent = `${osObj.label} · GIMP ${verSel.value} · ${typeSel.options[typeSel.selectedIndex].text}`;
+      pathEl.textContent = entry.path;
+      copyBtn.dataset.copy = entry.path;
+      if (entry.alt) {
+        altWrap.hidden = false;
+        altEl.textContent = entry.alt;
+        altCopy.dataset.copy = entry.alt;
+      } else {
+        altWrap.hidden = true;
+      }
+      noteEl.textContent = entry.note || '';
+      tipEl.textContent = osObj.tip || '';
+    };
+    [osSel, verSel, typeSel].forEach(el => el.addEventListener('change', updateFinder));
+    updateFinder();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

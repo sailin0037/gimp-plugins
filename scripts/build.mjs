@@ -11,6 +11,7 @@ import { articlesHTML, compatibilityHTML, evidenceHTML, faqHTML, faqSchema, inst
 import { disabledPluginHelp, englishLandingPages, installAnswer, installFAQ, installLinks, taskExtras } from './landing-pages.mjs';
 import { localizedRoutes, renderLocale } from './locales.mjs';
 import { renderSitemap } from './sitemap.mjs';
+import { howWeTestHTML, aboutHTML, contactHTML, pluginFolderHTML, pluginFolderFaqs } from './trust-pages.mjs';
 import { trackerHTML, gimp32HTML } from './compatibility.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -283,6 +284,7 @@ ${locale ? `<footer><div class="wrap">
       <div class="foot-col">
         <h2>Resources</h2>
         <a href="/install/">Install guide</a>
+        <a href="/plugin-folder/">Plugin folder finder</a>
         <a href="/guides/">All GIMP tutorials</a>
         <a href="/starter-pack/">GIMP 3 starter pack</a>
         <a href="/ai-plugins/">AI plugins</a>
@@ -295,7 +297,10 @@ ${locale ? `<footer><div class="wrap">
         <a href="https://docs.gimp.org" target="_blank" rel="noopener noreferrer">GIMP documentation ↗</a>
       </div>
       <div class="foot-col">
-        <h2>Community</h2>
+        <h2>About</h2>
+        <a href="/about/">About us</a>
+        <a href="/how-we-test/">How we test</a>
+        <a href="/contact/">Contact &amp; corrections</a>
         <a href="https://www.reddit.com/r/gimp_plugins/" target="_blank" rel="noopener noreferrer">r/gimp_plugins ↗</a>
         <a href="https://www.gimp.org" target="_blank" rel="noopener noreferrer">gimp.org ↗</a>
         <a href="https://discuss.pixls.us" target="_blank" rel="noopener noreferrer">pixls.us forum ↗</a>
@@ -540,6 +545,63 @@ for (const page of [
     nav: 'plugins', trail, schema: { '@type': 'CollectionPage' },
     body: `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}
       <h1 class="page-h1">${page.title}</h1>${page.content}</div></div>`
+  }));
+  addUrl(page.path);
+}
+
+for (const page of [
+  {
+    path: '/how-we-test/',
+    title: 'How We Test GIMP Plugins – Testing Methodology',
+    h1: 'How We Test GIMP Plugins',
+    description: 'Learn how GIMPPlugins.com tests GIMP plugins, assigns compatibility badges, documents failed tests and handles corrections and updates.',
+    schema: { '@type': 'AboutPage' },
+    content: howWeTestHTML(compatRowsAll.filter(r => r.isTested))
+  },
+  {
+    path: '/about/',
+    title: 'About GIMPPlugins.com – Independent GIMP Plugin Directory',
+    h1: 'About GIMPPlugins.com',
+    description: 'About GIMPPlugins.com — an independent directory for finding, checking compatibility and installing free GIMP plugins, scripts and extensions.',
+    schema: { '@type': 'AboutPage' },
+    content: aboutHTML({ total: plugins.length, v3Count: v3n, testedCount, catCount: cats.length })
+  },
+  {
+    path: '/contact/',
+    title: 'Contact, Corrections & Removal Requests | GIMPPlugins.com',
+    h1: 'Contact, Corrections & Removal Requests',
+    description: 'Report broken downloads, outdated GIMP compatibility statuses, corrections or removal requests to GIMPPlugins.com.',
+    schema: { '@type': 'ContactPage' },
+    content: contactHTML()
+  },
+  {
+    path: '/plugin-folder/',
+    title: 'GIMP Plugins Folder Finder (Windows, Linux, macOS)',
+    h1: 'GIMP Plugins Folder Finder',
+    description: 'Find the exact GIMP 3.2, GIMP 3.0 and GIMP 2.10 folder for plugins, GEGL filters, Script-Fu scripts, brushes and themes on Windows, Linux and macOS.',
+    schema: {
+      '@type': 'WebPage',
+      hasPart: {
+        '@type': 'FAQPage',
+        mainEntity: pluginFolderFaqs().map(([name, text]) => ({
+          '@type': 'Question',
+          name,
+          acceptedAnswer: { '@type': 'Answer', text }
+        }))
+      }
+    },
+    content: pluginFolderHTML()
+  }
+]) {
+  const trail = [HOME, { name: page.h1, path: page.path }];
+  writeFile(`${page.path.slice(1)}index.html`, layout({
+    title: page.title,
+    description: page.description,
+    canonicalPath: page.path,
+    nav: page.path === '/plugin-folder/' ? 'docs' : '',
+    trail,
+    schema: page.schema,
+    body: `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<h1 class="page-h1">${esc(page.h1)}</h1>${page.content}</div></div>`
   }));
   addUrl(page.path);
 }
