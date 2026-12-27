@@ -1,0 +1,196 @@
+{
+  "slug": "mathmap",
+  "toc": [
+    { "id": "downloads", "label": "Official MathMap 1.3.5 source" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "Does MathMap work in GIMP 3 or 2.10?" },
+    { "id": "what-is-mathmap", "label": "What is MathMap?" },
+    { "id": "droste", "label": "Droste effect in GIMP 3 (use G'MIC-Qt)" },
+    { "id": "installHelper", "label": "Legacy source build dependencies" },
+    { "id": "alternatives", "label": "Modern alternatives to MathMap" },
+    { "id": "comparison", "label": "MathMap 1.3.5 vs G'MIC-Qt vs Mesh Warp" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "1.3.5",
+      "gimp": "2.4+",
+      "os": "Linux source (legacy Win / outdated macOS Cocoa 1.2.4-1)",
+      "result": "Official schani/mathmap README and INSTALL document release 1.3.5 requiring GIMP 2.4+, GSL (CBLAS), fftw3, libgtksourceview 2.0, libjpeg/libpng/libgif, gettext, libtool and clisp. No GIMP 3 port exists.",
+      "source": "https://github.com/schani/mathmap"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & upstream project details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Project name", "MathMap"],
+          ["Author", "Mark Probst (schani)"],
+          ["Latest stable release", "1.3.5 (catalog date April 19, 2010)"],
+          ["Original target GIMP version", "GIMP 2.4+ (GTK 2 / libgtksourceview 2.0)"],
+          ["GIMP 3 / 3.2 compatibility", "Incompatible — use G'MIC-Qt instead"],
+          ["GIMP 2.10 compatibility", "Legacy / community-reported only with matching dependencies"],
+          ["Bundled filters", "100+ math filters + visual Composer + expression language"],
+          ["macOS standalone", "Outdated MathMap Cocoa 1.2.4-1"],
+          ["License", "GPL-2.0"],
+          ["Independent test status", "Not manually tested on GIMP 3.2.8 (legacy GTK 2 codebase)"]
+        ]
+      },
+      "callout": "Looking for MathMap's Droste effect, swirls or math-driven filters on GIMP 3.2.8? Install G'MIC-Qt — manually verified by us on GIMP 3.2.8 for Windows with 650+ filters including Continuous Droste.",
+      "links": [
+        { "label": "G'MIC-Qt for GIMP 3 (verified on 3.2.8)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Filters & Effects category", "url": "/categories/fx/" },
+        { "label": "Official MathMap homepage", "url": "https://www.complang.tuwien.ac.at/schani/mathmap/" },
+        { "label": "How we test plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "Does MathMap work with GIMP 3 or GIMP 2.10?",
+      "paragraphs": [
+        "No — MathMap 1.3.5 is incompatible with GIMP 3. Its upstream INSTALL file targets GIMP 2.4+ and depends on GTK 2 era libraries (most notably libgtksourceview 2.0), plus GSL, fftw3 and clisp. GIMP 3 replaced GTK 2 with GTK 3 and overhauled its plug-in and GEGL APIs, so MathMap cannot compile or run in GIMP 3.2 without a full rewrite.",
+        "On GIMP 2.10, older community binaries from the GIMP 2.6 era require careful manual placement and matching runtime libraries (such as GSL DLLs). Upstream's own homepage also notes Linux binaries are unavailable and its standalone MathMap Cocoa 1.2.4-1 for macOS is outdated."
+      ],
+      "table": {
+        "headers": ["GIMP version", "MathMap 1.3.5 status", "Recommended action"],
+        "rows": [
+          ["GIMP 3.2 / 3.0", "Incompatible (legacy GTK 2 / libgtksourceview 2.0)", "Use G'MIC-Qt (verified on GIMP 3.2.8)"],
+          ["GIMP 2.10", "Legacy — manual community binaries only", "Prefer G'MIC-Qt for GIMP 2.10 (maintained)"],
+          ["GIMP 2.4–2.6", "Original target era", "Source build from schani/mathmap"]
+        ]
+      }
+    },
+    {
+      "id": "what-is-mathmap",
+      "heading": "What is MathMap?",
+      "paragraphs": [
+        "MathMap operates on three levels (documented on the official TU Wien homepage): over 100 ready-to-use bundled mathematical filters, a visual Composer for chaining filters together, and a custom compiled programming language for writing pixel expressions and coordinate warps directly.",
+        "It also ships a standalone command-line utility, though the upstream README explicitly notes the CLI version is lightly tested and its QuickTime movie support is ancient and likely non-functional."
+      ],
+      "table": {
+        "headers": ["MathMap layer", "What it provided"],
+        "rows": [
+          ["Bundled filter library", "100+ prebuilt geometric, fractal and distortion filters"],
+          ["Composer", "Visual node-style chaining of multiple MathMap filters"],
+          ["Expression language", "Compiled custom formulas documented in doc/language.html and README.filters"]
+        ]
+      }
+    },
+    {
+      "id": "droste",
+      "heading": "How to get the Droste effect in GIMP 3 (without MathMap)",
+      "paragraphs": [
+        "MathMap is most searched today because of its famous Droste effect (recursive Escher-style spirals). In GIMP 3.2.8, G'MIC-Qt provides an actively maintained built-in alternative called Continuous Droste."
+      ],
+      "ordered": [
+        "Install G'MIC-Qt for GIMP 3 (manually verified on GIMP 3.2.8 for Windows).",
+        "Open your image in GIMP and launch Filters → G'MIC-Qt….",
+        "Expand Deformations and select Continuous Droste.",
+        "Adjust inner/outer radius, periodicity, strands and rotation in the live preview, then click OK."
+      ],
+      "links": [
+        { "label": "Download G'MIC-Qt for GIMP 3.2.8", "url": "/plugins/gmic-plugin/" },
+        { "label": "Official G'MIC website", "url": "https://gmic.eu/" }
+      ]
+    },
+    {
+      "id": "alternatives",
+      "heading": "Modern GIMP 3 replacements for MathMap",
+      "table": {
+        "headers": ["Plugin / Tool", "GIMP 3.2.8 status", "What it replaces from MathMap"],
+        "rows": [
+          ["G'MIC-Qt", "Verified by us (Windows)", "650+ filters, Continuous Droste, custom math expression engine and presets"],
+          ["Mesh Warp & Transform Presets", "Verified by us (Windows)", "Interactive geometric bending, Twist/FishEye/Wave presets and Bézier handles"],
+          ["GEGL Effects", "Verified by us (Windows)", "Layered procedural text/shape styling and decorative effects"],
+          ["FX Foundry (legacy 2.6)", "Legacy Script-Fu pack", "Historical preset effects only (also incompatible with GIMP 3)"]
+        ]
+      },
+      "links": [
+        { "label": "G'MIC-Qt (verified on GIMP 3.2.8)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Mesh Warp (verified on GIMP 3.2.8)", "url": "/plugins/mesh-warp/" },
+        { "label": "GEGL Effects (verified on GIMP 3.2.8)", "url": "/plugins/gegl-effects/" },
+        { "label": "FX Foundry (legacy status)", "url": "/plugins/fx-foundry/" }
+      ]
+    },
+    {
+      "id": "comparison",
+      "heading": "MathMap 1.3.5 vs G'MIC-Qt vs Mesh Warp",
+      "table": {
+        "headers": ["Feature", "MathMap 1.3.5", "G'MIC-Qt", "Mesh Warp v2.2.0"],
+        "rows": [
+          ["Active maintenance", "Stalled (2010)", "Actively maintained", "Actively maintained"],
+          ["GIMP 3.2.8 support", "No", "Verified by us", "Verified by us"],
+          ["Droste effect", "Classic MathMap script", "Continuous Droste built in", "No"],
+          ["Custom math language", "Yes (MathMap compiler)", "Yes (G'MIC scripting)", "No (visual grid/presets)"],
+          ["Bundled filter count", "100+ legacy filters", "650+ filters", "15 warp presets + Custom"],
+          ["macOS / Linux / Windows", "Legacy / outdated builds", "Win verified · Linux/macOS upstream", "Win verified · Linux supported"]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting MathMap issues",
+      "table": {
+        "headers": ["Issue", "Cause", "What to do"],
+        "rows": [
+          ["MathMap missing in GIMP 3", "Incompatible legacy GTK 2 / PDB plugin", "Install G'MIC-Qt instead (650+ filters incl. Continuous Droste)"],
+          ["Missing libgtksourceview-2.0 / GSL errors", "Legacy build dependencies absent", "On GIMP 2.10/3, switch to G'MIC-Qt instead of chasing 2010 DLLs"],
+          ["Examples / expressions missing in legacy build", "Expression files not copied next to plug-in", "Follow upstream INSTALL instructions to keep accompanying expression folders intact"],
+          ["CLI QuickTime output fails", "Upstream README calls it ancient & untested", "Export PNG frames and encode video using modern tools like FFmpeg"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP 3 plugins directory", "url": "/extensions/gimp-3/" },
+        { "label": "GIMP 2.10 plugins directory", "url": "/extensions/gimp-2-10/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "Compatibility checker", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "schani/mathmap 1.3.5 source repository (GitHub)",
+    "requirements": "Upstream INSTALL requires GIMP 2.4+, GSL (with GSL CBLAS), fftw3, libgtksourceview 2.0, libjpeg, libpng, libgif (or libungif), gettext, libtool and clisp.",
+    "downloadNote": "Tested upstream on Linux only (per INSTALL). For GIMP 3.2.8 or GIMP 2.10, install G'MIC-Qt instead of compiling MathMap.",
+    "prerequisite": {
+      "label": "Official MathMap source repository (GitHub)",
+      "url": "https://github.com/schani/mathmap"
+    },
+    "steps": [
+      "Check your GIMP version — on GIMP 3.2.8 or modern GIMP 2.10, install G'MIC-Qt instead.",
+      "For archival GIMP 2.4–2.6 builds only: clone https://github.com/schani/mathmap.git and install all required GTK 2 / GSL / fftw3 / clisp dev packages.",
+      "Edit the Makefile if needed (libungif, macOS, multi-GIMP, or home-directory install).",
+      "Run make (or make -j4) and install both the plug-in binary and accompanying expression files."
+    ],
+    "warning": "MathMap 1.3.5 cannot be loaded into GIMP 3 by copying source files or old 2010 Windows installers into the GIMP 3.2 plug-ins directory.",
+    "check": "On GIMP 3.2.8, install G'MIC-Qt and open Filters → G'MIC-Qt… → Deformations → Continuous Droste."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & status",
+      "items": [
+        { "q": "Does MathMap work in GIMP 3 or GIMP 3.2.8?", "a": "No. MathMap 1.3.5 (2010) targets GIMP 2.4+ and depends on GTK 2 era libraries like libgtksourceview 2.0. It is incompatible with GIMP 3." },
+        { "q": "What is the best modern replacement for MathMap?", "a": "G'MIC-Qt is the direct spiritual successor: actively maintained for GIMP 3 and 2.10 (verified by us on GIMP 3.2.8 Windows), with 650+ filters, scripting and Continuous Droste." },
+        { "q": "What is the last stable release of MathMap?", "a": "Version 1.3.5 by Mark Probst (schani), with source code preserved at github.com/schani/mathmap." },
+        { "q": "Does MathMap have a working macOS version?", "a": "The official homepage lists a standalone MathMap Cocoa 1.2.4-1 release and explicitly labels it outdated." },
+        { "q": "Has GIMPPlugins.com manually tested MathMap on GIMP 3.2.8?", "a": "No — MathMap 1.3.5 is incompatible legacy GIMP 2 / GTK 2 source code." }
+      ]
+    },
+    {
+      "group": "Features, Droste & build dependencies",
+      "items": [
+        { "q": "How do I create the Droste effect in GIMP 3 without MathMap?", "a": "Install G'MIC-Qt, open Filters → G'MIC-Qt…, expand Deformations, and use Continuous Droste." },
+        { "q": "What was the MathMap Composer?", "a": "A visual interface inside MathMap that let users combine multiple mathematical filters together without hand-writing expressions." },
+        { "q": "What libraries are needed to compile MathMap 1.3.5?", "a": "Per upstream INSTALL: GIMP 2.4+, GSL (including CBLAS), fftw3, libgtksourceview 2.0, libjpeg, libpng, libgif/libungif, gettext, libtool and clisp." },
+        { "q": "Where can I read MathMap's expression language docs?", "a": "The GitHub repository preserves doc/language.html, doc/reference.html and README.filters." },
+        { "q": "Can MathMap be used for video editing?", "a": "MathMap includes an experimental command-line utility, but its own README notes QuickTime support is ancient and untested. Use FFmpeg instead." }
+      ]
+    }
+  ]
+}
