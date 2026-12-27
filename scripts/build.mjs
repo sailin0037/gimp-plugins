@@ -853,6 +853,35 @@ for (const p of plugins) {
         <tr><td>Base storage reduction vs RGBA8</td><td id="dcSavings">75%</td></tr>
       </tbody></table></div>
     </div></section>` : '';
+  const upscaleCalcSection = p.slug === 'gimp-upscale' ? `<section class="det-article" id="upscale-calculator"><h2>AI Upscale Resolution Calculator</h2>
+    <p>Calculate output dimensions, megapixels and uncompressed pixel storage right in your browser (client-side, no uploads). Estimates cover one raw image buffer only and exclude AI processing memory.</p>
+    <div class="finder-card" id="upscaleCalc">
+      <div class="finder-controls">
+        <label>Width (px)<input id="ucWidth" type="number" min="1" max="32768" value="1920"></label>
+        <label>Height (px)<input id="ucHeight" type="number" min="1" max="32768" value="1080"></label>
+        <label>Factor (0.1–8×)<input id="ucFactor" type="number" min="0.1" max="8" step="0.1" value="2"></label>
+        <label>Format<select id="ucFmt">
+          <option value="rgba8" selected>RGBA 8-bit (4 B/px)</option>
+          <option value="rgb8">RGB 8-bit (3 B/px)</option>
+        </select></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        <button type="button" class="btn btn-secondary btn-sm" data-uc-factor="1">1×</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-uc-factor="1.5">1.5×</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-uc-factor="2">2×</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-uc-factor="3">3×</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-uc-factor="4">4×</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-uc-factor="8">8×</button>
+      </div>
+      <div class="home-table-wrap"><table class="workflow-table"><tbody>
+        <tr><td>Original resolution</td><td id="ucOrig">1920 × 1080 (2.07 MP)</td></tr>
+        <tr><td>Output resolution</td><td><strong id="ucRes">3840 × 2160</strong></td></tr>
+        <tr><td>Output megapixels</td><td id="ucMp">8.29 MP (4.0× pixels)</td></tr>
+        <tr><td>Est. raw image storage</td><td><strong id="ucMem">31.64 MiB</strong></td></tr>
+        <tr><td>Resolution category</td><td id="ucCat">4K UHD</td></tr>
+      </tbody></table></div>
+      <p class="install-note" id="ucWarn" hidden style="color:#b45309;font-weight:600;margin-top:10px"></p>
+    </div></section>` : '';
   const body = `<div class="page"><div class="wrap">${breadcrumbsHTML(trail)}<div class="det-head"><div class="det-info"><h1>${esc(p.pageH1 || p.name)}</h1>${listingCreditHTML(p)}<p class="det-summary">${esc(p.desc)}</p><div class="det-chips"><span class="${kindCls}">${esc(kindLabel(p))}</span><a class="chip" href="${catHref(p.cat)}">${esc(catName(p.cat))}</a>${p.v.map((v) => `${v === '2.8' ? '<span class="chip ok">GIMP 2.8</span>' : `<a class="chip ok" href="${versionPath(v)}">GIMP ${esc(gimpVersionLabel(v))}</a>`}`).join('')}${p.legacy ? '<span class="chip warn">legacy</span>' : ''}${p.builtIn ? '<span class="chip ok">Built in</span>' : ''}${p.verified ? `<span class="chip ok">GIMP ${esc(p.verified.gimp)} · Verified by us · ${esc(p.verified.os)}</span>` : ''}${p.verifiedIssue ? `<span class="chip warn">&#9888; GIMP ${esc(p.verifiedIssue.gimp)} · Tested by us · Compatibility issues</span>` : ''}</div></div><div class="det-actions" id="downloads">${communityButtonsHTML}${upstreamButtonsHTML}${p.builtIn ? `<a class="btn btn-primary btn-lg" href="#how-to-use">How to Use ${esc(p.name)}</a><a class="btn btn-secondary" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${I('external')}Official GIMP documentation</a>` : `<a class="btn ${downloads.length || communityDownloads.length ? 'btn-secondary' : 'btn-primary btn-lg'}" href="${esc(dlURL)}" target="_blank" rel="noopener noreferrer">${p.kind === 'Source' ? `${I('code')}View source` : `${I('external')}${downloads.length ? (p.dlLabel || 'Release notes') : (p.dlLabel || 'Get extension')}`}</a>`}${communityTrustHTML}<span class="dl-trust">Upstream: <b>${esc(dlHost)}</b></span><a class="dl-alt" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Official homepage / source ${I('external')}</a><div class="row"><button type="button" class="btn btn-secondary" data-action="save" data-save-id="${p.id}" aria-pressed="false" title="Bookmarks are saved locally in this browser">${I('heart')}<span class="save-lbl">Save</span></button><button type="button" class="btn btn-secondary" data-action="share" data-share-url="${SITE_URL}${canon}" aria-label="Copy link" title="Copy canonical link">${I('share')}</button></div></div><div class="det-stats"><div class="det-stat">${I('code')}<div><b>${esc(p.lic)}</b><span>license</span></div></div><div class="det-stat">${I('layers')}<div><b>${esc(kindLabel(p))}</b><span>plugin type</span></div></div><div class="det-stat">${I('globe')}<div><b>${esc(osNames(p).join(' / '))}</b><span>platforms</span></div></div><div class="det-stat">${I('clock')}<div><b><time datetime="${p.upd}">${formatDate(p.upd)}</time></b><span>catalog release date</span></div></div></div></div><div class="det-layout" style="margin-top:26px"><div class="det-content"><h2>About</h2><p>${esc(p.about)}</p>
     ${taskLinks}
     ${p.id === 'photogimp' ? '<p><a class="link" href="/photoshop-to-gimp/">PhotoGIMP setup and Photoshop tool equivalents</a></p>' : ''}
@@ -860,6 +889,7 @@ for (const p of plugins) {
     ${evidenceHTML(record)}
     ${installationHTML(p, record?.install)}
     ${ddsCalcSection}
+    ${upscaleCalcSection}
     ${articlesHTML(record)}
     ${migration}${workflowHTML(record)}<h2>Features</h2><ul class="feat-list">${p.feat.map((f) => `<li>${I('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${faqHTML(record)}${p.legacy ? '<div class="callout"><b>Legacy project.</b> Upstream development has stalled; verify compatibility before relying on it in production.</div>' : ''}</div>
     <aside>${compatibilityHTML(p)}

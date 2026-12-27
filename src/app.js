@@ -573,6 +573,61 @@ import { supportsGimp3, supportsGimp30, supportsGimp32, listingViews, ISSUE_URL,
     updateDds();
   }
 
+  const upscaleCalc = $('#upscaleCalc');
+  if (upscaleCalc) {
+    const wEl = $('#ucWidth');
+    const hEl = $('#ucHeight');
+    const fEl = $('#ucFactor');
+    const fmtEl = $('#ucFmt');
+    const warnEl = $('#ucWarn');
+    const fmtStorage = (b) => b >= 1073741824 ? `${(b / 1073741824).toFixed(2)} GiB` : b >= 1048576 ? `${(b / 1048576).toFixed(2)} MiB` : `${(b / 1024).toFixed(1)} KiB`;
+    const category = (w, h) => {
+      const m = Math.max(w, h);
+      if (m >= 7680) return '8K UHD+';
+      if (m >= 5120) return '5K+';
+      if (m >= 3840) return '4K UHD';
+      if (m >= 2560) return '1440p / QHD';
+      if (m >= 1920) return '1080p / Full HD';
+      if (m >= 1280) return '720p / HD';
+      return 'Standard / Web';
+    };
+    const updateUc = () => {
+      const ow = Math.max(1, Math.min(32768, parseInt(wEl.value, 10) || 1920));
+      const oh = Math.max(1, Math.min(32768, parseInt(hEl.value, 10) || 1080));
+      const factor = Math.max(0.1, Math.min(8, parseFloat(fEl.value) || 1));
+      const rw = Math.max(1, Math.round(ow * factor));
+      const rh = Math.max(1, Math.round(oh * factor));
+      const origPx = ow * oh;
+      const outPx = rw * rh;
+      const bpp = fmtEl.value === 'rgb8' ? 3 : 4;
+      const rawBytes = outPx * bpp;
+      const mult = outPx / origPx;
+      $('#ucOrig').textContent = `${ow} × ${oh} (${(origPx / 1e6).toFixed(2)} MP)`;
+      $('#ucRes').textContent = `${rw} × ${rh}`;
+      $('#ucMp').textContent = `${(outPx / 1e6).toFixed(2)} MP (${mult.toFixed(mult >= 10 ? 0 : 2)}× pixels)`;
+      $('#ucMem').textContent = fmtStorage(rawBytes);
+      $('#ucCat').textContent = category(rw, rh);
+      if (outPx >= 100e6) {
+        warnEl.hidden = false;
+        warnEl.textContent = `Very large output (${(outPx / 1e6).toFixed(1)} MP). Actual AI processing buffers require far more RAM/VRAM than the raw image size shown above.`;
+      } else if (outPx >= 33e6) {
+        warnEl.hidden = false;
+        warnEl.textContent = '8K-class output: processing takes longer on lower-end GPUs and requires extra memory.';
+      } else {
+        warnEl.hidden = true;
+      }
+    };
+    [wEl, hEl, fEl, fmtEl].forEach(el => el.addEventListener('input', updateUc));
+    fmtEl.addEventListener('change', updateUc);
+    $$('[data-uc-factor]', upscaleCalc).forEach(btn => {
+      btn.addEventListener('click', () => {
+        fEl.value = btn.getAttribute('data-uc-factor');
+        updateUc();
+      });
+    });
+    updateUc();
+  }
+
   // Init
   applyTheme();
   syncSavedUI();

@@ -1950,16 +1950,18 @@
       "realesrgan",
       "vulkan"
     ],
-    "desc": "Enlarge images and illustrations inside GIMP with a local Real-ESRGAN model.",
-    "about": "GIMP Upscale runs Real-ESRGAN through ncnn and Vulkan. Use its photo and illustration models to enlarge a small source before applying final sharpening.",
+    "desc": "Download the free GIMP AI Upscale plugin powered by Real-ESRGAN. Enlarge photos and illustrations locally up to 8×. Tested on GIMP 3.2.8 for Windows.",
+    "about": "GIMP Upscale by Nenotriple is a free, MIT-licensed AI image upscaling plugin powered by Real-ESRGAN through NCNN and Vulkan. It enlarges photographs, anime artwork, transparent PNGs, individual layers and selections locally (0.1×–8× output factor) and supports custom native 4× NCNN ESRGAN models. Manually verified working on GIMP 3.2.8 for Windows.",
     "feat": [
-      "Local Vulkan inference",
-      "Separate packages for GIMP 2.10 and 3.0"
+      "Six built-in Real-ESRGAN / ESRGAN models with 0.1×–8× output scaling",
+      "Local Vulkan GPU inference with alpha channel, layer and selection support",
+      "Custom native 4× NCNN (.param + .bin) model support and separate GIMP 3 / 2.10 packages"
     ],
-    "note": "Use gimp2_upscale.zip for GIMP 2.10 or gimp3_upscale.zip for GIMP 3.0. Copy the matching inner folder into your active plug-ins directory. On Linux, mark the Python entry point executable. The plug-in requires a Vulkan-compatible GPU. Keep the bundled runtime and models in their original folders, restart GIMP, then use Filters ? Enhance ? AI Upscale.",
+    "note": "Use gimp3_upscale.zip for GIMP 3.2.8 / 3.0 or gimp2_upscale.zip for GIMP 2.10. Copy the complete inner plugin folder (containing gimp3_upscale.py and resrgan/) directly into your active plug-ins directory — avoid nested folders. On Linux, run chmod +x gimp3_upscale.py. Requires a Vulkan-compatible GPU. Restart GIMP, then open Filters → Enhance → AI Upscale.",
     "related": [
       "openvino",
-      "openfill"
+      "openfill",
+      "gimp-ml"
     ],
     "sources": [
       {
@@ -1971,20 +1973,33 @@
         ]
       },
       {
-        "label": "Release files",
+        "label": "Release v1.04 & published checksums",
         "url": "https://github.com/Nenotriple/gimp_upscale/releases/tag/v1.04"
       }
     ],
     "releaseAssets": [
       {
-        "label": "Download GIMP 2.10 ZIP",
-        "url": "https://github.com/Nenotriple/gimp_upscale/releases/download/v1.04/gimp2_upscale.zip"
+        "label": "Download GIMP 3 / 3.2.8 ZIP",
+        "url": "https://github.com/Nenotriple/gimp_upscale/releases/download/v1.04/gimp3_upscale.zip"
       },
       {
-        "label": "Download GIMP 3.0 ZIP",
-        "url": "https://github.com/Nenotriple/gimp_upscale/releases/download/v1.04/gimp3_upscale.zip"
+        "label": "Download GIMP 2.10 ZIP",
+        "url": "https://github.com/Nenotriple/gimp_upscale/releases/download/v1.04/gimp2_upscale.zip"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Verified by us — GIMP 3.2.8 (Windows)",
+    "pageTitle": "GIMP AI Upscaler – Free Real-ESRGAN Plugin for GIMP 3",
+    "pageH1": "GIMP AI Upscaler – Upscale Images with Real-ESRGAN",
+    "cardDescription": "Increase image resolution locally using Real-ESRGAN models. Upscale photos, illustrations, transparent images and individual layers. Verified on GIMP 3.2.8.",
+    "cardActionLabel": "View Downloads",
+    "cardActionHref": "/plugins/gimp-upscale/",
+    "screenshot": {
+      "alt": "GIMP AI Upscale dialog on GIMP 3.2.8 for Windows showing Output Factor 1.00, six Real-ESRGAN model options with RealESRGAN_General_x4_v3 selected, and Entire image scope",
+      "width": 472,
+      "height": 569,
+      "caption": "Our hands-on test of GIMP Upscale on GIMP 3.2.8 for Windows showing all six built-in models (RealESRGAN_General_x4_v3 selected), Output Factor and Scope options. Tested by sailin0037."
+    }
   },
   {
     "id": "pixel-art-scalers",

@@ -1,0 +1,334 @@
+{
+  "slug": "gimp-upscale",
+  "toc": [
+    { "id": "downloads", "label": "Download GIMP Upscale v1.04" },
+    { "id": "quick-info", "label": "Quick information & checksums" },
+    { "id": "compatibility-evidence", "label": "Does GIMP Upscale work with GIMP 3.2.8?" },
+    { "id": "what-is-it", "label": "What is Real-ESRGAN?" },
+    { "id": "installHelper", "label": "How to install (Windows & Linux)" },
+    { "id": "how-to-use", "label": "How to upscale images in GIMP" },
+    { "id": "models", "label": "The 6 built-in Real-ESRGAN models" },
+    { "id": "settings", "label": "Dialog settings & 4K / 8K scaling" },
+    { "id": "upscale-calculator", "label": "AI Upscale Resolution Calculator" },
+    { "id": "hardware", "label": "Hardware, Vulkan & 26 MP memory analysis" },
+    { "id": "comparisons", "label": "Comparisons (Scale Image, OpenVINO & GIMP-ML)" },
+    { "id": "custom-models", "label": "Install custom NCNN ESRGAN models" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [
+    {
+      "release": "v1.04",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-27",
+      "passed": true,
+      "result": "Manually installed and tested on GIMP 3.2.8 for Windows (manual folder copy into plug-ins directory). Filters → Enhance → AI Upscale opened cleanly showing all six models, Output Factor and Scope options; processing takes longer on lower-end hardware for large images. Note: installer ZIP was not included in the test archive, so exact tested build checksum was not independently matched. Tested by sailin0037."
+    }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v1.04",
+      "gimp": "3.0 and 2.10",
+      "os": "Windows, Linux",
+      "result": "Release v1.04 (2025-08-09) ships separate gimp3_upscale.zip and gimp2_upscale.zip packages using NCNN and Vulkan with six built-in models and custom 4× NCNN (.param + .bin) support.",
+      "source": "https://github.com/Nenotriple/gimp_upscale/releases/tag/v1.04"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick information & published release checksums",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "GIMP Upscale"],
+          ["Menu entry", "Filters → Enhance → AI Upscale…"],
+          ["Developer", "Nenotriple"],
+          ["Latest release reviewed", "v1.04 (August 9, 2025)"],
+          ["AI technology", "Real-ESRGAN / ESRGAN (NCNN)"],
+          ["GPU acceleration", "Vulkan (Intel, AMD, or NVIDIA — CUDA not required)"],
+          ["Tested GIMP version", "3.2.8 (Windows, manual folder install)"],
+          ["Upstream packages", "GIMP 3 (gimp3_upscale.zip) · GIMP 2.10 (gimp2_upscale.zip)"],
+          ["Output factor range", "0.1× – 8× (native custom models are 4×)"],
+          ["Processing scopes", "Entire image, Selection only, Layer only"],
+          ["Transparency", "Alpha channel supported"],
+          ["Internet / API key required", "No (100% local processing)"],
+          ["Price / License", "Free & Open Source · MIT"],
+          ["Verification status", "Verified by us — GIMP 3.2.8 · Windows (sailin0037)"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Upstream v1.04 assets (GitHub published SHA-256)",
+          "table": {
+            "headers": ["Target GIMP", "File", "Published GitHub SHA-256"],
+            "rows": [
+              ["GIMP 3 / 3.2.8", "gimp3_upscale.zip", "8f1d0d747a1e341a74e122283124b83225efc5758e34a30a16d5a0d172f4a214"],
+              ["GIMP 2.10", "gimp2_upscale.zip (105 MB)", "a5c6a47b27e4517ed67b38203ca2fc749fce426775ab277a2f2d7a024807957c"]
+            ]
+          },
+          "callout": "These are the SHA-256 checksums published by GitHub for release v1.04. Because our uploaded test archive contained the screenshot, reference photo and testing notes without the plugin ZIP, we do not claim a checksum match against the exact tested binary copy."
+        }
+      ],
+      "links": [
+        { "label": "Download GIMP Upscale v1.04 (GitHub Releases)", "url": "https://github.com/Nenotriple/gimp_upscale/releases/tag/v1.04" },
+        { "label": "Official GitHub repository", "url": "https://github.com/Nenotriple/gimp_upscale" },
+        { "label": "How we test GIMP plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "testing-summary",
+      "heading": "Manual testing results (GIMP 3.2.8 on Windows)",
+      "paragraphs": [
+        "We manually installed and tested GIMP Upscale on GIMP 3.2.8 for Windows on December 27, 2026 (tested by sailin0037). Even though the upstream package is labeled for GIMP 3.0, it loaded and operated cleanly under GIMP 3.2.8 after copying the parent gimp3_upscale/ folder into the active plug-ins directory.",
+        "In our verification screenshot above, the AI Upscale… dialog displays Output Factor 1.00, all six built-in models (RealESRGAN_General_x4_v3 selected), Scope set to Entire image, and the Save/Load Settings controls. Larger photographs take noticeably longer on lower-end CPUs/GPUs, so test with a smaller image or cropped selection first."
+      ],
+      "table": {
+        "headers": ["Check", "Result"],
+        "rows": [
+          ["GIMP 3.2.8 (Windows)", "Working"],
+          ["Installation method", "Manual folder copy (no one-click installer)"],
+          ["Menu entry (Filters → Enhance → AI Upscale…)", "Working"],
+          ["Six built-in AI models visible", "Confirmed"],
+          ["Output Factor & Scope options", "Confirmed"],
+          ["Reference test photo", "6240 × 4160 px (25.96 MP)"],
+          ["Lower-end hardware performance", "Slower on large inputs"],
+          ["Linux", "Developer documented (not independently tested by us)"],
+          ["macOS", "Unverified"]
+        ]
+      }
+    },
+    {
+      "id": "what-is-it",
+      "heading": "What is Real-ESRGAN?",
+      "paragraphs": [
+        "Real-ESRGAN (Real-World Enhanced Super-Resolution Generative Adversarial Network) is a neural-network image restoration and enlargement method. Unlike standard interpolation (Cubic, NoHalo, LoHalo), which averages neighboring pixels, Real-ESRGAN predicts plausible edges, textures and fine details while enlarging low-resolution photos or illustrations.",
+        "GIMP Upscale bundles NCNN-based Real-ESRGAN inference over Vulkan directly inside GIMP, so everything runs locally without subscriptions, watermarks, upload limits or cloud API keys. Keep in mind that AI models synthesize plausible detail — always inspect enlarged text, faces and small signs at 100% zoom."
+      ],
+      "table": {
+        "headers": ["Image type", "Recommended use"],
+        "rows": [
+          ["Low-resolution photos", "Increase pixel dimensions while sharpening natural edges"],
+          ["Anime & digital illustrations", "Clean line art and flat color enlargement"],
+          ["Transparent PNGs & logos", "Upscale graphics while preserving alpha transparency"],
+          ["Individual layers / selections", "Enlarge specific design elements without altering the whole canvas"],
+          ["Web assets & wallpapers", "Prepare 2K, 4K or larger display images"],
+          ["Old / compressed scans", "Reduce JPEG softness and improve perceived clarity"]
+        ]
+      }
+    },
+    {
+      "id": "how-to-use",
+      "heading": "How to upscale an image in GIMP using AI",
+      "ordered": [
+        "Open your image in GIMP and duplicate the project (Image → Duplicate) so you keep an untouched backup.",
+        "Go to Filters → Enhance → AI Upscale….",
+        "Select a Model matching your subject (try RealESRGAN_General_x4_v3 or realesrgan-x4plus for photos, or AnimeSharp-4x / realesrgan-x4plus-anime for illustrations).",
+        "Set Output Factor — for example, 2.00 to double width and height, or 4.00 to quadruple them (note: 1.00 keeps the original size).",
+        "Choose Scope: Entire image, Selection only, or Layer only.",
+        "Click OK and wait for local Vulkan processing to finish (avoid clicking repeatedly during heavy runs).",
+        "Zoom to 100% to check edges, faces and text for oversharpening or invented artifacts, then export via File → Export As."
+      ],
+      "links": [
+        { "label": "General GIMP image upscaling guide", "url": "/guides/upscale-images/" },
+        { "label": "Best GIMP AI plugins", "url": "/ai-plugins/" }
+      ]
+    },
+    {
+      "id": "models",
+      "heading": "The 6 built-in Real-ESRGAN models (confirmed in screenshot)",
+      "paragraphs": [
+        "Our GIMP 3.2.8 screenshot confirms these exact six model names inside the AI Upscale dialog. The table below lists suggested starting uses — comparative six-model speed and quality benchmarks are not yet published."
+      ],
+      "table": {
+        "headers": ["Model name", "Suggested starting use", "Watch out for"],
+        "rows": [
+          ["RealESRGAN_General_x4_v3", "Everyday photos, outdoor scenes, architecture & products", "Compare against x4plus on heavily compressed photos"],
+          ["realesrgan-x4plus", "General photographic restoration & low-res enlargement", "Can smooth subtle film grain or skin pores"],
+          ["UltraSharp-4x", "Detailed textures, crisp edges & graphics", "Check high-contrast edges for oversharpening"],
+          ["AnimeSharp-4x", "Digital illustrations, line art & clean flat colors", "Can make natural photos look painted"],
+          ["realesr-animevideov3-x4", "Animation frames & video stills", "Designed around cel-shaded / anime content"],
+          ["realesrgan-x4plus-anime", "Hand-drawn anime artwork & comics", "Best kept for illustrated content"]
+        ]
+      }
+    },
+    {
+      "id": "settings",
+      "heading": "Dialog settings & 4K / 8K scaling reference",
+      "table": {
+        "headers": ["Control", "Purpose"],
+        "rows": [
+          ["Output Factor", "Multiplier for output width & height (0.1×–8×; default 1.00 retains input size)"],
+          ["Model", "Selects one of the 6 built-in models or any custom 4× NCNN model"],
+          ["Scope", "Entire image, Selection only, or Layer only"],
+          ["Load / Save Settings", "Reuse preferred factor, model and scope configurations"],
+          ["Help / Reset / OK / Cancel", "Open help, reset defaults, run processing, or close"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "Output factors to reach 4K UHD (3840 × 2160) or 8K UHD (7680 × 4320)",
+          "table": {
+            "headers": ["Original resolution", "Output factor", "Resulting resolution"],
+            "rows": [
+              ["960 × 540", "4×", "3840 × 2160 (4K UHD)"],
+              ["1280 × 720 (720p)", "3×", "3840 × 2160 (4K UHD)"],
+              ["1920 × 1080 (1080p)", "2×", "3840 × 2160 (4K UHD)"],
+              ["2560 × 1440 (1440p)", "1.5×", "3840 × 2160 (4K UHD)"],
+              ["1920 × 1080 (1080p)", "4×", "7680 × 4320 (8K UHD)"],
+              ["3840 × 2160 (4K UHD)", "2×", "7680 × 4320 (8K UHD)"]
+            ]
+          },
+          "callout": "Setting Output Factor to 8× does not load a native 8× neural network. Custom models are native 4× ESRGAN models scaled to your chosen output factor."
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "heading": "Hardware requirements, Vulkan & 26 MP memory math",
+      "paragraphs": [
+        "GIMP Upscale requires a Vulkan-compatible GPU (Intel, AMD or NVIDIA — NVIDIA CUDA is not required). Some integrated GPUs support Vulkan and can run the plugin, though processing large images is slower and more memory-constrained than on a dedicated GPU.",
+        "Pixel counts grow quadratically: 2× creates 4× as many pixels, 4× creates 16× as many, and 8× creates 64× as many. Our test reference photograph alone measures 6240 × 4160 pixels (25.96 MP) — the table below shows the calculated raw 8-bit RGBA image size (actual AI processing buffers require substantially more memory)."
+      ],
+      "table": {
+        "headers": ["Output factor", "Output dimensions (from 6240 × 4160)", "Megapixels", "Raw RGBA8 buffer (excl. AI overhead)"],
+        "rows": [
+          ["1×", "6240 × 4160", "25.96 MP", "99 MiB"],
+          ["2×", "12480 × 8320", "103.83 MP", "396 MiB"],
+          ["3×", "18720 × 12480", "233.63 MP", "891 MiB"],
+          ["4×", "24960 × 16640", "415.33 MP", "1.55 GiB"],
+          ["8×", "49920 × 33280", "1,661.34 MP", "6.19 GiB"]
+        ]
+      }
+    },
+    {
+      "id": "comparisons",
+      "heading": "GIMP Upscale vs Scale Image, OpenVINO & GIMP-ML",
+      "table": {
+        "headers": ["Feature", "GIMP Upscale (Real-ESRGAN)", "GIMP Scale Image (built-in)", "OpenVINO AI Plugins", "GIMP-ML (v1.3)"],
+        "rows": [
+          ["Primary task", "Local AI upscaling", "Fast interpolation resize", "Multi-task local AI", "Cloud Gemini generation/edit"],
+          ["Processing location", "Local (Vulkan GPU)", "Local (CPU)", "Local (Intel CPU/GPU/NPU)", "Cloud API (Google / OpenRouter)"],
+          ["Custom ESRGAN models", "Yes (4× NCNN .param + .bin)", "No", "Different model format", "No"],
+          ["Internet / API key", "Not needed", "Not needed", "Not needed after setup", "Required (funded account)"],
+          ["GIMP 3.2.8 Windows test", "Verified by us", "Built into GIMP", "Verified by us", "Developer documented (macOS)"]
+        ]
+      },
+      "links": [
+        { "label": "OpenVINO AI Plugins", "url": "/plugins/openvino/" },
+        { "label": "GIMP-ML (Gemini AI)", "url": "/plugins/gimp-ml/" },
+        { "label": "Pixel Art Scalers", "url": "/plugins/pixel-art-scalers/" },
+        { "label": "G'MIC-Qt sharpening & denoise", "url": "/plugins/gmic-plugin/" },
+        { "label": "Batcher for bulk resizing", "url": "/plugins/batcher/" },
+        { "label": "Resynthesizer photo repair", "url": "/plugins/resynthesizer/" },
+        { "label": "Photography plugins guide", "url": "/guides/photography-plugins/" }
+      ]
+    },
+    {
+      "id": "custom-models",
+      "heading": "How to install custom 4× NCNN ESRGAN models",
+      "paragraphs": [
+        "Upstream documents support for custom native 4× ESRGAN models in NCNN format (matching .param and .bin files). Browse compatible models on OpenModelDB, or convert .pth models yourself using ChaiNNer before installing."
+      ],
+      "ordered": [
+        "Confirm you have a matching .param and .bin pair for a native 4× ESRGAN-NCNN model (for example, MyModel.param and MyModel.bin).",
+        "Close GIMP completely.",
+        "Copy both files side by side into %APPDATA%\\GIMP\\3.2\\plug-ins\\gimp3_upscale\\resrgan\\models\\ (or the matching 3.0 / 2.10 / Linux folder).",
+        "Restart GIMP and open Filters → Enhance → AI Upscale… — the new model appears under the filename stem."
+      ],
+      "table": {
+        "headers": ["Model format", "Direct support"],
+        "rows": [
+          ["NCNN (.param + .bin, native 4×)", "Supported"],
+          ["PyTorch (.pth)", "Not supported directly (convert to NCNN first)"],
+          ["ONNX / SafeTensors", "Not supported directly"],
+          ["Native 2× or 8× NCNN models", "Unsupported by documented workflow"]
+        ]
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting GIMP AI Upscale",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["AI Upscale missing from Filters → Enhance", "Nested folder after ZIP extraction", "Place gimp3_upscale/ directly inside plug-ins/ so gimp3_upscale.py and resrgan/ sit one level down"],
+          ["Missing on Linux", "Python script not executable", "Run chmod +x gimp3_upscale.py (or gimp2_upscale.py) inside the plugin folder"],
+          ["Plugin opens but fails when clicking OK", "Missing runtime or unsupported GPU", "Verify resrgan/ files are intact and check GPU Vulkan driver support"],
+          ["Output dimensions unchanged", "Output Factor left at 1.00", "Change Output Factor to 2.00, 3.00 or 4.00 and check Image → Image Properties"],
+          ["Slow or unresponsive on large photo", "High input megapixels / limited GPU", "Test a smaller crop first, use 2× instead of 4×/8×, and close heavy apps"],
+          ["Custom model does not appear", "Wrong format or mismatched filenames", "Use native 4× NCNN .param + .bin with identical stems inside resrgan/models/"],
+          ["Oversharpened or unnatural textures", "Model mismatch", "Switch from UltraSharp-4x / AnimeSharp-4x to RealESRGAN_General_x4_v3 or realesrgan-x4plus"]
+        ]
+      },
+      "links": [
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Windows installation guide", "url": "/install/windows/" },
+        { "label": "Compatibility database", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "gimp3_upscale.zip (for GIMP 3.2.8 / 3.0) or gimp2_upscale.zip (for GIMP 2.10, 105 MB) — release v1.04",
+    "requirements": "Requires a Vulkan-compatible GPU (Intel, AMD or NVIDIA) and updated graphics drivers. Manual folder installation — no one-click installer.",
+    "downloadNote": "Copy the parent plugin folder containing gimp3_upscale.py and resrgan/ directly into your active plug-ins directory. Do not copy only the .py file or leave an extra nested gimp3_upscale/gimp3_upscale/ folder.",
+    "prerequisite": {
+      "label": "Download official v1.04 packages (GitHub Releases)",
+      "url": "https://github.com/Nenotriple/gimp_upscale/releases/tag/v1.04"
+    },
+    "steps": [
+      "Download gimp3_upscale.zip (GIMP 3 / 3.2.8) or gimp2_upscale.zip (GIMP 2.10) from GitHub release v1.04.",
+      "Extract the ZIP archive and locate the inner gimp3_upscale/ (or gimp2_upscale/) folder that directly contains the .py script and resrgan/ subfolder.",
+      "Find your active plug-ins directory in GIMP under Edit → Preferences → Folders → Plug-Ins, then close GIMP.",
+      "Copy the complete plugin folder directly inside plug-ins/ (avoid double-nested folders).",
+      "On Linux only: run chmod +x gimp3_upscale.py (or gimp2_upscale.py for GIMP 2.10).",
+      "Restart GIMP and open Filters → Enhance → AI Upscale…."
+    ],
+    "sections": [
+      {
+        "heading": "Correct folder layout (verified upstream)",
+        "tree": "plug-ins/\n├── gimp3_upscale/          (for GIMP 3.2.8 / 3.0)\n│   ├── gimp3_upscale.py\n│   └── resrgan/\n│       ├── realesrgan-ncnn-vulkan(.exe)\n│       └── models/\n│           ├── <model>.param\n│           └── <model>.bin\n└── gimp2_upscale/          (for GIMP 2.10)\n    ├── gimp2_upscale.py\n    └── resrgan/\n        └── models/"
+      }
+    ],
+    "warning": "Vulkan-compatible GPU required. On Linux, remember to mark the .py entry file executable (chmod +x).",
+    "check": "Open an image and navigate to Filters → Enhance → AI Upscale… to confirm all six built-in models, Output Factor and Scope options appear."
+  },
+  "faq": [
+    {
+      "group": "Installation & compatibility",
+      "items": [
+        { "q": "Does GIMP have a free AI upscaler?", "a": "Yes. Nenotriple's GIMP Upscale plugin adds free, open-source Real-ESRGAN image upscaling directly inside GIMP with no API key or subscription." },
+        { "q": "Does GIMP Upscale work with GIMP 3.2.8?", "a": "Yes. Even though the upstream download is labeled for GIMP 3.0, we manually installed and tested GIMP Upscale on GIMP 3.2.8 for Windows (December 27, 2026) and confirmed the interface and all six models load properly." },
+        { "q": "Does GIMP Upscale work with GIMP 2.10?", "a": "Yes. Download the separate gimp2_upscale.zip package (105 MB) from release v1.04." },
+        { "q": "Where is AI Upscale located in GIMP?", "a": "After installing and restarting GIMP, open an image and go to Filters → Enhance → AI Upscale…." },
+        { "q": "Why is AI Upscale missing after extracting the ZIP?", "a": "The most common cause is an extra nested folder. Make sure gimp3_upscale/ sits directly inside your plug-ins/ folder with gimp3_upscale.py and resrgan/ inside it. On Linux, run chmod +x gimp3_upscale.py." },
+        { "q": "Does GIMP Upscale work on macOS?", "a": "Upstream documents Windows and Linux packages only; macOS compatibility has not been verified." }
+      ]
+    },
+    {
+      "group": "Resolution, models & quality",
+      "items": [
+        { "q": "Why is my upscaled image the same size?", "a": "Output Factor defaults to 1.00, which keeps the original dimensions. Set it to 2.00 to double or 4.00 to quadruple width and height." },
+        { "q": "Can I upscale 1080p to 4K or 8K in GIMP?", "a": "Yes. For a 1920 × 1080 image, use 2× for 4K (3840 × 2160) or 4× for 8K (7680 × 4320). Memory and time grow rapidly at higher factors." },
+        { "q": "What is the maximum output factor?", "a": "Output Factor accepts 0.1× up to 8×. Note that custom models are native 4× networks scaled to your chosen output factor." },
+        { "q": "Can I upscale transparent PNGs, layers or selections?", "a": "Yes. GIMP Upscale preserves alpha transparency and lets you choose Entire image, Selection only, or Layer only." },
+        { "q": "Which Real-ESRGAN model is best for photos vs anime?", "a": "Start with RealESRGAN_General_x4_v3 or realesrgan-x4plus for everyday photos (or UltraSharp-4x for sharper textures). For anime and illustrations, try AnimeSharp-4x, realesrgan-x4plus-anime, or realesr-animevideov3-x4." },
+        { "q": "Can I install custom ESRGAN models?", "a": "Yes. Place matching native 4× NCNN .param and .bin files into resrgan/models/ and restart GIMP. PyTorch .pth files cannot be loaded directly — convert them with ChaiNNer first." }
+      ]
+    },
+    {
+      "group": "Hardware & privacy",
+      "items": [
+        { "q": "Does GIMP Upscale require NVIDIA CUDA?", "a": "No. It uses NCNN with Vulkan, so compatible Intel, AMD and NVIDIA GPUs can run it (no CUDA required)." },
+        { "q": "Can I use it on a low-end PC or integrated GPU?", "a": "Yes if your GPU and drivers support Vulkan, though processing large photographs takes longer. Start with a smaller image or cropped selection at 2×." },
+        { "q": "Why does upscaling a 26 MP photo take so long?", "a": "A 6240 × 4160 image enlarged 4× becomes 24960 × 16640 (415.33 MP, ~1.55 GiB raw RGBA8 before AI working buffers). Try downscaling or cropping first." },
+        { "q": "Does GIMP Upscale upload my images to the internet?", "a": "No. Once installed, Real-ESRGAN runs completely locally on your computer with no cloud API or internet connection required." },
+        { "q": "Can AI Upscale invent artificial details?", "a": "Yes. Neural upscalers synthesize plausible textures, so always inspect faces, signs and text at 100% zoom before final export." },
+        { "q": "How does it compare to OpenVINO and GIMP-ML?", "a": "GIMP Upscale focuses solely on local Real-ESRGAN upscaling over Vulkan. OpenVINO offers broader local AI tools on Intel hardware, while GIMP-ML calls cloud Gemini APIs and needs an API key." }
+      ]
+    }
+  ]
+}
