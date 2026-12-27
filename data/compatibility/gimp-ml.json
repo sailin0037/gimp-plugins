@@ -1,0 +1,305 @@
+{
+  "slug": "gimp-ml",
+  "toc": [
+    { "id": "downloads", "label": "Download GIMP-ML v1.3 (macOS)" },
+    { "id": "quick-info", "label": "Requirements & quick info" },
+    { "id": "what-is", "label": "What is GIMP-ML? (& vs older tutorials)" },
+    { "id": "commands", "label": "Menu commands & system requirements" },
+    { "id": "installHelper", "label": "macOS installation & source setup" },
+    { "id": "providers", "label": "Google Gemini vs OpenRouter" },
+    { "id": "tutorials", "label": "Generate & edit images with AI" },
+    { "id": "limits-privacy", "label": "Image limits, 4K, privacy & pricing" },
+    { "id": "comparisons", "label": "GIMP-ML vs OpenVINO vs OpenFill vs Photoshop" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "v1.3",
+      "gimp": "3.0+",
+      "os": "macOS 13+ (Intel & Apple Silicon installer); source script for other setups",
+      "result": "Cloud-based Gemini image generation and prompt editing via Google or OpenRouter APIs. Requires Python 3.10+ (pip/venv), internet access and funded API key. Independent Windows/Linux testing pending.",
+      "source": "https://github.com/kritiksoman/GIMP-ML/releases/tag/v1.3"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Before installing GIMP-ML — requirements & quick info",
+      "callout": "Cloud AI & API notice: GIMP-ML is free and open source (MIT), but requires an internet connection and a Google or OpenRouter API key (funded account documented by the developer). Editing an existing image requires explicit permission to upload image data. The official v1.3 DMG installer targets macOS 13+ (Intel & Apple Silicon) and is ad-hoc signed (not Developer ID signed or notarized).",
+      "table": {
+        "headers": ["Property", "Verified value"],
+        "rows": [
+          ["Plugin / Developer", "GIMP-ML · Kritik Soman"],
+          ["Release reviewed", "v1.3 (November 4, 2026)"],
+          ["Minimum GIMP version", "3.0+ (not compatible with GIMP 2.10)"],
+          ["Native installer", "macOS 13+ DMG (Intel & Apple Silicon)"],
+          ["Python required", "Separate Python 3.10+ with pip and venv"],
+          ["AI providers / models", "Google & OpenRouter (supported Gemini image models)"],
+          ["Internet / API key", "Required (cloud API inference)"],
+          ["Local model download / GPU", "Unnecessary for cloud inference"],
+          ["Edit input limits", "12 MiB max · 32 million pixels max"],
+          ["Timeout range", "10–600 seconds"],
+          ["License", "MIT"],
+          ["DMG SHA-256 (dev-published)", "045c6386b253d23c3294c7c45755f32cf7820769ff1e419c64fb1e09d54b80f5"],
+          ["Independent testing", "Pending (developer documented)"]
+        ]
+      },
+      "links": [
+        { "label": "Download GIMP-ML v1.3 (macOS DMG)", "url": "https://github.com/kritiksoman/GIMP-ML/releases/download/v1.3/GIMP-ML-v1.3-macOS.dmg" },
+        { "label": "Official v1.3 release notes", "url": "https://github.com/kritiksoman/GIMP-ML/releases/tag/v1.3" },
+        { "label": "GitHub repository", "url": "https://github.com/kritiksoman/GIMP-ML" },
+        { "label": "Explore other GIMP AI plugins", "url": "/ai-plugins/" }
+      ]
+    },
+    {
+      "id": "what-is",
+      "heading": "What is GIMP-ML? (and why it differs from older tutorials)",
+      "paragraphs": [
+        "GIMP-ML integrates supported Google Gemini image models directly into GIMP 3 via Google or OpenRouter APIs. Describe an image or edit an existing layer or canvas with natural-language prompts — the result returns straight to a GIMP layer so you can refine it with masks, selections and brushes.",
+        "Older GIMP-ML tutorials often show legacy local deep-learning models (such as colorization or depth estimation) built for earlier GIMP versions. Current v1.3 focuses specifically on cloud-API image generation and prompt-based editing."
+      ],
+      "table": {
+        "headers": ["Aspect", "Older GIMP-ML tutorials", "Current GIMP-ML v1.3"],
+        "rows": [
+          ["AI processing", "Local models in older releases", "External cloud APIs (Google / OpenRouter)"],
+          ["Large model downloads", "Depending on workflow", "Unnecessary"],
+          ["Local AI GPU", "Depending on model", "Unnecessary for cloud inference"],
+          ["API key", "Workflow dependent", "Required"],
+          ["GIMP version", "Older GIMP versions", "GIMP 3.0+"],
+          ["Primary focus", "Legacy ML utilities", "Text-to-image & prompt-based editing"]
+        ]
+      }
+    },
+    {
+      "id": "commands",
+      "heading": "Menu commands & system requirements",
+      "table": {
+        "headers": ["Menu command (Filters → GIMP-ML)", "Purpose", "Open image required?"],
+        "rows": [
+          ["Generate Image...", "Create a new image from a text prompt (no upload)", "No"],
+          ["Edit Selected Layer...", "Edit one ordinary layer with a text prompt (uploads layer)", "Yes"],
+          ["Edit Visible Canvas...", "Edit the visible composite (uploads canvas)", "Yes"],
+          ["Settings... (macOS only)", "Save or remove API keys in macOS Keychain", "No"]
+        ]
+      },
+      "subsections": [
+        {
+          "id": "platform-compat",
+          "heading": "Platform compatibility & source install",
+          "table": {
+            "headers": ["Platform", "Status"],
+            "rows": [
+              ["macOS 13+ (Intel & Apple Silicon)", "Official v1.3 DMG installer available"],
+              ["Windows 10 / 11", "Source script documented; unverified by us"],
+              ["Linux (native / Flatpak)", "Source script documented; unverified by us"],
+              ["GIMP 2.10", "Not supported (requires GIMP 3.0+)"]
+            ]
+          },
+          "tree": "python3 scripts/install.py\n# Custom GIMP executable or plug-ins folder:\npython3 scripts/install.py --gimp \"/path/to/gimp\"\npython3 scripts/install.py --plug-in-dir \"/your/GIMP/plug-ins\"\n\n# Environment variables (override macOS Keychain):\nexport OPENROUTER_API_KEY=your-openrouter-key\nexport GEMINI_API_KEY=your-google-api-key"
+        }
+      ]
+    },
+    {
+      "id": "providers",
+      "heading": "Google Gemini vs OpenRouter",
+      "table": {
+        "headers": ["Feature", "Google", "OpenRouter"],
+        "rows": [
+          ["Integration", "Direct provider (GEMINI_API_KEY)", "Multi-model API platform (OPENROUTER_API_KEY)"],
+          ["Supported models", "Supported Gemini image models", "Supported Gemini image models via OpenRouter"],
+          ["API key / internet", "Required", "Required"],
+          ["Local model install", "Unnecessary", "Unnecessary"],
+          ["Billing & privacy", "Google account terms", "OpenRouter routing & provider policies"]
+        ]
+      }
+    },
+    {
+      "id": "tutorials",
+      "heading": "How to generate & edit AI images in GIMP-ML",
+      "subsections": [
+        {
+          "id": "generate-tutorial",
+          "heading": "Generate an AI image from text",
+          "ordered": [
+            "Open GIMP 3 and go to Filters → GIMP-ML → Generate Image....",
+            "Enter a descriptive prompt, pick a provider (Google or OpenRouter) and model.",
+            "Choose aspect ratio and resolution (gemini-2.5-flash-image is 1K only; other offered models support 1K/2K/4K).",
+            "Click Generate. If an image is open, the result lands on a new top layer; otherwise a new document opens."
+          ]
+        },
+        {
+          "id": "edit-tutorial",
+          "heading": "Edit Selected Layer vs Edit Visible Canvas",
+          "paragraphs": [
+            "Save an XCF backup first, run Filters → GIMP-ML → Edit Selected Layer... or Edit Visible Canvas..., review and approve the upload prompt, and inspect the generated layer (AI edits can alter unintended regions — blend with layer masks)."
+          ],
+          "table": {
+            "headers": ["Behavior", "Edit Selected Layer...", "Edit Visible Canvas..."],
+            "rows": [
+              ["Input sent", "One ordinary layer", "Combined visible composition"],
+              ["Pixels outside canvas", "May be included", "Excluded"],
+              ["Layer masks / opacity / blend mode", "Ignored in raw input", "Included in visible composite"],
+              ["Upload permission required", "Yes", "Yes"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits-privacy",
+      "heading": "4K resolutions, edit size limits, privacy & pricing",
+      "paragraphs": [
+        "Text-only generation sends only your prompt. Editing an existing layer or canvas requires explicit upload permission. The developer notes metadata is stripped before upload, though visible pixel contents can still be sensitive — review your provider's privacy terms before uploading client or confidential work. Cancelling in GIMP may not stop remote processing or billing already started by the provider."
+      ],
+      "table": {
+        "headers": ["Dimensions", "Megapixels", "Within 32 MP limit?"],
+        "rows": [
+          ["1024 × 1024", "1.05 MP", "Yes"],
+          ["1920 × 1080", "2.07 MP", "Yes"],
+          ["2048 × 2048", "4.19 MP", "Yes"],
+          ["3840 × 2160", "8.29 MP", "Yes"],
+          ["4096 × 4096", "16.78 MP", "Yes"],
+          ["6000 × 4000", "24.00 MP", "Yes"],
+          ["7680 × 4320", "33.18 MP", "No (exceeds 32 MP)"],
+          ["8192 × 8192", "67.11 MP", "No (exceeds 32 MP)"]
+        ]
+      }
+    },
+    {
+      "id": "comparisons",
+      "heading": "GIMP-ML vs OpenVINO vs OpenFill vs Photoshop Generative Fill",
+      "table": {
+        "headers": ["Feature", "GIMP-ML", "OpenVINO", "OpenFill", "Photoshop Generative Fill"],
+        "rows": [
+          ["Processing", "Cloud API", "Local hardware", "Local/remote ComfyUI", "Adobe cloud"],
+          ["Local model download", "Unnecessary", "Required", "Backend dependent", "Unnecessary"],
+          ["Dedicated GPU needed", "No", "Optional (Intel CPU/GPU/NPU)", "Recommended for local", "No"],
+          ["Offline capable", "No", "Yes (after setup)", "With local backend", "No"],
+          ["API / cost", "MIT plugin + provider billing", "Free / local", "Free + local or remote backend", "Adobe plan & credits"],
+          ["Our Windows 3.2.8 test", "Pending", "Verified by us", "Verified by us", "Separate app"]
+        ]
+      },
+      "links": [
+        { "label": "OpenVINO AI Plugins (local AI)", "url": "/plugins/openvino/" },
+        { "label": "OpenFill (Generative Fill)", "url": "/plugins/openfill/" },
+        { "label": "Resynthesizer (offline object removal)", "url": "/plugins/resynthesizer/" },
+        { "label": "G'MIC-Qt (650+ filters)", "url": "/plugins/gmic-plugin/" },
+        { "label": "AI plugins hub", "url": "/ai-plugins/" },
+        { "label": "AI & upscaling category", "url": "/categories/ai/" },
+        { "label": "Upscaling guide", "url": "/guides/upscale-images/" },
+        { "label": "Background removal guide", "url": "/remove-background/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "GIMP-ML not working? Troubleshooting",
+      "table": {
+        "headers": ["Problem", "Possible cause", "Solution"],
+        "rows": [
+          ["Missing from Filters menu", "GIMP open during install / version change", "Quit GIMP (Cmd+Q), rerun installer, restart GIMP"],
+          ["macOS security warning", "Ad-hoc signed, not notarized", "Verify GitHub release & published SHA-256 checksum first"],
+          ["Python / pip / venv error", "Missing Python 3.10+ environment", "Install Python 3.10+ with pip and venv support"],
+          ["API key rejected", "Wrong key or provider mismatch", "Verify GEMINI_API_KEY / OPENROUTER_API_KEY & billing"],
+          ["Env var overrides Settings", "Terminal env var set", "Unset or update OPENROUTER_API_KEY / GEMINI_API_KEY"],
+          ["Edit command rejects image", "Exceeds 12 MiB / 32 MP or indexed mode", "Convert to RGB and downscale working copy"],
+          ["Settings menu missing", "macOS-only menu item", "Use environment variables on other platforms"],
+          ["How to uninstall", "Remove plugin folder", "Delete gimpml-gemini from your user plug-ins directory"]
+        ]
+      },
+      "links": [
+        { "label": "macOS installation guide", "url": "/install/mac/" },
+        { "label": "GIMP Plugins Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Compatibility tracker", "url": "/compatibility/" },
+        { "label": "Best GIMP 3 plugins", "url": "/guides/best-gimp-3-plugins/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "macOS DMG installer (GIMP-ML-v1.3-macOS.dmg) or source script",
+    "requirements": "GIMP 3.0+, Python 3.10+ with pip and venv, internet connection and a funded Google or OpenRouter API key. Official v1.3 DMG is for macOS 13+ (Intel & Apple Silicon).",
+    "steps": [
+      "Install GIMP 3 and launch it once, then quit completely (Cmd + Q on macOS).",
+      "Install Python 3.10 or newer with pip and venv support.",
+      "Open GIMP-ML-v1.3-macOS.dmg and run Install GIMP-ML (use Choose GIMP if installed outside /Applications).",
+      "Restart GIMP, go to Filters → GIMP-ML → Settings... (macOS) to save your API key in Keychain, or set GEMINI_API_KEY / OPENROUTER_API_KEY."
+    ],
+    "sections": [
+      {
+        "heading": "macOS backend & uninstall note",
+        "paragraphs": [
+          "The v1.3 DMG installer is ad-hoc signed (not Apple Developer ID signed or notarized). Published SHA-256: 045c6386b253d23c3294c7c45755f32cf7820769ff1e419c64fb1e09d54b80f5.",
+          "To uninstall, remove gimpml-gemini from your discovered user plug-ins directory (and ~/Library/Application Support/GIMP-ML/ if removing the backend environment)."
+        ]
+      },
+      {
+        "heading": "Source installation (advanced / other platforms)",
+        "tree": "python3 scripts/install.py\npython3 scripts/install.py --gimp \"/path/to/gimp\""
+      }
+    ],
+    "warning": "Cloud API plugin: requires internet access and a funded Google or OpenRouter API account. Editing existing images uploads image data after your confirmation.",
+    "check": "Restart GIMP and confirm Filters → GIMP-ML shows Generate Image..., Edit Selected Layer... and Edit Visible Canvas... (plus Settings... on macOS)."
+  },
+  "tested": [],
+  "faq": [
+    {
+      "group": "Installation and Compatibility",
+      "items": [
+        {
+          "q": "What is GIMP-ML and is it free to download?",
+          "a": "GIMP-ML is a free, MIT-licensed open-source GIMP 3 plugin by Kritik Soman that connects to Google Gemini image models via Google or OpenRouter APIs. External API calls may incur provider charges."
+        },
+        {
+          "q": "Does GIMP-ML work with GIMP 3 and GIMP 2.10?",
+          "a": "GIMP-ML v1.3 requires GIMP 3.0 or newer (including GIMP 3.2.8 by version spec; independent verification pending). Older tutorials may reference legacy GIMP 2 implementations."
+        },
+        {
+          "q": "Is GIMP-ML available for Windows, Linux and macOS?",
+          "a": "The official v1.3 installer targets macOS 13+ (Intel and Apple Silicon). A source installer (python3 scripts/install.py) exists in the repo, though Windows and Linux compatibility have not been independently verified by us."
+        },
+        {
+          "q": "Does GIMP-ML require Python or a dedicated GPU?",
+          "a": "Yes to Python 3.10+ (pip and venv). No to a dedicated local GPU — inference runs on external cloud APIs."
+        },
+        {
+          "q": "Where do I find GIMP-ML after installing?",
+          "a": "Open GIMP and go to Filters → GIMP-ML."
+        }
+      ]
+    },
+    {
+      "group": "Gemini, Privacy and Billing",
+      "items": [
+        {
+          "q": "Can I use Google Gemini inside GIMP with GIMP-ML?",
+          "a": "Yes — through Google (GEMINI_API_KEY) or OpenRouter (OPENROUTER_API_KEY)."
+        },
+        {
+          "q": "Does GIMP-ML support 4K generation and what are the edit limits?",
+          "a": "gemini-2.5-flash-image supports 1K only; other offered models support 1K/2K/4K. Editing inputs are capped at 12 MiB and 32 million pixels, with a 10–600 second timeout."
+        },
+        {
+          "q": "Does GIMP-ML work offline or upload my images?",
+          "a": "No offline mode — internet is required. Text-only generation sends your prompt only. Editing uploads image data after your confirmation (metadata stripped); Edit Selected Layer can include pixels outside the canvas and ignores masks/opacity."
+        },
+        {
+          "q": "How does GIMP-ML store API keys?",
+          "a": "On macOS, Filters → GIMP-ML → Settings... saves keys in Keychain. Environment variables (OPENROUTER_API_KEY / GEMINI_API_KEY) override Keychain."
+        },
+        {
+          "q": "Does GIMP-ML support local Stable Diffusion?",
+          "a": "No — v1.3 focuses on cloud Gemini image models. For local Stable Diffusion workflows, see OpenVINO AI Plugins or OpenFill."
+        },
+        {
+          "q": "How do I uninstall GIMP-ML?",
+          "a": "Delete the gimpml-gemini folder from your GIMP user plug-ins directory and restart GIMP."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested GIMP-ML?",
+          "a": "Not yet — independent testing is pending. All details are verified from Kritik Soman's GitHub README and v1.3 release notes."
+        }
+      ]
+    }
+  ]
+}

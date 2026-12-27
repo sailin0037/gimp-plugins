@@ -2125,13 +2125,13 @@
       "generation",
       "api"
     ],
-    "desc": "Generate and edit images using provider APIs through native GIMP dialogs.",
-    "about": "GIMP-ML adds generation and editing dialogs under Filters > GIMP-ML. It connects to the selected provider over the internet and can use the active image as input for an edit.",
+    "desc": "Download GIMP-ML for GIMP 3 to generate and edit images using Google Gemini or OpenRouter. Learn macOS installation, API key setup and AI editing workflows.",
+    "about": "GIMP-ML is a free, open-source AI plugin by Kritik Soman that brings text-to-image generation and prompt-based image editing directly into GIMP 3 via supported Google Gemini image models (through Google or OpenRouter APIs). Cloud processing means no large local AI model downloads or dedicated GPU are required — only internet access and a funded provider API key.",
     "feat": [
       "OpenRouter and Google provider support",
       "Native GIMP 3 dialogs"
     ],
-    "note": "On macOS 13 or later, install Python 3.10 or newer with venv and pip, then quit GIMP and run the upstream disk-image installer. Reopen GIMP and use Filters ? GIMP-ML ? Settings to select a provider and save your API key. The workflow requires internet access and a funded provider account.",
+    "note": "On macOS 13 or later (Intel & Apple Silicon), install Python 3.10+ with venv and pip, quit GIMP completely, and run GIMP-ML-v1.3-macOS.dmg (ad-hoc signed, not notarized). Reopen GIMP and use Filters → GIMP-ML → Settings... to save your API key in Keychain. Requires internet access and a funded Google or OpenRouter API account.",
     "related": [
       "openfill",
       "openvino"
@@ -2145,7 +2145,7 @@
         ]
       },
       {
-        "label": "Release files",
+        "label": "v1.3 release notes & SHA-256 checksum",
         "url": "https://github.com/kritiksoman/GIMP-ML/releases/tag/v1.3"
       }
     ],
@@ -2154,7 +2154,14 @@
         "label": "Download macOS disk image",
         "url": "https://github.com/kritiksoman/GIMP-ML/releases/download/v1.3/GIMP-ML-v1.3-macOS.dmg"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Developer documented (v1.3 macOS DMG)",
+    "pageTitle": "GIMP-ML for GIMP 3 – Gemini AI Image Generator & Editor",
+    "pageH1": "GIMP-ML – AI Image Generation and Editing with Google Gemini",
+    "cardDescription": "Generate images from text prompts and edit GIMP layers using Gemini image models through Google or OpenRouter.",
+    "cardActionLabel": "View Guide",
+    "cardActionHref": "/plugins/gimp-ml/"
   },
   {
     "id": "stroke-arrows",
