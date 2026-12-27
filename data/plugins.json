@@ -1286,28 +1286,47 @@
       "film",
       "lomo",
       "vintage",
-      "beautify"
+      "cyanotype",
+      "technicolor"
     ],
-    "desc": "Lomo, cyanotype, vintage looks and a skin beautify script — one click each.",
-    "about": "Elsamuko Scripts apply film-inspired color treatments and decorative effects. Use the cyanotype script to create a blue print effect or try an antique border on a photograph.",
+    "desc": "24 classic GIMP 2.10 Script-Fu (.scm) effects — Lomo, Cyanotype, Technicolor 2/3, National Geographic, Film Grain and vintage borders. See GIMP 3 status & G'MIC alternatives.",
+    "about": "Elsamuko Scripts (github.com/elsamuko/gimp-elsamuko) is a classic collection of 24 GPL-3.0 Script-Fu (.scm) filters for GIMP 2.10, including Lomo, Cyanotype, Technicolor 2-color and 3-color, Photochrom, Film Grain, National Geographic, Obama Hope, Che Guevara, Vintage Look, Error Level Analysis and photo borders. The repository also contains 3 incomplete C++/qmake plugins. These legacy GIMP 2.10 scripts are not natively compatible with GIMP 3's Script-Fu v3 API — on GIMP 3.2.8, use G'MIC-Qt (verified by us) for film simulations and vintage effects.",
     "feat": [
-      "One-click Lomo, cyanotype and vintage looks",
-      "Skin beautify script"
+      "24 one-click GIMP 2.10 Script-Fu (.scm) film looks, color grades and borders",
+      "Documented menu paths for Lomo, Cyanotype, Technicolor, ELA and more",
+      "Legacy GIMP 2.10 scripts — use G'MIC-Qt on GIMP 3.2.8"
     ],
-    "note": "Copy the selected .scm files into the scripts folder. In GIMP 2.10, refresh Script-Fu scripts or restart the editor. The upstream file list gives the menu location for each effect.",
+    "note": "Copy the .scm files into your GIMP 2.10 scripts folder (%APPDATA%\\GIMP\\2.10\\scripts\\, ~/.config/GIMP/2.10/scripts/, or ~/Library/Application Support/GIMP/2.10/scripts/), then run Filters → Script-Fu → Refresh Scripts or restart GIMP. These legacy scripts target GIMP 2.10 and require Script-Fu v3 updates for GIMP 3.",
     "related": [
       "fx-foundry",
-      "gmic"
+      "gmic",
+      "gegl-effects"
     ],
     "sources": [
       {
-        "label": "Author installation and version notes",
+        "label": "Author README & 24 script menu paths",
         "url": "https://github.com/elsamuko/gimp-elsamuko#readme",
         "versions": [
           "2.10"
         ]
+      },
+      {
+        "label": "Scripts overview & screenshots (GitHub Pages)",
+        "url": "https://elsamuko.github.io/gimp-elsamuko/scripts.html"
+      },
+      {
+        "label": "Official GIMP Script-Fu v3 porting guide",
+        "url": "https://developer.gimp.org/resource/script-fu/porting_scriptfu_scripts/"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Legacy 2.10 Script-Fu — use G'MIC-Qt on GIMP 3.2.8",
+    "status210": "Documented upstream (24 .scm scripts)",
+    "pageTitle": "Elsamuko GIMP Scripts – 24 Film Effects, Download & GIMP 3 Status",
+    "pageH1": "Elsamuko GIMP Scripts – Lomo, Cyanotype, Technicolor & GIMP 3 Alternatives",
+    "cardDescription": "24 classic GIMP 2.10 Script-Fu effects (Lomo, Cyanotype, Technicolor, Film Grain, borders). Includes menu list & GIMP 3 G'MIC-Qt alternatives.",
+    "cardActionLabel": "View Scripts & Guide",
+    "cardActionHref": "/plugins/elsamuko/"
   },
   {
     "id": "dds",

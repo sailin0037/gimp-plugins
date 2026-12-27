@@ -1,0 +1,213 @@
+{
+  "slug": "elsamuko",
+  "toc": [
+    { "id": "downloads", "label": "Download Elsamuko Scripts" },
+    { "id": "quick-info", "label": "Quick status & metadata" },
+    { "id": "compatibility", "label": "Does Elsamuko work in GIMP 3 or 2.10?" },
+    { "id": "all-scripts", "label": "All 24 verified .scm scripts & menu paths" },
+    { "id": "installHelper", "label": "How to install (GIMP 2.10 & Linux packages)" },
+    { "id": "incomplete-plugins", "label": "Included incomplete C++ plugins" },
+    { "id": "gimp3-alternatives", "label": "Best GIMP 3 alternatives (film & photo looks)" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "tested": [],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "master branch",
+      "gimp": "2.10",
+      "os": "Windows, Linux, macOS (Script-Fu .scm)",
+      "result": "Official README documents 24 Script-Fu (.scm) files installed into ~/.config/GIMP/2.10/scripts/ and refreshed via Filters → Script-Fu → Refresh Scripts. Also lists 3 incomplete qmake C++ plug-ins.",
+      "source": "https://github.com/elsamuko/gimp-elsamuko#readme"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick status & repository details",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Collection name", "Elsamuko Scripts (gimp-elsamuko)"],
+          ["Author", "elsamuko"],
+          ["Type", "Script-Fu (.scm) collection (+ 3 incomplete C++ sources)"],
+          ["Verified script count", "24 .scm files (per upstream README)"],
+          ["Documented GIMP version", "GIMP 2.10"],
+          ["GIMP 3 / 3.2 compatibility", "Not natively compatible (requires Script-Fu v3 updates)"],
+          ["Platforms (GIMP 2.10)", "Windows, Linux, macOS"],
+          ["License", "GPL-3.0"],
+          ["Independent test status", "Not manually tested by us (legacy GIMP 2.10 scripts)"]
+        ]
+      },
+      "callout": "Fact-check note: some older listings mentioned a 'skin beautify' script in this pack, but neither the upstream README nor scripts.html lists one. The exact 24 scripts in the official repository are listed below.",
+      "links": [
+        { "label": "GitHub repository (elsamuko/gimp-elsamuko)", "url": "https://github.com/elsamuko/gimp-elsamuko" },
+        { "label": "Visual script overview (scripts.html)", "url": "https://elsamuko.github.io/gimp-elsamuko/scripts.html" },
+        { "label": "Script-Fu & script category", "url": "/categories/script/" },
+        { "label": "How we test plugins", "url": "/how-we-test/" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "Does Elsamuko work with GIMP 3 or GIMP 2.10?",
+      "paragraphs": [
+        "Upstream documents Elsamuko Scripts for GIMP 2.10 (~/.config/GIMP/2.10/scripts/). Because they are plain Scheme (.scm) files, they run across Windows, Linux and macOS on GIMP 2.10 once placed inside the scripts folder.",
+        "In GIMP 3 and GIMP 3.2.8, legacy Script-Fu scripts require updates for the Script-Fu v3 API (changed PDB procedure signatures, argument lists and return conventions). Do not expect unmodified GIMP 2.10 .scm files to load cleanly without porting."
+      ],
+      "table": {
+        "headers": ["GIMP version", "Status", "Recommended action"],
+        "rows": [
+          ["GIMP 2.10", "Documented upstream", "Copy .scm files into scripts/ and refresh Script-Fu"],
+          ["GIMP 3 / 3.2.8", "Incompatible without Script-Fu v3 porting", "Use G'MIC-Qt (verified on 3.2.8) or GEGL Effects"]
+        ]
+      },
+      "links": [
+        { "label": "Official GIMP Script-Fu v3 porting guide", "url": "https://developer.gimp.org/resource/script-fu/porting_scriptfu_scripts/" }
+      ]
+    },
+    {
+      "id": "all-scripts",
+      "heading": "All 24 verified .scm scripts & GIMP 2.10 menu paths",
+      "paragraphs": [
+        "Taken verbatim from the official elsamuko/gimp-elsamuko README (generated from each file's registration path):"
+      ],
+      "table": {
+        "headers": ["Script file (.scm)", "GIMP 2.10 menu location"],
+        "rows": [
+          ["elsamuko-antique-border.scm", "Filters → Decor"],
+          ["elsamuko-che-guevara.scm", "Filters → Artistic"],
+          ["elsamuko-color-tint.scm", "Colors"],
+          ["elsamuko-cyanotype.scm", "Filters → Artistic"],
+          ["elsamuko-difference-layers.scm", "Layer"],
+          ["elsamuko-erosion-sharpen.scm", "Filters → Enhance"],
+          ["elsamuko-error-level-analysis.scm", "Image"],
+          ["elsamuko-escape-lines.scm", "Filters → Render"],
+          ["elsamuko-glass-displacement.scm", "Filters → Distorts"],
+          ["elsamuko-grain.scm", "Filters → Generic"],
+          ["elsamuko-lomo.scm", "Filters → Light and Shadow"],
+          ["elsamuko-movie-300.scm", "Filters → Artistic"],
+          ["elsamuko-national-geographic.scm", "Filters → Generic"],
+          ["elsamuko-obama-hope.scm", "Filters → Artistic"],
+          ["elsamuko-photo-border.scm", "Filters → Generic"],
+          ["elsamuko-photochrom.scm", "Filters → Artistic"],
+          ["elsamuko-rainy-landscape.scm", "Filters → Light and Shadow"],
+          ["elsamuko-slide-with-sprockets.scm", "Filters → Decor"],
+          ["elsamuko-sunny-landscape.scm", "Filters → Light and Shadow"],
+          ["elsamuko-technicolor-2-color.scm", "Colors"],
+          ["elsamuko-technicolor-3-color.scm", "Colors"],
+          ["elsamuko-wb-puzzle.scm", "Filters → Light and Shadow"],
+          ["mm1-vintage-look.scm", "Filters → Artistic"],
+          ["tuxcomputers-split-tone.scm", "Script-Fu → Color"]
+        ]
+      }
+    },
+    {
+      "id": "incomplete-plugins",
+      "heading": "Incomplete C++/qmake plugins in the repository",
+      "paragraphs": [
+        "Alongside the 24 .scm scripts, the upstream README notes three unfinished C++/qmake plug-in projects kept in an incomplete state. Most users should ignore these folders and use only the .scm files:"
+      ],
+      "list": [
+        "elsamuko-depthmap-cv",
+        "elsamuko-get-curves",
+        "elsamuko-saturation"
+      ]
+    },
+    {
+      "id": "gimp3-alternatives",
+      "heading": "Best GIMP 3.2.8 alternatives for film looks & color grading",
+      "table": {
+        "headers": ["Plugin", "GIMP 3.2.8 status", "What it replaces"],
+        "rows": [
+          ["G'MIC-Qt", "Verified by us (Windows)", "Lomo, film emulation, cross-processing, grain, split toning, vintage looks and 650+ filters"],
+          ["GEGL Effects", "Verified by us (Windows)", "Borders, decorative glows, color overlays and stylized frames"],
+          ["Wavelet Decompose", "Built in (verified on 3.2.8)", "Portrait/skin retouching and frequency separation"],
+          ["Resynthesizer", "Verified by us (Windows)", "Object removal and photo cleanup"],
+          ["FX Foundry (legacy)", "Legacy Script-Fu pack", "Another legacy GIMP 2 script collection (also needs porting for GIMP 3)"]
+        ]
+      },
+      "links": [
+        { "label": "G'MIC-Qt (650+ filters, verified on 3.2.8)", "url": "/plugins/gmic-plugin/" },
+        { "label": "GEGL Effects (verified on 3.2.8)", "url": "/plugins/gegl-effects/" },
+        { "label": "Wavelet Decompose (built-in skin retouching)", "url": "/plugins/wavelet-decompose/" },
+        { "label": "Resynthesizer (verified on 3.2.8)", "url": "/plugins/resynthesizer/" },
+        { "label": "FX Foundry (legacy Script-Fu guide)", "url": "/plugins/fx-foundry/" },
+        { "label": "Filters & Effects category", "url": "/categories/fx/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting Elsamuko Scripts",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["Scripts do not appear after copying", "Copied into plug-ins/ instead of scripts/", "Move .scm files into the GIMP 2.10 scripts/ directory, then run Filters → Script-Fu → Refresh Scripts"],
+          ["Errors when running in GIMP 3", "Legacy GIMP 2.10 Script-Fu syntax / PDB changes", "Use G'MIC-Qt on GIMP 3.2.8, or consult the official Script-Fu v3 porting guide"],
+          ["Cannot find a single menu folder", "Each script registers under its own menu", "Check the 24-row menu path table above (Colors, Layer, Image, Filters → Artistic, etc.)"],
+          ["Copied the whole repo ZIP", "Contains incomplete C++ folders and docs", "Copy only the individual .scm files you want"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP 2.10 plugins directory", "url": "/extensions/gimp-2-10/" },
+        { "label": "GIMP 3 plugins directory", "url": "/extensions/gimp-3/" },
+        { "label": "Compatibility database", "url": "/compatibility/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "24 .scm Script-Fu files from github.com/elsamuko/gimp-elsamuko",
+    "requirements": "Documented for GIMP 2.10 (Windows, Linux, macOS). Plain Scheme scripts — no compiler required on GIMP 2.10.",
+    "downloadNote": "Copy only the .scm files into your GIMP 2.10 scripts folder (NOT plug-ins/). Ignore the 3 incomplete qmake C++ plugin folders.",
+    "prerequisite": {
+      "label": "Official Elsamuko visual overview (scripts.html)",
+      "url": "https://elsamuko.github.io/gimp-elsamuko/scripts.html"
+    },
+    "steps": [
+      "Download the repository ZIP (or individual .scm files) from github.com/elsamuko/gimp-elsamuko.",
+      "Locate your GIMP 2.10 scripts directory under Edit → Preferences → Folders → Scripts.",
+      "Copy only the .scm files into that scripts folder (Windows: %APPDATA%\\GIMP\\2.10\\scripts\\, Linux: ~/.config/GIMP/2.10/scripts/, macOS: ~/Library/Application Support/GIMP/2.10/scripts/).",
+      "In GIMP 2.10, run Filters → Script-Fu → Refresh Scripts (or restart GIMP).",
+      "Open an image and find each script in its registered menu path (e.g., Filters → Light and Shadow → Lomo, Filters → Artistic → Cyanotype)."
+    ],
+    "sections": [
+      {
+        "heading": "Legacy Linux distro package commands (per scripts.html)",
+        "table": {
+          "headers": ["Distribution", "Command documented on scripts.html"],
+          "rows": [
+            ["Ubuntu / Debian", "sudo apt install gimp-plugin-registry"],
+            ["Fedora", "sudo yum install gimp-elsamuko"],
+            ["Arch Linux", "sudo pacman -S gimp-elsamuko-scripts"]
+          ]
+        }
+      }
+    ],
+    "warning": "Do not install unmodified GIMP 2.10 .scm scripts into GIMP 3.2 expecting them to work — use G'MIC-Qt for modern film emulations, grain and vintage looks on GIMP 3.2.8.",
+    "check": "In GIMP 2.10, open Filters → Light and Shadow → Lomo or Filters → Artistic → Cyanotype to confirm the scripts registered."
+  },
+  "faq": [
+    {
+      "group": "Compatibility & installation",
+      "items": [
+        { "q": "Do Elsamuko scripts work in GIMP 2.10?", "a": "Yes — upstream documents placing the 24 .scm files into your GIMP 2.10 scripts/ directory and running Filters → Script-Fu → Refresh Scripts." },
+        { "q": "Do Elsamuko scripts work in GIMP 3 or GIMP 3.2.8?", "a": "Not natively. Legacy GIMP 2.10 Script-Fu scripts require updating for Script-Fu v3 API changes. On GIMP 3.2.8, use G'MIC-Qt instead." },
+        { "q": "Should I put Elsamuko .scm files in plug-ins/ or scripts/?", "a": "Put them in the GIMP 2.10 scripts/ folder (not plug-ins/)." },
+        { "q": "Where do Elsamuko scripts appear in GIMP's menus?", "a": "They register across multiple menus rather than one submenu — for example Lomo under Filters → Light and Shadow, Cyanotype under Filters → Artistic, Technicolor under Colors, and Error Level Analysis under Image." },
+        { "q": "Has GIMPPlugins.com manually tested Elsamuko on GIMP 3.2.8?", "a": "No — this collection targets GIMP 2.10 Script-Fu." }
+      ]
+    },
+    {
+      "group": "Scripts & alternatives",
+      "items": [
+        { "q": "How many scripts are in elsamuko/gimp-elsamuko?", "a": "The official README lists 24 .scm Script-Fu files (plus 3 incomplete C++/qmake plugin sources)." },
+        { "q": "Is there a 'skin beautify' script in elsamuko/gimp-elsamuko?", "a": "No. Neither the upstream README nor scripts.html lists a skin beautify script. For portrait/skin retouching in GIMP 3.2.8, use the built-in Wavelet Decompose filter." },
+        { "q": "What is Error Level Analysis (ELA) in Elsamuko?", "a": "elsamuko-error-level-analysis.scm (registered under Image) is a classic JPEG compression-difference inspection script." },
+        { "q": "What is the best GIMP 3 alternative to Lomo, Technicolor and Film Grain?", "a": "G'MIC-Qt (manually verified on GIMP 3.2.8) includes actively maintained film simulations, color grading, grain, vignetting and cross-processing across 650+ filters." },
+        { "q": "What license are Elsamuko scripts released under?", "a": "GPL-3.0, free and open source." }
+      ]
+    }
+  ]
+}
