@@ -1,0 +1,219 @@
+{
+  "slug": "fx-foundry",
+  "toc": [
+    { "id": "downloads", "label": "Download legacy archive (SourceForge)" },
+    { "id": "quick-info", "label": "Verified plugin details" },
+    { "id": "compatibility", "label": "GIMP 2.6 / 2.10 / 3 compatibility" },
+    { "id": "why-it-breaks", "label": "Why FX Foundry breaks in GIMP 3" },
+    { "id": "alternatives", "label": "Best GIMP 3 alternatives" },
+    { "id": "script-categories", "label": "What is inside FX Foundry?" },
+    { "id": "installHelper", "label": "How to install .scm scripts (GIMP 2)" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "Legacy archive (2011-03-28)",
+      "gimp": "2.6 (legacy Script-Fu)",
+      "os": "Windows, Linux, macOS",
+      "result": "Classic SourceForge bundle of 100+ GPL-2.0 Script-Fu (.scm) scripts targeting GIMP 2.6. Unmodified scripts frequently throw PDB/syntax errors in GIMP 2.10 and are incompatible with GIMP 3.0 / 3.2 Script-Fu v3.",
+      "source": "https://gimpfx-foundry.sourceforge.net/"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Verified FX Foundry details",
+      "paragraphs": [
+        "GIMP FX Foundry (gimpfx-foundry) is a classic, legacy open-source bundle of over 100 Script-Fu (.scm) effects — borders, shadows, photo treatments and utilities — originally packaged on SourceForge for GIMP 2.6. Because GIMP evolved heavily in 2.10 and 3.0/3.2, unmodified scripts from the original archive often fail on modern GIMP releases."
+      ],
+      "table": {
+        "headers": ["Property", "Verified value"],
+        "rows": [
+          ["Collection name", "GIMP FX Foundry (gimpfx-foundry)"],
+          ["Authors", "FX-Foundry contributors"],
+          ["Type / Language", "Script-Fu (.scm)"],
+          ["Size", "100+ classic scripts"],
+          ["License", "GPL-2.0"],
+          ["Original target", "GIMP 2.6"],
+          ["Last upstream update", "March 28, 2011"],
+          ["GIMP 2.10 status", "Legacy — individual scripts may need community patches"],
+          ["GIMP 3.0 / 3.2 status", "Incompatible unmodified (Script-Fu v3 breaking changes)"],
+          ["Manual testing by us", "Pending (not yet hands-on tested)"],
+          ["Official archive", "sourceforge.net/projects/gimpfx-foundry/files/"]
+        ]
+      },
+      "links": [
+        { "label": "FX Foundry project homepage", "url": "https://gimpfx-foundry.sourceforge.net/" },
+        { "label": "SourceForge files archive", "url": "https://sourceforge.net/projects/gimpfx-foundry/files/" },
+        { "label": "Community GIMP 3 Script-Fu ports (vitforlinux-gimp/scm)", "url": "https://github.com/vitforlinux-gimp/scm" }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "heading": "GIMP 2.6, 2.10 & GIMP 3 compatibility matrix",
+      "table": {
+        "headers": ["GIMP version", "FX Foundry status", "Recommended action"],
+        "rows": [
+          ["GIMP 2.6", "Original target release", "Works as packaged"],
+          ["GIMP 2.8", "Legacy compatibility varies", "Test one .scm file at a time"],
+          ["GIMP 2.10", "Many scripts hit deprecated PDB errors", "Use community-patched individual scripts or G'MIC-Qt"],
+          ["GIMP 3.0 / 3.2", "Incompatible unmodified", "Use G'MIC-Qt, GEGL Effects, or community Script-Fu v3 ports"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP 3 vs GIMP 2.10 guide", "url": "/guides/gimp-3-vs-2-10/" },
+        { "label": "GIMP plugin compatibility tracker", "url": "/compatibility/" }
+      ]
+    },
+    {
+      "id": "why-it-breaks",
+      "heading": "Why old FX Foundry scripts break in GIMP 3",
+      "paragraphs": [
+        "GIMP 3 modernized its Procedural Database (PDB), APIs and Script-Fu v3 environment. Dropping unedited 2008–2011 .scm files into a GIMP 3 scripts folder triggers runtime and registration errors for four main reasons:"
+      ],
+      "table": {
+        "headers": ["Breaking change", "What changed in GIMP 3", "Impact on old .scm files"],
+        "rows": [
+          ["PDB procedure signatures", "Functions renamed or altered (e.g. gimp-image-width → gimp-image-get-width)", "Calls fail at runtime"],
+          ["Deprecated parameter types", "SF-VALUE is obsolete in Script-Fu v3 (replaced by SF-ADJUSTMENT / SF-STRING)", "Script fails to register"],
+          ["Hardcoded numeric enums", "Replaced by semantic constants (e.g. LAYER-MODE-NORMAL)", "Wrong blend modes or errors"],
+          ["Registration functions", "Modernized wrappers such as script-fu-register-filter", "Menu entries never appear"]
+        ]
+      },
+      "callout": "Want to port a favorite legacy FX Foundry script yourself? Follow GIMP's official developer guide below.",
+      "links": [
+        { "label": "Official GIMP Porting Script-Fu Scripts Guide", "url": "https://developer.gimp.org/resource/script-fu/porting_scriptfu_scripts/" }
+      ]
+    },
+    {
+      "id": "alternatives",
+      "heading": "Best modern alternatives for GIMP 3 & 2.10",
+      "paragraphs": [
+        "Rather than debugging a 2011 archive of 100+ scripts, most GIMP 3 users get far cleaner, faster and actively maintained results from the replacements below:"
+      ],
+      "table": {
+        "headers": ["If you wanted FX Foundry for...", "Modern alternative", "GIMP 3.2.8 status"],
+        "rows": [
+          ["Photo effects, film tones, borders & artistic filters", "G'MIC-Qt (650+ filters, 1,100+ CLUTs)", "Verified by us (Windows)"],
+          ["Drop shadows, outlines, bevels, glow & glass text", "GEGL Effects Continual Edition", "Verified by us (Windows)"],
+          ["Batch resizing, renaming & format conversion", "Batcher", "Verified by us (Windows)"],
+          ["Community-ported classic Script-Fu (.scm) effects", "vitforlinux-gimp/scm (GitHub)", "Community maintained"],
+          ["Other classic GIMP 2.10 photography scripts", "Elsamuko Scripts", "Legacy GIMP 2.10"]
+        ]
+      },
+      "links": [
+        { "label": "G'MIC-Qt (650+ filters)", "url": "/plugins/gmic-plugin/" },
+        { "label": "GEGL Effects (layer styles)", "url": "/plugins/gegl-effects/" },
+        { "label": "Batcher (batch processing)", "url": "/plugins/batcher/" },
+        { "label": "Elsamuko Scripts", "url": "/plugins/elsamuko/" },
+        { "label": "Browse GIMP filters", "url": "/filters/" }
+      ]
+    },
+    {
+      "id": "script-categories",
+      "heading": "What is inside the classic FX Foundry pack?",
+      "paragraphs": [
+        "The original SourceForge bundle groups 100+ GPL-2.0 Script-Fu scripts into convenient FX-Foundry menus covering repeatable photo and graphic tasks. Load only the single .scm file you want to test rather than dumping all 100+ scripts into your profile at once."
+      ],
+      "list": [
+        "Borders, mats and decorative frame generators",
+        "Shadows, glows and lighting treatments",
+        "Classic photographic color, film and toning effects",
+        "Artistic, texture and stylization scripts",
+        "Layer, selection and simple batch-helper utilities"
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "FX Foundry not working or causing errors?",
+      "table": {
+        "headers": ["Problem", "Cause", "Solution"],
+        "rows": [
+          ["Missing FX-Foundry menu in GIMP 3", "Legacy Script-Fu v2 syntax", "Use G'MIC-Qt, GEGL Effects or ported scripts from vitforlinux-gimp/scm"],
+          ["Error popup on GIMP 2.10", "Deprecated PDB call inside .scm", "Remove the failing .scm file; load one script at a time to isolate it"],
+          ["Scripts do not appear after copying", "Scripts not refreshed / wrong folder", "Use Filters → Script-Fu → Refresh Scripts or restart GIMP"],
+          ["SF-VALUE or unknown procedure error", "Script targets GIMP 2.6 API", "Port the script using developer.gimp.org docs or replace with G'MIC-Qt"],
+          ["100+ scripts cluttering menus", "Whole archive extracted at once", "Copy only the specific .scm scripts you actually use"],
+          ["Browser saved .scm.txt", "Wrong file extension", "Rename back to .scm and refresh scripts"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP Plugins Folder Finder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins guide", "url": "/guides/missing-plugins/" },
+        { "label": "All scripts & utilities", "url": "/categories/script/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "Legacy Script-Fu (.scm) archive from SourceForge",
+    "requirements": "Original package targets GIMP 2.6. Test individual .scm files carefully on GIMP 2.10; unmodified scripts are incompatible with GIMP 3.",
+    "steps": [
+      "Download the FX Foundry archive from SourceForge and extract it to a temporary folder (do not extract all 100+ scripts straight into GIMP).",
+      "Open GIMP and go to Edit → Preferences → Folders → Scripts to find your active user scripts directory (use /plugin-folder/ for default OS paths).",
+      "Copy just ONE .scm script you want to test into your scripts/ folder (e.g. %APPDATA%\\GIMP\\2.10\\scripts\\ on Windows).",
+      "Open Filters → Script-Fu → Refresh Scripts (or restart GIMP) and check for the FX-Foundry menu entry."
+    ],
+    "sections": [
+      {
+        "heading": "Default GIMP 2.10 scripts folders",
+        "list": [
+          "Windows: %APPDATA%\\GIMP\\2.10\\scripts\\",
+          "Linux: ~/.config/GIMP/2.10/scripts/",
+          "macOS: ~/Library/Application Support/GIMP/2.10/scripts/"
+        ]
+      }
+    ],
+    "warning": "FX Foundry was built for GIMP 2.6 and last updated in 2011. Unmodified scripts often fail in GIMP 2.10 and will NOT run cleanly in GIMP 3.0 / 3.2. On GIMP 3, use G'MIC-Qt, GEGL Effects or community-ported scripts instead.",
+    "check": "Test the single copied script on a duplicate image and watch GIMP's Error Console for any deprecated PDB warnings."
+  },
+  "tested": [],
+  "faq": [
+    {
+      "group": "Compatibility and Downloads",
+      "items": [
+        {
+          "q": "What is GIMP FX Foundry?",
+          "a": "GIMP FX Foundry (gimpfx-foundry) is a classic, open-source SourceForge bundle of over 100 GPL-2.0 Script-Fu (.scm) effects — borders, shadows, photo treatments and helpers — originally created for GIMP 2.6."
+        },
+        {
+          "q": "Does FX Foundry work with GIMP 3 or GIMP 3.2.8?",
+          "a": "No. Unmodified legacy FX Foundry scripts are incompatible with GIMP 3.0 and 3.2 because of breaking Script-Fu v3, PDB signature, enum and SF-VALUE changes."
+        },
+        {
+          "q": "Does FX Foundry work with GIMP 2.10?",
+          "a": "Some individual scripts may still run or have community patches, but the original unmodified 2011 bundle frequently throws deprecated PDB procedure errors in GIMP 2.10. Always test one script at a time."
+        },
+        {
+          "q": "Are there GIMP 3 ports of classic FX Foundry / Script-Fu scripts?",
+          "a": "There is no official unified GIMP 3 release of FX Foundry. Community efforts such as github.com/vitforlinux-gimp/scm actively port individual classic Script-Fu (.scm) scripts to GIMP 3.0 and 3.2."
+        },
+        {
+          "q": "What is the best modern replacement for FX Foundry in GIMP 3?",
+          "a": "Install G'MIC-Qt for 650+ photo, border and artistic filters, GEGL Effects for layer styles (outlines, shadows, bevels, glow) and Batcher for batch automation — all three are verified by us on GIMP 3.2.8 Windows."
+        },
+        {
+          "q": "Where do I install FX Foundry .scm files?",
+          "a": "Put individual .scm files inside your GIMP user scripts folder (check Edit → Preferences → Folders → Scripts), then run Filters → Script-Fu → Refresh Scripts or restart GIMP."
+        },
+        {
+          "q": "Why should I copy one .scm script instead of all 100+ at once?",
+          "a": "Loading all 100+ legacy scripts at once clutters your menus and makes it harder to pinpoint which specific file triggers PDB errors or startup warnings."
+        },
+        {
+          "q": "How do I port an old FX Foundry script to GIMP 3 myself?",
+          "a": "Follow GIMP's official porting guide at developer.gimp.org/resource/script-fu/porting_scriptfu_scripts/ — replace deprecated PDB calls, SF-VALUE arguments, numeric enums and legacy registration wrappers."
+        },
+        {
+          "q": "Is FX Foundry free?",
+          "a": "Yes — the original SourceForge collection is open source under GPL-2.0."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested FX Foundry?",
+          "a": "Manual hands-on testing is pending. All details on this page are verified from the official SourceForge project, GIMP developer porting documentation and community repositories."
+        }
+      ]
+    }
+  ]
+}

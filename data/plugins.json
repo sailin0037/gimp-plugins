@@ -900,8 +900,8 @@
       "effects",
       "archive"
     ],
-    "desc": "Legacy Script-Fu collection for GIMP 2.6 with borders, shadows, photo effects and batch helpers.",
-    "about": "FX Foundry collects Script-Fu effects for borders, shadows and photographic treatments. Pick a single script to try a frame or color treatment before loading the entire collection.",
+    "desc": "Learn about GIMP FX Foundry’s 100+ classic Script-Fu (.scm) effects, why legacy scripts break in GIMP 2.10 and GIMP 3, install steps and modern alternatives.",
+    "about": "GIMP FX Foundry (gimpfx-foundry) is a classic open-source collection of over 100 Script-Fu (.scm) scripts — borders, shadows, photo effects and utilities — originally built for GIMP 2.6 (last updated March 2011). Unmodified scripts frequently fail in GIMP 2.10 and are incompatible with GIMP 3 Script-Fu v3. See the compatibility matrix, porting notes and verified GIMP 3 alternatives below.",
     "feat": [
       "100+ classic Script-Fu effects",
       "Borders, shadows and photo treatments"
@@ -911,12 +911,32 @@
       {
         "label": "FX Foundry release for GIMP 2.6",
         "url": "https://gimpfx-foundry.sourceforge.net/"
+      },
+      {
+        "label": "SourceForge files archive",
+        "url": "https://sourceforge.net/projects/gimpfx-foundry/files/"
+      },
+      {
+        "label": "Official GIMP Porting Script-Fu Scripts Guide",
+        "url": "https://developer.gimp.org/resource/script-fu/porting_scriptfu_scripts/"
+      },
+      {
+        "label": "Community GIMP 3 Script-Fu ports (vitforlinux-gimp/scm)",
+        "url": "https://github.com/vitforlinux-gimp/scm"
       }
     ],
     "related": [
       "elsamuko",
       "gmic"
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Incompatible unmodified — see GIMP 3 alternatives",
+    "status210": "Legacy (individual scripts may need patches)",
+    "pageTitle": "GIMP FX Foundry – Legacy Script-Fu Pack & GIMP 3 Alternatives",
+    "pageH1": "FX Foundry for GIMP – 100+ Legacy Script-Fu Effects & GIMP 3 Guide",
+    "cardDescription": "100+ classic GPL-2.0 Script-Fu (.scm) effects originally for GIMP 2.6. Includes GIMP 2.10 caveats, install steps and GIMP 3 alternatives.",
+    "cardActionLabel": "View Guide & Alternatives",
+    "cardActionHref": "/plugins/fx-foundry/"
   },
   {
     "id": "liquid-rescale",
