@@ -1,0 +1,271 @@
+{
+  "slug": "lensfun",
+  "toc": [
+    { "id": "downloads", "label": "Download GimpLensfun (GIMP 2)" },
+    { "id": "gimp-3-alternatives", "label": "GIMP 3 compatibility & alternatives" },
+    { "id": "what-is", "label": "What is GimpLensfun?" },
+    { "id": "features", "label": "Features & version history" },
+    { "id": "installHelper", "label": "How to install GimpLensfun" },
+    { "id": "tutorials", "label": "How to fix distortion, vignetting & CA" },
+    { "id": "comparisons", "label": "GimpLensfun vs darktable & Photoshop" },
+    { "id": "troubleshooting", "label": "Troubleshooting" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
+  "evidence": [
+    {
+      "type": "upstream",
+      "release": "0.2.4",
+      "gimp": "2.8 / 2.10",
+      "os": "Linux, Windows (experimental 2015 build), macOS (MacPorts)",
+      "result": "Final upstream release (November 2015) built against libgimp2.0. Not ported to GIMP 3. GIMP 3 users need alternatives such as darktable/RawTherapee RAW workflows or community lens-correction ports.",
+      "source": "https://seebk.github.io/GIMP-Lensfun/"
+    }
+  ],
+  "articles": [
+    {
+      "id": "gimp-3-alternatives",
+      "heading": "GIMP 3 compatibility — read first",
+      "callout": "The original GimpLensfun 0.2.4 (final release, November 2015) targets the GIMP 2 API (libgimp2.0) and does NOT load in GIMP 3.0 or GIMP 3.2. GIMP 3.2 also does not include built-in lens profile correction.",
+      "table": {
+        "headers": ["Your option on GIMP 3", "How it works", "Best for"],
+        "rows": [
+          ["darktable / RawTherapee → GIMP 3", "Lensfun is built into darktable (and RawTherapee 5.3+). Develop and lens-correct RAW files there, then export to GIMP 3.", "RAW shooters & best quality"],
+          ["Community port (DZ_lens_correction_3)", "A community lens-correction plugin for GIMP 3 using Lensfun (menu: Filters → Distorts). Check the GIMP forum for current builds and verify compatibility.", "Editing directly inside GIMP 3"],
+          ["Keep GIMP 2.10 installed", "Classic GimpLensfun 0.2.4 still works on GIMP 2.10 via Linux packages or source builds.", "Legacy JPEG batch lens correction"]
+        ]
+      },
+      "links": [
+        { "label": "GIMP RAW photo editing guide", "url": "/guides/open-raw-images/" },
+        { "label": "GIMP plugin compatibility tracker", "url": "/compatibility/" }
+      ]
+    },
+    {
+      "id": "what-is",
+      "heading": "What is GimpLensfun?",
+      "paragraphs": [
+        "GimpLensfun is a free, open-source GIMP 2 plugin that corrects the three most common optical defects using camera and lens profiles from the community-maintained Lensfun database. It reads your camera and lens model from EXIF metadata and applies measured optical corrections offline.",
+        "Example: shoot a coastal landscape with a wide-angle zoom at 18 mm. The horizon bows outward (barrel distortion), corners darken (vignetting) and rooflines show purple fringes (chromatic aberration). GimpLensfun detects the lens from EXIF, loads its profile and fixes all three in one pass before you crop or retouch."
+      ],
+      "table": {
+        "headers": ["Defect", "What it looks like", "Cause"],
+        "rows": [
+          ["Geometric distortion", "Straight lines bend outward (barrel), inward (pincushion), or both (mustache)", "Lens projection geometry, strongest at wide angle"],
+          ["Vignetting", "Corners and edges darker than the center", "Light falloff toward frame edges"],
+          ["Chromatic aberration (TCA)", "Purple, green or red fringes on high-contrast edges", "Different wavelengths focusing at different points"]
+        ]
+      },
+      "links": [
+        { "label": "GimpLensfun homepage (live before/after demo)", "url": "https://seebk.github.io/GIMP-Lensfun/" },
+        { "label": "Lensfun project & supported lenses", "url": "https://lensfun.github.io/" }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "Features, plugin details & version history",
+      "list": [
+        "Automatic geometric distortion (barrel, pincushion, mustache), vignetting and chromatic aberration (TCA) correction.",
+        "EXIF auto-detection of camera, lens, focal length, aperture and focus distance via Exiv2, with full manual override.",
+        "Sharp Lanczos resampling (0.2.2+), OpenMP multicore processing (0.2.1+) and optional auto-scaling to crop black borders.",
+        "Basic non-interactive mode (0.2.4) for repeatable scripting/batch jobs on JPEG, TIFF and PNG images — completely offline."
+      ],
+      "table": {
+        "headers": ["Property", "Information"],
+        "rows": [
+          ["Plugin name", "GimpLensfun (GIMP-Lensfun)"],
+          ["Developer", "Sebastian Kraft (seebk)"],
+          ["Latest version", "0.2.4 (final, November 2015 — unmaintained)"],
+          ["License", "GPL-3.0"],
+          ["Libraries", "Lensfun (profiles) · Exiv2 (EXIF)"],
+          ["Interpolation / Speed", "Lanczos (0.2.2+) · OpenMP (0.2.1+)"],
+          ["GIMP compatibility", "2.8 and 2.10 — NOT GIMP 3"],
+          ["Platforms", "Linux (packages/source), Windows (experimental 2015), macOS (MacPorts)"],
+          ["Menu location", "Filters → Enhance → GimpLensfun"],
+          ["Internet required", "No (uses local Lensfun database)"]
+        ]
+      },
+      "subsections": [
+        {
+          "id": "version-history",
+          "heading": "Version history",
+          "table": {
+            "headers": ["Version", "Date", "Key changes"],
+            "rows": [
+              ["0.2.4", "2015-11-15", "Final release. Non-interactive mode; fixed crash when camera/lens missing; extra makers supported"],
+              ["0.2.3", "2013-05-04", "Bugfixes; TCA (chromatic aberration) correction restored"],
+              ["0.2.2", "2012", "Lanczos interpolation; unknown-EXIF crash fixed; stores manual settings when EXIF absent"],
+              ["0.2.1", "2011", "Windows package with bundled database; OpenMP multicore support"],
+              ["0.2", "2010", "Vignetting and CA correction added; bilinear interpolation"],
+              ["0.1.1", "2010", "Unknown-camera crash fixed; scale-to-remove-black-borders option"],
+              ["0.1", "2010", "Initial release"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "heading": "How to use GimpLensfun in GIMP 2.10",
+      "subsections": [
+        {
+          "id": "full-pass",
+          "heading": "Full lens correction in one pass",
+          "ordered": [
+            "Open your photo in GIMP 2.10 and duplicate the layer first to preserve the original.",
+            "Open Filters → Enhance → GimpLensfun.",
+            "Confirm Camera maker, Camera, Lens, Focal length, Aperture and Distance match your shot (auto-filled from EXIF).",
+            "Enable Geometric distortion, Vignetting and Chromatic aberration as needed.",
+            "Click OK and inspect straight edges near the frame borders at 100% zoom before cropping."
+          ]
+        },
+        {
+          "id": "targeted-fixes",
+          "heading": "Targeted fixes: barrel distortion, vignetting & chromatic aberration",
+          "table": {
+            "headers": ["Fix", "What to do"],
+            "rows": [
+              ["Barrel distortion", "Enable only Geometric distortion, verify exact focal length (18 mm differs from 55 mm), compare before/after, and enable auto-scaling if black corner borders appear."],
+              ["Dark corners (vignetting)", "Enable only Vignetting and check corners at 100% zoom. If corners turn brighter than the center, try an adjacent focal length or aperture value."],
+              ["Purple / green fringing (TCA)", "Zoom to 100–200% on high-contrast edges (branches against sky, window frames), enable Chromatic aberration and re-inspect."],
+              ["Missing camera or lens", "Run lensfun-update-data first. If still missing, try a similar lens from the same maker or calibrate and submit a profile via lensfun.github.io."]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "comparisons",
+      "heading": "GimpLensfun vs darktable, RawTherapee & Photoshop",
+      "table": {
+        "headers": ["Feature", "GimpLensfun (GIMP 2)", "darktable", "RawTherapee", "Photoshop Lens Correction"],
+        "rows": [
+          ["Distortion / vignetting / CA", "Yes", "Yes (Lensfun built in)", "Yes (since 5.3)", "Yes"],
+          ["GIMP 3 workflow", "No", "Export to GIMP 3", "Export to GIMP 3", "Separate app"],
+          ["RAW workflow", "No (pixels only)", "Native", "Native", "Camera Raw"],
+          ["Auto EXIF detection", "Yes (Exiv2)", "Yes", "Yes", "Yes"],
+          ["Batch processing", "Basic non-interactive", "Full", "Full", "Yes"],
+          ["Profile database", "Lensfun (community)", "Lensfun (community)", "Lensfun (community)", "Adobe (proprietary)"],
+          ["Price", "Free (GPL-3.0)", "Free", "Free", "Paid subscription"]
+        ]
+      },
+      "callout": "Practical GIMP 3 recipe: shoot RAW → develop and lens-correct in darktable or RawTherapee → send to GIMP 3 for retouching and compositing. You get modern GIMP plus up-to-date Lensfun profiles.",
+      "links": [
+        { "label": "RAW photo editing guide", "url": "/guides/open-raw-images/" },
+        { "label": "Wavelet Decompose (frequency separation)", "url": "/plugins/wavelet-decompose/" },
+        { "label": "OpenVINO AI Plugins (upscaling)", "url": "/plugins/openvino/" },
+        { "label": "G'MIC-Qt (650+ filters)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Color & tone correction category", "url": "/categories/correct/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "GimpLensfun not working — troubleshooting",
+      "table": {
+        "headers": ["Problem", "Recommended solution"],
+        "rows": [
+          ["Missing from Filters menu", "Confirm GIMP 2.8 / 2.10 — it will not load in GIMP 3. Check the plug-ins folder and restart GIMP."],
+          ["Crash opening dialog", "Update to 0.2.4 (fixes crashes on unknown camera/lens EXIF)."],
+          ["Camera not found in database", "Run lensfun-update-data, try a similar lens profile, or calibrate and submit one via Lensfun."],
+          ["EXIF not detected", "Messaging/web JPEGs often strip metadata — enter maker, camera, lens, focal length and aperture manually."],
+          ["Wrong lens auto-selected", "Adapted lenses can misreport EXIF tags — choose the correct lens manually."],
+          ["CA correction has no effect", "Use 0.2.3 or newer (TCA fix landed in 0.2.3)."],
+          ["Black borders after distortion fix", "Enable the automatic scale/crop option (added in 0.1.1)."],
+          ["Blurry result after correction", "Ensure you are on 0.2.2+ (uses sharper Lanczos interpolation)."],
+          ["Slow on large images", "0.2.1+ uses OpenMP multicore — confirm your build has OpenMP enabled."],
+          ["Outdated lens profiles", "Run lensfun-update-data independently of the plugin."],
+          ["Windows installer fails", "The 2015 setup EXE targets GIMP 2.8 only. Compile from source via MSYS2 or use darktable."]
+        ]
+      },
+      "links": [
+        { "label": "Find your GIMP plugins folder", "url": "/plugin-folder/" },
+        { "label": "Fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "All GIMP guides", "url": "/guides/" }
+      ]
+    }
+  ],
+  "install": {
+    "package": "Linux package manager or compile from source (GIMP 2.8 / 2.10 only)",
+    "requirements": "Requires GIMP 2.8 or GIMP 2.10 (libgimp2.0), Lensfun library, Exiv2 library and C build tools for source compilation. Does NOT load in GIMP 3.",
+    "steps": [
+      "On Linux, install via your package manager (Debian/Ubuntu: sudo apt install gimp-lensfun · Fedora: sudo dnf install gimp-lensfun-plugin · Arch: sudo pacman -S gimp-lensfun).",
+      "To build from source: install build-essential, libgimp2.0-dev, libexiv2-dev and liblensfun-dev, then run git clone https://github.com/seebk/GIMP-Lensfun.git && cd GIMP-Lensfun && make.",
+      "Copy the compiled gimplensfun binary into ~/.config/GIMP/2.10/plug-ins/ and restart GIMP.",
+      "Update your local optical profile database anytime by running lensfun-update-data."
+    ],
+    "sections": [
+      {
+        "heading": "Windows & macOS notes",
+        "paragraphs": [
+          "Windows: An experimental 2015 setup installer (gimplensfun-0.2.4-2-setup.exe, 1.8 MB) targeted GIMP 2.8 from gimp.org and is unsupported by the developer. Windows GIMP 2.10 users should compile with MSYS2 or use the darktable RAW workflow.",
+          "macOS: Available via MacPorts (sudo port install GIMP-Lensfun) for GIMP 2.10 era setups. Homebrew does not package it."
+        ]
+      },
+      {
+        "heading": "Update the Lensfun database",
+        "tree": "lensfun-update-data"
+      }
+    ],
+    "warning": "GimpLensfun 0.2.4 is a GIMP 2 plugin (final release 2015). It does NOT work in GIMP 3.0 or 3.2 — use darktable/RawTherapee or a community GIMP 3 Lensfun port instead.",
+    "check": "Open a photograph with intact EXIF data, go to Filters → Enhance → GimpLensfun, verify camera and lens auto-fill, enable corrections and inspect straight lines near the frame edges."
+  },
+  "tested": [],
+  "faq": [
+    {
+      "group": "Compatibility",
+      "items": [
+        {
+          "q": "Does GimpLensfun work with GIMP 3?",
+          "a": "No. GimpLensfun 0.2.4 (2015) links against libgimp2.0 and does not load in GIMP 3.0 or 3.2. Use darktable/RawTherapee RAW workflows or a community GIMP 3 Lensfun port instead."
+        },
+        {
+          "q": "Does GIMP 3 have built-in lens correction?",
+          "a": "No. GIMP 3.2 does not include built-in lens profile correction — you still need a plugin or an external RAW developer like darktable."
+        },
+        {
+          "q": "Does GimpLensfun work with GIMP 2.10?",
+          "a": "Yes. It remains functional on GIMP 2.10 via Linux packages or source builds."
+        },
+        {
+          "q": "Is there a Windows or macOS version?",
+          "a": "An unsupported experimental 2015 Windows installer existed for GIMP 2.8 only (2.10 requires building from source or using darktable). macOS has a MacPorts package (sudo port install GIMP-Lensfun)."
+        },
+        {
+          "q": "Is GimpLensfun free and does it work offline?",
+          "a": "Yes — GPL-3.0, free for personal and commercial use. Correction runs offline using the local Lensfun database."
+        }
+      ]
+    },
+    {
+      "group": "Usage and Troubleshooting",
+      "items": [
+        {
+          "q": "How does GimpLensfun know which lens I used?",
+          "a": "It reads camera and lens tags from EXIF metadata via Exiv2 and looks up matching profiles in the local Lensfun database."
+        },
+        {
+          "q": "Can I use it if my photo has no EXIF data?",
+          "a": "Yes. Pick the maker, camera, lens, focal length, aperture and distance manually. Versions 0.2.2+ remember manual values when EXIF is missing."
+        },
+        {
+          "q": "Can it correct fisheye images or JPEGs?",
+          "a": "Yes — it works on JPEG, TIFF and PNG pixels after import, and supports fisheye profiles where present in the Lensfun database (RAW shooters get better quality correcting inside darktable)."
+        },
+        {
+          "q": "Will lens correction soften my image?",
+          "a": "Minimally — versions 0.2.2+ use Lanczos interpolation for sharper resampling."
+        },
+        {
+          "q": "My lens is missing from the database — what can I do?",
+          "a": "Run lensfun-update-data first. If still missing, try a similar lens from the same brand or calibrate and submit a profile at lensfun.github.io."
+        },
+        {
+          "q": "Why is GimpLensfun missing or grayed out?",
+          "a": "Confirm you are using GIMP 2.8/2.10 (not GIMP 3), the binary sits in your active plug-ins folder, GIMP was restarted, and the layer/mode is supported."
+        },
+        {
+          "q": "Has GIMPPlugins.com manually tested GimpLensfun?",
+          "a": "Manual verification is currently pending. All details on this page are sourced from upstream documentation and release history."
+        }
+      ]
+    }
+  ]
+}

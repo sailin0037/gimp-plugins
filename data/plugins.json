@@ -741,42 +741,65 @@
     "type": "plugin",
     "kind": "Source",
     "cat": "correct",
-    "v": [],
+    "v": [
+      "2.10",
+      "2.8"
+    ],
     "os": [
       "Win",
       "Linux",
       "macOS"
     ],
-    "legacy": false,
+    "legacy": true,
     "featured": 11,
-    "upd": "2022-05-09",
+    "upd": "2015-11-15",
     "lic": "GPL-3.0",
     "url": "https://github.com/seebk/GIMP-Lensfun",
     "dlUrl": "https://github.com/seebk/GIMP-Lensfun",
-    "dlLabel": "Upstream project",
+    "dlLabel": "Download GimpLensfun",
     "tags": [
       "lens",
       "distortion",
       "vignette"
     ],
-    "desc": "Automatic lens correction — distortion, vignetting, chromatic aberration — from a lens database.",
-    "about": "GIMP Lensfun uses a camera and lens profile to correct optical distortion, dark corners and colored fringes. Choose a matching profile and check straight edges near the frame before cropping.",
+    "desc": "Correct barrel distortion, vignetting and chromatic aberration in GIMP with Lensfun profiles. Download, install guide and GIMP 3 alternatives included.",
+    "about": "GimpLensfun is a free, open-source GIMP 2 plugin that automatically corrects lens distortion, vignetting and chromatic aberration using camera and lens profiles from the community-maintained Lensfun database. It reads EXIF metadata via Exiv2 and applies corrections offline. Final release 0.2.4 (November 2015) does not load in GIMP 3 — see the GIMP 3 alternatives section below.",
     "feat": [
       "Automatic distortion, vignette and CA correction",
       "Community-maintained lens database",
       "Works cleanly on JPEG and TIFF exports"
     ],
-    "note": "For the upstream source build, compile against compatible GIMP and Lensfun libraries, install the binary in the matching GIMP plug-ins folder, and restart. Use Filters ? Enhance ? GimpLensfun. The camera and lens profiles come from your Lensfun database.",
+    "note": "For GIMP 2.8 / 2.10 only (does not load in GIMP 3). Install via Linux package manager or compile from source against libgimp2.0, Lensfun and Exiv2, copy to your GIMP 2 plug-ins folder and restart. Open Filters → Enhance → GimpLensfun.",
     "related": [
       "photoflow",
-      "refocus-it"
+      "refocus-it",
+      "wavelet-decompose"
     ],
     "sources": [
       {
-        "label": "Author installation instructions",
-        "url": "https://seebk.github.io/GIMP-Lensfun/"
+        "label": "Author installation instructions & live demo",
+        "url": "https://seebk.github.io/GIMP-Lensfun/",
+        "versions": [
+          "2.10",
+          "2.8"
+        ]
+      },
+      {
+        "label": "GitHub repository (final release 0.2.4)",
+        "url": "https://github.com/seebk/GIMP-Lensfun"
+      },
+      {
+        "label": "Lensfun project & supported lenses",
+        "url": "https://lensfun.github.io/"
       }
-    ]
+    ],
+    "updated": "2026-12-27",
+    "status3": "Not compatible — see GIMP 3 alternatives",
+    "pageTitle": "GIMP Lensfun – Fix Lens Distortion, Vignetting & Fringing",
+    "pageH1": "Lens Correction in GIMP with GimpLensfun – Download, Install & Complete Guide",
+    "cardDescription": "Fix barrel distortion, dark corners and color fringing automatically. GimpLensfun matches your camera and lens against optical profiles (GIMP 2 only).",
+    "cardActionLabel": "View Details",
+    "cardActionHref": "/plugins/lensfun/"
   },
   {
     "id": "akkana",
