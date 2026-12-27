@@ -1,55 +1,254 @@
 {
   "slug": "gimp-fourier",
+  "toc": [
+    { "id": "downloads", "label": "Download GIMP Fourier" },
+    { "id": "quick-info", "label": "Quick info & SHA-256 checksum" },
+    { "id": "compatibility-evidence", "label": "Does GIMP Fourier work with GIMP 3.2.8?" },
+    { "id": "installHelper", "label": "How to install (Windows & Linux)" },
+    { "id": "moire-tutorial", "label": "How to remove moiré patterns (FFT tutorial)" },
+    { "id": "fft-explained", "label": "FFT Forward vs FFT Inverse" },
+    { "id": "suitability", "label": "What can GIMP Fourier remove?" },
+    { "id": "comparisons", "label": "Fourier vs Wavelet Decompose vs G'MIC" },
+    { "id": "troubleshooting", "label": "Troubleshooting & uninstall" },
+    { "id": "faq", "label": "Frequently asked questions" }
+  ],
   "upstream": "https://github.com/rpeyron/plugin-gimp-fourier",
   "catalog": {
-    "gimp": [
-      "3.0",
-      "2.10"
-    ],
-    "os": [
-      "windows",
-      "linux"
-    ]
+    "gimp": ["3.0", "2.10"],
+    "os": ["windows", "linux"]
   },
-  "tested": [],
-  "lastVerified": null,
+  "tested": [
+    {
+      "release": "0.4.5+gimp3rc1",
+      "gimp": "3.2.8",
+      "os": "Windows",
+      "date": "2026-12-23",
+      "passed": true,
+      "result": "Manually installed and tested fourier_x64_gimp3.0.0-2.zip (1,730,768 bytes, SHA-256 matched GitHub release byte-for-byte) on GIMP 3.2.8 for Windows x64. Both FFT Forward and FFT Inverse under Filters → Generic worked after copying only the inner fourier/ folder (not the outer extraction folder). Reference test photo: 6240 × 4160 px. Tested by sailin0037."
+    }
+  ],
   "evidence": [
     {
       "type": "upstream",
       "release": "0.4.5+gimp3rc1",
-      "gimp": "3.0.0",
-      "os": "Windows x86 and x64",
-      "result": "The release assets include separate Windows ZIPs labeled GIMP 3.0.0.",
-      "source": "https://github.com/rpeyron/plugin-gimp-fourier/releases/expanded_assets/v0.4.5%2Bgimp3rc1"
+      "gimp": "3.0.0 and 2.10.38",
+      "os": "Windows x64/x32, Linux (.deb / source)",
+      "result": "Official release v0.4.5+gimp3rc1 (2024-11-16) provides Windows ZIPs labeled GIMP 3.0.0 and 2.10.38, a Debian/Ubuntu amd64 .deb package (8.45 KB) and source tarball (372 KB).",
+      "source": "https://github.com/rpeyron/plugin-gimp-fourier/releases/tag/v0.4.5%2Bgimp3rc1"
+    }
+  ],
+  "articles": [
+    {
+      "id": "quick-info",
+      "heading": "Quick information & verified SHA-256 checksum",
+      "table": {
+        "headers": ["Property", "Details"],
+        "rows": [
+          ["Plugin name", "GIMP Fourier"],
+          ["Developer", "rpeyron and contributors"],
+          ["Release reviewed", "v0.4.5+gimp3rc1 (GitHub release date: November 16, 2024)"],
+          ["Plugin type", "Native compiled binary + bundled FFTW (libfftw3-3.dll)"],
+          ["Menu locations", "Filters → Generic → FFT Forward and FFT Inverse"],
+          ["Tested GIMP version", "3.2.8 (Windows x64)"],
+          ["Tested ZIP filename", "fourier_x64_gimp3.0.0-2.zip (1,730,768 bytes / 1.65 MiB)"],
+          ["Verified SHA-256", "b4175df51ced188ff26c2ecfa600efd9f82ae684120a22d283c1cb82a038eed2"],
+          ["Linux status", "Prebuilt .deb (amd64, 8.45 KB), Fedora pkg & source (untested by us)"],
+          ["macOS status", "Unverified"],
+          ["Internet / GPU / Python", "Not required (runs 100% offline on CPU via FFTW)"],
+          ["Price / License", "Free & Open Source · GPL-3.0-or-later"],
+          ["Verification status", "Verified by us — GIMP 3.2.8 · Windows x64 (sailin0037)"]
+        ]
+      },
+      "callout": "Why does the filename say gimp3.0.0? Upstream builds predate GIMP 3.2, so the Windows ZIP is still labeled GIMP 3.0.0 — we downloaded the GitHub asset and hashed our tested copy to confirm an exact byte-for-byte SHA-256 match, and both FFT filters ran cleanly on GIMP 3.2.8.",
+      "links": [
+        { "label": "Official release v0.4.5+gimp3rc1", "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/tag/v0.4.5%2Bgimp3rc1" },
+        { "label": "Official GitHub repository", "url": "https://github.com/rpeyron/plugin-gimp-fourier" },
+        { "label": "Upstream moiré walkthrough (README.Moire)", "url": "https://github.com/rpeyron/plugin-gimp-fourier/blob/main/README.Moire" },
+        { "label": "How we test GIMP plugins", "url": "/how-we-test/" }
+      ]
     },
     {
-      "type": "upstream",
-      "release": "0.4.5+gimp3rc1",
-      "gimp": "2.10.38",
-      "os": "Windows x64",
-      "result": "The release also provides a separate GIMP 2.10.38 ZIP.",
-      "source": "https://github.com/rpeyron/plugin-gimp-fourier/releases/expanded_assets/v0.4.5%2Bgimp3rc1"
+      "id": "testing-summary",
+      "heading": "Manual testing results (GIMP 3.2.8 on Windows x64)",
+      "paragraphs": [
+        "Tested by sailin0037 on December 23, 2026 using fourier_x64_gimp3.0.0-2.zip and a 6240 × 4160 px reference photograph on GIMP 3.2.8 for Windows x64. Both FFT Forward and FFT Inverse loaded and executed properly once the inner fourier/ folder (not the outer extraction folder) was placed inside the plug-ins directory.",
+        "Honesty note: this test archive contains the verified Windows plugin ZIP, reference photograph and written test notes — no runtime screenshots or dedicated moiré-pattern before/after test are claimed here."
+      ],
+      "table": {
+        "headers": ["Check", "Result"],
+        "rows": [
+          ["Plugin detected by GIMP 3.2.8", "Passed (Windows x64)"],
+          ["FFT Forward filter", "Passed"],
+          ["FFT Inverse filter", "Passed"],
+          ["Inner fourier/ folder requirement", "Confirmed during install"],
+          ["Uploaded ZIP vs GitHub SHA-256", "Exact byte-for-byte match (b4175df5…38eed2)"],
+          ["Dedicated moiré before/after benchmark", "Not yet captured"],
+          ["Linux / macOS", "Not independently tested by us"]
+        ]
+      }
+    },
+    {
+      "id": "moire-tutorial",
+      "heading": "How to remove moiré patterns in GIMP using Fourier FFT",
+      "paragraphs": [
+        "A moiré pattern is a repeating interference texture caused when fine grids overlap — common in scanned newspapers, magazine halftones, photographed fabrics and photos of computer screens. Fourier filtering isolates those repeating spikes in the frequency spectrum so you can paint them out without destroying unrelated detail."
+      ],
+      "ordered": [
+        "Open your image in GIMP and duplicate the layer with Ctrl + Shift + D so the original stays untouched.",
+        "Run Filters → Generic → FFT Forward on the duplicate layer. The image turns into a gray frequency spectrum — this is expected.",
+        "Look for bright symmetrical dots or star-like clusters away from the center (these correspond to repeating patterns). Leave the bright center untouched — it holds overall brightness and structure.",
+        "Sample the neutral mid-gray background and use a small soft brush to gently paint over the unwanted symmetrical peaks.",
+        "Run Filters → Generic → FFT Inverse to reconstruct the image.",
+        "Toggle layer visibility and inspect at 100% zoom for reduced moiré, preserved sharpness and any ringing or blurring."
+      ],
+      "links": [
+        { "label": "Upstream README.Moire walkthrough", "url": "https://github.com/rpeyron/plugin-gimp-fourier/blob/main/README.Moire" }
+      ]
+    },
+    {
+      "id": "fft-explained",
+      "heading": "FFT Forward vs FFT Inverse",
+      "table": {
+        "headers": ["Property", "FFT Forward", "FFT Inverse"],
+        "rows": [
+          ["Full name", "Fast Fourier Transform", "Inverse Fast Fourier Transform"],
+          ["Input → Output", "Normal image → frequency spectrum", "Edited spectrum → reconstructed image"],
+          ["Purpose", "Reveal repeating frequency peaks", "Convert back after removing unwanted peaks"],
+          ["Menu location", "Filters → Generic → FFT Forward", "Filters → Generic → FFT Inverse"]
+        ]
+      }
+    },
+    {
+      "id": "suitability",
+      "heading": "What can GIMP Fourier remove?",
+      "table": {
+        "headers": ["Image issue", "Suitability"],
+        "rows": [
+          ["Regular moiré patterns & scan lines", "Excellent candidate"],
+          ["Newspaper / magazine halftone dots", "Good candidate"],
+          ["Periodic electronic interference & regular grids", "Good candidate"],
+          ["Repeating paper or fabric texture", "Depends on regularity"],
+          ["Random digital noise & JPEG blocks", "Limited (use G'MIC / built-in denoise)"],
+          ["Motion blur, dust & scratches", "Poor (use retouching / restoration tools)"],
+          ["Unwanted objects", "Not suited (use Resynthesizer)"]
+        ]
+      }
+    },
+    {
+      "id": "comparisons",
+      "heading": "GIMP Fourier vs Wavelet Decompose vs G'MIC-Qt",
+      "table": {
+        "headers": ["Feature", "GIMP Fourier", "Wavelet Decompose", "G'MIC-Qt"],
+        "rows": [
+          ["GIMP 3.2.8 status", "Verified by us (Windows x64)", "Built in (verified)", "Verified by us (Windows)"],
+          ["Primary strength", "Periodic moiré & halftone peaks", "Frequency separation & skin retouch", "650+ filters, denoise & restoration"],
+          ["Setup", "Manual inner fourier/ copy", "Built into GIMP 3", "Installer / folder copy"],
+          ["Difficulty", "Intermediate–advanced", "Intermediate", "Varies by filter"]
+        ]
+      },
+      "links": [
+        { "label": "Wavelet Decompose (built in, verified)", "url": "/plugins/wavelet-decompose/" },
+        { "label": "G'MIC-Qt (650+ filters, verified)", "url": "/plugins/gmic-plugin/" },
+        { "label": "Resynthesizer (object removal, verified)", "url": "/plugins/resynthesizer/" },
+        { "label": "Correction & restoration category", "url": "/categories/correct/" }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "heading": "Troubleshooting & how to uninstall",
+      "table": {
+        "headers": ["Problem", "Likely cause", "Fix"],
+        "rows": [
+          ["FFT Forward / Inverse missing", "Copied outer extraction folder", "Place ONLY the inner fourier/ folder directly inside plug-ins/ and restart GIMP"],
+          ["Missing libfftw3-3.dll error", "fourier.exe copied without DLL", "Extract the full ZIP again and keep fourier.exe, libfftw3-3.dll and locale/ together"],
+          ["Fails to load in GIMP 3", "Installed GIMP 2.10.38 build or wrong 32/64-bit", "Download fourier_x64_gimp3.0.0-2.zip for 64-bit GIMP 3"],
+          ["Image looks gray and strange", "Still viewing frequency spectrum", "Run Filters → Generic → FFT Inverse to reconstruct the photo"],
+          ["Result looks blurry or shows rings", "Erased too much or hit center peak", "Revert to duplicate layer, leave the center intact and paint smaller spots"],
+          ["Moiré remains visible", "Missed secondary / symmetrical spikes", "Paint matching opposite pairs around the spectrum center"]
+        ]
+      },
+      "subsections": [
+        {
+          "heading": "How to uninstall GIMP Fourier",
+          "ordered": [
+            "Close GIMP completely.",
+            "Open your GIMP plug-ins directory (e.g. %APPDATA%\\GIMP\\3.2\\plug-ins\\).",
+            "Delete the entire fourier/ folder and restart GIMP."
+          ]
+        }
+      ],
+      "links": [
+        { "label": "How to fix missing GIMP plugins", "url": "/guides/missing-plugins/" },
+        { "label": "GIMP Plugin Folder Finder", "url": "/plugin-folder/" },
+        { "label": "GIMP compatibility database", "url": "/compatibility/" }
+      ]
     }
   ],
   "install": {
-    "package": "Windows binary ZIP or Linux source tarball",
-    "requirements": "Use a binary matching your GIMP version and architecture. Linux builds require FFTW and GIMP development libraries.",
+    "package": "fourier_x64_gimp3.0.0-2.zip (1.65 MiB, SHA-256 verified) — or Linux .deb / source",
+    "requirements": "Windows x64 (or x32) matching your GIMP architecture, or Linux with FFTW and GIMP development libraries. No Python or GPU required.",
+    "downloadNote": "CRITICAL: Copy ONLY the inner fourier/ folder (containing fourier.exe, libfftw3-3.dll and locale/) into your plug-ins directory — NOT the outer fourier_x64_gimp3.0.0-2/ folder.",
+    "prerequisite": {
+      "label": "Official release v0.4.5+gimp3rc1 (Windows ZIPs, Linux .deb & source)",
+      "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/tag/v0.4.5%2Bgimp3rc1"
+    },
     "steps": [
-      "On Windows, extract the matching ZIP and copy the fourier folder with its DLL into the GIMP plug-ins directory. On Linux, use the documented build instructions.",
-      "Restart GIMP."
+      "Download fourier_x64_gimp3.0.0-2.zip (1.65 MiB) for 64-bit GIMP 3 / 3.2.8 (or the matching x32 / GIMP 2.10.38 build).",
+      "Extract the ZIP archive and open it to locate the inner fourier/ folder.",
+      "Copy ONLY that inner fourier/ folder directly into your GIMP plug-ins directory (%APPDATA%\\GIMP\\3.2\\plug-ins\\ for GIMP 3.2, or 3.0 / 2.10 as appropriate).",
+      "On Linux: install the Debian/Ubuntu package via sudo dpkg -i gimp-plugin-fourier_0.4.5-1_amd64.deb, Fedora via sudo yum install gimp-fourier-plugin, or compile from gimp-plugin-fourier-0.4.5.tar.gz.",
+      "Restart GIMP completely and open Filters → Generic → FFT Forward and FFT Inverse."
     ],
-    "check": "Open an image and look for FFT Forward and FFT Inverse under Filters → Generic."
+    "sections": [
+      {
+        "heading": "Verified Windows ZIP structure (4 files inside fourier/)",
+        "tree": "Correct:\n%APPDATA%\\GIMP\\3.2\\plug-ins\\fourier\\\n├── fourier.exe                           (151,718 B)\n├── libfftw3-3.dll                        (4,244,122 B)\n└── locale\\\n    ├── fr\\LC_MESSAGES\\gimp30-fourier.mo  (4,254 B)\n    └── pt\\LC_MESSAGES\\gimp30-fourier.mo  (3,872 B)\n\nIncorrect:\nplug-ins\\fourier_x64_gimp3.0.0-2\\fourier\\fourier.exe   (extra outer folder)\nplug-ins\\fourier.exe                                    (missing libfftw3-3.dll)"
+      }
+    ],
+    "warning": "Do not separate fourier.exe from libfftw3-3.dll or leave an extra outer extraction folder. Match 32-bit/64-bit to your GIMP installation, not just Windows.",
+    "check": "Restart GIMP, open an image, and verify both FFT Forward and FFT Inverse appear under Filters → Generic."
   },
   "workflow": {
     "title": "Reduce a repeating pattern in a scanned photo",
     "steps": [
-      "Duplicate the scan and run FFT Forward on the copy.",
-      "Follow the linked upstream moiré walkthrough to remove the frequency peaks associated with the pattern.",
-      "Run FFT Inverse and compare fine details with the original layer at the same zoom."
+      "Duplicate the scan (Ctrl + Shift + D) and run Filters → Generic → FFT Forward on the copy.",
+      "Paint out symmetrical repeating spikes while keeping the bright center intact.",
+      "Run Filters → Generic → FFT Inverse and compare fine details with the original layer at 100% zoom."
     ],
-    "result": "A successful edit reduces the repeating pattern while keeping important edges sharp."
+    "result": "Reduces regular repeating patterns (moiré / halftone dots) while preserving natural edges."
   },
   "knownIssues": [
-    "Use the package labeled for your GIMP series. GIMP 3.2 compatibility is unverified for the published Windows ZIPs."
+    "Copying the outer fourier_x64_gimp3.0.0-2/ folder prevents GIMP from detecting the plug-in — copy only the inner fourier/ directory.",
+    "Upstream Windows ZIPs are labeled GIMP 3.0.0 and 2.10.38; we confirmed fourier_x64_gimp3.0.0-2.zip works on GIMP 3.2.8 for Windows x64."
+  ],
+  "faq": [
+    {
+      "group": "Download & compatibility",
+      "items": [
+        { "q": "Does GIMP Fourier work with GIMP 3.2.8?", "a": "Yes. We manually tested fourier_x64_gimp3.0.0-2.zip on GIMP 3.2.8 for Windows x64 and confirmed both FFT Forward and FFT Inverse work properly." },
+        { "q": "Why does the verified Windows download say GIMP 3.0.0?", "a": "Release v0.4.5+gimp3rc1 was packaged in November 2024 before GIMP 3.2. Our uploaded ZIP matches the GitHub file byte-for-byte (SHA-256 verified) and works on GIMP 3.2.8." },
+        { "q": "Is GIMP Fourier free and offline?", "a": "Yes — GPL-3.0-or-later open source, running locally on CPU via FFTW with no internet, Python or GPU required." },
+        { "q": "Does GIMP Fourier work with GIMP 2.10?", "a": "Yes — release v0.4.5+gimp3rc1 includes separate Windows builds labeled GIMP 2.10.38 (x64 and x32)." },
+        { "q": "Can I install GIMP Fourier on Linux or macOS?", "a": "Linux has a prebuilt Debian/Ubuntu .deb (amd64), Fedora package (gimp-fourier-plugin) and source tarball (not independently tested by us). macOS is unverified." }
+      ]
+    },
+    {
+      "group": "Installation",
+      "items": [
+        { "q": "Which folder should I copy after extracting the ZIP?", "a": "Copy ONLY the inner fourier/ folder (with fourier.exe, libfftw3-3.dll and locale/) into %APPDATA%\\GIMP\\3.2\\plug-ins\\. Copying the outer extraction folder hides the plugin from GIMP." },
+        { "q": "How do I fix a missing libfftw3-3.dll error?", "a": "Re-extract the original ZIP and keep libfftw3-3.dll alongside fourier.exe inside the fourier/ folder." },
+        { "q": "Where are the FFT filters in GIMP?", "a": "Filters → Generic → FFT Forward and Filters → Generic → FFT Inverse." },
+        { "q": "How do I uninstall GIMP Fourier?", "a": "Close GIMP, delete the fourier/ folder from your plug-ins directory and restart GIMP." }
+      ]
+    },
+    {
+      "group": "Moiré removal & FFT usage",
+      "items": [
+        { "q": "How do I remove moiré patterns in GIMP?", "a": "Run FFT Forward on a duplicate layer, paint out symmetrical bright interference spikes (avoiding the center), then run FFT Inverse." },
+        { "q": "Why does my image turn gray after FFT Forward?", "a": "That gray image is the 2D frequency spectrum — completely normal. Run FFT Inverse when done editing to rebuild the image." },
+        { "q": "Should I paint over the center of the FFT spectrum?", "a": "No — the center holds overall brightness and broad image structure. Removing it causes severe blurring or brightness loss." },
+        { "q": "Can GIMP Fourier remove random noise or scratches?", "a": "No — Fourier excels at regular periodic patterns (moiré, halftones, scan lines). Use G'MIC / Noise Reduction for random noise and Resynthesizer for scratches or objects." }
+      ]
+    }
   ]
 }

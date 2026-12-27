@@ -2671,7 +2671,7 @@
       "3.0",
       "2.10"
     ],
-    "status3": "The Windows release includes GIMP 3.0.0 builds. Check your exact version before installing.",
+    "status3": "Verified by us — GIMP 3.2.8 (Windows x64, using GIMP 3.0.0 ZIP)",
     "status210": "Windows releases target GIMP 2.10.38.",
     "os": [
       "Win",
@@ -2679,33 +2679,35 @@
     ],
     "legacy": false,
     "featured": 40,
-    "upd": "2025-03-22",
-    "updated": "2026-12-21",
+    "upd": "2024-11-16",
+    "updated": "2026-12-27",
     "lic": "GPL-3.0-or-later",
     "url": "https://github.com/rpeyron/plugin-gimp-fourier",
     "dlUrl": "https://github.com/rpeyron/plugin-gimp-fourier/releases/tag/v0.4.5%2Bgimp3rc1",
-    "dlLabel": "Upstream release",
+    "dlLabel": "All release files (v0.4.5+gimp3rc1)",
     "tags": [
       "moire-removal",
       "fourier-transform",
-      "scan-restoration"
+      "scan-restoration",
+      "fft",
+      "descreen"
     ],
-    "desc": "Edit repeating patterns in the frequency domain to reduce moiré in scanned and photographed prints.",
-    "about": "Printed halftone dots and other regular patterns can create a repeating texture across a scan. FFT Forward converts that texture into peaks you can inspect and edit. Apply FFT Inverse to see the image again. Practice on a duplicate and remove peaks gradually to avoid losing image detail.",
+    "desc": "Download the free GIMP Fourier FFT plugin to remove moiré, repeating patterns and scan interference. Manually tested on GIMP 3.2.8 for Windows x64.",
+    "about": "GIMP Fourier by rpeyron and contributors is a free, open-source native plugin that adds Fast Fourier Transform (FFT Forward and FFT Inverse) filters to GIMP. By editing repeating frequency peaks in the frequency domain, you can reduce moiré interference, newspaper halftone dots, magazine screen patterns and periodic scan lines. We manually installed and tested fourier_x64_gimp3.0.0-2.zip (SHA-256 matched upstream) on GIMP 3.2.8 for Windows x64 and confirmed both FFT Forward and FFT Inverse work cleanly.",
     "feat": [
-      "Forward and inverse 2D Fourier transforms",
-      "Frequency-domain editing for repetitive patterns",
-      "Upstream moiré-removal walkthrough"
+      "FFT Forward and FFT Inverse 2D Fourier transform filters under Filters → Generic",
+      "Frequency-domain editing to reduce moiré, halftone dots and periodic noise",
+      "Native C + bundled FFTW (libfftw3-3.dll) — runs 100% offline, no Python or GPU needed"
     ],
-    "note": "On Windows, choose the ZIP for your GIMP version and architecture. Copy the extracted fourier folder containing fourier.exe and libfftw3-3.dll into the user plug-ins directory. On Linux, follow the upstream build steps for your GIMP version with FFTW and GIMP development libraries. Restart GIMP and open Filters → Generic → FFT Forward or FFT Inverse.",
+    "note": "Windows x64 ZIP (fourier_x64_gimp3.0.0-2.zip, 1.65 MiB, SHA-256 matched upstream) works on GIMP 3.2.8 — copy ONLY the inner fourier/ folder (containing fourier.exe, libfftw3-3.dll and locale/) into %APPDATA%\\GIMP\\3.2\\plug-ins\\, NOT the outer extraction folder. Restart GIMP and open Filters → Generic → FFT Forward / FFT Inverse. Separate GIMP 3 x32, GIMP 2.10.38, Debian/Ubuntu .deb and Linux source packages are in the same release.",
     "related": [
       "gmic",
-      "lensfun",
-      "refocus-it"
+      "wavelet-decompose",
+      "resynthesizer"
     ],
     "sources": [
       {
-        "label": "Upstream usage and installation",
+        "label": "Upstream usage and installation (README)",
         "url": "https://github.com/rpeyron/plugin-gimp-fourier#readme",
         "versions": [
           "3.0",
@@ -2713,7 +2715,7 @@
         ]
       },
       {
-        "label": "Upstream release and platform downloads",
+        "label": "Upstream release v0.4.5+gimp3rc1 & platform downloads",
         "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/tag/v0.4.5%2Bgimp3rc1",
         "versions": [
           "3.0",
@@ -2721,28 +2723,37 @@
         ]
       },
       {
-        "label": "Moiré restoration walkthrough",
+        "label": "Moiré restoration walkthrough (README.Moire)",
         "url": "https://github.com/rpeyron/plugin-gimp-fourier/blob/main/README.Moire"
       }
     ],
     "releaseAssets": [
       {
-        "label": "Download Windows x64 ZIP for GIMP 3.0.0",
+        "label": "Download Fourier for GIMP 3.2.8 (Win x64, 1.65 MiB)",
         "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x64_gimp3.0.0-2.zip"
       },
       {
-        "label": "Download Windows x32 ZIP for GIMP 3.0.0",
+        "label": "Download Windows x32 ZIP (GIMP 3.0.0)",
         "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x32_gimp3.0.0-2.zip"
       },
       {
-        "label": "Download Windows x64 ZIP for GIMP 2.10.38",
+        "label": "Download Windows x64 ZIP (GIMP 2.10.38, 1.65 MB)",
         "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_gimp2.10.38-1_x64.zip"
       },
       {
-        "label": "Download source tarball for Linux",
+        "label": "Download Linux .deb (amd64, 8.45 KB)",
+        "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/gimp-plugin-fourier_0.4.5-1_amd64.deb"
+      },
+      {
+        "label": "Download source tarball for Linux (372 KB)",
         "url": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/gimp-plugin-fourier-0.4.5.tar.gz"
       }
     ],
-    "binaryUrl": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x64_gimp3.0.0-2.zip"
+    "binaryUrl": "https://github.com/rpeyron/plugin-gimp-fourier/releases/download/v0.4.5%2Bgimp3rc1/fourier_x64_gimp3.0.0-2.zip",
+    "pageTitle": "GIMP Fourier Plugin – Download FFT & Remove Moiré in GIMP 3",
+    "pageH1": "GIMP Fourier Plugin – FFT Filter and Moiré Removal",
+    "cardDescription": "Add FFT Forward and FFT Inverse filters to reduce moiré, halftone dots and repeating scan patterns. Verified on GIMP 3.2.8 for Windows x64.",
+    "cardActionLabel": "View Downloads",
+    "cardActionHref": "/plugins/gimp-fourier/"
   }
 ]
